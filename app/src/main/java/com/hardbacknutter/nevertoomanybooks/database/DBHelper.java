@@ -93,10 +93,11 @@ public class DBHelper
      * v8.0.0: 52
      * v8.0.1: 53
      * v8.1.0: 54
+     * v8.3.0: 55
      * <p>
      * Current version.
      */
-    public static final int DATABASE_VERSION = 54;
+    public static final int DATABASE_VERSION = 55;
 
     /** NEVER change this name. */
     public static final String DATABASE_NAME = "nevertoomanybooks.db";

@@ -1222,6 +1222,7 @@ public final class DBDefinitions {
 
         DOM_CALIBRE_BOOK_ID =
                 new Domain.Builder(DBKey.CALIBRE.BOOK.ID, SqLiteDataType.Integer)
+                        .notNull()
                         .build();
 
         DOM_CALIBRE_BOOK_MAIN_FORMAT =
@@ -2026,22 +2027,30 @@ public final class DBDefinitions {
 
         TBL_CALIBRE_BOOKS
                 .addDomains(DOM_FK_BOOK,
+                            DOM_FK_CALIBRE_LIBRARY,
                             DOM_CALIBRE_BOOK_ID,
                             DOM_CALIBRE_BOOK_UUID,
-                            DOM_CALIBRE_BOOK_MAIN_FORMAT,
-                            DOM_FK_CALIBRE_LIBRARY)
-                .setPrimaryKey(DOM_FK_BOOK)
+                            DOM_CALIBRE_BOOK_MAIN_FORMAT)
+                .setPrimaryKey(DOM_FK_BOOK, DOM_FK_CALIBRE_LIBRARY)
                 .addReference(TBL_BOOKS, DOM_FK_BOOK)
                 .addReference(TBL_CALIBRE_LIBRARIES, DOM_FK_CALIBRE_LIBRARY)
                 // Forward
                 .addIndex(DBKey.FK_BOOK, false,
                           DOM_FK_BOOK,
+                          DOM_FK_CALIBRE_LIBRARY,
                           DOM_CALIBRE_BOOK_ID,
                           DOM_CALIBRE_BOOK_UUID,
-                          DOM_CALIBRE_BOOK_MAIN_FORMAT,
-                          DOM_FK_CALIBRE_LIBRARY)
-                .addIndex(DBKey.CALIBRE.BOOK.UUID, true,
-                          DOM_CALIBRE_BOOK_UUID);
+                          DOM_CALIBRE_BOOK_MAIN_FORMAT)
+                // not unique: a user could have copied a calibre db file
+                // so a book in both files would have the same UUID
+                .addIndex(DBKey.CALIBRE.BOOK.UUID, false,
+                          DOM_CALIBRE_BOOK_UUID)
+                // Force unique calibre book id in a single library
+                .addIndex(DBKey.CALIBRE.LIBRARY_STRING_ID + '_' + DBKey.CALIBRE.BOOK.ID, true,
+                          DOM_FK_CALIBRE_LIBRARY, DOM_CALIBRE_BOOK_ID)
+                // Force unique calibre book uuid in a single library
+                .addIndex(DBKey.CALIBRE.LIBRARY_STRING_ID + '_' + DBKey.CALIBRE.BOOK.UUID, true,
+                          DOM_FK_CALIBRE_LIBRARY, DOM_CALIBRE_BOOK_UUID);
         ALL_TABLES.put(TBL_CALIBRE_BOOKS.getName(), TBL_CALIBRE_BOOKS);
 
         TBL_CALIBRE_LIBRARIES

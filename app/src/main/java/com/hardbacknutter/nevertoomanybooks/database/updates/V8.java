@@ -45,6 +45,7 @@ import com.hardbacknutter.util.logger.LoggerFactory;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_AUTHOR_IDENTIFIER;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_BOOKS;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_BOOK_IDENTIFIER;
+import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_CALIBRE_BOOKS;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_IDENTIFIERS;
 
 @SuppressWarnings({"CheckStyle", "MagicNumber"})
@@ -85,6 +86,7 @@ class V8 {
      * v8.0.0: 52
      * v8.0.1: 53
      * v8.1.0: 54
+     * v8.3.0: 55
      */
     void update() {
         if (oldVersion < 52) {
@@ -96,6 +98,9 @@ class V8 {
         }
         if (oldVersion < 54) {
             // nothing here, but triggers needed to be updated
+        }
+        if (oldVersion < 55) {
+            db55();
         }
     }
 
@@ -316,5 +321,11 @@ class V8 {
                                              + "|table=" + tableName
                                              + "|rows=" + rowsAffected);
         }
+    }
+
+    private void db55() {
+        Upgrade.runWithoutConstraints(db, () -> {
+            TBL_CALIBRE_BOOKS.recreate(db);
+        });
     }
 }
