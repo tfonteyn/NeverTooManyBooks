@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -18,9 +17,7 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  -->
-
-<!DOCTYPE resources [
+  --><!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes “...” - Regex to find wrong ones: ('|„|‘|’|«|») --><!--suppress LongLine --><resources xmlns:tools="http://schemas.android.com/tools">
@@ -381,4 +378,16 @@
         <p>Cole a chave abaixo.</p>]]></string>
     <string name="confirm_registration_required">O cadastro em %1$s é obrigatório.\n\nVocê também poderá encontrar esta informação mais tarde na seção “%2$s” nas configurações deste site.</string>
     <string name="confirm_registration_optional">O cadastro em %1$s é opcional.\n\nVocê também poderá encontrar esta informação mais tarde na seção “%2$s” nas configurações deste site.</string>
+    <string name="quoted">\"%1$\"</string>
+    <string name="list_semicolon">"; "</string>
+    <string name="list_and">%1$s e %2$s</string>
+    <string name="error_unexpected_long">Aconteceu um erro inesperado. Se o problema persistir, entre em contato com o suporte através da opção “%1$s” na parte inferior da página de configurações.</string>
+    <string name="error_upgrade_not_supported">A atualização de versões anteriores a %1$s não é suportada.</string>
+    <string name="error_updates_aborted">Atualizações interrompidas</string>
+    <string name="error_network_please_connect">Por favor, conecte-se à internet.</string>
+    <string name="error_certificate_invalid">O certificado é inválido ou inacessível.</string>
+    <string name="error_network_site_access_failed">Houve um problema de rede ao acessar %1$s. Por favor, verifique se o site está sobrecarregado, e se o problema persistir, entre em contato com o suporte.</string>
+    <string name="error_network_failed_try_again">Verifique a conexão e tente novamente.</string>
+    <string name="error_http_401_authorization_failed">A autorização falhou</string>
+    <string name="error_http_403_forbidden">O site bloqueou o acesso.</string>
 </resources>
