@@ -165,6 +165,11 @@ public class CalibreLibrary
               .forEach(field -> calibreCustomFields.add((CalibreCustomField) field));
     }
 
+    /**
+     * Get the Calibre native {@code stringId} for the library.
+     *
+     * @return stringId
+     */
     @NonNull
     public String getLibraryStringId() {
         return libraryStringId;
@@ -177,7 +182,7 @@ public class CalibreLibrary
      * <p>
      * Formatted as a 20 character UUID string, i.e. with 4 '-' separators.
      *
-     * @return CSS uuid, or ""
+     * @return uuid, or ""
      */
     @NonNull
     public String getUuid() {

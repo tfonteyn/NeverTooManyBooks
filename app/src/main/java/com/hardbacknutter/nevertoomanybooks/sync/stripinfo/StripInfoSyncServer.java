@@ -154,7 +154,7 @@ public class StripInfoSyncServer
         map.put(context.getString(R.string.lbl_price_paid),
                 new SyncFieldDef(SyncField.Type.OTHER, DBKey.PRICE_PAID));
 
-        // The collection-data: see StripInfoSyncProcessor
+        // see StripInfoSyncProcessor
         map.put(context.getString(R.string.site_stripinfo_be),
                 new SyncFieldDef(SyncField.Type.OTHER, StripInfoCollectionData.BKEY));
 

@@ -73,7 +73,7 @@ import com.hardbacknutter.util.logger.LoggerFactory;
  * <strong>IMPORTANT</strong>: The column "comments" will break CSV in Calibre up to 9.11.0
  * as it does not encode CR/LF properly. Calibre 9.12.0 fixes this.
  * We document this on the wiki, and <strong>WILL</strong> throw an error
- * when milti-line "comments" are imported from a Calibre 9.11 or earlier.
+ * when multi-line "comments" are imported from a Calibre 9.11 or earlier.
  * <p>
  * Note the "rating" column: this is the rating which Calibre gets from its metadata
  * sources. The user can of course update it.
@@ -277,6 +277,8 @@ public class CalibreBookCoder
 
                     case "library_name": {
                         // The name is not enough to construct the full reference.
+                        // We need the stringId. In theory this could be constructed
+                        // from the name, but it's not guaranteed to be consistent.
                         // Hence, we can't build the specific Calibre library information
                         // we normally do when connecting the the Content Server.
                         //
@@ -291,12 +293,9 @@ public class CalibreBookCoder
                         book.add(bookshelf);
                         break;
                     }
-                    case "id": {
-                        // book.putString(DBKey.CALIBRE.BOOK_ID, value);
-                        break;
-                    }
+                    case "id":
                     case "uuid": {
-                        // book.putString(DBKey.CALIBRE.BOOK_UUID, value);
+                        // see "library_name"
                         break;
                     }
                     case "formats": {

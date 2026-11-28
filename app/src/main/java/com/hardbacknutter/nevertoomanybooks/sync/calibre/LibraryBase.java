@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -100,6 +100,11 @@ abstract class LibraryBase
         return name;
     }
 
+    /**
+     * Get the Calibre native name for the Library / Virtual Library.
+     *
+     * @return name
+     */
     @NonNull
     public String getName() {
         return name;
