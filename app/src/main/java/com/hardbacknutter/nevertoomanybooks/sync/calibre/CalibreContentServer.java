@@ -106,7 +106,6 @@ import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.network.NetworkConfig;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SearchEngineConfig;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SiteAuthModule;
-import com.hardbacknutter.nevertoomanybooks.sync.SyncReaderMetaData;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.coders.BookCoder;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.coders.CalibreBookJsonKey;
 import com.hardbacknutter.nevertoomanybooks.utils.OkHttpLoggerFactory;
@@ -178,11 +177,11 @@ public final class CalibreContentServer
     /** Log tag. */
     static final String TAG = "CalibreContentServer";
 
-    /** Custom field for {@link SyncReaderMetaData}. */
+    /**
+     * Custom field for the {@code extraArgs} when creating
+     * a new {@link CalibreContentServerReader}.
+     */
     public static final String BKEY_LIBRARY = TAG + ":defLib";
-    /** Custom field for {@link SyncReaderMetaData}. */
-    public static final String BKEY_LIBRARY_LIST = TAG + ":libs";
-    static final String BKEY_PLUGIN_INSTALLED = TAG + ":plugin";
 
     private static final String PK_HOST_URL =
             PREFERENCE_KEY + '.' + SearchEngineConfig.PK_HOST_URL;

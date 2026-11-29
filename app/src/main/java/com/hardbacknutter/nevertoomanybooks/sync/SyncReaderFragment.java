@@ -62,6 +62,7 @@ import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreContentServer;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncReaderMetaData;
 import com.hardbacknutter.nevertoomanybooks.tasks.ProgressDelegate;
 import com.hardbacknutter.nevertoomanybooks.utils.dates.DateUtils;
 import com.hardbacknutter.util.insets.InsetsListenerBuilder;
@@ -295,7 +296,7 @@ public class SyncReaderFragment
                 case Calibre: {
                     vb.archiveContent.setVisibility(View.VISIBLE);
                     vb.lblCalibreLibrary.setVisibility(View.VISIBLE);
-                    showCalibreMetaData(metaData.getData());
+                    showCalibreMetaData((CalibreSyncReaderMetaData) metaData);
                     break;
                 }
                 case StripInfo:
@@ -308,13 +309,10 @@ public class SyncReaderFragment
         }
     }
 
-    private void showCalibreMetaData(@NonNull final Bundle data) {
+    private void showCalibreMetaData(@NonNull final CalibreSyncReaderMetaData metaData) {
 
-        @SuppressWarnings("deprecation")
-        final List<CalibreLibrary> libraries =
-                data.getParcelableArrayList(CalibreContentServer.BKEY_LIBRARY_LIST);
+        final List<CalibreLibrary> libraries = metaData.getAllLibraries();
 
-        //noinspection DataFlowIssue
         if (libraries.size() == 1) {
             // shortcut...
             onCalibreLibrarySelected(libraries.get(0));
@@ -328,14 +326,14 @@ public class SyncReaderFragment
             vb.calibreLibrary.setOnItemClickListener(
                     (av, v, position, id) -> onCalibreLibrarySelected(libraries.get(position)));
 
+            // First check for the one we WANT
             @SuppressWarnings("deprecation")
             CalibreLibrary library = vm.getExtraArgs()
                                        .getParcelable(CalibreContentServer.BKEY_LIBRARY);
+            // Fallback to the default from the server
             if (library == null) {
-                //noinspection deprecation
-                library = data.getParcelable(CalibreContentServer.BKEY_LIBRARY);
+                library = metaData.getLibrary();
             }
-            //noinspection DataFlowIssue
             onCalibreLibrarySelected(library);
         }
     }

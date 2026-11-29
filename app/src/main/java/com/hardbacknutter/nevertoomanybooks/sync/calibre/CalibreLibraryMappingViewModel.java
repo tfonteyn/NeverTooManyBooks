@@ -20,21 +20,17 @@
 package com.hardbacknutter.nevertoomanybooks.sync.calibre;
 
 import android.content.Context;
-import android.os.Bundle;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.database.dao.BookshelfDao;
 import com.hardbacknutter.nevertoomanybooks.database.dao.CalibreLibraryDao;
 import com.hardbacknutter.nevertoomanybooks.entities.Bookshelf;
-import com.hardbacknutter.nevertoomanybooks.sync.SyncReaderMetaData;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncReaderViewModel;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncServerInput;
 
@@ -76,20 +72,13 @@ public class CalibreLibraryMappingViewModel
         return libraries;
     }
 
-    void extractLibraryData(@Nullable final SyncReaderMetaData metaData) {
-        Objects.requireNonNull(metaData);
+    void extractLibraryData(@NonNull final CalibreSyncReaderMetaData metaData) {
 
         // at this moment, all server libs have been synced with our database
         // and are mapped to a valid bookshelf
+        libraries.addAll(metaData.getAllLibraries());
 
-        libraries.clear();
-        final Bundle data = metaData.getData();
-        //noinspection deprecation
-        libraries.addAll(Objects.requireNonNull(
-                data.getParcelableArrayList(CalibreContentServer.BKEY_LIBRARY_LIST),
-                CalibreContentServer.BKEY_LIBRARY_LIST));
-
-        pluginInstalled = data.getBoolean(CalibreContentServer.BKEY_PLUGIN_INSTALLED);
+        pluginInstalled = metaData.isPluginInstalled();
     }
 
     boolean isPluginInstalled() {

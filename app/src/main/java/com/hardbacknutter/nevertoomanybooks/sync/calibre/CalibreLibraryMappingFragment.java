@@ -34,6 +34,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseFragment;
@@ -162,7 +163,8 @@ public class CalibreLibraryMappingFragment
         closeProgressDialog();
 
         message.process(optMetaData -> optMetaData.ifPresent(metaData -> {
-            vm.extractLibraryData(metaData);
+            Objects.requireNonNull(metaData);
+            vm.extractLibraryData((CalibreSyncReaderMetaData) metaData);
             libraryAdapter.notifyDataSetChanged();
 
             showOptions();

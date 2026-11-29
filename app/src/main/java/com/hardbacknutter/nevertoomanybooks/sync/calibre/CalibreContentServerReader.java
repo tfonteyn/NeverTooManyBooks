@@ -213,16 +213,9 @@ public class CalibreContentServerReader
             throw new DataReaderException(e);
         }
 
-        final Bundle args = new Bundle();
-        // the requested (or default) library
-        args.putParcelable(CalibreContentServer.BKEY_LIBRARY, library);
-        // and the full list
-        args.putParcelableArrayList(CalibreContentServer.BKEY_LIBRARY_LIST,
-                                    new ArrayList<>(server.getLibraries()));
-
-        args.putBoolean(CalibreContentServer.BKEY_PLUGIN_INSTALLED, server.isPluginInstalled());
-
-        return Optional.of(new SyncReaderMetaData(args));
+        //noinspection DataFlowIssue
+        return Optional.of(new CalibreSyncReaderMetaData(library, server.getLibraries(),
+                                                         server.isPluginInstalled()));
     }
 
     @Override
