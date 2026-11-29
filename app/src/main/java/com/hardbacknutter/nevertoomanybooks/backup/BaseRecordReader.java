@@ -201,13 +201,13 @@ public abstract class BaseRecordReader
                 break;
             }
             case OnlyNewer: {
-                final Optional<LocalDateTime> localDate = bookDao.getLastUpdateDate(book.getId());
-                final Optional<LocalDateTime> importDate = book.getLastModified(dateParser);
+                final Optional<LocalDateTime> currentDate = bookDao.getLastUpdateDate(book.getId());
+                final Optional<LocalDateTime> incomingDate = book.getLastModified(dateParser);
 
                 // Both should always be present, but paranoia...
-                final boolean isNewer = localDate.isPresent() && importDate.isPresent()
-                                        // is the imported data newer than our data ?
-                                        && importDate.get().isAfter(localDate.get());
+                final boolean isNewer = currentDate.isPresent() && incomingDate.isPresent()
+                                        // is the incoming dat newer than our current data ?
+                                        && incomingDate.get().isAfter(currentDate.get());
                 if (isNewer) {
                     updateBook(context, book);
                 } else {
