@@ -676,7 +676,7 @@ public final class CalibreContentServer
         defaultLibrary = null;
 
         // use the current bookshelf (or default if not set)
-        final long currentBookshelfId = bookshelfDao.getCurrent()
+        final long currentBookshelfId = bookshelfDao.findCurrent()
                                                     .orElseGet(bookshelfDao::getDefault)
                                                     .getId();
 

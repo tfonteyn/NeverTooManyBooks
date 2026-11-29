@@ -788,8 +788,8 @@ public final class BookCoder {
 
         // Add the physical library mapped Bookshelf
         final Bookshelf mappedBookshelf = bookshelfDao
-                .getBookshelf(context, library.getMappedBookshelfId())
-                .or(bookshelfDao::getCurrent)
+                .findBookshelf(context, library.getMappedBookshelfId())
+                .or(bookshelfDao::findCurrent)
                 .orElseGet(bookshelfDao::getDefault);
 
         // 2026-10-05: I don't think we need to check this.
@@ -823,8 +823,8 @@ public final class BookCoder {
                        // it will always be present of course.
                        .ifPresent(vlib -> {
                            final Bookshelf vlibMappedBookshelf = bookshelfDao
-                                   .getBookshelf(context, vlib.getMappedBookshelfId())
-                                   .or(() -> bookshelfDao.getBookshelf(
+                                   .findBookshelf(context, vlib.getMappedBookshelfId())
+                                   .or(() -> bookshelfDao.findBookshelf(
                                            context, library.getMappedBookshelfId()))
                                    .orElseThrow();
 

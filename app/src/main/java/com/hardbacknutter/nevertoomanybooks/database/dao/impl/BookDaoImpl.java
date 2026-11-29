@@ -834,7 +834,7 @@ public class BookDaoImpl
     }
 
     @NonNull
-    public Optional<LocalDateTime> getLastUpdateDate(@IntRange(from = 1) final long id) {
+    public Optional<LocalDateTime> findLastUpdateDate(@IntRange(from = 1) final long id) {
         try (SynchronizedStatement stmt =
                      db.compileStatement(Sql.FIND_LAST_UPDATE_DATE_BY_BOOK_ID)) {
             stmt.bindLong(1, id);

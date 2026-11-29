@@ -67,7 +67,7 @@ public class StripInfoBookshelfMappingFragment
         final SettingsManager.Builder factory = new SettingsManager.Builder(getContext(), store);
 
         final BookshelfDao bookshelfDao = ServiceLocator.getInstance().getBookshelfDao();
-        final String defBookshelfId = String.valueOf(bookshelfDao.getCurrent()
+        final String defBookshelfId = String.valueOf(bookshelfDao.findCurrent()
                                                      .orElseGet(bookshelfDao::getDefault)
                                                      .getId());
         final List<Bookshelf> all = ServiceLocator.getInstance().getBookshelfDao().getAll();

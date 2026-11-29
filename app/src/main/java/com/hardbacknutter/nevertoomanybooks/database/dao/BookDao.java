@@ -377,13 +377,17 @@ public interface BookDao {
 
     /**
      * Get the date the given book was last updated.
+     * <p>
+     * Dev. note: the stored date should be an iso date, and will be parsed before returning.
+     * Due to paranoia of a malformed date slipping in, we guard by returning
+     * an {@code Optional}.
      *
      * @param id of the book
      *
      * @return date
      */
     @NonNull
-    Optional<LocalDateTime> getLastUpdateDate(@IntRange(from = 1) long id);
+    Optional<LocalDateTime> findLastUpdateDate(@IntRange(from = 1) long id);
 
     /**
      * Rebuild the OB columns for the table(s) of this dao.

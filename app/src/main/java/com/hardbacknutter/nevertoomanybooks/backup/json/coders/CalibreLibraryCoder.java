@@ -80,8 +80,8 @@ public class CalibreLibraryCoder
         data.put(DBKey.CALIBRE.LIBRARY_LAST_SYNC_DATE__UTC, library.getLastSyncDateAsString());
 
         final Bookshelf libraryBookshelf = bookshelfDao
-                .getBookshelf(context, library.getMappedBookshelfId())
-                .or(bookshelfDao::getCurrent)
+                .findBookshelf(context, library.getMappedBookshelfId())
+                .or(bookshelfDao::findCurrent)
                 .orElseGet(bookshelfDao::getDefault);
 
         // We could just encode a reference to the bookshelf,
@@ -98,7 +98,7 @@ public class CalibreLibraryCoder
                 vlData.put(DBKey.CALIBRE.VIRT_LIB_EXPR, vLib.getExpr());
 
                 final Bookshelf vlibBookshelf = bookshelfDao
-                        .getBookshelf(context, vLib.getMappedBookshelfId())
+                        .findBookshelf(context, vLib.getMappedBookshelfId())
                         .orElse(libraryBookshelf);
 
                 vlData.put(DBKey.FK_BOOKSHELF, bookshelfCoder.encode(vlibBookshelf));
@@ -264,7 +264,7 @@ public class CalibreLibraryCoder
     private long v3resolveBookshelf(@NonNull final JSONObject data,
                                     @NonNull final String libName) {
         // try original
-        Bookshelf bookshelf = bookshelfDao.getBookshelf(context, data.getLong(DBKey.FK_BOOKSHELF))
+        Bookshelf bookshelf = bookshelfDao.findBookshelf(context, data.getLong(DBKey.FK_BOOKSHELF))
                                           .orElse(null);
         if (bookshelf == null) {
             // have we created the workaround before?

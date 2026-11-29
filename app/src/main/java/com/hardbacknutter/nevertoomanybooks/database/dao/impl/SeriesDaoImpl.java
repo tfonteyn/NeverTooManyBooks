@@ -142,7 +142,7 @@ public class SeriesDaoImpl
 
     @Override
     @NonNull
-    public Optional<String> getLanguage(@IntRange(from = 1) final long id) {
+    public Optional<String> findLanguage(@IntRange(from = 1) final long id) {
         try (SynchronizedStatement stmt = db.compileStatement(Sql.GET_LANGUAGE)) {
             stmt.bindLong(1, id);
             return Optional.ofNullable(stmt.simpleQueryForStringOrNull());

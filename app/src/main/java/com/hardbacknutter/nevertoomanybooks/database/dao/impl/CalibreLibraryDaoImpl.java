@@ -44,7 +44,6 @@ import com.hardbacknutter.nevertoomanybooks.entities.Bookshelf;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreVirtualLibrary;
 
-import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_CALIBRE_BOOKS;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_CALIBRE_LIBRARIES;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_CALIBRE_VIRTUAL_LIBRARIES;
 
@@ -136,8 +135,8 @@ public class CalibreLibraryDaoImpl
 
         // using the mapped bookshelf-if, lookup the actual Bookshelf (with fallbacks)
         final Bookshelf libBookshelf = bookshelfDao
-                .getBookshelf(context, library.getMappedBookshelfId())
-                .or(bookshelfDao::getCurrent)
+                .findBookshelf(context, library.getMappedBookshelfId())
+                .or(bookshelfDao::findCurrent)
                 .orElseGet(bookshelfDao::getDefault);
         // and update the id
         library.setMappedBookshelf(libBookshelf.getId());
@@ -145,7 +144,7 @@ public class CalibreLibraryDaoImpl
         // repeat for each virtual library, with fallback the above library Bookshelf.
         library.getVirtualLibraries().forEach(vLib -> {
             final Bookshelf vLibBookshelf = bookshelfDao
-                    .getBookshelf(context, vLib.getMappedBookshelfId())
+                    .findBookshelf(context, vLib.getMappedBookshelfId())
                     .orElse(libBookshelf);
             vLib.setMappedBookshelf(vLibBookshelf.getId());
         });

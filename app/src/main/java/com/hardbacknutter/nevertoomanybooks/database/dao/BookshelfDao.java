@@ -40,7 +40,7 @@ public interface BookshelfDao
 
     /**
      * Get the user's default {@link Bookshelf}.
-     * Do not confuse this with the currently displayed shelf from {@link #getCurrent()}.
+     * Do not confuse this with the currently displayed shelf from {@link #findCurrent()}.
      *
      * @return bookshelf
      */
@@ -49,7 +49,7 @@ public interface BookshelfDao
 
     /**
      * Set the user's default {@link Bookshelf}.
-     * Do not confuse this with the currently displayed shelf from {@link #getCurrent()}.
+     * Do not confuse this with the currently displayed shelf from {@link #findCurrent()}.
      * <p>
      * <strong>The bookshelf MUST have a valid id; no checks are made.</strong>
      *
@@ -63,7 +63,7 @@ public interface BookshelfDao
      * @return bookshelf
      */
     @NonNull
-    Optional<Bookshelf> getCurrent();
+    Optional<Bookshelf> findCurrent();
 
     /**
      * Set the given {@link Bookshelf} as the current.
@@ -81,8 +81,8 @@ public interface BookshelfDao
      * @return the bookshelf
      */
     @NonNull
-    Optional<Bookshelf> getBookshelf(@NonNull Context context,
-                                     long id);
+    Optional<Bookshelf> findBookshelf(@NonNull Context context,
+                                      long id);
 
     /**
      * Find a {@link Bookshelf} with the given name.

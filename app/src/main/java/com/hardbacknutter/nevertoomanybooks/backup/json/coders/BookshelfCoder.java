@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -125,7 +125,7 @@ public class BookshelfCoder
             }
         }
 
-        final Optional<Bookshelf> current = bookshelfDao.getCurrent();
+        final Optional<Bookshelf> current = bookshelfDao.findCurrent();
         return current.isPresent() ? current : Optional.of(bookshelfDao.getDefault());
     }
 }

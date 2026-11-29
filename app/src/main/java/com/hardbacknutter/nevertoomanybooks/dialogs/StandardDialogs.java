@@ -302,7 +302,7 @@ public final class StandardDialogs {
                 return;
             }
 
-            futureDefault = bookshelfDao.getBookshelf(context, futureDefaultId).orElseThrow();
+            futureDefault = bookshelfDao.findBookshelf(context, futureDefaultId).orElseThrow();
 
             // Deletion is allowed.
             // Prefix with an extra warning that the default shelf will be changed.

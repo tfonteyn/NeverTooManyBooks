@@ -1649,7 +1649,7 @@ public class Book
         final List<Bookshelf> list = getParcelableArrayList(Bookshelf.BKEY_LIST);
         if (list.isEmpty()) {
             final BookshelfDao bookshelfDao = ServiceLocator.getInstance().getBookshelfDao();
-            Bookshelf bookshelf = bookshelfDao.getCurrent().orElseGet(bookshelfDao::getDefault);
+            Bookshelf bookshelf = bookshelfDao.findCurrent().orElseGet(bookshelfDao::getDefault);
             if (bookshelf.getId() == Bookshelf.ALL_BOOKS) {
                 // the user was "on" the "All Books" virtual shelf.
                 // For lack of anything better, set the default shelf instead.

@@ -356,7 +356,7 @@ public class BooksOnBookshelfViewModel
                 // when we want to show a list of books retrieved from a TocEntry.
                 // (reminder: this comment might not be updated lately and hence incorrect)
                 bookshelf = args.getBookshelfId()
-                                .flatMap(id -> bookshelfDao.getBookshelf(context, id))
+                                .flatMap(id -> bookshelfDao.findBookshelf(context, id))
                                 .orElse(null);
             }
         } else {
@@ -374,7 +374,7 @@ public class BooksOnBookshelfViewModel
         // Set the last/preferred bookshelf if not explicitly set above
         // or use the default == first start of the app
         if (bookshelf == null) {
-            bookshelf = bookshelfDao.getCurrent().orElseGet(bookshelfDao::getDefault);
+            bookshelf = bookshelfDao.findCurrent().orElseGet(bookshelfDao::getDefault);
         }
     }
 
@@ -447,7 +447,7 @@ public class BooksOnBookshelfViewModel
      */
     void reloadBookshelfList(@NonNull final Context context) {
         bookshelfList.clear();
-        bookshelfList.add(bookshelfDao.getBookshelf(context, Bookshelf.ALL_BOOKS).orElseThrow());
+        bookshelfList.add(bookshelfDao.findBookshelf(context, Bookshelf.ALL_BOOKS).orElseThrow());
         bookshelfList.addAll(bookshelfDao.getAll());
     }
 
@@ -535,8 +535,8 @@ public class BooksOnBookshelfViewModel
             // Note the fallback is to the Bookshelf.ALL_BOOKS and not the default one.
             bookshelf = bookshelfDao
                     .findById(bookshelfId)
-                    .or(() -> bookshelfDao.getCurrent())
-                    .or(() -> bookshelfDao.getBookshelf(context, Bookshelf.ALL_BOOKS))
+                    .or(() -> bookshelfDao.findCurrent())
+                    .or(() -> bookshelfDao.findBookshelf(context, Bookshelf.ALL_BOOKS))
                     .orElseThrow();
         }
         bookshelfDao.setCurrent(bookshelf);
@@ -552,8 +552,8 @@ public class BooksOnBookshelfViewModel
     private void reloadSelectedBookshelf(@NonNull final Context context) {
         // Note the fallback is to the Bookshelf.ALL_BOOKS and not the default one.
         final Bookshelf newBookshelf = bookshelfDao
-                .getCurrent()
-                .or(() -> bookshelfDao.getBookshelf(context, Bookshelf.ALL_BOOKS))
+                .findCurrent()
+                .or(() -> bookshelfDao.findBookshelf(context, Bookshelf.ALL_BOOKS))
                 .orElseThrow();
         if (newBookshelf.equals(bookshelf)) {
             return;

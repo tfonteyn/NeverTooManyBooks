@@ -138,12 +138,12 @@ public class BookshelfDaoImpl
     }
 
     @NonNull
-    private Optional<Bookshelf> getAllBooksBookshelf(@NonNull final Context context) {
+    private Bookshelf getAllBooksBookshelf(@NonNull final Context context) {
         final Bookshelf bookshelf = new Bookshelf(
                 context.getString(R.string.bookshelf_all_books),
                 stylesHelperSupplier.get().getDefault());
         bookshelf.setId(Bookshelf.ALL_BOOKS);
-        return Optional.of(bookshelf);
+        return bookshelf;
     }
 
     @Override
@@ -181,7 +181,7 @@ public class BookshelfDaoImpl
 
     @Override
     @NonNull
-    public Optional<Bookshelf> getCurrent() {
+    public Optional<Bookshelf> findCurrent() {
         final String name = ServiceLocator.getInstance().getSharedPreferences()
                                           .getString(PK_BOOKSHELF_CURRENT, null);
         if (name != null && !name.isEmpty()) {
@@ -199,10 +199,10 @@ public class BookshelfDaoImpl
     }
 
     @NonNull
-    public Optional<Bookshelf> getBookshelf(@NonNull final Context context,
-                                            final long id) {
+    public Optional<Bookshelf> findBookshelf(@NonNull final Context context,
+                                             final long id) {
         if (id == Bookshelf.ALL_BOOKS) {
-            return getAllBooksBookshelf(context);
+            return Optional.of(getAllBooksBookshelf(context));
         } else {
             return findById(id);
         }

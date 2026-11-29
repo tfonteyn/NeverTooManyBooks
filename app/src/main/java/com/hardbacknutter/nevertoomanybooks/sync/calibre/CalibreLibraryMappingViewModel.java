@@ -149,7 +149,7 @@ public class CalibreLibraryMappingViewModel
 
         final Locale locale = context.getResources().getConfiguration().getLocales().get(0);
 
-        final Bookshelf current = bookshelfDao.getCurrent().orElseGet(bookshelfDao::getDefault);
+        final Bookshelf current = bookshelfDao.findCurrent().orElseGet(bookshelfDao::getDefault);
         final Bookshelf bookshelf = new Bookshelf(library.getName(), current.getStyle());
         bookshelfDao.insert(context, bookshelf, locale);
         library.setMappedBookshelf(bookshelf.getId());

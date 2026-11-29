@@ -728,7 +728,7 @@ public class Series
         }
         return ServiceLocator.getInstance()
                              .getSeriesDao()
-                             .getLanguage(id)
+                             .findLanguage(id)
                              .flatMap(s -> ServiceLocator.getInstance()
                                                          .getAppLocale()
                                                          .getLocale(s, userLocale));

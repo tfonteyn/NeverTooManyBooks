@@ -60,7 +60,7 @@ public class BookshelfMapper {
                                              @NonNull final String key) {
         final int id = ServiceLocator.getInstance().getSharedPreferences()
                                      .getIntFromString(key, 0);
-        return id == 0 ? Optional.empty() : bookshelfDao.getBookshelf(context, id);
+        return id == 0 ? Optional.empty() : bookshelfDao.findBookshelf(context, id);
     }
 
     /**

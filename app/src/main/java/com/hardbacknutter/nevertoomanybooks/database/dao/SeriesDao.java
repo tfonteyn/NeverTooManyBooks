@@ -59,7 +59,7 @@ public interface SeriesDao
      * @return the ISO3 code
      */
     @NonNull
-    Optional<String> getLanguage(@IntRange(from = 1) long id);
+    Optional<String> findLanguage(@IntRange(from = 1) long id);
 
     /**
      * Update the 'complete' status for the given {@link Series}.
