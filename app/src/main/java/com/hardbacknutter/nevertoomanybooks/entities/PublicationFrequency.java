@@ -52,6 +52,11 @@ public final class PublicationFrequency
         }
     };
 
+    /**
+     * <strong>Used in export/import, NEVER change the string</strong>
+     */
+    public static final String BKEY = "publication_frequency";
+
     @NonNull
     private final Type type;
     // e.g., 1 = Every, 2 = Every two, 3 = Three times per...
