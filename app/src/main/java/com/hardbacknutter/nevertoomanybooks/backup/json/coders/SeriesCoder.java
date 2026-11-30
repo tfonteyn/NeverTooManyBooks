@@ -25,6 +25,7 @@ import java.util.List;
 
 import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
+import com.hardbacknutter.nevertoomanybooks.entities.PublicationFrequency;
 import com.hardbacknutter.nevertoomanybooks.entities.Series;
 import com.hardbacknutter.org.json.JSONArray;
 import com.hardbacknutter.org.json.JSONException;
@@ -36,6 +37,8 @@ public class SeriesCoder
     private static final String ALT_COMPLETE_KEY = "complete";
 
     private final JsonCoder<Identifier.Value> identifierValueCoder = new IdentifierValueCoder();
+    private final JsonCoder<PublicationFrequency> publicationFrequencyCoder =
+            new PublicationFrequencyCoder();
 
     SeriesCoder() {
     }
@@ -58,7 +61,14 @@ public class SeriesCoder
 
         final List<Identifier.Value> identifiers = series.getIdentifiers();
         if (!identifiers.isEmpty()) {
-            out.put(Identifier.Value.BKEY_LIST, identifierValueCoder.encode(identifiers));
+            out.put(Identifier.Value.BKEY_LIST,
+                    identifierValueCoder.encode(identifiers));
+        }
+
+        final PublicationFrequency publicationFrequency = series.getPublicationFrequency();
+        if (publicationFrequency != null) {
+            out.put(PublicationFrequency.BKEY,
+                    publicationFrequencyCoder.encode(publicationFrequency));
         }
         return out;
     }
@@ -84,6 +94,12 @@ public class SeriesCoder
             final JSONArray array = data.getJSONArray(Identifier.Value.BKEY_LIST);
             series.setIdentifiers(identifierValueCoder.decode(array));
         }
+
+        if (data.has(PublicationFrequency.BKEY)) {
+            final JSONObject o = data.getJSONObject(PublicationFrequency.BKEY);
+            series.setPublicationFrequency(publicationFrequencyCoder.decode(o));
+        }
+
         return series;
     }
 }
