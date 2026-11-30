@@ -648,10 +648,10 @@ public class Booklist
                         + _AND_ + DBKey.BL_NODE.GROUP + '=' + BooklistGroup.BOOK);
 
                 if (addReadFlag) {
-                    sj.add(DBKey.READ__BOOL + "=?");
+                    sj.add(DBKey.BOOK.READ__BOOL + "=?");
                 }
                 if (addReadProgress) {
-                    sj.add(DBKey.READ_PROGRESS + "=?");
+                    sj.add(DBKey.BOOK.READ_PROGRESS + "=?");
                 }
                 sqlUpdateBookRead = sj.toString();
             }
@@ -786,7 +786,7 @@ public class Booklist
         if (sqlGetNextBookWithoutCover == null) {
             sqlGetNextBookWithoutCover =
                     SELECT_ + BooklistNode.getColumns(listTable)
-                    + ',' + listTable.dot(DBKey.BOOK_UUID)
+                    + ',' + listTable.dot(DBKey.BOOK.BOOK_UUID)
                     + _FROM_ + listTable.as()
                     + _WHERE_ + listTable.dot(DBKey.BL_NODE.GROUP) + "=?"
                     + _AND_ + listTable.dot(DBKey.PK_ID) + ">?";

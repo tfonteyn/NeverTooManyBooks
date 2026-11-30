@@ -435,23 +435,23 @@ public class StyleCoder
                                          source.getBoolean(LIST_PUBLISHER));
             }
             if (source.has(LIST_PUBLICATION_DATE)) {
-                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.PUBLICATION_DATE,
+                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.BOOK.PUBLICATION_DATE,
                                          source.getBoolean(LIST_PUBLICATION_DATE));
             }
             if (source.has(LIST_FORMAT)) {
-                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.FORMAT,
+                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.BOOK.FORMAT,
                                          source.getBoolean(LIST_FORMAT));
             }
             if (source.has(LIST_LANGUAGE)) {
-                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.LANGUAGE,
+                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.BOOK.LANGUAGE,
                                          source.getBoolean(LIST_LANGUAGE));
             }
             if (source.has(LIST_LOCATION)) {
-                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.LOCATION,
+                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.BOOK.LOCATION,
                                          source.getBoolean(LIST_LOCATION));
             }
             if (source.has(LIST_RATING)) {
-                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.RATING,
+                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.BOOK.RATING,
                                          source.getBoolean(LIST_RATING));
             }
             if (source.has(LIST_BOOKSHELVES)) {
@@ -459,7 +459,7 @@ public class StyleCoder
                                          source.getBoolean(LIST_BOOKSHELVES));
             }
             if (source.has(LIST_ISBN)) {
-                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.ISBN,
+                style.setFieldVisibility(FieldVisibility.Screen.List, DBKey.BOOK.ISBN,
                                          source.getBoolean(LIST_ISBN));
             }
             // reminder: this is for backwards compatibility - don't add new fields here!

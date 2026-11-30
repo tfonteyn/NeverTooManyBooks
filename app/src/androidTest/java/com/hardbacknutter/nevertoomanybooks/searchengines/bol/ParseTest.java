@@ -148,16 +148,16 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Alter ego", book.getString(DBKey.TITLE, null));
-        assertEquals("9789044652901", book.getString(DBKey.ISBN, null));
+        assertEquals("9789044652901", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2023-03-28", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("416", book.getString(DBKey.PAGES, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("nl", book.getString(DBKey.LANGUAGE, null));
-        assertEquals(4.5f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("2023-03-28", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("416", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("nl", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals(4.5f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
         assertPriceListed(book, "22.99", MoneyParser.EUR, moneyParser);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("<b>Genomineerd voor de NS Publieks"));
 
         final List<Tag> bookTags = book.getTags();
@@ -212,15 +212,15 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Europa", book.getString(DBKey.TITLE, null));
-        assertEquals("9789044544725", book.getString(DBKey.ISBN, null));
+        assertEquals("9789044544725", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2023-03-14", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("408", book.getString(DBKey.PAGES, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("nl", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("2023-03-14", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("408", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("nl", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertPriceListed(book, "27.99", MoneyParser.EUR, moneyParser);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("<p><strong>‘Timothy Garton Ash beschrijft"));
 
         final List<Tag> bookTags = book.getTags();
@@ -283,13 +283,13 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("nijntjes voorleesfeest", book.getString(DBKey.TITLE, null));
-        assertEquals("9789056478193", book.getString(DBKey.ISBN, null));
+        assertEquals("9789056478193", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2019-01-31", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("144", book.getString(DBKey.PAGES, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("nl", book.getString(DBKey.LANGUAGE, null));
-        assertEquals(5.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("2019-01-31", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("144", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("nl", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals(5.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
         assertPriceListed(book, "16.5", MoneyParser.EUR, moneyParser);
 
         final List<Tag> bookTags = book.getTags();
@@ -332,16 +332,16 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Foundation Trilogy", book.getString(DBKey.TITLE, null));
-        assertEquals("9781841593326", book.getString(DBKey.ISBN, null));
+        assertEquals("9781841593326", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2010-10-29", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("664", book.getString(DBKey.PAGES, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("en", book.getString(DBKey.LANGUAGE, null));
-        assertEquals(4.8f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("2010-10-29", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("664", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("en", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals(4.8f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
         assertPriceListed(book, "24.07", MoneyParser.EUR, moneyParser);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("It is the story of the Galactic Empire, crumbling"));
 
         final List<Tag> bookTags = book.getTags();
@@ -402,16 +402,16 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Er stromen rivieren in de lucht", book.getString(DBKey.TITLE, null));
-        assertEquals("9789046832073", book.getString(DBKey.ISBN, null));
+        assertEquals("9789046832073", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2024-07-23", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("480", book.getString(DBKey.PAGES, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("nl", book.getString(DBKey.LANGUAGE, null));
-        assertEquals(4.5f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("2024-07-23", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("480", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("nl", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals(4.5f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
         assertPriceListed(book, "22.49", MoneyParser.EUR, moneyParser);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("<p>'Wederom een rijke, roerende en actuele roman"));
 
         final List<Tag> bookTags = book.getTags();

@@ -69,7 +69,7 @@ public class SearchEngineConfig
 
     /**
      * Preference key: Whether to search by using the ISBN-10 value
-     * or the original {@link DBKey#ISBN}.
+     * or the original {@link DBKey.BOOK#ISBN}.
      * Prefixed with {@link EngineId#getPreferenceKey()}.
      * <p>
      * {@code boolean}

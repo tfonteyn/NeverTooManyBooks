@@ -399,7 +399,7 @@ public class SyncProcessor {
                 // so let's log it, and quietly continue.
                 LoggerFactory.getLogger()
                              .e(TAG, e, "processCover|uuid="
-                                        + currentData.getString(DBKey.BOOK_UUID, null)
+                                        + currentData.getString(DBKey.BOOK.BOOK_UUID, null)
                                         + "|cIdx=" + cIdx);
                 // except disk-full!
                 if (FileUtils.isDiskFull(e)) {
@@ -499,7 +499,7 @@ public class SyncProcessor {
                 }
                 break;
             }
-            case DBKey.DESCRIPTION: {
+            case DBKey.BOOK.DESCRIPTION: {
                 final String remoteDesc = incomingData.getDescription();
                 if (!remoteDesc.isEmpty()) {
                     final String localDesc = currentData.getDescription();

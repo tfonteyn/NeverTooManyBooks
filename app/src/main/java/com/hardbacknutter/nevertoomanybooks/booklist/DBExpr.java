@@ -156,7 +156,7 @@ public final class DBExpr {
                             Sort.Unsorted));
         } else {
             switch (dbKey) {
-                case DBKey.CONDITION_BOOK: {
+                case DBKey.BOOK.CONDITION_BOOK: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_CONDITION,
@@ -164,7 +164,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.DATE_ACQUIRED: {
+                case DBKey.BOOK.DATE_ACQUIRED: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_DATE_ACQUIRED,
@@ -188,7 +188,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.EDITION_FLAGS: {
+                case DBKey.BOOK.EDITION_FLAGS: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_EDITION_FLAGS,
@@ -272,7 +272,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.FORMAT: {
+                case DBKey.BOOK.FORMAT: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_FORMAT,
@@ -280,10 +280,10 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.ISBN: {
+                case DBKey.BOOK.ISBN: {
                     return List.of(ISBN);
                 }
-                case DBKey.LANGUAGE: {
+                case DBKey.BOOK.LANGUAGE: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_LANGUAGE,
@@ -300,7 +300,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.LOCATION: {
+                case DBKey.BOOK.LOCATION: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_LOCATION,
@@ -308,7 +308,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.PAGES: {
+                case DBKey.BOOK.PAGES: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_PAGES,
@@ -316,7 +316,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.PUBLICATION_DATE: {
+                case DBKey.BOOK.PUBLICATION_DATE: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_DATE_PUBLISHED,
@@ -324,7 +324,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.RATING: {
+                case DBKey.BOOK.RATING: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_RATING,
@@ -332,13 +332,13 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.READ__BOOL: {
+                case DBKey.BOOK.READ__BOOL: {
                     return List.of(READ);
                 }
-                case DBKey.READ_PROGRESS: {
+                case DBKey.BOOK.READ_PROGRESS: {
                     return List.of(READ_PROGRESS);
                 }
-                case DBKey.SIGNED__BOOL: {
+                case DBKey.BOOK.SIGNED__BOOL: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_BOOK_SIGNED,
@@ -370,7 +370,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.TRANSLATION_ORIGINAL_TITLE: {
+                case DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_TRANSLATION_ORIGINAL_TITLE,
@@ -378,7 +378,7 @@ public final class DBExpr {
                                     sort)
                     );
                 }
-                case DBKey.TRANSLATION_ORIGINAL_LANGUAGE: {
+                case DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE: {
                     return List.of(
                             new DomainExpression(
                                     DBDefinitions.DOM_TRANSLATION_ORIGINAL_LANGUAGE,

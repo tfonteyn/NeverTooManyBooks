@@ -80,8 +80,8 @@ public class EditBookPublicationFragment
             // Always active as fields other than the read/readProgress fragment depend on it
             vm.onUpdateReadStatus().observe(getViewLifecycleOwner(), this::onReadStatusUpdate);
 
-            if (ServiceLocator.getInstance().isFieldEnabled(DBKey.READ__BOOL)
-                || ServiceLocator.getInstance().isFieldEnabled(DBKey.READ_PROGRESS)) {
+            if (ServiceLocator.getInstance().isFieldEnabled(DBKey.BOOK.READ__BOOL)
+                || ServiceLocator.getInstance().isFieldEnabled(DBKey.BOOK.READ_PROGRESS)) {
                 ReadStatusFragmentFactory.createEditor(getChildFragmentManager(),
                                                        R.id.fragment_read,
                                                        vm.getStyle());

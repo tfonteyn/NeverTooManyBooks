@@ -204,7 +204,7 @@ class BookParser {
                 }
             }
         } else if (fullText.charAt(0) == '(') {
-            if (!book.contains(DBKey.FORMAT)) {
+            if (!book.contains(DBKey.BOOK.FORMAT)) {
                 // Skip the 1st bracket, and split either on closing or on semicolon
                 book.setFormat(ISBN_BOUNDARY_PATTERN.split(fullText.substring(1))[0].strip());
             }
@@ -246,7 +246,7 @@ class BookParser {
 
     void parseIllustration(@NonNull final String fullText,
                            @NonNull final Book book) {
-        if (!book.contains(DBKey.COLOR)) {
+        if (!book.contains(DBKey.BOOK.COLOR)) {
             book.setColor(fullText);
         }
     }

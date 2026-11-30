@@ -46,7 +46,7 @@ public class RMLocation
 
     public RMLocation(@NonNull final BooksOnBookshelfViewModel vm) {
         editLocationLauncher = new EditInLineStringLauncher(
-                DBKey.LOCATION,
+                DBKey.BOOK.LOCATION,
                 EditLocationDialogFragment::new,
                 EditLocationBottomSheet::new);
         editLocationLauncher.setOnEditListener(
@@ -65,7 +65,7 @@ public class RMLocation
                              @NonNull final MenuInflater menuInflater,
                              @NonNull final Menu menu,
                              @NonNull final DataHolder rowData) {
-        if (!rowData.getString(DBKey.LOCATION).isEmpty()) {
+        if (!rowData.getString(DBKey.BOOK.LOCATION).isEmpty()) {
             final Resources res = context.getResources();
             menu.add(Menu.NONE, R.id.MENU_LOCATION_EDIT,
                      res.getInteger(R.integer.MENU_ORDER_EDIT),
@@ -90,7 +90,7 @@ public class RMLocation
                                       @NonNull final DataHolder rowData,
                                       final int adapterPosition) {
         if (menuItemId == R.id.MENU_LOCATION_EDIT) {
-            editLocationLauncher.edit(context, rowData.getString(DBKey.LOCATION));
+            editLocationLauncher.edit(context, rowData.getString(DBKey.BOOK.LOCATION));
             return true;
         }
         return false;

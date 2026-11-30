@@ -776,18 +776,18 @@ class BooklistBuilder {
         }
 
         if (style.hasGroup(BooklistGroup.LANGUAGE)
-            || style.isShowField(FieldVisibility.Screen.List, DBKey.LANGUAGE)) {
+            || style.isShowField(FieldVisibility.Screen.List, DBKey.BOOK.LANGUAGE)) {
             joinWithLanguageMappings(userLocale,
                                      DBDefinitions.ALIAS_LANG_MAPPINGS_LANGUAGE,
-                                     DBKey.LANGUAGE,
+                                     DBKey.BOOK.LANGUAGE,
                                      sb);
         }
         if (style.hasGroup(BooklistGroup.ORIGINAL_LANGUAGE)
             || style.isShowField(FieldVisibility.Screen.List,
-                                 DBKey.TRANSLATION_ORIGINAL_LANGUAGE)) {
+                                 DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE)) {
             joinWithLanguageMappings(userLocale,
                                      DBDefinitions.ALIAS_LANG_MAPPINGS_ORIGINAL_LANGUAGE,
-                                     DBKey.TRANSLATION_ORIGINAL_LANGUAGE,
+                                     DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE,
                                      sb);
         }
 

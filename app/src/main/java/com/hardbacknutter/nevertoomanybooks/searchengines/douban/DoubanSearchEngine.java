@@ -678,7 +678,7 @@ public class DoubanSearchEngine
         // }
 
         // There is no language listed, we're assuming Simplified Chinese
-        if (!book.contains(DBKey.LANGUAGE)) {
+        if (!book.contains(DBKey.BOOK.LANGUAGE)) {
             book.setLanguage("zho");
         }
 

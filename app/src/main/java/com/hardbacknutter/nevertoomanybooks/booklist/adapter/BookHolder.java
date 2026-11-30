@@ -221,7 +221,7 @@ public class BookHolder
                 authorFormatter = new ClickableListFormatter<>(context, (c, holder) ->
                         holder.getString(DBKey.AUTHOR.FORMATTED_FULL_NAME));
             }
-            if (use.contains(DBKey.PAGES)) {
+            if (use.contains(DBKey.BOOK.PAGES)) {
                 pagesFormatter = new PagesFormatter();
             }
         }
@@ -231,16 +231,16 @@ public class BookHolder
         // and slows down scrolling too much.
         vb.title.setText(rowData.getString(DBKey.TITLE));
 
-        if (use.contains(DBKey.READ__BOOL)) {
-            showOrHide(vb.iconRead, rowData.getBoolean(DBKey.READ__BOOL));
+        if (use.contains(DBKey.BOOK.READ__BOOL)) {
+            showOrHide(vb.iconRead, rowData.getBoolean(DBKey.BOOK.READ__BOOL));
         }
-        if (use.contains(DBKey.READ_PROGRESS)) {
+        if (use.contains(DBKey.BOOK.READ_PROGRESS)) {
             showOrHideReadingProgress(rowData);
         }
 
         if (use.contains(DBKey.COVER[0])) {
             final boolean hasImage = coverHelper
-                    .setImageView(vb.coverImage0, rowData.getString(DBKey.BOOK_UUID), 0);
+                    .setImageView(vb.coverImage0, rowData.getString(DBKey.BOOK.BOOK_UUID), 0);
             if (!hasImage) {
                 vb.coverImage0.setVisibility(View.GONE);
             }
@@ -263,7 +263,7 @@ public class BookHolder
         }
 
         final boolean usePub = use.contains(DBKey.FK_PUBLISHER);
-        final boolean usePubDate = use.contains(DBKey.PUBLICATION_DATE);
+        final boolean usePubDate = use.contains(DBKey.BOOK.PUBLICATION_DATE);
         if (usePub || usePubDate) {
             showOrHidePublisher(rowData, usePub, usePubDate);
         }
@@ -280,8 +280,8 @@ public class BookHolder
             showOrHideDateAddedAndLastUpdated(rowData, useDateAdded, useDateUpdated);
         }
 
-        if (use.contains(DBKey.DATE_ACQUIRED)) {
-            showOrHideDate(vb.dateAcquired, rowData.getString(DBKey.DATE_ACQUIRED, null),
+        if (use.contains(DBKey.BOOK.DATE_ACQUIRED)) {
+            showOrHideDate(vb.dateAcquired, rowData.getString(DBKey.BOOK.DATE_ACQUIRED, null),
                            R.string.lbl_date_acquired_as_single_char);
         }
 
@@ -290,17 +290,17 @@ public class BookHolder
                     rowData.getString(DBKey.BOOKSHELF.BOOK_BOOKSHELF_NAMES_AS_CSV, null)));
         }
 
-        if (use.contains(DBKey.TRANSLATION_ORIGINAL_TITLE)) {
-            showOrHide(vb.originalTitle, rowData.getString(DBKey.TRANSLATION_ORIGINAL_TITLE));
+        if (use.contains(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE)) {
+            showOrHide(vb.originalTitle, rowData.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE));
         }
 
-        if (use.contains(DBKey.TRANSLATION_ORIGINAL_LANGUAGE)) {
+        if (use.contains(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE)) {
             showOrHideLanguage(vb.originalLanguage,
-                               rowData.getString(DBKey.TRANSLATION_ORIGINAL_LANGUAGE));
+                               rowData.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE));
         }
 
-        if (use.contains(DBKey.CONDITION_BOOK)) {
-            final int condition = rowData.getInt(DBKey.CONDITION_BOOK);
+        if (use.contains(DBKey.BOOK.CONDITION_BOOK)) {
+            final int condition = rowData.getInt(DBKey.BOOK.CONDITION_BOOK);
             if (condition > 0) {
                 vb.condition.setText(conditionDescriptions[condition]);
                 vb.condition.setVisibility(View.VISIBLE);
@@ -310,24 +310,24 @@ public class BookHolder
             }
         }
 
-        if (use.contains(DBKey.ISBN)) {
-            showOrHide(vb.isbn, rowData.getString(DBKey.ISBN));
+        if (use.contains(DBKey.BOOK.ISBN)) {
+            showOrHide(vb.isbn, rowData.getString(DBKey.BOOK.ISBN));
         }
 
-        if (use.contains(DBKey.FORMAT)) {
-            showOrHide(vb.format, rowData.getString(DBKey.FORMAT));
+        if (use.contains(DBKey.BOOK.FORMAT)) {
+            showOrHide(vb.format, rowData.getString(DBKey.BOOK.FORMAT));
         }
 
-        if (use.contains(DBKey.LANGUAGE)) {
-            showOrHideLanguage(vb.language, rowData.getString(DBKey.LANGUAGE));
+        if (use.contains(DBKey.BOOK.LANGUAGE)) {
+            showOrHideLanguage(vb.language, rowData.getString(DBKey.BOOK.LANGUAGE));
         }
 
-        if (use.contains(DBKey.LOCATION)) {
-            showOrHideLocation(vb.location, rowData.getString(DBKey.LOCATION));
+        if (use.contains(DBKey.BOOK.LOCATION)) {
+            showOrHideLocation(vb.location, rowData.getString(DBKey.BOOK.LOCATION));
         }
 
-        if (use.contains(DBKey.RATING)) {
-            final float rating = rowData.getFloat(DBKey.RATING, ratingNumberParser);
+        if (use.contains(DBKey.BOOK.RATING)) {
+            final float rating = rowData.getFloat(DBKey.BOOK.RATING, ratingNumberParser);
             if (rating > 0) {
                 vb.rating.setRating(rating);
                 vb.rating.setVisibility(View.VISIBLE);
@@ -336,16 +336,16 @@ public class BookHolder
             }
         }
 
-        if (use.contains(DBKey.PAGES)) {
-            showOrHidePages(vb.pages, rowData.getString(DBKey.PAGES, null));
+        if (use.contains(DBKey.BOOK.PAGES)) {
+            showOrHidePages(vb.pages, rowData.getString(DBKey.BOOK.PAGES, null));
         }
 
-        if (use.contains(DBKey.SIGNED__BOOL)) {
-            showOrHide(vb.iconSigned, rowData.getBoolean(DBKey.SIGNED__BOOL));
+        if (use.contains(DBKey.BOOK.SIGNED__BOOL)) {
+            showOrHide(vb.iconSigned, rowData.getBoolean(DBKey.BOOK.SIGNED__BOOL));
         }
 
-        if (use.contains(DBKey.EDITION_FLAGS)) {
-            showOrHide(vb.iconFirstEdition, (rowData.getLong(DBKey.EDITION_FLAGS)
+        if (use.contains(DBKey.BOOK.EDITION_FLAGS)) {
+            showOrHide(vb.iconFirstEdition, (rowData.getLong(DBKey.BOOK.EDITION_FLAGS)
                                              & Book.Edition.FIRST) != 0);
         }
 
@@ -473,7 +473,7 @@ public class BookHolder
      * @param rowData with the data
      */
     private void showOrHideReadingProgress(@NonNull final DataHolder rowData) {
-        final String text = rowData.getString(DBKey.READ_PROGRESS);
+        final String text = rowData.getString(DBKey.BOOK.READ_PROGRESS);
         if (text.isEmpty()) {
             // no details available
             vb.readProgress.setVisibility(View.GONE);
@@ -576,7 +576,7 @@ public class BookHolder
 
         String date = null;
         if (usePubDate) {
-            date = formatDate(rowData.getString(DBKey.PUBLICATION_DATE));
+            date = formatDate(rowData.getString(DBKey.BOOK.PUBLICATION_DATE));
             showDate = !date.isBlank();
         }
 

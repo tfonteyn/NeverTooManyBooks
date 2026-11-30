@@ -63,7 +63,7 @@ public class DeletedBooksDaoImpl
     @NonNull
     public Collection<Pair<String, String>> getAll(@Nullable final LocalDateTime sinceDateTime) {
         final StringBuilder sql = new StringBuilder(
-                SELECT_ + DBKey.BOOK_UUID + ',' + DBKey.DATE_ADDED__UTC
+                SELECT_ + DBKey.BOOK.BOOK_UUID + ',' + DBKey.DATE_ADDED__UTC
                 + _FROM_ + TBL_DELETED_BOOKS.getName());
         @Nullable
         final String[] args;
@@ -97,7 +97,7 @@ public class DeletedBooksDaoImpl
 
             try (SynchronizedStatement stmt = db.compileStatement(
                     INSERT_OR_IGNORE_INTO_ + TBL_DELETED_BOOKS.getName()
-                    + "(" + DBKey.BOOK_UUID + ',' + DBKey.DATE_ADDED__UTC + ") VALUES (?,?)")) {
+                    + "(" + DBKey.BOOK.BOOK_UUID + ',' + DBKey.DATE_ADDED__UTC + ") VALUES (?,?)")) {
                 for (final Pair<String, String> record : list) {
                     stmt.bindString(1, record.first);
                     stmt.bindString(2, record.second);

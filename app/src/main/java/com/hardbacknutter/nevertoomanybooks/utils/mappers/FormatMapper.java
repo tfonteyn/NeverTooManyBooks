@@ -49,7 +49,7 @@ public final class FormatMapper
         extends MapperBase {
 
     /**
-     * Whether to normalise {@link DBKey#FORMAT} values after a search.
+     * Whether to normalise {@link DBKey.BOOK#FORMAT} values after a search.
      * <p>
      * {@code boolean}
      */
@@ -178,7 +178,7 @@ public final class FormatMapper
      */
     @VisibleForTesting
     public FormatMapper(@NonNull final Locale locale) {
-        super(DBKey.FORMAT, MAPPINGS, locale);
+        super(DBKey.BOOK.FORMAT, MAPPINGS, locale);
     }
 
     /**

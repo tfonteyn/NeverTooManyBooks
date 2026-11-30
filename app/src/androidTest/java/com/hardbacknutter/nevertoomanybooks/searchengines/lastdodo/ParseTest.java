@@ -98,18 +98,18 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("De 37ste parallel", book.getString(DBKey.TITLE, null));
-        assertEquals("9789463064385", book.getString(DBKey.ISBN, null));
+        assertEquals("9789463064385", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("7323911", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL));
 
-        assertEquals("2018", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("48", book.getString(DBKey.PAGES, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("Nederlands", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Gekleurd", book.getString(DBKey.COLOR, null));
+        assertEquals("2018", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Gekleurd", book.getString(DBKey.BOOK.COLOR, null));
 
         assertEquals(
                 "Storyboard: Emem. Ook uitgegeven als beurseditie met stofomslag & gesigneerde en ongenummerde ex libris op het Stripfestival Breda sep 2018/Dutch Comic Con wintereditie nov 2018 op 50 exemplaren (afbeelding 3).",
-                book.getString(DBKey.DESCRIPTION, null));
+                book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -225,14 +225,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Schoot der aarde", book.getString(DBKey.TITLE, null));
-        assertEquals("9789463943109", book.getString(DBKey.ISBN, null));
+        assertEquals("9789463943109", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("8838967", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL));
 
-        assertEquals("2021", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("64", book.getString(DBKey.PAGES, null));
-        assertEquals("Softcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("Nederlands", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Gekleurd", book.getString(DBKey.COLOR, null));
+        assertEquals("2021", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("64", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Gekleurd", book.getString(DBKey.BOOK.COLOR, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -301,18 +301,18 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Sioban", book.getString(DBKey.TITLE, null));
-        assertEquals("2871290733", book.getString(DBKey.ISBN, null));
+        assertEquals("2871290733", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("37600", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL));
 
-        assertEquals("1993", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("Nederlands", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Ongekleurd", book.getString(DBKey.COLOR, null));
-        assertEquals("430", book.getString(DBKey.PRINT_RUN, null));
+        assertEquals("1993", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Ongekleurd", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("430", book.getString(DBKey.BOOK.PRINT_RUN, null));
 
         assertEquals(
                 "430 exemplaren genummerd en gesigneerd met een gevouwen kleurenillustratie. + 25 exemplaren niet bestemd voor handel genummerd en gesigneerd.",
-                book.getString(DBKey.DESCRIPTION, null));
+                book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);

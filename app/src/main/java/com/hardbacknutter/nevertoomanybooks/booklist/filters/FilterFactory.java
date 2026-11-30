@@ -64,15 +64,15 @@ public final class FilterFactory {
                     context.getString(R.string.lbl_author),
                     context.getString(R.string.lbl_given_names))),
 
-            Map.entry(DBKey.COLOR, context -> context.getString(R.string.lbl_color)),
-            Map.entry(DBKey.EDITION_FLAGS, context -> context.getString(R.string.lbl_edition)),
-            Map.entry(DBKey.FORMAT, context -> context.getString(R.string.lbl_format)),
-            Map.entry(DBKey.ISBN, context -> context.getString(R.string.lbl_isbn)),
-            Map.entry(DBKey.LANGUAGE, context -> context.getString(R.string.lbl_language)),
-            Map.entry(DBKey.LOCATION, context -> context.getString(R.string.lbl_location)),
+            Map.entry(DBKey.BOOK.COLOR, context -> context.getString(R.string.lbl_color)),
+            Map.entry(DBKey.BOOK.EDITION_FLAGS, context -> context.getString(R.string.lbl_edition)),
+            Map.entry(DBKey.BOOK.FORMAT, context -> context.getString(R.string.lbl_format)),
+            Map.entry(DBKey.BOOK.ISBN, context -> context.getString(R.string.lbl_isbn)),
+            Map.entry(DBKey.BOOK.LANGUAGE, context -> context.getString(R.string.lbl_language)),
+            Map.entry(DBKey.BOOK.LOCATION, context -> context.getString(R.string.lbl_location)),
             Map.entry(DBKey.LOANEE_NAME, context -> context.getString(R.string.lbl_lent_out)),
-            Map.entry(DBKey.READ__BOOL, context -> context.getString(R.string.lbl_read)),
-            Map.entry(DBKey.SIGNED__BOOL, context -> context.getString(R.string.lbl_signed))
+            Map.entry(DBKey.BOOK.READ__BOOL, context -> context.getString(R.string.lbl_read)),
+            Map.entry(DBKey.BOOK.SIGNED__BOOL, context -> context.getString(R.string.lbl_signed))
     );
 
     private FilterFactory() {
@@ -186,33 +186,33 @@ public final class FilterFactory {
                                                                      DBDefinitions.TBL_AUTHORS)))
                         .setWildcards(true);
             }
-            case DBKey.COLOR: {
+            case DBKey.BOOK.COLOR: {
                 return new PStringEqualityFilter(
                         dbKey, DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_COLOR);
             }
-            case DBKey.EDITION_FLAGS: {
+            case DBKey.BOOK.EDITION_FLAGS: {
                 return new PBitmaskFilter(
                         dbKey, DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_EDITION_FLAGS,
                         Book.Edition::getAll);
             }
-            case DBKey.FORMAT: {
+            case DBKey.BOOK.FORMAT: {
                 return new PStringEqualityFilter(
                         dbKey, DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_FORMAT);
             }
-            case DBKey.ISBN: {
+            case DBKey.BOOK.ISBN: {
                 // Does the book have a ProductCode or not.
                 return new PHasValueFilter(
                         dbKey, DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_ISBN,
                         R.array.lbl_bob_filter_isbn);
             }
-            case DBKey.LANGUAGE: {
+            case DBKey.BOOK.LANGUAGE: {
                 return new PStringEqualityFilter(
                         dbKey, DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_LANGUAGE)
                         .setFormatter(context -> new LanguageFormatter(
                                 context.getResources().getConfiguration().getLocales().get(0),
                                 ServiceLocator.getInstance().getLanguages()));
             }
-            case DBKey.LOCATION: {
+            case DBKey.BOOK.LOCATION: {
                 return new PStringEqualityFilter(
                         dbKey, DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_LOCATION);
             }
@@ -224,10 +224,10 @@ public final class FilterFactory {
                         dbKey, DBDefinitions.TBL_BOOK_LOANEE, DBDefinitions.DOM_LOANEE,
                         R.array.lbl_bob_filter_lending);
             }
-            case DBKey.READ__BOOL: {
+            case DBKey.BOOK.READ__BOOL: {
                 return new ReadStatusFilter();
             }
-            case DBKey.SIGNED__BOOL: {
+            case DBKey.BOOK.SIGNED__BOOL: {
                 return new PBooleanFilter(
                         dbKey,
                         DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_SIGNED,
@@ -253,15 +253,15 @@ public final class FilterFactory {
         final ServiceLocator serviceLocator = ServiceLocator.getInstance();
 
         switch (dbKey) {
-            case DBKey.COLOR: {
+            case DBKey.BOOK.COLOR: {
                 return FieldArrayAdapter.createStringDropDown(
                         context, serviceLocator.getColorDao().getList(), null);
             }
-            case DBKey.FORMAT: {
+            case DBKey.BOOK.FORMAT: {
                 return FieldArrayAdapter.createStringDropDown(
                         context, serviceLocator.getFormatDao().getList(), null);
             }
-            case DBKey.LANGUAGE: {
+            case DBKey.BOOK.LANGUAGE: {
                 final Locale userLocale = context.getResources().getConfiguration()
                                                  .getLocales().get(0);
                 return FieldArrayAdapter.createStringDropDown(
@@ -270,7 +270,7 @@ public final class FilterFactory {
                         serviceLocator.getLanguageDao().getList(),
                         new LanguageFormatter(userLocale, serviceLocator.getLanguages()));
             }
-            case DBKey.LOCATION: {
+            case DBKey.BOOK.LOCATION: {
                 return FieldArrayAdapter.createStringDropDown(
                         context, serviceLocator.getLocationDao().getList(), null);
             }

@@ -98,61 +98,61 @@ public class FieldVisibility {
 
             // bit 8..11
             DBKey.AUTHOR.BOOK_AUTHOR_ROLE,
-            DBKey.CONDITION_BOOK,
-            DBKey.CONDITION_COVER,
-            DBKey.ISBN,
+            DBKey.BOOK.CONDITION_BOOK,
+            DBKey.BOOK.CONDITION_COVER,
+            DBKey.BOOK.ISBN,
 
             // bit 12..15
-            DBKey.PUBLICATION_DATE,
-            DBKey.COLOR,
-            DBKey.DESCRIPTION,
-            DBKey.EDITION_FLAGS,
+            DBKey.BOOK.PUBLICATION_DATE,
+            DBKey.BOOK.COLOR,
+            DBKey.BOOK.DESCRIPTION,
+            DBKey.BOOK.EDITION_FLAGS,
 
             // bit 16..19
             DBKey.FIRST_PUBLICATION_DATE,
-            DBKey.FORMAT,
+            DBKey.BOOK.FORMAT,
             DBKey.FK_TAG,
-            DBKey.LANGUAGE,
+            DBKey.BOOK.LANGUAGE,
 
             // bit 20..23
-            DBKey.LOCATION,
-            DBKey.PAGES,
+            DBKey.BOOK.LOCATION,
+            DBKey.BOOK.PAGES,
             // implies DBKey.PRICE_LISTED_CURRENCY
-            DBKey.PRICE_LISTED,
+            DBKey.BOOK.PRICE_LISTED,
             // implies DBKey.PRICE_PAID_CURRENCY
-            DBKey.PRICE_PAID,
+            DBKey.BOOK.PRICE_PAID,
 
             // bit 24..27
-            DBKey.PERSONAL_NOTES,
-            DBKey.RATING,
-            DBKey.SIGNED__BOOL,
+            DBKey.BOOK.PERSONAL_NOTES,
+            DBKey.BOOK.RATING,
+            DBKey.BOOK.SIGNED__BOOL,
             // This is the icon/flag only.
             // The detailed status is determined by DBKey.READ_PROGRESS (bit 34)
-            DBKey.READ__BOOL,
+            DBKey.BOOK.READ__BOOL,
 
             // bit 28..31
-            DBKey.READ_START__DATE,
-            DBKey.READ_END__DATE,
+            DBKey.BOOK.READ_START__DATE,
+            DBKey.BOOK.READ_END__DATE,
             DBKey.DATE_ADDED__UTC,
             DBKey.DATE_LAST_UPDATED__UTC,
 
             // bit 32..35
-            DBKey.TRANSLATION_ORIGINAL_TITLE,
+            DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE,
             // represents "show the real author if 'this' is a pen-name"
             DBKey.FK_AUTHOR_REAL_AUTHOR,
             // This is the detailed progress only.
             // The read/unread status is determined by DBKey.READ__BOOL (bit 27)
-            DBKey.READ_PROGRESS,
-            DBKey.PRINT_RUN,
+            DBKey.BOOK.READ_PROGRESS,
+            DBKey.BOOK.PRINT_RUN,
 
             // bit 36..39
-            DBKey.DATE_ACQUIRED,
-            DBKey.TRANSLATION_ORIGINAL_LANGUAGE,
+            DBKey.BOOK.DATE_ACQUIRED,
+            DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE,
             DBKey.COVER[2],
             DBKey.COVER[3],
 
             // bit 40..32
-            DBKey.EDITION_INFO
+            DBKey.BOOK.EDITION_INFO
 
             // FIXME: DBKey.BOOK_CONTENT_TYPE: has the same DBKey column name as DBKey.FK_TOC_ENTRY
             //  book-edit: toc/content_type are shown/hidden in a single fragment

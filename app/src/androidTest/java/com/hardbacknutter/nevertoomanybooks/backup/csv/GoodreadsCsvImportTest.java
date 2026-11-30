@@ -162,12 +162,12 @@ class GoodreadsCsvImportTest
             final Book book = Book.from(cursor);
 
             assertEquals("Jack van de Schaduwen", book.getString(DBKey.TITLE, null));
-            assertEquals("9789027406927", book.getString(DBKey.ISBN, null));
+            assertEquals("9789027406927", book.getString(DBKey.BOOK.ISBN, null));
             // "my_rating" was set to 5; "average_rating" of 3.99 is ignored
-            assertEquals(5.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
-            assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-            assertEquals("172", book.getString(DBKey.PAGES, null));
-            assertEquals("1973", book.getString(DBKey.PUBLICATION_DATE, null));
+            assertEquals(5.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
+            assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+            assertEquals("172", book.getString(DBKey.BOOK.PAGES, null));
+            assertEquals("1973", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
             assertEquals("1972", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
             assertEquals("2020-06-05 00:00:00", book.getString(DBKey.DATE_ADDED__UTC, null));
 
@@ -212,18 +212,18 @@ class GoodreadsCsvImportTest
             final Book book = Book.from(cursor);
 
             assertEquals("The Three-Body Problem", book.getString(DBKey.TITLE, null));
-            assertEquals("", book.getString(DBKey.ISBN, null));
+            assertEquals("", book.getString(DBKey.BOOK.ISBN, null));
             // "my_rating" 0f 0 is ignored; "average_rating" of 4.09
-            assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
-            assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-            assertEquals("472", book.getString(DBKey.PAGES, null));
-            assertEquals("2014", book.getString(DBKey.PUBLICATION_DATE, null));
+            assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
+            assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+            assertEquals("472", book.getString(DBKey.BOOK.PAGES, null));
+            assertEquals("2014", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
             assertEquals("2006", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
             assertEquals("2024-04-24 00:00:00", book.getString(DBKey.DATE_ADDED__UTC, null));
 
-            assertEquals("", book.getString(DBKey.DESCRIPTION, null));
+            assertEquals("", book.getString(DBKey.BOOK.DESCRIPTION, null));
             assertEquals("my own notes on this book\n\nOn my todo list",
-                         book.getString(DBKey.PERSONAL_NOTES, null));
+                         book.getString(DBKey.BOOK.PERSONAL_NOTES, null));
 
             assertEquals("20518872", book.requireIdentifierValue(Identifier.SID_GOODREADS));
 

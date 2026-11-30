@@ -63,12 +63,12 @@ public class ReadingProgressOutput
     static ReadingProgressOutput fromBundle(@NonNull final Bundle args) {
         @SuppressWarnings("deprecation")
         @Nullable
-        final ReadingProgress readingProgress = args.getParcelable(DBKey.READ_PROGRESS);
+        final ReadingProgress readingProgress = args.getParcelable(DBKey.BOOK.READ_PROGRESS);
 
         @Nullable
         final Boolean read;
-        if (args.containsKey(DBKey.READ__BOOL)) {
-            read = args.getBoolean(DBKey.READ__BOOL, false);
+        if (args.containsKey(DBKey.BOOK.READ__BOOL)) {
+            read = args.getBoolean(DBKey.BOOK.READ__BOOL, false);
         } else {
             read = null;
         }
@@ -81,10 +81,10 @@ public class ReadingProgressOutput
     public Bundle toBundle() {
         final Bundle args = new Bundle(2);
         if (read != null) {
-            args.putBoolean(DBKey.READ__BOOL, read);
+            args.putBoolean(DBKey.BOOK.READ__BOOL, read);
         }
         if (readingProgress != null) {
-            args.putParcelable(DBKey.READ_PROGRESS, readingProgress);
+            args.putParcelable(DBKey.BOOK.READ_PROGRESS, readingProgress);
         }
 
         return args;

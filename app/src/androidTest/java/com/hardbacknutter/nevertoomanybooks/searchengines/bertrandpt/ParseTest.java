@@ -104,14 +104,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("A Livraria Cinnamon Bun", book.getString(DBKey.TITLE, null));
-        assertEquals("9789895812899", book.getString(DBKey.ISBN, null));
+        assertEquals("9789895812899", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2024-11", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("320", book.getString(DBKey.PAGES, null));
-        assertEquals("Capa mole", book.getString(DBKey.FORMAT, null));
-        assertEquals("Português", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("2024-11", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("320", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Capa mole", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("Português", book.getString(DBKey.BOOK.LANGUAGE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("<p>Da mesma autora de <i>O Café Pumpkin Spice</i>, chega"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("<p>Da mesma autora de <i>O Café Pumpkin Spice</i>, chega"));
 
         final List<Tag> bookTags = book.getTags();
         assertEquals(2, bookTags.size());
@@ -171,17 +171,17 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Fundação e Terra", book.getString(DBKey.TITLE, null));
-        assertEquals("9789897734939", book.getString(DBKey.ISBN, null));
+        assertEquals("9789897734939", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2023-01", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("416", book.getString(DBKey.PAGES, null));
-        assertEquals("Capa mole", book.getString(DBKey.FORMAT, null));
-        assertEquals("Português", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("2023-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("416", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Capa mole", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("Português", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         // test is a dynamic download, can fail / needs updating
-        assertEquals(5.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(5.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("<p>Golan Trevize escolheu o futuro"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("<p>Golan Trevize escolheu o futuro"));
 
         final List<Tag> bookTags = book.getTags();
         assertEquals(2, bookTags.size());

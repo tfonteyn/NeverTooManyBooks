@@ -486,7 +486,7 @@ public class BedethequeSearchEngine
         authorResolverHelper.resolve(context, this, book);
 
         // Unless present, add the default language
-        if (!book.contains(DBKey.LANGUAGE)) {
+        if (!book.contains(DBKey.BOOK.LANGUAGE)) {
             book.setLanguage("fra");
         }
 

@@ -226,31 +226,31 @@ public class SearchBookUpdatesViewModel
         // NEWTHINGS: adding fields
 
         map.put(context.getString(R.string.lbl_color),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.COLOR));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.COLOR));
         map.put(context.getString(R.string.lbl_description),
-                new SyncFieldDef(SyncField.Type.APPENDABLE_STRING, DBKey.DESCRIPTION));
+                new SyncFieldDef(SyncField.Type.APPENDABLE_STRING, DBKey.BOOK.DESCRIPTION));
         map.put(context.getString(R.string.lbl_date_first_publication),
                 new SyncFieldDef(SyncField.Type.OTHER, DBKey.FIRST_PUBLICATION_DATE));
         map.put(context.getString(R.string.lbl_format),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.FORMAT));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.FORMAT));
         map.put(context.getString(R.string.lbl_isbn),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.ISBN));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.ISBN));
         map.put(context.getString(R.string.lbl_language),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.LANGUAGE));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.LANGUAGE));
         map.put(context.getString(R.string.lbl_pages),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.PAGES));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.PAGES));
         map.put(context.getString(R.string.lbl_price_listed),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.PRICE_LISTED));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.PRICE_LISTED));
         map.put(context.getString(R.string.lbl_print_run),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.PRINT_RUN));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.PRINT_RUN));
         map.put(context.getString(R.string.lbl_date_published),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.PUBLICATION_DATE));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.PUBLICATION_DATE));
         map.put(context.getString(R.string.lbl_title),
                 new SyncFieldDef(SyncField.Type.OTHER, DBKey.TITLE));
         map.put(context.getString(R.string.lbl_original_language),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.TRANSLATION_ORIGINAL_LANGUAGE));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE));
         map.put(context.getString(R.string.lbl_original_title),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.TRANSLATION_ORIGINAL_TITLE));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE));
 
         map.put(context.getString(R.string.lbl_authors),
                 new SyncFieldDef(SyncField.Type.LIST, Author.BKEY_LIST,
@@ -271,7 +271,7 @@ public class SearchBookUpdatesViewModel
                                  DBKey.FK_TAG));
         map.put(context.getString(R.string.lbl_table_of_content),
                 new SyncFieldDef(SyncField.Type.LIST, TocEntry.BKEY_LIST,
-                                 DBKey.CONTENT_TYPE));
+                                 DBKey.BOOK.CONTENT_TYPE));
 
 
         map.forEach((label, def) -> builder.add(
@@ -281,7 +281,7 @@ public class SearchBookUpdatesViewModel
             builder.addRelatedField(DBKey.COVER[cIdx], Book.BKEY_TMP_FILE_SPEC[cIdx]);
         }
 
-        builder.addRelatedField(DBKey.PRICE_LISTED, DBKey.PRICE_LISTED_CURRENCY);
+        builder.addRelatedField(DBKey.BOOK.PRICE_LISTED, DBKey.BOOK.PRICE_LISTED_CURRENCY);
 
         return builder;
     }

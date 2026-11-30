@@ -461,7 +461,7 @@ class V7 {
         db.execSQL(UPDATE_ + TBL_BOOKLIST_STYLES.getName()
                    + _SET_ + DBKey.STYLE.BOOK_LIST_FIELD_VISIBILITY
                    + '=' + DBKey.STYLE.BOOK_LIST_FIELD_VISIBILITY
-                   + '|' + FieldVisibility.getBitValue(Set.of(DBKey.READ__BOOL)));
+                   + '|' + FieldVisibility.getBitValue(Set.of(DBKey.BOOK.READ__BOOL)));
     }
 
     private void db50() {

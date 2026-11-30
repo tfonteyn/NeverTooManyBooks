@@ -743,7 +743,7 @@ public class SeriesDaoImpl
          * This is defined as the language code for the first book in the Series.
          */
         static final String GET_LANGUAGE =
-                SELECT_ + TBL_BOOKS.dotAs(DBKey.LANGUAGE)
+                SELECT_ + TBL_BOOKS.dotAs(DBKey.BOOK.LANGUAGE)
                 + _FROM_ + TBL_BOOK_SERIES.startJoin(TBL_BOOKS)
                 + _WHERE_ + TBL_BOOK_SERIES.dot(DBKey.FK_SERIES) + "=?"
                 + _ORDER_BY_ + TBL_BOOK_SERIES.dot(DBKey.SERIES.BOOK_SERIES_NUMBER)

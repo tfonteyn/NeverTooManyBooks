@@ -456,10 +456,10 @@ public class CsvRecordReader
         final String uuid;
 
         // Get the "book_uuid", and remove from book if null/blank
-        if (book.contains(DBKey.BOOK_UUID)) {
-            uuid = book.getString(DBKey.BOOK_UUID, null);
+        if (book.contains(DBKey.BOOK.BOOK_UUID)) {
+            uuid = book.getString(DBKey.BOOK.BOOK_UUID, null);
             if (uuid == null || uuid.isEmpty()) {
-                book.remove(DBKey.BOOK_UUID);
+                book.remove(DBKey.BOOK.BOOK_UUID);
             }
 
         } else if (book.contains("uuid")) {
@@ -469,7 +469,7 @@ public class CsvRecordReader
             book.remove("uuid");
             // but if we got a UUID from it, store that UUID using the correct key
             if (uuid != null && !uuid.isEmpty()) {
-                book.putString(DBKey.BOOK_UUID, uuid);
+                book.putString(DBKey.BOOK.BOOK_UUID, uuid);
             }
         }
     }

@@ -102,11 +102,11 @@ class BookDaoHelperTest
         final ContentValues cv = bookDaoHelper.process(context, book, false);
 
         assertEquals(5, cv.size());
-        assertTrue(cv.containsKey(DBKey.DESCRIPTION));
-        assertTrue(cv.containsKey(DBKey.PAGES));
-        assertTrue(cv.containsKey(DBKey.LANGUAGE));
+        assertTrue(cv.containsKey(DBKey.BOOK.DESCRIPTION));
+        assertTrue(cv.containsKey(DBKey.BOOK.PAGES));
+        assertTrue(cv.containsKey(DBKey.BOOK.LANGUAGE));
         assertTrue(cv.containsKey(DBKey.FIRST_PUBLICATION_DATE));
-        assertTrue(cv.containsKey(DBKey.PUBLICATION_DATE));
+        assertTrue(cv.containsKey(DBKey.BOOK.PUBLICATION_DATE));
     }
 
     /** US English book, price in $. */
@@ -154,14 +154,14 @@ class BookDaoHelperTest
         final Book book = new Book();
         book.setLanguage("fra");
         // BigDecimal as an invalid string
-        book.putString(DBKey.PRICE_LISTED, "A lot of");
+        book.putString(DBKey.BOOK.PRICE_LISTED, "A lot of");
         // Currency as a valid String
-        book.putString(DBKey.PRICE_LISTED_CURRENCY, MoneyParser.EUR);
+        book.putString(DBKey.BOOK.PRICE_LISTED_CURRENCY, MoneyParser.EUR);
 
         // BigDecimal as a valid String
-        book.putString(DBKey.PRICE_PAID, "");
+        book.putString(DBKey.BOOK.PRICE_PAID, "");
         // Currency not present
-        book.remove(DBKey.PRICE_PAID_CURRENCY);
+        book.remove(DBKey.BOOK.PRICE_PAID_CURRENCY);
 
         final BookDaoHelper bdh = new BookDaoHelper(tableInfo, userLocales);
         bdh.processPrices(book, parser);
@@ -170,11 +170,11 @@ class BookDaoHelperTest
         // "A lot of" is correct as preprocessPrices should NOT change illegal values.
         // Explicitly using 'get' to bypass type conversions
         //noinspection deprecation
-        final Object actual = book.getRawData().get(DBKey.PRICE_LISTED);
+        final Object actual = book.getRawData().get(DBKey.BOOK.PRICE_LISTED);
         assertNotNull(actual);
         assertInstanceOf(String.class, actual);
         assertEquals("A lot of", actual);
-        assertEquals(MoneyParser.EUR, book.getString(DBKey.PRICE_LISTED_CURRENCY, null));
+        assertEquals(MoneyParser.EUR, book.getString(DBKey.BOOK.PRICE_LISTED_CURRENCY, null));
 
         assertPricePaid(book, "0", null, parser);
     }
@@ -296,9 +296,9 @@ class BookDaoHelperTest
         final MoneyParser moneyParser = new MoneyParser(userLocales.get(0), userLocales);
 
         final Book book = new Book();
-        book.put(DBKey.DATE_ACQUIRED, "2020-01-14");
-        book.put(DBKey.READ_START__DATE, "");
-        book.put(DBKey.READ_END__DATE, null);
+        book.put(DBKey.BOOK.DATE_ACQUIRED, "2020-01-14");
+        book.put(DBKey.BOOK.READ_START__DATE, "");
+        book.put(DBKey.BOOK.READ_END__DATE, null);
 
         book.setPriceListed(new Money(new BigDecimal("12.34"), null));
         book.setPricePaid(new Money(BigDecimal.ZERO, null));
@@ -306,13 +306,13 @@ class BookDaoHelperTest
         final BookDaoHelper bdh = new BookDaoHelper(tableInfo, userLocales);
         bdh.processNullsAndBlanks(book, true);
 
-        assertEquals("2020-01-14", book.getString(DBKey.DATE_ACQUIRED, null));
+        assertEquals("2020-01-14", book.getString(DBKey.BOOK.DATE_ACQUIRED, null));
 
         // text, default "". Storing an empty string is allowed.
-        assertEquals("", book.getString(DBKey.READ_START__DATE, null));
+        assertEquals("", book.getString(DBKey.BOOK.READ_START__DATE, null));
 
         // text, default "". A null is removed.
-        assertFalse(book.contains(DBKey.READ_END__DATE));
+        assertFalse(book.contains(DBKey.BOOK.READ_END__DATE));
 
         assertPriceListed(book, "12.34", null, moneyParser);
         assertPricePaid(book, BigDecimal.ZERO, null, moneyParser);
@@ -324,27 +324,27 @@ class BookDaoHelperTest
         final MoneyParser moneyParser = new MoneyParser(userLocales.get(0), userLocales);
 
         final Book book = new Book();
-        book.put(DBKey.DATE_ACQUIRED, "2020-01-14");
-        book.put(DBKey.READ_START__DATE, "");
-        book.put(DBKey.READ_END__DATE, null);
+        book.put(DBKey.BOOK.DATE_ACQUIRED, "2020-01-14");
+        book.put(DBKey.BOOK.READ_START__DATE, "");
+        book.put(DBKey.BOOK.READ_END__DATE, null);
 
-        book.putBigDecimal(DBKey.PRICE_LISTED, new BigDecimal("12.34"));
-        book.putBigDecimal(DBKey.PRICE_PAID, BigDecimal.ZERO);
+        book.putBigDecimal(DBKey.BOOK.PRICE_LISTED, new BigDecimal("12.34"));
+        book.putBigDecimal(DBKey.BOOK.PRICE_PAID, BigDecimal.ZERO);
 
         final BookDaoHelper bdh = new BookDaoHelper(tableInfo, userLocales);
         bdh.processNullsAndBlanks(book, false);
 
-        assertEquals("2020-01-14", book.getString(DBKey.DATE_ACQUIRED, null));
+        assertEquals("2020-01-14", book.getString(DBKey.BOOK.DATE_ACQUIRED, null));
 
         // text, default "". Storing an empty string is allowed.
-        assertEquals("", book.getString(DBKey.READ_START__DATE, null));
+        assertEquals("", book.getString(DBKey.BOOK.READ_START__DATE, null));
 
         // text, default "". A null is replaced by the default
-        assertEquals("", book.getString(DBKey.READ_END__DATE, null));
+        assertEquals("", book.getString(DBKey.BOOK.READ_END__DATE, null));
 
         assertPriceListed(book, "12.34", null, moneyParser);
         assertEquals(0, BigDecimal.ZERO.compareTo(
-                book.getBigDecimal(DBKey.PRICE_PAID, moneyParser.getRealNumberParser())));
+                book.getBigDecimal(DBKey.BOOK.PRICE_PAID, moneyParser.getRealNumberParser())));
     }
 
     private void dump(@NonNull final DataManager data) {

@@ -167,7 +167,7 @@ class JsonArchiveWriterTest
         bookDao.delete(deletedBookId);
 
         final Book book = bookDao.findById(modifiedBookId);
-        book.setNotes("MODIFIED " + book.getString(DBKey.PERSONAL_NOTES, null));
+        book.setNotes("MODIFIED " + book.getString(DBKey.BOOK.PERSONAL_NOTES, null));
         bookRepository.update(context, book, Set.of());
 
         final ImportHelper importHelper = new ImportHelper(context, Uri.fromFile(file));

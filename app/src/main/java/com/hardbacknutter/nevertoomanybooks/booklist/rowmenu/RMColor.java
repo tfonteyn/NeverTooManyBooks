@@ -46,7 +46,7 @@ public class RMColor
 
     public RMColor(@NonNull final BooksOnBookshelfViewModel vm) {
         editColorLauncher = new EditInLineStringLauncher(
-                DBKey.COLOR,
+                DBKey.BOOK.COLOR,
                 EditColorDialogFragment::new,
                 EditColorBottomSheet::new);
         editColorLauncher.setOnEditListener(
@@ -66,7 +66,7 @@ public class RMColor
                              @NonNull final MenuInflater menuInflater,
                              @NonNull final Menu menu,
                              @NonNull final DataHolder rowData) {
-        if (!rowData.getString(DBKey.COLOR).isEmpty()) {
+        if (!rowData.getString(DBKey.BOOK.COLOR).isEmpty()) {
             final Resources res = context.getResources();
             menu.add(Menu.NONE, R.id.MENU_COLOR_EDIT,
                      res.getInteger(R.integer.MENU_ORDER_EDIT),
@@ -90,7 +90,7 @@ public class RMColor
                                       @NonNull final DataHolder rowData,
                                       final int adapterPosition) {
         if (menuItemId == R.id.MENU_COLOR_EDIT) {
-            editColorLauncher.edit(context, rowData.getString(DBKey.COLOR));
+            editColorLauncher.edit(context, rowData.getString(DBKey.BOOK.COLOR));
             return true;
         }
         return false;

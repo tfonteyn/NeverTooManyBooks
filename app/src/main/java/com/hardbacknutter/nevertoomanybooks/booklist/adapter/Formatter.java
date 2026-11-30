@@ -220,7 +220,7 @@ class Formatter
             // FIXME: translated series are reordered in the book's language
             // It should be done using the Series language
             // but as long as we don't store the Series language there is no point
-            final String lang = rowData.getString(DBKey.LANGUAGE);
+            final String lang = rowData.getString(DBKey.BOOK.LANGUAGE);
             return reorderHelper.reorder(context, text, lang);
         } else {
             return text;
@@ -360,7 +360,7 @@ class Formatter
                                   @NonNull final String text) {
 
         // Check presence first, and only then test on 'false'
-        if (rowData.contains(DBKey.READ__BOOL) && !rowData.getBoolean(DBKey.READ__BOOL)) {
+        if (rowData.contains(DBKey.BOOK.READ__BOOL) && !rowData.getBoolean(DBKey.BOOK.READ__BOOL)) {
             return String.format(a_space_b, text, unreadStr);
         }
 

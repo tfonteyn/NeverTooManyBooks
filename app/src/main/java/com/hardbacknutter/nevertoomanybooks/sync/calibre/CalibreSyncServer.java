@@ -152,15 +152,15 @@ public class CalibreSyncServer
         final SortedMap<String, SyncFieldDef> map = new TreeMap<>();
 
         map.put(context.getString(R.string.lbl_description),
-                new SyncFieldDef(SyncField.Type.APPENDABLE_STRING, DBKey.DESCRIPTION));
+                new SyncFieldDef(SyncField.Type.APPENDABLE_STRING, DBKey.BOOK.DESCRIPTION));
         map.put(context.getString(R.string.lbl_format),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.FORMAT));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.FORMAT));
         map.put(context.getString(R.string.lbl_language),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.LANGUAGE));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.LANGUAGE));
         map.put(context.getString(R.string.lbl_pages),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.PAGES));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.PAGES));
         map.put(context.getString(R.string.lbl_date_published),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.PUBLICATION_DATE));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.PUBLICATION_DATE));
         map.put(context.getString(R.string.lbl_title),
                 new SyncFieldDef(SyncField.Type.OTHER, DBKey.TITLE));
 

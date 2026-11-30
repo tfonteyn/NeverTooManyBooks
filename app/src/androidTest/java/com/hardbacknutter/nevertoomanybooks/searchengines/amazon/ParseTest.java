@@ -88,13 +88,13 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Bone Silence", book.getString(DBKey.TITLE, null));
-        assertEquals("9780575090675", book.getString(DBKey.ISBN, null));
+        assertEquals("9780575090675", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("0575090677", book.requireIdentifierValue(Identifier.SID_ASIN));
 
-        assertEquals("2020-01-30", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("608", book.getString(DBKey.PAGES, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("English", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("2020-01-30", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("608", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("English", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertPriceListed(book, "4.99", MoneyParser.GBP, moneyParser);
 
         final List<Publisher> allPublishers = book.getPublishers();
@@ -133,13 +133,13 @@ class ParseTest
 
         assertEquals("The Medusa Chronicles: Alastair Reynolds & Stephen Baxter",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9781473210202", book.getString(DBKey.ISBN, null));
+        assertEquals("9781473210202", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("1473210208", book.requireIdentifierValue(Identifier.SID_ASIN));
 
-        assertEquals("2017-01-12", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("336", book.getString(DBKey.PAGES, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("English", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("2017-01-12", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("336", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("English", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertPriceListed(book, "6.97", MoneyParser.GBP, moneyParser);
 
         final List<Publisher> allPublishers = book.getPublishers();
@@ -180,12 +180,12 @@ class ParseTest
 
         assertEquals("Le retour à la terre, 1 : La vraie vie",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9782205057331", book.getString(DBKey.ISBN, null));
+        assertEquals("9782205057331", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("2205057332", book.requireIdentifierValue(Identifier.SID_ASIN));
 
-        assertEquals("Français", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Relié", book.getString(DBKey.FORMAT, null));
-        assertEquals("48", book.getString(DBKey.PAGES, null));
+        assertEquals("Français", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Relié", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
         assertPriceListed(book, "15.50", MoneyParser.EUR, moneyParser);
 
         final List<Publisher> allPublishers = book.getPublishers();
@@ -226,14 +226,14 @@ class ParseTest
 
         assertEquals("Siddhartha. Eine indische Dichtung",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9783518366820", book.getString(DBKey.ISBN, null));
+        assertEquals("9783518366820", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("3518366823", book.requireIdentifierValue(Identifier.SID_ASIN));
 
-        assertEquals("Deutsch", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Taschenbuch", book.getString(DBKey.FORMAT, null));
-        assertEquals("128", book.getString(DBKey.PAGES, null));
+        assertEquals("Deutsch", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Taschenbuch", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("128", book.getString(DBKey.BOOK.PAGES, null));
         assertPriceListed(book, "10.00", MoneyParser.EUR, moneyParser);
-        assertEquals("1974-07-01", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("1974-07-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -269,14 +269,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Siddhartha", book.getString(DBKey.TITLE, null));
-        assertEquals("9783518366820", book.getString(DBKey.ISBN, null));
+        assertEquals("9783518366820", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("3518366823", book.requireIdentifierValue(Identifier.SID_ASIN));
 
-        assertEquals("German", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("121", book.getString(DBKey.PAGES, null));
+        assertEquals("German", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("121", book.getString(DBKey.BOOK.PAGES, null));
         assertPriceListed(book, "12.98", MoneyParser.USD, moneyParser);
-        assertEquals("1981-01-01", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("1981-01-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -313,14 +313,14 @@ class ParseTest
 
         assertEquals("Essential Grammar in Use. Fourth Edition. Book with Answers.",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9781107480551", book.getString(DBKey.ISBN, null));
+        assertEquals("9781107480551", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("1107480558", book.requireIdentifierValue(Identifier.SID_ASIN));
 
-        assertEquals("Inglés", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Tapa blanda", book.getString(DBKey.FORMAT, null));
-        assertEquals("320", book.getString(DBKey.PAGES, null));
+        assertEquals("Inglés", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Tapa blanda", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("320", book.getString(DBKey.BOOK.PAGES, null));
         assertPriceListed(book, "32.83", MoneyParser.EUR, moneyParser);
-        assertEquals("2015-03-26", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("2015-03-26", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -357,14 +357,14 @@ class ParseTest
 
         assertEquals("La rebelión de los buenos: Premio de Novela Fernando Lara 2023",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9788408275787", book.getString(DBKey.ISBN, null));
+        assertEquals("9788408275787", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("840827578X", book.requireIdentifierValue(Identifier.SID_ASIN));
 
-        assertEquals("Tapa dura", book.getString(DBKey.FORMAT, null));
-        assertEquals("Español", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("720", book.getString(DBKey.PAGES, null));
+        assertEquals("Tapa dura", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("Español", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("720", book.getString(DBKey.BOOK.PAGES, null));
         assertPriceListed(book, "21.75", MoneyParser.EUR, moneyParser);
-        assertEquals("2023-06-14", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("2023-06-14", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);

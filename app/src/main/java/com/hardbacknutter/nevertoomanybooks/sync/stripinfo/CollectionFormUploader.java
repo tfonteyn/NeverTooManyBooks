@@ -273,7 +273,7 @@ class CollectionFormUploader {
 
         builder.appendQueryParameter(FF_SCORE, ratingToSite(book));
 
-        String dateAcquired = book.getString(DBKey.DATE_ACQUIRED);
+        String dateAcquired = book.getString(DBKey.BOOK.DATE_ACQUIRED);
         if (dateAcquired.length() == 10) {
             // convert from ISO {@code "YYYY-MM-DD"} to "DD/MM/YYYY"
             dateAcquired = dateAcquired.substring(8, 10)
@@ -283,8 +283,8 @@ class CollectionFormUploader {
         builder.appendQueryParameter(FF_AANKOOP_DATUM, dateAcquired);
 
 
-        if (book.contains(DBKey.PRICE_PAID)) {
-            final Object v = book.get(DBKey.PRICE_PAID, moneyParser.getRealNumberParser());
+        if (book.contains(DBKey.BOOK.PRICE_PAID)) {
+            final Object v = book.get(DBKey.BOOK.PRICE_PAID, moneyParser.getRealNumberParser());
             if (v != null) {
                 if (v instanceof Money) {
                     // The site does not store a currency; it's hardcoded/supposed to be EURO.

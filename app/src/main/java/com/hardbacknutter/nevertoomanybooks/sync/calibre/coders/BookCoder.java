@@ -906,7 +906,7 @@ public final class BookCoder {
                         localBook.getDescription());
         // we don't read this field, but we DO write it.
         calibreBook.put(CalibreBookJsonKey.PUBLICATION_DATE,
-                        localBook.getString(DBKey.PUBLICATION_DATE));
+                        localBook.getString(DBKey.BOOK.PUBLICATION_DATE));
         calibreBook.put(CalibreBookJsonKey.LAST_MODIFIED,
                         localBook.getString(DBKey.DATE_LAST_UPDATED__UTC));
         calibreBook.put(CalibreBookJsonKey.RATING,

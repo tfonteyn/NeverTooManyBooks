@@ -104,12 +104,12 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("La Lettre de mon moulin", book.getString(DBKey.TITLE, null));
-        assertEquals("17683920", book.getString(DBKey.ISBN, null));
+        assertEquals("17683920", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("39187957", book.getIdentifierValue(Identifier.SID_BNF).orElse(null));
 
-        assertEquals("Periodical", book.getString(DBKey.FORMAT, null));
-        assertEquals("fre", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2002", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("Periodical", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("fre", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2002", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
          final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -160,21 +160,21 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Les étymologies", book.getString(DBKey.TITLE, null));
-        assertEquals("9782266341417", book.getString(DBKey.ISBN, null));
+        assertEquals("9782266341417", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("47592158", book.getIdentifierValue(Identifier.SID_BNF).orElse(null));
 
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("fre", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("fre", book.getString(DBKey.BOOK.LANGUAGE, null));
 
-        assertEquals("The etymologies", book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("eng", book.getString(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, null));
+        assertEquals("The etymologies", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, null));
 
-        assertEquals("2024", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("152", book.getString(DBKey.PAGES, null));
+        assertEquals("2024", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("152", book.getString(DBKey.BOOK.PAGES, null));
 
         assertPriceListed(book, "7.3", MoneyParser.EUR, moneyParser);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("Un dictionnaire pour les nommer tous !"));
 
 
@@ -258,18 +258,18 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Mise à jour", book.getString(DBKey.TITLE, null));
-        assertEquals("9782756078311", book.getString(DBKey.ISBN, null));
+        assertEquals("9782756078311", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("45842142", book.getIdentifierValue(Identifier.SID_BNF).orElse(null));
 
-        assertEquals("fre", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2019", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("46", book.getString(DBKey.PAGES, null));
-        assertEquals("Colored", book.getString(DBKey.COLOR, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
+        assertEquals("fre", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2019", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("46", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Colored", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
 
         assertPriceListed(book, "14.5", MoneyParser.EUR, moneyParser);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("Alors que Nävis est sur la piste d'un de ces mystérieux métamorphes"));
 
         final List<Publisher> allPublishers = book.getPublishers();

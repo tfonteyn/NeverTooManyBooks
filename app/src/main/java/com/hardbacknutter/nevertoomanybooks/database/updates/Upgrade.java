@@ -171,10 +171,10 @@ public class Upgrade {
         // NEWTHINGS: Calibre adding a custom field
         calibreMigration.add("#rating",
                              CalibreCustomField.Type.RATING,
-                             DBKey.RATING);
+                             DBKey.BOOK.RATING);
         calibreMigration.add(CalibreCustomField.FIELD_READ_PROGRESS,
                              CalibreCustomField.Type.COMPOSITE,
-                             DBKey.READ_PROGRESS);
+                             DBKey.BOOK.READ_PROGRESS);
     }
 
     /**

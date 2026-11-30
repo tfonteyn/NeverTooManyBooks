@@ -89,14 +89,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Les soucoupes volantes", book.getString(DBKey.TITLE, null));
-        assertNull(book.getString(DBKey.ISBN, null));
+        assertNull(book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("18770", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE));
 
-        assertEquals("1956-01", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("Softcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("64", book.getString(DBKey.PAGES, null));
-        assertEquals("Quadrichromie", book.getString(DBKey.COLOR, null));
-        assertEquals("fra", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("1956-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("64", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Quadrichromie", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("fra", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -177,14 +177,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Les soucoupes volantes", book.getString(DBKey.TITLE, null));
-        assertEquals("280010578X", book.getString(DBKey.ISBN, null));
+        assertEquals("280010578X", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("9318", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE));
 
-        assertEquals("1978-01", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("45", book.getString(DBKey.PAGES, null));
-        assertEquals("Quadrichromie", book.getString(DBKey.COLOR, null));
-        assertEquals("fra", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("1978-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("45", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Quadrichromie", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("fra", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -267,14 +267,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Dick Digger's Gold Mine", book.getString(DBKey.TITLE, null));
-        assertEquals("9781849182089", book.getString(DBKey.ISBN, null));
+        assertEquals("9781849182089", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("227463", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE));
-        assertEquals("2014-08", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("Softcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("48", book.getString(DBKey.PAGES, null));
-        assertEquals("anglais", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("2014-08", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("anglais", book.getString(DBKey.BOOK.LANGUAGE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("Dick Digger, an old pal of Lucky Luke’s, has struck gold in the hills."));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("Dick Digger, an old pal of Lucky Luke’s, has struck gold in the hills."));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -330,12 +330,12 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("La grande terre", book.getString(DBKey.TITLE, null));
-        assertEquals("2840557428", book.getString(DBKey.ISBN, null));
+        assertEquals("2840557428", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("19401", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE));
 
-        assertEquals("2002-10", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("46", book.getString(DBKey.PAGES, null));
+        assertEquals("2002-10", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("46", book.getString(DBKey.BOOK.PAGES, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);

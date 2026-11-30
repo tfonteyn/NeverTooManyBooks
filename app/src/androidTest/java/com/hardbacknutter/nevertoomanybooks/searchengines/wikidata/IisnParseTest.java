@@ -81,9 +81,9 @@ class IisnParseTest
 
         assertEquals("The Magazine of Fantasy & Science Fiction",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("digest size", book.getString(DBKey.FORMAT, null));
-        assertEquals("0024984X", book.getString(DBKey.ISBN, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("digest size", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("0024984X", book.getString(DBKey.BOOK.ISBN, null));
 
         assertEquals("Q937202", book.getIdentifierValue(Identifier.SID_WIKIDATA).orElse(null));
         assertEquals("179825835", book.getIdentifierValue(Identifier.SID_VIAF).orElse(null));
@@ -126,9 +126,9 @@ class IisnParseTest
 
         assertEquals("The Guardian",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("tabloid", book.getString(DBKey.FORMAT, null));
-        assertEquals("02613077", book.getString(DBKey.ISBN, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("tabloid", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("02613077", book.getString(DBKey.BOOK.ISBN, null));
 
         assertEquals("Q11148", book.getIdentifierValue(Identifier.SID_WIKIDATA).orElse(null));
         // the -X is a checksum, but dbn.de accepts that just fine
@@ -175,8 +175,8 @@ class IisnParseTest
 
         assertEquals("Nature",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("00280836", book.getString(DBKey.ISBN, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("00280836", book.getString(DBKey.BOOK.ISBN, null));
 
         assertEquals("Q180445", book.getIdentifierValue(Identifier.SID_WIKIDATA).orElse(null));
         assertEquals("01586310", book.getIdentifierValue(Identifier.SID_OCLC).orElse(null));

@@ -79,7 +79,7 @@ final class CoverBrowserInput {
                 args.getString(DBKey.TITLE), DBKey.TITLE);
 
         final String productCodeStr = SanityCheck.requireValue(
-                args.getString(DBKey.ISBN), DBKey.ISBN);
+                args.getString(DBKey.BOOK.ISBN), DBKey.BOOK.ISBN);
 
         final int cIdx = args.getInt(BKEY_C_IDX);
 
@@ -94,7 +94,7 @@ final class CoverBrowserInput {
         final Bundle args = new Bundle(5);
         args.putString(DialogLauncher.BKEY_REQUEST_KEY, requestKey);
         args.putString(DBKey.TITLE, bookTitle);
-        args.putString(DBKey.ISBN, productCodeStr);
+        args.putString(DBKey.BOOK.ISBN, productCodeStr);
         args.putInt(BKEY_C_IDX, cIdx);
         if (sites != null) {
             args.putParcelableArrayList(BKEY_SITE_LIST, sites);

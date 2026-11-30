@@ -1349,7 +1349,7 @@ public class BooksOnBookshelf
         final String currentLocation = ServiceLocator.getInstance()
                                                      .getBookDao()
                                                      .findById(bookIds.get(0))
-                                                     .getString(DBKey.LOCATION);
+                                                     .getString(DBKey.BOOK.LOCATION);
 
         // We're using the extras to pass the set of book ids
         final Bundle extras = new Bundle(1);

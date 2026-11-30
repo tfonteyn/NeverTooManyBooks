@@ -82,8 +82,8 @@ class SearchByIsbnTest
         assertNotNull(book);
         Log.d(TAG, book.toString());
 
-        assertEquals("Softcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("anglais", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("anglais", book.getString(DBKey.BOOK.LANGUAGE, null));
         // this is good enough... the local junit tests do the full parse test
     }
 }

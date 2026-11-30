@@ -101,22 +101,22 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Ο νόμος ποτέ δε κοιμάται...", book.getString(DBKey.TITLE, null));
-        assertEquals("9789604419197", book.getString(DBKey.ISBN, null));
-        assertEquals("ell", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("48", book.getString(DBKey.PAGES, null));
+        assertEquals("9789604419197", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("ell", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
         assertEquals("L'Agent 212, Tome 01 : 24 heures sur 24",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("2007-12-01", book.getString(DBKey.PUBLICATION_DATE, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("2007-12-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals(new PartialDate(1981, 1, 1), book.getFirstPublicationDate());
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertEquals("9604419196", book.requireIdentifierValue(Identifier.SID_ASIN));
         assertEquals("33838921", book.requireIdentifierValue(Identifier.SID_GOODREADS));
 
         assertEquals("Indonesian edition of <i>BD Pirate :"
                      + " Agent 212, tome 1 : 24 heures sur 24</i>",
-                     book.getString(DBKey.DESCRIPTION, null));
+                     book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         final List<Tag> bookTags = book.getTags();
         assertEquals(6, bookTags.size());
@@ -212,19 +212,19 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("De chocoladewinkel van verloren liefdes", book.getString(DBKey.TITLE, null));
-        assertEquals("9789028453807", book.getString(DBKey.ISBN, null));
-        assertEquals("Dutch", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Kindle Edition", book.getString(DBKey.FORMAT, null));
-        assertNull(book.getString(DBKey.PAGES, null));
-        assertNull(book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("2024-10-21", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("9789028453807", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("Dutch", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Kindle Edition", book.getString(DBKey.BOOK.FORMAT, null));
+        assertNull(book.getString(DBKey.BOOK.PAGES, null));
+        assertNull(book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("2024-10-21", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals(new PartialDate(2022, 10, 28), book.getFirstPublicationDate());
-        assertEquals(3.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(3.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertEquals("B0D79GXMVR", book.requireIdentifierValue(Identifier.SID_ASIN));
         assertEquals("215846772", book.requireIdentifierValue(Identifier.SID_GOODREADS));
 
-        final String desc = book.getString(DBKey.DESCRIPTION, null);
+        final String desc = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(desc);
         assertTrue(desc.startsWith("Johoo heeft een kleine chocoladewinkel"));
 
@@ -282,18 +282,18 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("The Left-Handed Booksellers of London", book.getString(DBKey.TITLE, null));
-        assertEquals("9780062683250", book.getString(DBKey.ISBN, null));
-        assertEquals("English", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("416", book.getString(DBKey.PAGES, null));
-        assertEquals("2020-09-22", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("9780062683250", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("English", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("416", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("2020-09-22", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals(new PartialDate(2020, 9, 22), book.getFirstPublicationDate());
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertEquals("006268325X", book.requireIdentifierValue(Identifier.SID_ASIN));
         assertEquals("49867186", book.requireIdentifierValue(Identifier.SID_GOODREADS));
 
-        final String desc = book.getString(DBKey.DESCRIPTION, null);
+        final String desc = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(desc);
         assertTrue(desc.startsWith("<strong>A girl’s quest to find her father leads her"));
 
@@ -367,19 +367,19 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Foundation and Empire", book.getString(DBKey.TITLE, null));
-        assertNull(book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("9780553803723", book.getString(DBKey.ISBN, null));
-        assertEquals("English", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("256", book.getString(DBKey.PAGES, null));
-        assertEquals("2004-06-01", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertNull(book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("9780553803723", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("English", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("256", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("2004-06-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals(new PartialDate(1952, 1, 1), book.getFirstPublicationDate());
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertEquals("0553803727", book.requireIdentifierValue(Identifier.SID_ASIN));
         assertEquals("29581", book.requireIdentifierValue(Identifier.SID_GOODREADS));
 
-        final String desc = book.getString(DBKey.DESCRIPTION, null);
+        final String desc = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(desc);
         assertTrue(desc.startsWith("Foundation and Empire tells the incredible story"));
 
@@ -474,20 +474,20 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("The Aenied", book.getString(DBKey.TITLE, null));
-        assertEquals("Aeneis", book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertNull(book.getString(DBKey.ISBN, null));
-        assertNull(book.getString(DBKey.LANGUAGE, null));
-        assertNull(book.getString(DBKey.FORMAT, null));
-        assertNull(book.getString(DBKey.PAGES, null));
-        assertNull(book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("Aeneis", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertNull(book.getString(DBKey.BOOK.ISBN, null));
+        assertNull(book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertNull(book.getString(DBKey.BOOK.FORMAT, null));
+        assertNull(book.getString(DBKey.BOOK.PAGES, null));
+        assertNull(book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         // yes, that's the date on goodreads
         assertEquals(new PartialDate(-19, 1, 1), book.getFirstPublicationDate());
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertTrue(book.getIdentifierValue(Identifier.SID_ASIN).isEmpty());
         assertEquals("37557163", book.requireIdentifierValue(Identifier.SID_GOODREADS));
 
-        final String desc = book.getString(DBKey.DESCRIPTION, null);
+        final String desc = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(desc);
         assertTrue(desc.startsWith("The Aeneid is an epic poem, written by Virgil"));
 

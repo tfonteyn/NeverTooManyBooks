@@ -41,7 +41,7 @@ public final class ColorMapper
         extends MapperBase {
 
     /**
-     * Whether to normalise {@link DBKey#COLOR} values after a search.
+     * Whether to normalise {@link DBKey.BOOK#COLOR} values after a search.
      * <p>
      * {@code boolean}
      */
@@ -91,7 +91,7 @@ public final class ColorMapper
      */
     @VisibleForTesting
     public ColorMapper(@NonNull final Locale locale) {
-        super(DBKey.COLOR, MAPPINGS, locale);
+        super(DBKey.BOOK.COLOR, MAPPINGS, locale);
     }
 
     /**

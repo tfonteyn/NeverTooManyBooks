@@ -323,10 +323,10 @@ public class ShowBookDetailsViewModel
         // book fields
         addField(new TextViewField<>(R.id.title, DBKey.TITLE));
         addField(new TextViewField<>(R.id.original_title,
-                                       DBKey.TRANSLATION_ORIGINAL_TITLE));
+                                     DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE));
         addField(new TextViewField<>(R.id.original_language,
-                                       DBKey.TRANSLATION_ORIGINAL_LANGUAGE,
-                                       languageFormatter));
+                                     DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE,
+                                     languageFormatter));
 
         addField(new TextViewField<>(R.id.author, Author.BKEY_LIST,
                                      DBKey.FK_AUTHOR,
@@ -338,32 +338,32 @@ public class ShowBookDetailsViewModel
                                      fullDetailListFormatter)
                            .addRelatedViews(R.id.lbl_series));
 
-        addField(new TextViewField<>(R.id.isbn, DBKey.ISBN)
+        addField(new TextViewField<>(R.id.isbn, DBKey.BOOK.ISBN)
                            .addRelatedViews(R.id.lbl_isbn));
 
-        addField(new TextViewField<>(R.id.description, DBKey.DESCRIPTION,
-                                       notesFormatter)
+        addField(new TextViewField<>(R.id.description, DBKey.BOOK.DESCRIPTION,
+                                     notesFormatter)
                            // The description_scroller is not present on all devices.
                            // Do NOT replace it with "description_layout" !!!
                            .addRelatedViews(R.id.description_scroller));
 
-        addField(new TextViewField<>(R.id.language, DBKey.LANGUAGE,
-                                       languageFormatter)
+        addField(new TextViewField<>(R.id.language, DBKey.BOOK.LANGUAGE,
+                                     languageFormatter)
                            .addRelatedViews(R.id.lbl_language));
 
-        addField(new TextViewField<>(R.id.pages, DBKey.PAGES,
-                                       new PagesFormatter()));
+        addField(new TextViewField<>(R.id.pages, DBKey.BOOK.PAGES,
+                                     new PagesFormatter()));
 
-        addField(new TextViewField<>(R.id.format, DBKey.FORMAT));
-        addField(new TextViewField<>(R.id.color, DBKey.COLOR));
+        addField(new TextViewField<>(R.id.format, DBKey.BOOK.FORMAT));
+        addField(new TextViewField<>(R.id.color, DBKey.BOOK.COLOR));
 
         addField(new TextViewField<>(R.id.publisher, Publisher.BKEY_LIST,
                                      DBKey.FK_PUBLISHER,
                                      normalDetailListFormatter));
 
         addField(new TextViewField<>(R.id.date_published,
-                                       DBKey.PUBLICATION_DATE,
-                                       dateFormatter)
+                                     DBKey.BOOK.PUBLICATION_DATE,
+                                     dateFormatter)
                            .addRelatedViews(R.id.lbl_date_published));
 
         addField(new TextViewField<>(R.id.first_publication,
@@ -371,16 +371,16 @@ public class ShowBookDetailsViewModel
                                        dateFormatter)
                            .addRelatedViews(R.id.lbl_first_publication));
 
-        addField(new TextViewField<>(R.id.edition_flags, DBKey.EDITION_FLAGS,
+        addField(new TextViewField<>(R.id.edition_flags, DBKey.BOOK.EDITION_FLAGS,
                                      new BitmaskFormatter(Details.Normal, Book.Edition::getAll))
                            .addRelatedViews(R.id.lbl_edition));
 
-        addField(new TextViewField<>(R.id.edition_info, DBKey.EDITION_INFO));
+        addField(new TextViewField<>(R.id.edition_info, DBKey.BOOK.EDITION_INFO));
 
-        addField(new TextViewField<>(R.id.print_run, DBKey.PRINT_RUN));
+        addField(new TextViewField<>(R.id.print_run, DBKey.BOOK.PRINT_RUN));
 
-        addField(new TextViewField<>(R.id.price_listed, DBKey.PRICE_LISTED,
-                                       moneyFormatter)
+        addField(new TextViewField<>(R.id.price_listed, DBKey.BOOK.PRICE_LISTED,
+                                     moneyFormatter)
                            .addRelatedViews(R.id.lbl_price_listed));
 
 
@@ -397,50 +397,50 @@ public class ShowBookDetailsViewModel
                            .addRelatedViews(R.id.lbl_tags));
 
         addField(new TextViewField<>(R.id.date_acquired,
-                                       DBKey.DATE_ACQUIRED,
-                                       dateFormatter)
+                                     DBKey.BOOK.DATE_ACQUIRED,
+                                     dateFormatter)
                            .addRelatedViews(R.id.lbl_date_acquired));
 
         addField(new TextViewField<>(R.id.location,
-                                       DBKey.LOCATION)
+                                     DBKey.BOOK.LOCATION)
                            .addRelatedViews(R.id.lbl_location, R.id.lbl_location_long));
 
         addField(new RatingBarField(R.id.rating,
-                                      DBKey.RATING));
+                                    DBKey.BOOK.RATING));
 
         addField(new TextViewField<>(R.id.condition,
-                                       DBKey.CONDITION_BOOK,
-                                       new StringArrayResFormatter(
+                                     DBKey.BOOK.CONDITION_BOOK,
+                                     new StringArrayResFormatter(
                                                context, R.array.lbl_book_condition))
                            .addRelatedViews(R.id.lbl_condition));
 
         addField(new TextViewField<>(R.id.condition_cover,
-                                       DBKey.CONDITION_COVER,
-                                       new StringArrayResFormatter(
+                                     DBKey.BOOK.CONDITION_COVER,
+                                     new StringArrayResFormatter(
                                                context, R.array.lbl_dust_cover_condition))
                            .addRelatedViews(R.id.lbl_condition_cover));
 
         addField(new TextViewField<>(R.id.notes,
-                                       DBKey.PERSONAL_NOTES,
-                                       notesFormatter)
+                                     DBKey.BOOK.PERSONAL_NOTES,
+                                     notesFormatter)
                            .addRelatedViews(R.id.lbl_notes));
 
         addField(new TextViewField<>(R.id.read_start,
-                                       DBKey.READ_START__DATE,
-                                       dateFormatter)
+                                     DBKey.BOOK.READ_START__DATE,
+                                     dateFormatter)
                            .addRelatedViews(R.id.lbl_read_start));
 
         addField(new TextViewField<>(R.id.read_end,
-                                       DBKey.READ_END__DATE,
-                                       dateFormatter)
+                                     DBKey.BOOK.READ_END__DATE,
+                                     dateFormatter)
                            .addRelatedViews(R.id.lbl_read_end));
 
         addField(new BooleanIndicatorField(R.id.signed,
-                                             DBKey.SIGNED__BOOL));
+                                           DBKey.BOOK.SIGNED__BOOL));
 
         addField(new TextViewField<>(R.id.price_paid,
-                                       DBKey.PRICE_PAID,
-                                       moneyFormatter)
+                                     DBKey.BOOK.PRICE_PAID,
+                                     moneyFormatter)
                            .addRelatedViews(R.id.lbl_price_paid));
 
 

@@ -112,13 +112,13 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Wanted Lucky Luke", book.getString(DBKey.TITLE, null));
-        assertEquals("9782884719506", book.getString(DBKey.ISBN, null));
+        assertEquals("9782884719506", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("523041", book.requireIdentifierValue(Identifier.SID_STRIPWEB));
 
-        assertEquals("2021-10-05", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("72", book.getString(DBKey.PAGES, null));
-        assertEquals("Softcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("nld", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("2021-10-05", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("72", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("nld", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertEquals("5 jaar na het album ' De Moordenaar van Lucky Luke ' neemt" +
                      " Matthieu Bonhomme opnieuw de draad op met een nieuw album van Lucky Luke." +
@@ -128,7 +128,7 @@ class ParseTest
                      " verwijzingen naar de cult westerns in de films zoals ' The Last Wagon'," +
                      " ' Day of the Outlaw' en ' Yellow Sky' voor de filmliefhebbers onder ons." +
                      " dit alles in het jubileum jaar van Lucky Luke 75 verschijnt midden 2021",
-                     book.getString(DBKey.DESCRIPTION, null));
+                     book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         assertPriceListed(book, "9.99", MoneyParser.EUR, moneyParser);
 
@@ -186,14 +186,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Valstrikken en emoties", book.getString(DBKey.TITLE, null));
-        assertEquals("9789085587187", book.getString(DBKey.ISBN, null));
+        assertEquals("9789085587187", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("548714", book.requireIdentifierValue(Identifier.SID_STRIPWEB));
 
-        assertEquals("2024-02-13", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("64", book.getString(DBKey.PAGES, null));
-        assertEquals("Softcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("nld", book.getString(DBKey.LANGUAGE, null));
-        assertEquals(3.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("2024-02-13", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("64", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("nld", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals(3.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertEquals("met tekeningen van Philippe Xavier, Iouri Jigounov, Joël Callède," +
                      " Gontran Toussaint, Mikaël, Alain Henriet. *een extra katern leveren" +
@@ -217,7 +217,7 @@ class ParseTest
                      " katern met hommages door o.a. Enrico Marini, Éric Henninot, Boucq," +
                      " Richard Guérineau, Dominique Bertail, TaDuc, Olivier Grenson" +
                      " en Corentin Rouge.",
-                     book.getString(DBKey.DESCRIPTION, null));
+                     book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         assertPriceListed(book, "9.99", MoneyParser.EUR, moneyParser);
 
@@ -301,21 +301,21 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("XIII- box Delen 1-3", book.getString(DBKey.TITLE, null));
-        assertEquals("3600121191341", book.getString(DBKey.ISBN, null));
+        assertEquals("3600121191341", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("522632", book.requireIdentifierValue(Identifier.SID_STRIPWEB));
 
-        assertEquals("2020-09-25", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("48 x 3", book.getString(DBKey.PAGES, null));
-        assertEquals("hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("nld", book.getString(DBKey.LANGUAGE, null));
-        assertEquals(0.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("2020-09-25", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("48 x 3", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("nld", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals(0.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertEquals("De albums van deze reeks verschenen enkel in softcover." +
                      " Nu verschijnt een luxe stripbox met de delen 1-3 in hardcover." +
                      " Het personage XIII is uiteraard de hoofdrolspeler van de gelijknamige" +
                      " reeks, maar waarom zouden we niet gebruikmaken van de overvloedige" +
                      " fantasie van Jean Van Hamme? Drie duo's namen intussen de uitdaging aan.",
-                     book.getString(DBKey.DESCRIPTION, null));
+                     book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         assertPriceListed(book, "44.99", MoneyParser.EUR, moneyParser);
 

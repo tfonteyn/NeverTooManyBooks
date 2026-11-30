@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -47,7 +47,7 @@ class ReadingProgressLauncher
      */
     ReadingProgressLauncher(@NonNull final OnReadListener onReadListener,
                             @NonNull final OnReadingProgressListener onReadingProgressListener) {
-        super(DBKey.READ_PROGRESS,
+        super(DBKey.BOOK.READ_PROGRESS,
               ReadingProgressDialogFragment::new,
               ReadingProgressBottomSheet::new);
         this.onReadListener = onReadListener;

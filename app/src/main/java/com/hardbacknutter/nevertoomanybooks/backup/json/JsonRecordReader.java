@@ -628,7 +628,7 @@ public class JsonRecordReader
             try {
                 final Book book = bookCoder.decode(books.getJSONObject(i));
                 // Books MUST have a UUID or we will NOT import them here.
-                final String importUuid = book.getString(DBKey.BOOK_UUID, null);
+                final String importUuid = book.getString(DBKey.BOOK.BOOK_UUID, null);
                 if (importUuid != null && !importUuid.isEmpty()) {
 
                     importBook(context, book);
@@ -638,7 +638,7 @@ public class JsonRecordReader
                     }
                 } else {
                     final String msg = context.getString(
-                            R.string.error_record_must_contain_column, DBKey.BOOK_UUID);
+                            R.string.error_record_must_contain_column, DBKey.BOOK.BOOK_UUID);
                     results.handleRowException(context, row, new DataReaderException(msg), msg);
                 }
             } catch (@NonNull final StorageException | SQLiteDoneException e) {

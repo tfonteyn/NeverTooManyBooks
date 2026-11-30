@@ -77,106 +77,32 @@ public final class DBKey {
 
     /** Suffix added to a price column name to create a joined currency column. */
     public static final String CURRENCY_SUFFIX = "_currency";
-
-    /** {@link DBDefinitions#TBL_BOOKS}. */
-    public static final String DATE_ADDED__UTC = "date_added";
-    public static final String DATE_LAST_UPDATED__UTC = "last_update_date";
+    /** Suffix added to a column name to create a specific 'order by' copy of that column. */
+    private static final String ORDER_BY_SUFFIX = "_ob";
 
     /**
-     * {@link DBDefinitions#TBL_BOOKS}.
-     * Formatted as a <strong>16 character hex string</strong>, i.e. there are NO '-' separators.
+     * {@link DBDefinitions#TBL_BOOKS} {@link DBDefinitions#TBL_DELETED_BOOKS}
+     * Date first added to the table.
      */
-    public static final String BOOK_UUID = "book_uuid";
+    public static final String DATE_ADDED__UTC = "date_added";
+    /**
+     * For now only used in {@link DBDefinitions#TBL_BOOKS} but
+     * we might expand this to tables such as Authors...
+     */
+    public static final String DATE_LAST_UPDATED__UTC = "last_update_date";
+
     /**
      * {@link DBDefinitions#TBL_BOOKS}, {@link DBDefinitions#TBL_TOC_ENTRIES}.
      * The actual title of the book (as printed on the cover).
      * This will either be a translated title or the original title.
      */
     public static final String TITLE = "title";
-    /**
-     * The actual language of the book.
-     * This will either be the translation or the original language.
-     */
-    public static final String LANGUAGE = "language";
+    /** {@link DBDefinitions#TBL_BOOKS} + {@link DBDefinitions#TBL_BOOK_TOC_ENTRIES}. */
+    public static final String TITLE_OB = TITLE + ORDER_BY_SUFFIX;
 
-    /** The original title of a translated book. */
-    public static final String TRANSLATION_ORIGINAL_TITLE = "title_original_lang";
-    /** The original language of a translated book. */
-    public static final String TRANSLATION_ORIGINAL_LANGUAGE = "translation_orig_lang";
-
-    public static final String COLOR = "color";
-    /**
-     * The column name is incorrect for historic reasons.
-     *
-     * @see com.hardbacknutter.nevertoomanybooks.entities.Book.ContentType
-     */
-    public static final String CONTENT_TYPE = "anthology";
-    public static final String DESCRIPTION = "description";
-    /**
-     * Bitmask value for the edition(s).
-     *
-     * @see com.hardbacknutter.nevertoomanybooks.entities.Book.Edition
-     */
-    public static final String EDITION_FLAGS = "edition_bm";
-    /**
-     * Free-form field for extra information about the edition of the user's copy.
-     * (e.g. exact impression)
-     */
-    public static final String EDITION_INFO = "edition_info";
-
-    public static final String FORMAT = "format";
     /** {@link DBDefinitions#TBL_BOOKS} + {@link DBDefinitions#TBL_TOC_ENTRIES}. */
     public static final String FIRST_PUBLICATION_DATE = "first_publication";
-    public static final String ISBN = "isbn";
 
-    /**
-     * This field value is <strong>TEXT</strong> data by design to accommodate
-     * sites which provide a description of the page structure.
-     * Example: "xxxvi+278" -> a book which has 36 roman numerals numbered pages
-     * with an introduction, followed by 278 numbered content pages.
-     */
-    public static final String PAGES = "pages";
-
-    /** REAL, i.e. a BigDecimal, always a numeric value. */
-    public static final String PRICE_LISTED = "list_price";
-    /** Iso3 code, or a displayable String for unknown currencies. */
-    public static final String PRICE_LISTED_CURRENCY = PRICE_LISTED + CURRENCY_SUFFIX;
-    /** Info on limited editions, circulation numbers, etc... */
-    public static final String PRINT_RUN = "print_run";
-    public static final String PUBLICATION_DATE = "date_published";
-
-    /**
-     * {@link DBDefinitions#TBL_BOOKS} Personal data.
-     */
-    public static final String CONDITION_BOOK = "cond_bk";
-    public static final String CONDITION_COVER = "cond_cvr";
-    /** REAL, i.e. a BigDecimal, always a numeric value. */
-    public static final String PRICE_PAID = "price_paid";
-    /** Iso3 code, or a displayable String for unknown currencies. */
-    public static final String PRICE_PAID_CURRENCY = PRICE_PAID + CURRENCY_SUFFIX;
-    public static final String DATE_ACQUIRED = "date_acquired";
-    public static final String PERSONAL_NOTES = "notes";
-    public static final String LOCATION = "location";
-    /** A rating goes from 1 to 5 stars, in 0.5 increments; 0 == not set. */
-    public static final String RATING = "rating";
-    public static final String READ__BOOL = "read";
-    /**
-     * A JSON object containing pages or percentage.
-     *
-     * @see ReadingProgress
-     */
-    public static final String READ_PROGRESS = "read_progress";
-    public static final String READ_START__DATE = "read_start";
-    public static final String READ_END__DATE = "read_end";
-    public static final String SIGNED__BOOL = "signed";
-
-    /**
-     * Flag: the user can 'lock' (i.e. set 'false') a book from being automatically updated.
-     */
-    public static final String AUTO_UPDATE = "auto_update";
-
-    /** {@link DBDefinitions#TBL_BOOK_TOC_ENTRIES}. */
-    public static final String BOOK_TOC_ENTRY_POSITION = "toc_entry_position";
 
     /** {@link DBDefinitions#TBL_BOOK_LOANEE}. */
     public static final String LOANEE_NAME = "loaned_to";
@@ -202,25 +128,24 @@ public final class DBKey {
     /** As used for {@link #COVER} with a ".x" added for the number. */
     private static final String PREFIX_COVER = "thumbnail";
 
-    /** Suffix added to a column name to create a specific 'order by' copy of that column. */
-    private static final String ORDER_BY_SUFFIX = "_ob";
-    /** {@link DBDefinitions#TBL_BOOKS} + {@link DBDefinitions#TBL_BOOK_TOC_ENTRIES}. */
-    public static final String TITLE_OB = TITLE + ORDER_BY_SUFFIX;
 
     private static final Set<String> MONEY_KEYS = Set.of(
-            PRICE_LISTED,
-            PRICE_PAID);
+            BOOK.PRICE_LISTED,
+            BOOK.PRICE_PAID);
     private static final Set<String> LANGUAGE_KEYS = Set.of(
-            LANGUAGE,
-            TRANSLATION_ORIGINAL_LANGUAGE);
+            BOOK.LANGUAGE,
+            BOOK.TRANSLATION_ORIGINAL_LANGUAGE);
+
     private static final Set<String> DATE_KEYS_PARTIAL = Set.of(
-            PUBLICATION_DATE,
+            BOOK.PUBLICATION_DATE,
             FIRST_PUBLICATION_DATE,
-            DATE_ACQUIRED);
+            BOOK.DATE_ACQUIRED);
     private static final Set<String> DATE_KEYS_FULL = Set.of(
-            READ_START__DATE,
-            READ_END__DATE);
+            BOOK.READ_START__DATE,
+            BOOK.READ_END__DATE);
+    /** Combination of {@link #DATE_KEYS_PARTIAL} and {@link #DATE_KEYS_FULL}. */
     private static final Set<String> DATE_KEYS;
+
     private static final Set<String> DATETIME_KEYS = Set.of(
             DATE_LAST_UPDATED__UTC,
             DATE_ADDED__UTC);
@@ -305,11 +230,148 @@ public final class DBKey {
     }
 
     /**
+     * {@link DBDefinitions#TBL_BOOKS}.
+     * <p>
+     * TODO: Incomplete, see above: some fields are used for more than one table.
+     */
+    public static final class BOOK {
+
+        /**
+         * Formatted as a <strong>16 character hex string</strong>,
+         * i.e. there are NO '-' separators.
+         */
+        public static final String BOOK_UUID = "book_uuid";
+
+        /**
+         * The {@link com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCode}.
+         * The name is historical.
+         */
+        public static final String ISBN = "isbn";
+
+        /**
+         * The actual language of the book.
+         * This will either be the translation or the original language.
+         *
+         * @see #TRANSLATION_ORIGINAL_LANGUAGE
+         */
+        public static final String LANGUAGE = "language";
+
+        /**
+         * The original title of a translated book.
+         *
+         * @see #TITLE
+         */
+        public static final String TRANSLATION_ORIGINAL_TITLE = "title_original_lang";
+        /**
+         * The original language of a translated book.
+         *
+         * @see #LANGUAGE
+         */
+        public static final String TRANSLATION_ORIGINAL_LANGUAGE = "translation_orig_lang";
+
+
+        /** Mostly used for comics only. */
+        public static final String COLOR = "color";
+
+        /**
+         * The column name is incorrect for historic reasons.
+         *
+         * @see com.hardbacknutter.nevertoomanybooks.entities.Book.ContentType
+         */
+        public static final String CONTENT_TYPE = "anthology";
+        /** The description comes from the searched websites. */
+        public static final String DESCRIPTION = "description";
+        /**
+         * Bitmask value for the edition(s).
+         *
+         * @see com.hardbacknutter.nevertoomanybooks.entities.Book.Edition
+         */
+        public static final String EDITION_FLAGS = "edition_bm";
+        /**
+         * Free-form field for extra information about the edition of the user's copy.
+         * (e.g. exact impression)
+         */
+        public static final String EDITION_INFO = "edition_info";
+        /** Hardcover, paperback,... */
+        public static final String FORMAT = "format";
+        /**
+         * This field value is <strong>TEXT</strong> data by design to accommodate
+         * sites which provide a description of the page structure.
+         * Example: "xxxvi+278" -> a book which has 36 roman numerals numbered pages
+         * with an introduction, followed by 278 numbered content pages.
+         */
+        public static final String PAGES = "pages";
+        /**
+         * The publication date of 'this' edition of the book.
+         *
+         * @see #FIRST_PUBLICATION_DATE
+         */
+        public static final String PUBLICATION_DATE = "date_published";
+        /** REAL, i.e. a BigDecimal, always a numeric value. */
+        public static final String PRICE_LISTED = "list_price";
+        /** Iso3 code, or a displayable String for unknown currencies. */
+        public static final String PRICE_LISTED_CURRENCY = PRICE_LISTED + CURRENCY_SUFFIX;
+        /** Info on limited editions, circulation numbers, etc... */
+        public static final String PRINT_RUN = "print_run";
+
+        //
+        // Personal data.
+        //
+        public static final String CONDITION_BOOK = "cond_bk";
+        public static final String CONDITION_COVER = "cond_cvr";
+        public static final String DATE_ACQUIRED = "date_acquired";
+        public static final String LOCATION = "location";
+        public static final String PERSONAL_NOTES = "notes";
+        /** REAL, i.e. a BigDecimal, always a numeric value. */
+        public static final String PRICE_PAID = "price_paid";
+        /** Iso3 code, or a displayable String for unknown currencies. */
+        public static final String PRICE_PAID_CURRENCY = PRICE_PAID + CURRENCY_SUFFIX;
+        /** A rating goes from 1 to 5 stars, in 0.5 increments; 0 == not set. */
+        public static final String RATING = "rating";
+        /** Simple yes/no. */
+        public static final String READ__BOOL = "read";
+        /**
+         * A JSON object containing pages or percentage.
+         *
+         * @see ReadingProgress
+         */
+        public static final String READ_PROGRESS = "read_progress";
+        public static final String READ_START__DATE = "read_start";
+        public static final String READ_END__DATE = "read_end";
+
+        /** Whether the book was specially signed; i.e. NOT signed as a special edition. */
+        public static final String SIGNED__BOOL = "signed";
+
+        /**
+         * Flag: the user can 'lock' (i.e. set 'false') a book from being automatically updated.
+         */
+        public static final String AUTO_UPDATE = "auto_update";
+
+
+        private BOOK() {
+        }
+    }
+
+    /**
+     * {@link DBDefinitions#TBL_BOOK_TOC_ENTRIES}.
+     * <p>
+     * TODO: Incomplete, see above: some fields are used for more than one table.
+     */
+    @SuppressWarnings({"checkstyle:AbbreviationAsWordInName", "checkstyle:TypeName"})
+    public static final class TOC_ENTRY {
+        /** The position in the ordered list of TocEntries for a book. */
+        public static final String POSITION = "toc_entry_position";
+
+        private TOC_ENTRY() {
+        }
+    }
+
+    /**
      * {@link DBDefinitions#TBL_BOOKSHELF}.
      * {@link DBDefinitions#TBL_BOOKSHELF_FILTERS}.
      * {@link DBDefinitions#TBL_BOOK_BOOKSHELF}.
      */
-    @SuppressWarnings("CheckStyle")
+    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
     public static final class BOOKSHELF {
 
         /** The name of the bookshelf. */
@@ -335,7 +397,7 @@ public final class DBKey {
      * {@link DBDefinitions#TBL_AUTHORS}.
      * {@link DBDefinitions#TBL_BOOK_AUTHOR}.
      */
-    @SuppressWarnings("CheckStyle")
+    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
     public static final class AUTHOR {
 
         /** The name, as entered. */
@@ -388,10 +450,11 @@ public final class DBKey {
      * {@link DBDefinitions#TBL_SERIES}.
      * {@link DBDefinitions#TBL_BOOK_SERIES}.
      */
-    @SuppressWarnings("CheckStyle")
+    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
     public static final class SERIES {
 
         /** The name, as entered. */
+        @SuppressWarnings("checkstyle:MultipleStringLiterals")
         public static final String TITLE = "series_name";
         /** The reordered name as per user preference for sorting. */
         public static final String TITLE_OB = TITLE + ORDER_BY_SUFFIX;
@@ -411,10 +474,11 @@ public final class DBKey {
      * {@link DBDefinitions#TBL_PUBLISHERS}.
      * {@link DBDefinitions#TBL_BOOK_PUBLISHER}.
      */
-    @SuppressWarnings("CheckStyle")
+    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
     public static final class PUBLISHER {
 
         /** The name, as entered. */
+        @SuppressWarnings("checkstyle:MultipleStringLiterals")
         public static final String NAME = "publisher_name";
         /** The reordered name as per user preference for sorting. */
         public static final String NAME_OB = NAME + ORDER_BY_SUFFIX;
@@ -433,7 +497,7 @@ public final class DBKey {
      *
      * @see com.hardbacknutter.nevertoomanybooks.entities.PublicationFrequency
      */
-    @SuppressWarnings("CheckStyle")
+    @SuppressWarnings({"checkstyle:AbbreviationAsWordInName", "checkstyle:TypeName"})
     public static final class PUBLICATION_FREQUENCY {
 
         public static final String TYPE = "pub_freq_type";
@@ -523,68 +587,36 @@ public final class DBKey {
         }
     }
 
-    @SuppressWarnings("CheckStyle")
-    public static final class BL_NODE {
+    public static final class TAGS {
 
-        /** {@link DBDefinitions#TBL_BOOK_LIST_NODE_STATE}. */
-        public static final String KEY = "node_key";
-        /** {@link DBDefinitions#TBL_BOOK_LIST_NODE_STATE}. */
-        public static final String LEVEL = "node_level";
-        public static final String GROUP = "node_group";
-        public static final String VISIBLE = "node_visible";
-        public static final String EXPANDED = "node_expanded";
         /**
-         * Column alias.
+         * {@link DBDefinitions#TBL_TAGS}.
+         * {@link DBDefinitions#TBL_TAG_MAPPINGS}.
          * <p>
-         * Booklist: an alias for the rowId
-         * listViewRowPosition = BL_LIST_VIEW_ROW_ID - 1.
+         * The tag itself + the name of the tag-mapping.
+         * The tables are linked by this text field in joins,
+         * but NOT enforced by reference.
          * <p>
-         * See {@link com.hardbacknutter.nevertoomanybooks.booklist.Booklist}#sqlGetOffsetCursor
+         * Localized.
          */
-        public static final String ROW_ID = "lv_node_row_id";
-
-        private BL_NODE() {
-        }
-    }
-
-    /**
-     * {@link DBDefinitions#TBL_LANG_MAPPINGS}.
-     */
-    @SuppressWarnings("CheckStyle")
-    public static final class LANG_MAPPING {
-
-        public static final String ISO3_USER = "iso3_user";
-        public static final String ISO3 = "iso3";
-        public static final String DISPLAY_NAME = "dname";
-
-        private LANG_MAPPING() {
-        }
-    }
-
-    public static final class FTS {
-
-        /** FTS Primary key. */
-        public static final String PK_BOOK_ID = "docid";
+        public static final String TAG = "tag";
         /**
-         * {@link DBDefinitions#TBL_FTS_BOOKS}. Semicolon concatenated Authors.
-         * Example: "stephen baxter;arthur c. clarke;"
+         * {@link DBDefinitions#TBL_TAG_MAPPINGS}.
+         * <p>
+         * The encoded list of mappings.
+         * <p>
+         * Localized.
          */
-        public static final String AUTHOR_NAME = "author_name";
-        /** {@link DBDefinitions#TBL_FTS_BOOKS}. Semicolon concatenated Series. */
-        public static final String SERIES_NAMES = "series_name";
-        /** {@link DBDefinitions#TBL_FTS_BOOKS}. Semicolon concatenated Publishers. */
-        public static final String PUBLISHER_NAMES = "publisher_name";
-        /** {@link DBDefinitions#TBL_FTS_BOOKS}. Semicolon concatenated TOC titles. */
-        public static final String TOC_ENTRY_TITLE = "toc_title";
+        public static final String TAG_MAPPING = "mapping";
 
-        private FTS() {
+        private TAGS() {
         }
     }
 
     /**
      * {@link DBDefinitions#TBL_IDENTIFIERS}.
      */
-    @SuppressWarnings("CheckStyle")
+    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
     public static final class IDENTIFIERS {
 
         /** The keyword. Not localised. */
@@ -625,36 +657,69 @@ public final class DBKey {
         }
     }
 
-    public static final class TAGS {
+    @SuppressWarnings("checkstyle:TypeName")
+    public static final class BL_NODE {
 
+        /** {@link DBDefinitions#TBL_BOOK_LIST_NODE_STATE}. */
+        public static final String KEY = "node_key";
+        /** {@link DBDefinitions#TBL_BOOK_LIST_NODE_STATE}. */
+        public static final String LEVEL = "node_level";
+        public static final String GROUP = "node_group";
+        public static final String VISIBLE = "node_visible";
+        public static final String EXPANDED = "node_expanded";
         /**
-         * {@link DBDefinitions#TBL_TAGS}.
-         * {@link DBDefinitions#TBL_TAG_MAPPINGS}.
+         * Column alias.
          * <p>
-         * The tag itself + the name of the tag-mapping.
-         * The tables are linked by this text field in joins,
-         * but NOT enforced by reference.
+         * Booklist: an alias for the rowId
+         * listViewRowPosition = BL_LIST_VIEW_ROW_ID - 1.
          * <p>
-         * Localized.
+         * See {@link com.hardbacknutter.nevertoomanybooks.booklist.Booklist}#sqlGetOffsetCursor
          */
-        public static final String TAG = "tag";
-        /**
-         * {@link DBDefinitions#TBL_TAG_MAPPINGS}.
-         * <p>
-         * The encoded list of mappings.
-         * <p>
-         * Localized.
-         */
-        public static final String TAG_MAPPING = "mapping";
+        public static final String ROW_ID = "lv_node_row_id";
 
-        private TAGS() {
+        private BL_NODE() {
         }
     }
 
-    @SuppressWarnings("CheckStyle")
+    /**
+     * {@link DBDefinitions#TBL_LANG_MAPPINGS}.
+     */
+    @SuppressWarnings({"checkstyle:AbbreviationAsWordInName", "checkstyle:TypeName"})
+    public static final class LANG_MAPPING {
+
+        public static final String ISO3_USER = "iso3_user";
+        public static final String ISO3 = "iso3";
+        public static final String DISPLAY_NAME = "dname";
+
+        private LANG_MAPPING() {
+        }
+    }
+
+    public static final class FTS {
+
+        /** FTS Primary key. */
+        public static final String PK_BOOK_ID = "docid";
+        /**
+         * {@link DBDefinitions#TBL_FTS_BOOKS}. Semicolon concatenated Authors.
+         * Example: "stephen baxter;arthur c. clarke;"
+         */
+        public static final String AUTHOR_NAME = "author_name";
+        /** {@link DBDefinitions#TBL_FTS_BOOKS}. Semicolon concatenated Series. */
+        public static final String SERIES_NAMES = "series_name";
+        /** {@link DBDefinitions#TBL_FTS_BOOKS}. Semicolon concatenated Publishers. */
+        public static final String PUBLISHER_NAMES = "publisher_name";
+        /** {@link DBDefinitions#TBL_FTS_BOOKS}. Semicolon concatenated TOC titles. */
+        public static final String TOC_ENTRY_TITLE = "toc_title";
+
+        private FTS() {
+        }
+    }
+
+    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
     public static final class CALIBRE {
 
         /** {@link DBDefinitions#TBL_CALIBRE_LIBRARIES}. */
+        @SuppressWarnings("checkstyle:ConstantName")
         public static final String LIBRARY_LAST_SYNC_DATE__UTC = "clb_lib_last_sync";
         /** {@link DBDefinitions#TBL_CALIBRE_LIBRARIES}. */
         public static final String LIBRARY_STRING_ID = "clb_lib_id";
@@ -704,6 +769,7 @@ public final class DBKey {
         /**
          * {@link DBDefinitions#TBL_CALIBRE_CUSTOM_FIELDS}.
          */
+        @SuppressWarnings("checkstyle:TypeName")
         public static final class CUSTOM_FIELD {
 
             /**
@@ -727,7 +793,7 @@ public final class DBKey {
     /**
      * {@link DBDefinitions#TBL_STRIPINFO_COLLECTION}.
      */
-    @SuppressWarnings("CheckStyle")
+    @SuppressWarnings({"checkstyle:AbbreviationAsWordInName", "checkstyle:TypeName"})
     public static final class STRIP_INFO {
 
         /**
@@ -752,6 +818,7 @@ public final class DBKey {
         /** The amount of copies owned. */
         public static final String AMOUNT = "si_coll_amount";
         /** DateTimeStamp of last sync. */
+        @SuppressWarnings("checkstyle:ConstantName")
         public static final String LAST_SYNC_DATE__UTC = "si_coll_last_sync";
 
         private STRIP_INFO() {

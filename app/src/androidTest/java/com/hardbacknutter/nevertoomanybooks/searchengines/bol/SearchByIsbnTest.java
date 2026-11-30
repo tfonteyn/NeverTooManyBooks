@@ -73,7 +73,7 @@ class SearchByIsbnTest
         assertNotNull(book);
         assertFalse(book.isEmpty());
         assertEquals("nijntjes voorleesfeest", book.getString(DBKey.TITLE, null));
-        assertEquals("2019-01-31", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("2019-01-31", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         // this is good enough... the local junit tests do the full parse test
     }
 }

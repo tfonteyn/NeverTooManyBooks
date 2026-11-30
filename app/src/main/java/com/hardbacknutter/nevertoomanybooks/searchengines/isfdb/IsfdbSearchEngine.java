@@ -437,7 +437,7 @@ public class IsfdbSearchEngine
             // We use that page in all other searches.
             // However, when searching by their native id, we're not visiting that page.
             // Default to English...
-            if (!book.contains(DBKey.LANGUAGE)) {
+            if (!book.contains(DBKey.BOOK.LANGUAGE)) {
                 book.setLanguage(LANGUAGE_DEFAULT);
             }
         }
@@ -1765,7 +1765,7 @@ public class IsfdbSearchEngine
             // We *could* during parsing force load the publication page,
             // but that's quite an overhead just to get the language.
             // Instead...
-            if (!book.contains(DBKey.LANGUAGE)) {
+            if (!book.contains(DBKey.BOOK.LANGUAGE)) {
                 final String lang = edition.getLangIso3();
                 if (lang != null && !lang.isEmpty()) {
                     book.setLanguage(lang);

@@ -203,18 +203,18 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("三体", book.getString(DBKey.TITLE, null));
-        assertEquals("9787536692930", book.getString(DBKey.ISBN, null));
+        assertEquals("9787536692930", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("36892731", book.requireIdentifierValue(Identifier.SID_DOUBAN));
 
-        assertEquals("zho", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2021-01-01", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("300", book.getString(DBKey.PAGES, null));
-        assertEquals("精装", book.getString(DBKey.FORMAT, null));
+        assertEquals("zho", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2021-01-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("300", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("精装", book.getString(DBKey.BOOK.FORMAT, null));
 
-        assertFalse(book.contains(DBKey.PRICE_LISTED));
-        assertFalse(book.contains(DBKey.PRICE_LISTED_CURRENCY));
+        assertFalse(book.contains(DBKey.BOOK.PRICE_LISTED));
+        assertFalse(book.contains(DBKey.BOOK.PRICE_LISTED_CURRENCY));
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(description.startsWith("<p>文化大革命如火如荼进行的同时。"));
 
@@ -261,17 +261,17 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("三体", book.getString(DBKey.TITLE, null));
-        assertEquals("9787536692930", book.getString(DBKey.ISBN, null));
+        assertEquals("9787536692930", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("36874304", book.requireIdentifierValue(Identifier.SID_DOUBAN));
 
-        assertEquals("zho", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2011-06", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("302", book.getString(DBKey.PAGES, null));
-        assertEquals("平装", book.getString(DBKey.FORMAT, null));
+        assertEquals("zho", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2011-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("302", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("平装", book.getString(DBKey.BOOK.FORMAT, null));
 
         assertPriceListed(book, "23", MoneyParser.CNY, moneyParser);
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(
                 description.startsWith("<p>军方探寻外星文明的绝秘计划“红岸工程”取得了突破性进展。"));
@@ -343,19 +343,19 @@ class ParseTest
 
         assertEquals("第七重解答", book.getString(DBKey.TITLE, null));
         assertEquals("La Septième Hypothèse",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("9787549641864", book.getString(DBKey.ISBN, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("9787549641864", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("36665775", book.requireIdentifierValue(Identifier.SID_DOUBAN));
 
-        assertEquals("zho", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2024-04-30", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("288", book.getString(DBKey.PAGES, null));
-        assertEquals("平装", book.getString(DBKey.FORMAT, null));
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("zho", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2024-04-30", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("288", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("平装", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertPriceListed(book, "45", MoneyParser.CNY, moneyParser);
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(
                 description.startsWith("<p>反转反转反转，再反转再反转，再神级反转的绝世推理经典!"));
@@ -501,19 +501,19 @@ class ParseTest
 
         assertEquals("伽利略的错误", book.getString(DBKey.TITLE, null));
         assertEquals("Galileo's Error: Foundations for a New Science of Consciousness",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("9787532190294", book.getString(DBKey.ISBN, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("9787532190294", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("36897178", book.requireIdentifierValue(Identifier.SID_DOUBAN));
 
-        assertEquals("zho", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2024-06", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("226", book.getString(DBKey.PAGES, null));
-        assertEquals("平装", book.getString(DBKey.FORMAT, null));
-        assertFalse(book.contains(DBKey.RATING));
+        assertEquals("zho", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2024-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("226", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("平装", book.getString(DBKey.BOOK.FORMAT, null));
+        assertFalse(book.contains(DBKey.BOOK.RATING));
 
         assertPriceListed(book, "58", MoneyParser.CNY, moneyParser);
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(description.startsWith("<p>自然科学在解释意识上的失败，似乎让我们不"));
 

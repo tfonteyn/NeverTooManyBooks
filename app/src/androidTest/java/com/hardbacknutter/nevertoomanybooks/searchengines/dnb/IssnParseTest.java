@@ -82,9 +82,9 @@ class IssnParseTest
 
         assertEquals("64er: das Magazin für Computer-Fans",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("ger", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Periodical", book.getString(DBKey.FORMAT, null));
-        assertEquals("01768824", book.getString(DBKey.ISBN, null));
+        assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Periodical", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("01768824", book.getString(DBKey.BOOK.ISBN, null));
 
         assertEquals("010441638", book.getIdentifierValue(Identifier.SID_DNB).orElse(null));
         assertEquals("ZDB50387-3", book.getIdentifierValue("de-599").orElse(null));

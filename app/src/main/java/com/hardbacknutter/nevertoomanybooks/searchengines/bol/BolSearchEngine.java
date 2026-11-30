@@ -616,14 +616,14 @@ public class BolSearchEngine
                     case "Taal":
                     case "Langue": {
                         // the first occurrence uses the iso abbreviation
-                        if (!book.contains(DBKey.LANGUAGE)) {
+                        if (!book.contains(DBKey.BOOK.LANGUAGE)) {
                             book.setLanguage(SearchEngineUtils.cleanText(value));
                         }
                         break;
                     }
                     case "Uitvoering":
                     case "Version": {
-                        if (!book.contains(DBKey.FORMAT)) {
+                        if (!book.contains(DBKey.BOOK.FORMAT)) {
                             final String format = SearchEngineUtils.cleanText(value);
                             // economy/cheaper edition -> it's a paperback!
                             if ("Voordeeleditie".equals(format)
@@ -645,7 +645,7 @@ public class BolSearchEngine
                     }
                     case "Aantal pagina's":
                     case "Nombre de pages": {
-                        if (!book.contains(DBKey.PAGES)) {
+                        if (!book.contains(DBKey.BOOK.PAGES)) {
                             book.setPages(SearchEngineUtils.cleanText(value));
                         }
                         break;
@@ -725,7 +725,7 @@ public class BolSearchEngine
                     }
                     case "EAN": {
                         // useful for audiobooks
-                        if (!book.contains(DBKey.ISBN)) {
+                        if (!book.contains(DBKey.BOOK.ISBN)) {
                             book.setRawProductCode(SearchEngineUtils.cleanText(value));
                         }
                         break;

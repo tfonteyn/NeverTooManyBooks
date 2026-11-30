@@ -69,45 +69,45 @@ class BookCoderTest
         final JSONObject encode = bookCoder.encode(book);
 
         // Fetch BigDecimal/String
-        assertEquals("12.34", encode.getString(DBKey.PRICE_LISTED));
-        assertEquals("EUR", encode.getString(DBKey.PRICE_LISTED_CURRENCY));
+        assertEquals("12.34", encode.getString(DBKey.BOOK.PRICE_LISTED));
+        assertEquals("EUR", encode.getString(DBKey.BOOK.PRICE_LISTED_CURRENCY));
     }
 
     @Test
     void putMoney() {
         final Money money = new Money(new BigDecimal("12.34"), Money.EURO);
-        book.putMoney(DBKey.PRICE_LISTED, money);
+        book.putMoney(DBKey.BOOK.PRICE_LISTED, money);
 
         final JSONObject encode = bookCoder.encode(book);
 
         // Fetch BigDecimal/String
-        assertEquals("12.34", encode.getString(DBKey.PRICE_LISTED));
-        assertEquals("EUR", encode.getString(DBKey.PRICE_LISTED_CURRENCY));
+        assertEquals("12.34", encode.getString(DBKey.BOOK.PRICE_LISTED));
+        assertEquals("EUR", encode.getString(DBKey.BOOK.PRICE_LISTED_CURRENCY));
     }
 
     @Test
     void putMoneyComponents() {
-        book.putBigDecimal(DBKey.PRICE_LISTED, new BigDecimal("12.34"));
-        book.putString(DBKey.PRICE_LISTED_CURRENCY, MoneyParser.EUR);
+        book.putBigDecimal(DBKey.BOOK.PRICE_LISTED, new BigDecimal("12.34"));
+        book.putString(DBKey.BOOK.PRICE_LISTED_CURRENCY, MoneyParser.EUR);
 
         final JSONObject encode = bookCoder.encode(book);
 
         // Fetch BigDecimal/String
-        assertEquals("12.34", encode.getString(DBKey.PRICE_LISTED));
-        assertEquals("EUR", encode.getString(DBKey.PRICE_LISTED_CURRENCY));
+        assertEquals("12.34", encode.getString(DBKey.BOOK.PRICE_LISTED));
+        assertEquals("EUR", encode.getString(DBKey.BOOK.PRICE_LISTED_CURRENCY));
     }
 
     @Test
     void putMoneyComponentsNoCurrency() {
-        book.putBigDecimal(DBKey.PRICE_LISTED, new BigDecimal("12.34"));
+        book.putBigDecimal(DBKey.BOOK.PRICE_LISTED, new BigDecimal("12.34"));
 
         final JSONObject encode = bookCoder.encode(book);
 
-        assertTrue(encode.has(DBKey.PRICE_LISTED));
-        assertFalse(encode.has(DBKey.PRICE_LISTED_CURRENCY));
+        assertTrue(encode.has(DBKey.BOOK.PRICE_LISTED));
+        assertFalse(encode.has(DBKey.BOOK.PRICE_LISTED_CURRENCY));
 
         // Fetch BigDecimal/String
-        assertEquals("12.34", encode.getString(DBKey.PRICE_LISTED));
+        assertEquals("12.34", encode.getString(DBKey.BOOK.PRICE_LISTED));
     }
 
     /**
@@ -116,14 +116,14 @@ class BookCoderTest
      */
     @Test
     void putPriceListedCustomString() {
-        book.putString(DBKey.PRICE_LISTED, "a lot of money");
+        book.putString(DBKey.BOOK.PRICE_LISTED, "a lot of money");
 
         final JSONObject encode = bookCoder.encode(book);
 
-        assertTrue(encode.has(DBKey.PRICE_LISTED));
-        assertFalse(encode.has(DBKey.PRICE_LISTED_CURRENCY));
+        assertTrue(encode.has(DBKey.BOOK.PRICE_LISTED));
+        assertFalse(encode.has(DBKey.BOOK.PRICE_LISTED_CURRENCY));
 
-        assertEquals("a lot of money", encode.getString(DBKey.PRICE_LISTED));
+        assertEquals("a lot of money", encode.getString(DBKey.BOOK.PRICE_LISTED));
     }
 
     /**
@@ -132,14 +132,14 @@ class BookCoderTest
      */
     @Test
     void putPricePaidCustomString() {
-        book.putString(DBKey.PRICE_PAID, "a lot of money");
+        book.putString(DBKey.BOOK.PRICE_PAID, "a lot of money");
 
         final JSONObject encode = bookCoder.encode(book);
 
-        assertTrue(encode.has(DBKey.PRICE_PAID));
-        assertFalse(encode.has(DBKey.PRICE_PAID_CURRENCY));
+        assertTrue(encode.has(DBKey.BOOK.PRICE_PAID));
+        assertFalse(encode.has(DBKey.BOOK.PRICE_PAID_CURRENCY));
 
-        assertEquals("a lot of money", encode.getString(DBKey.PRICE_PAID));
+        assertEquals("a lot of money", encode.getString(DBKey.BOOK.PRICE_PAID));
     }
 
     @Test

@@ -116,17 +116,17 @@ class Parse2Test
         Log.d(TAG, book.toString());
 
         assertEquals("Flowers for Algernon", book.getString(DBKey.TITLE, null));
-        assertEquals("9781857989380", book.getString(DBKey.ISBN, null));
+        assertEquals("9781857989380", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("64tuPwAACAAJ", book.requireIdentifierValue(Identifier.SID_GOOGLE));
 
-        assertEquals("en", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2000", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("216", book.getString(DBKey.PAGES, null));
+        assertEquals("en", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2000", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("216", book.getString(DBKey.BOOK.PAGES, null));
 
         // It's explicitly set as "isEbook=false"
-        assertNull(book.getString(DBKey.FORMAT, null));
+        assertNull(book.getString(DBKey.BOOK.FORMAT, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("The classic novel about a daring experiment"));
 
         final List<Tag> bookTags = book.getTags();
@@ -172,15 +172,15 @@ class Parse2Test
         Log.d(TAG, book.toString());
 
         assertEquals("Space", book.getString(DBKey.TITLE, null));
-        assertEquals("9780007499793", book.getString(DBKey.ISBN, null));
+        assertEquals("9780007499793", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("lDihJsa19_gC", book.requireIdentifierValue(Identifier.SID_GOOGLE));
 
-        assertEquals("en", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2012-11-22", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("441", book.getString(DBKey.PAGES, null));
-        assertEquals("eBook", book.getString(DBKey.FORMAT, null));
+        assertEquals("en", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2012-11-22", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("441", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("eBook", book.getString(DBKey.BOOK.FORMAT, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("2020. Fueled by an insatiable curiosity"));
 
         assertPriceListed(book, "5.49", MoneyParser.GBP, moneyParser);

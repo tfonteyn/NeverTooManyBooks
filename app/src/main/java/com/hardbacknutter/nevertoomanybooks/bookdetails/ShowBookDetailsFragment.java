@@ -437,8 +437,8 @@ public class ShowBookDetailsFragment
         final Book book = vm.getBook();
 
         // Refresh the read_end value displayed
-        vm.getField(DBKey.READ_END__DATE).ifPresent(field -> {
-            field.setValue(book.getString(DBKey.READ_END__DATE));
+        vm.getField(DBKey.BOOK.READ_END__DATE).ifPresent(field -> {
+            field.setValue(book.getString(DBKey.BOOK.READ_END__DATE));
             //noinspection DataFlowIssue
             field.setVisibility(getView(), true, false);
         });
@@ -451,8 +451,8 @@ public class ShowBookDetailsFragment
             bookChangedListener.onBookUpdated(book,
                                               // just send all possible fields,
                                               // regardless of mode
-                                              DBKey.READ__BOOL, DBKey.READ_PROGRESS,
-                                              DBKey.READ_END__DATE);
+                                              DBKey.BOOK.READ__BOOL, DBKey.BOOK.READ_PROGRESS,
+                                              DBKey.BOOK.READ_END__DATE);
         }
     }
 
@@ -492,8 +492,8 @@ public class ShowBookDetailsFragment
 
         // We're only creating this here instead of in onViewCreated
         // so we are sure the book is loaded when the read-progress fragment displays
-        if (ServiceLocator.getInstance().isFieldEnabled(DBKey.READ__BOOL)
-            || ServiceLocator.getInstance().isFieldEnabled(DBKey.READ_PROGRESS)) {
+        if (ServiceLocator.getInstance().isFieldEnabled(DBKey.BOOK.READ__BOOL)
+            || ServiceLocator.getInstance().isFieldEnabled(DBKey.BOOK.READ_PROGRESS)) {
             ReadStatusFragmentFactory.createShow(getChildFragmentManager(), R.id.fragment_read,
                                                  aVm.getStyle(), vm.isEmbedded());
         }

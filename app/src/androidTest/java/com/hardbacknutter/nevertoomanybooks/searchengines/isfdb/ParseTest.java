@@ -103,21 +103,21 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Like Nothing on Earth", book.getString(DBKey.TITLE, null));
-        assertEquals("0413600106", book.getString(DBKey.ISBN, null));
+        assertEquals("0413600106", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("9780413600103", book.getString(IsfdbSearchEngine.SiteField.ISBN_2, null));
         assertEquals("112781", book.requireIdentifierValue(Identifier.SID_ISFDB));
         assertEquals("13665857", book.requireIdentifierValue(Identifier.SID_OCLC));
 
-        assertEquals("1986-10", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("1986-10", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertPriceListed(book, "1.95", MoneyParser.GBP, moneyParser);
-        assertEquals("159", book.getString(DBKey.PAGES, null));
-        assertEquals("pb", book.getString(DBKey.FORMAT, null));
+        assertEquals("159", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("pb", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("COLLECTION", book.getString(IsfdbSearchEngine.SiteField.BOOK_TYPE, null));
         assertEquals(Book.ContentType.Anthology, book.getContentType());
 
         assertEquals("First published in Great Britain 1975 by Dobson Books Ltd." +
                      " This edition published 1986 by Methuen London Ltd. Month from Locus1",
-                     book.getString(DBKey.DESCRIPTION, null));
+                     book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -191,14 +191,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Mort", book.getString(DBKey.TITLE, null));
-        assertEquals("9781473200104", book.getString(DBKey.ISBN, null));
+        assertEquals("9781473200104", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("1473200105", book.getString(IsfdbSearchEngine.SiteField.ISBN_2, null));
         assertEquals("431964", book.requireIdentifierValue(Identifier.SID_ISFDB));
 
-        assertEquals("2013-11-07", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("2013-11-07", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertPriceListed(book, "9.99", MoneyParser.GBP, moneyParser);
-        assertEquals("257", book.getString(DBKey.PAGES, null));
-        assertEquals("hc", book.getString(DBKey.FORMAT, null));
+        assertEquals("257", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("hc", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("NOVEL", book.getString(IsfdbSearchEngine.SiteField.BOOK_TYPE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
@@ -266,15 +266,15 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("The Shepherd's Crown", book.getString(DBKey.TITLE, null));
-        assertEquals("9780062429995", book.getString(DBKey.ISBN, null));
+        assertEquals("9780062429995", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("006242999X", book.getString(IsfdbSearchEngine.SiteField.ISBN_2, null));
         assertEquals("542125", book.requireIdentifierValue(Identifier.SID_ISFDB));
         assertEquals("2015943558", book.requireIdentifierValue(Identifier.SID_LCCN));
         assertEquals("B00W2EBY8O", book.requireIdentifierValue(Identifier.SID_ASIN));
 
-        assertEquals("2015-09-01", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("2015-09-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertPriceListed(book, "11.99", MoneyParser.USD, moneyParser);
-        assertEquals("ebook", book.getString(DBKey.FORMAT, null));
+        assertEquals("ebook", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("NOVEL", book.getString(IsfdbSearchEngine.SiteField.BOOK_TYPE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
@@ -349,10 +349,10 @@ class ParseTest
 
         assertEquals("Lucky Starr på Merkurius", book.getString(DBKey.TITLE, null));
 
-        assertEquals("1958", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("1958", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
-        assertEquals("hc", book.getString(DBKey.FORMAT, null));
-        assertEquals("180", book.getString(DBKey.PAGES, null));
+        assertEquals("hc", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("180", book.getString(DBKey.BOOK.PAGES, null));
         assertPriceListed(book, "7.5", "SKR", moneyParser);
         assertEquals("NOVEL", book.getString(IsfdbSearchEngine.SiteField.BOOK_TYPE, null));
         assertEquals("340", book.getString(IsfdbSearchEngine.SiteField.CATALOG_ID, null));

@@ -235,22 +235,22 @@ public abstract class EditBookBaseFragment
         // Instead of each fragment doing their own, we've centralised
         // them all here for ease of maintenance
 
-        if (vm.handlesField(getFragmentId(), DBKey.PUBLICATION_DATE)) {
-            addPartialDatePicker(R.string.lbl_date_published, DBKey.PUBLICATION_DATE);
+        if (vm.handlesField(getFragmentId(), DBKey.BOOK.PUBLICATION_DATE)) {
+            addPartialDatePicker(R.string.lbl_date_published, DBKey.BOOK.PUBLICATION_DATE);
         }
 
         if (vm.handlesField(getFragmentId(), DBKey.FIRST_PUBLICATION_DATE)) {
             addPartialDatePicker(R.string.lbl_date_first_publication, DBKey.FIRST_PUBLICATION_DATE);
         }
 
-        if (vm.handlesField(getFragmentId(), DBKey.DATE_ACQUIRED)) {
-            addDatePicker(R.string.lbl_date_acquired, DBKey.DATE_ACQUIRED);
+        if (vm.handlesField(getFragmentId(), DBKey.BOOK.DATE_ACQUIRED)) {
+            addDatePicker(R.string.lbl_date_acquired, DBKey.BOOK.DATE_ACQUIRED);
         }
 
-        if (vm.handlesField(getFragmentId(), DBKey.READ_END__DATE)) {
+        if (vm.handlesField(getFragmentId(), DBKey.BOOK.READ_END__DATE)) {
             addDateRangePicker(R.string.lbl_read,
-                               R.string.lbl_read_start, DBKey.READ_START__DATE,
-                               R.string.lbl_read_end, DBKey.READ_END__DATE);
+                               R.string.lbl_read_start, DBKey.BOOK.READ_START__DATE,
+                               R.string.lbl_read_end, DBKey.BOOK.READ_END__DATE);
         }
     }
 
@@ -387,8 +387,8 @@ public abstract class EditBookBaseFragment
 
     void onReadStatusUpdate(@NonNull final Boolean modified) {
         // Refresh the read_end value displayed
-        final Field<String, TextView> readEnd = vm.requireField(DBKey.READ_END__DATE);
-        readEnd.setValue(vm.getBook().getString(DBKey.READ_END__DATE));
+        final Field<String, TextView> readEnd = vm.requireField(DBKey.BOOK.READ_END__DATE);
+        readEnd.setValue(vm.getBook().getString(DBKey.BOOK.READ_END__DATE));
     }
 
     private final class MenuHandlersMenuProvider

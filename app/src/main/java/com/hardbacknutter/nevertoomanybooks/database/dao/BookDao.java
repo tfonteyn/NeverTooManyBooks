@@ -171,7 +171,7 @@ public interface BookDao {
                            @NonNull Collection<Bookshelf> bookshelves);
 
     /**
-     * Bulk operation to set the {@link DBKey#LOCATION} field.
+     * Bulk operation to set the {@link DBKey.BOOK#LOCATION} field.
      * <p>
      * Assign the given Location to the given list of Books.
      *
@@ -229,7 +229,7 @@ public interface BookDao {
      * @param idList List of book ID's to retrieve; should not be empty!
      *
      * @return A Book Cursor with 0..n rows; ordered by book id
-     *         Only books with {@link DBKey#AUTO_UPDATE} set will be returned.
+     *         Only books with {@link DBKey.BOOK#AUTO_UPDATE} set will be returned.
      *
      * @throws IllegalArgumentException if the list is empty
      */
@@ -255,7 +255,7 @@ public interface BookDao {
      * @param id the lowest book id to start from.
      *
      * @return A Book Cursor with 0..n rows; ordered by book id
-     *         Only books with {@link DBKey#AUTO_UPDATE} set will be returned.
+     *         Only books with {@link DBKey.BOOK#AUTO_UPDATE} set will be returned.
      */
     @NonNull
     TypedCursor fetchForAutoUpdateFromIdOnwards(@IntRange(from = 1) long id);

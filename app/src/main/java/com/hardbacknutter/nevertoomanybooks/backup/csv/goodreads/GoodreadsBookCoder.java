@@ -41,13 +41,13 @@ import com.hardbacknutter.nevertoomanybooks.core.parsers.DateParser;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.ISODateParser;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.NumberParser;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.RatingParser;
-import com.hardbacknutter.nevertoomanybooks.entities.codes.ISBN;
 import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.entities.Author;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.entities.Bookshelf;
 import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 import com.hardbacknutter.nevertoomanybooks.entities.Publisher;
+import com.hardbacknutter.nevertoomanybooks.entities.codes.ISBN;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SearchEngineUtils;
 import com.hardbacknutter.nevertoomanybooks.utils.mappers.Mapper;
 import com.hardbacknutter.nevertoomanybooks.utils.mappers.MapperFactory;
@@ -187,7 +187,7 @@ public class GoodreadsBookCoder
                     //
                     // Don't overwrite "my rating"
                     // fetch as string to avoid unneeded parsing
-                    final String s = book.getString(DBKey.RATING, null);
+                    final String s = book.getString(DBKey.BOOK.RATING, null);
                     if (s == null || s.isEmpty()) {
                         processRating(value, book);
                     }
@@ -216,7 +216,7 @@ public class GoodreadsBookCoder
                     break;
                 }
                 case "date read": {
-                    book.putString(DBKey.READ_END__DATE, value.replace('/', '-'));
+                    book.putString(DBKey.BOOK.READ_END__DATE, value.replace('/', '-'));
                     break;
                 }
                 case "date added": {
@@ -289,8 +289,8 @@ public class GoodreadsBookCoder
 
         // GitHub #205: force the "read" flag to =1 if a read_end" is present
         // after the above validation of the date fields.
-        if (book.contains(DBKey.READ_END__DATE)) {
-            book.putBoolean(DBKey.READ__BOOL, true);
+        if (book.contains(DBKey.BOOK.READ_END__DATE)) {
+            book.putBoolean(DBKey.BOOK.READ__BOOL, true);
         }
 
         return book;
@@ -395,7 +395,7 @@ public class GoodreadsBookCoder
         if (list.stream().anyMatch(bookshelf -> "read".equals(bookshelf.getName()))) {
             // DO NOT use book.setRead(true) as that will set related fields
             // which is not desired here as that might overwrite incoming data
-            book.putBoolean(DBKey.READ__BOOL, true);
+            book.putBoolean(DBKey.BOOK.READ__BOOL, true);
         }
 
         book.setBookshelves(list);

@@ -182,8 +182,8 @@ public final class DBDefinitions {
     public static final TableDefinition TBL_TAG_MAPPINGS;
 
     /**
-     * IMPORTANT: this table can be joined by {@link DBKey#LANGUAGE}
-     * <strong>AND</strong> {@link DBKey#TRANSLATION_ORIGINAL_LANGUAGE}.
+     * IMPORTANT: this table can be joined by {@link DBKey.BOOK#LANGUAGE}
+     * <strong>AND</strong> {@link DBKey.BOOK#TRANSLATION_ORIGINAL_LANGUAGE}.
      * Each join <strong>MUST</strong> use a unique alias instead
      * of the default one.
      */
@@ -371,7 +371,7 @@ public final class DBDefinitions {
     /** {@link #TBL_BOOKS}  {@link #TBL_TOC_ENTRIES}. */
     public static final Domain DOM_DATE_FIRST_PUBLICATION;
 
-    /** {@link #TBL_BOOKS} added to the collection. */
+    /** {@link #TBL_BOOKS} {@link #TBL_DELETED_BOOKS} added to the table. */
     public static final Domain DOM_DATE_ADDED__UTC;
     /** {@link #TBL_BOOKS}. */
     public static final Domain DOM_LAST_UPDATED__UTC;
@@ -392,7 +392,7 @@ public final class DBDefinitions {
     /**
      * {@link #TBL_BOOKS}.
      * <p>
-     * Note this is a <strong>TEXT</strong> field. See {@link DBKey#PAGES}.
+     * Note this is a <strong>TEXT</strong> field. See {@link DBKey.BOOK#PAGES}.
      */
     public static final Domain DOM_BOOK_PAGES;
     /** {@link #TBL_BOOKS}. */
@@ -895,85 +895,85 @@ public final class DBDefinitions {
          * ====================================================================================== */
 
         DOM_BOOK_ISBN =
-                new Domain.Builder(DBKey.ISBN, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.ISBN, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
 
         DOM_TRANSLATION_ORIGINAL_TITLE =
-                new Domain.Builder(DBKey.TRANSLATION_ORIGINAL_TITLE, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .localized()
                         .build();
 
         DOM_TRANSLATION_ORIGINAL_LANGUAGE =
-                new Domain.Builder(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .localized()
                         .build();
 
         DOM_BOOK_DATE_PUBLISHED =
-                new Domain.Builder(DBKey.PUBLICATION_DATE, SqLiteDataType.Date)
+                new Domain.Builder(DBKey.BOOK.PUBLICATION_DATE, SqLiteDataType.Date)
                         .notNull()
                         .withDefaultEmptyString()
                         .setIndexSortingOrder(Sort.Desc)
                         .build();
 
         DOM_BOOK_PRINT_RUN =
-                new Domain.Builder(DBKey.PRINT_RUN, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.PRINT_RUN, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
 
         DOM_BOOK_PRICE_LISTED =
-                new Domain.Builder(DBKey.PRICE_LISTED, SqLiteDataType.Real)
+                new Domain.Builder(DBKey.BOOK.PRICE_LISTED, SqLiteDataType.Real)
                         .notNull()
                         .withDefault(0d)
                         .build();
 
         DOM_BOOK_PRICE_LISTED_CURRENCY =
-                new Domain.Builder(DBKey.PRICE_LISTED_CURRENCY, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.PRICE_LISTED_CURRENCY, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
 
         DOM_BOOK_PAGES =
-                new Domain.Builder(DBKey.PAGES, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.PAGES, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
 
         DOM_BOOK_FORMAT =
-                new Domain.Builder(DBKey.FORMAT, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.FORMAT, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .localized()
                         .build();
 
         DOM_BOOK_COLOR =
-                new Domain.Builder(DBKey.COLOR, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.COLOR, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .localized()
                         .build();
 
         DOM_BOOK_LANGUAGE =
-                new Domain.Builder(DBKey.LANGUAGE, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.LANGUAGE, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .localized()
                         .build();
 
         DOM_BOOK_DESCRIPTION =
-                new Domain.Builder(DBKey.DESCRIPTION, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.DESCRIPTION, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
 
         DOM_BOOK_CONTENT_TYPE =
-                new Domain.Builder(DBKey.CONTENT_TYPE, SqLiteDataType.Integer)
+                new Domain.Builder(DBKey.BOOK.CONTENT_TYPE, SqLiteDataType.Integer)
                         .notNull()
                         .withDefault(Book.ContentType.Book.getId())
                         .build();
@@ -983,7 +983,7 @@ public final class DBDefinitions {
          * ====================================================================================== */
 
         DOM_BOOK_UUID =
-                new Domain.Builder(DBKey.BOOK_UUID, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.BOOK_UUID, SqLiteDataType.Text)
                         .notNull()
                         // Yes, despite we refer to this as a UUID,
                         // this is NOT a real UUID. It's just a 16 byte hex string.
@@ -992,30 +992,30 @@ public final class DBDefinitions {
                         .build();
 
         DOM_BOOK_EDITION_FLAGS =
-                new Domain.Builder(DBKey.EDITION_FLAGS, SqLiteDataType.Integer)
+                new Domain.Builder(DBKey.BOOK.EDITION_FLAGS, SqLiteDataType.Integer)
                         .notNull()
                         .withDefault(Book.Edition.UNKNOWN)
                         .build();
 
         DOM_BOOK_EDITION_INFO =
-                new Domain.Builder(DBKey.EDITION_INFO, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.EDITION_INFO, SqLiteDataType.Text)
                         .build();
 
         DOM_BOOK_DATE_ACQUIRED =
-                new Domain.Builder(DBKey.DATE_ACQUIRED, SqLiteDataType.Date)
+                new Domain.Builder(DBKey.BOOK.DATE_ACQUIRED, SqLiteDataType.Date)
                         .notNull()
                         .withDefaultEmptyString()
                         .setIndexSortingOrder(Sort.Desc)
                         .build();
 
         DOM_BOOK_PRICE_PAID =
-                new Domain.Builder(DBKey.PRICE_PAID, SqLiteDataType.Real)
+                new Domain.Builder(DBKey.BOOK.PRICE_PAID, SqLiteDataType.Real)
                         .notNull()
                         .withDefault(0d)
                         .build();
 
         DOM_BOOK_PRICE_PAID_CURRENCY =
-                new Domain.Builder(DBKey.PRICE_PAID_CURRENCY, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.PRICE_PAID_CURRENCY, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
@@ -1028,39 +1028,39 @@ public final class DBDefinitions {
                         .build();
 
         DOM_BOOK_LOCATION =
-                new Domain.Builder(DBKey.LOCATION, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.LOCATION, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .localized()
                         .build();
 
         DOM_BOOK_READ =
-                new Domain.Builder(DBKey.READ__BOOL, SqLiteDataType.Boolean)
+                new Domain.Builder(DBKey.BOOK.READ__BOOL, SqLiteDataType.Boolean)
                         .notNull()
                         .withDefault(false)
                         .build();
         DOM_BOOK_READ_PROGRESS =
-                new Domain.Builder(DBKey.READ_PROGRESS, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.READ_PROGRESS, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
         DOM_BOOK_DATE_READ_START =
-                new Domain.Builder(DBKey.READ_START__DATE, SqLiteDataType.Date)
+                new Domain.Builder(DBKey.BOOK.READ_START__DATE, SqLiteDataType.Date)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
         DOM_BOOK_DATE_READ_END =
-                new Domain.Builder(DBKey.READ_END__DATE, SqLiteDataType.Date)
+                new Domain.Builder(DBKey.BOOK.READ_END__DATE, SqLiteDataType.Date)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
         DOM_BOOK_SIGNED =
-                new Domain.Builder(DBKey.SIGNED__BOOL, SqLiteDataType.Boolean)
+                new Domain.Builder(DBKey.BOOK.SIGNED__BOOL, SqLiteDataType.Boolean)
                         .notNull()
                         .withDefault(false)
                         .build();
         DOM_BOOK_RATING =
-                new Domain.Builder(DBKey.RATING, SqLiteDataType.Real)
+                new Domain.Builder(DBKey.BOOK.RATING, SqLiteDataType.Real)
                         .notNull()
                         // The default SHOULD have been the double value: 0d,
                         // but for backwards compatibility we cannot change this anymore
@@ -1068,24 +1068,24 @@ public final class DBDefinitions {
                         .withDefault(0)
                         .build();
         DOM_BOOK_PRIVATE_NOTES =
-                new Domain.Builder(DBKey.PERSONAL_NOTES, SqLiteDataType.Text)
+                new Domain.Builder(DBKey.BOOK.PERSONAL_NOTES, SqLiteDataType.Text)
                         .notNull()
                         .withDefaultEmptyString()
                         .build();
 
         DOM_BOOK_CONDITION =
-                new Domain.Builder(DBKey.CONDITION_BOOK, SqLiteDataType.Integer)
+                new Domain.Builder(DBKey.BOOK.CONDITION_BOOK, SqLiteDataType.Integer)
                         .notNull()
                         .withDefault(0)
                         .build();
         DOM_BOOK_CONDITION_DUST_COVER =
-                new Domain.Builder(DBKey.CONDITION_COVER, SqLiteDataType.Integer)
+                new Domain.Builder(DBKey.BOOK.CONDITION_COVER, SqLiteDataType.Integer)
                         .notNull()
                         .withDefault(0)
                         .build();
 
         DOM_AUTO_UPDATE =
-                new Domain.Builder(DBKey.AUTO_UPDATE, SqLiteDataType.Boolean)
+                new Domain.Builder(DBKey.BOOK.AUTO_UPDATE, SqLiteDataType.Boolean)
                         .notNull()
                         .withDefault(true)
                         .build();
@@ -1339,7 +1339,7 @@ public final class DBDefinitions {
                         .build();
 
         DOM_BOOK_TOC_ENTRY_POSITION =
-                new Domain.Builder(DBKey.BOOK_TOC_ENTRY_POSITION, SqLiteDataType.Integer)
+                new Domain.Builder(DBKey.TOC_ENTRY.POSITION, SqLiteDataType.Integer)
                         .notNull()
                         .build();
 
@@ -1741,9 +1741,9 @@ public final class DBDefinitions {
                 .addIndex("SORT", false,
                           DOM_TITLE_OB,
                           DOM_TITLE)
-                .addIndex(DBKey.BOOK_UUID, true,
+                .addIndex(DBKey.BOOK.BOOK_UUID, true,
                           DOM_BOOK_UUID)
-                .addIndex(DBKey.ISBN, false,
+                .addIndex(DBKey.BOOK.ISBN, false,
                           DOM_BOOK_ISBN)
 
                 .addIndex(DBKey.TITLE, false,
@@ -1753,13 +1753,13 @@ public final class DBDefinitions {
                           DOM_LAST_UPDATED__UTC)
                 .addIndex(DBKey.DATE_ADDED__UTC, false,
                           DOM_DATE_ADDED__UTC)
-                .addIndex(DBKey.DATE_ACQUIRED, false,
+                .addIndex(DBKey.BOOK.DATE_ACQUIRED, false,
                           DOM_BOOK_DATE_ACQUIRED)
 
                 .addIndex(DBKey.FIRST_PUBLICATION_DATE, false,
                           DOM_DATE_FIRST_PUBLICATION,
                           DOM_TITLE_OB)
-                .addIndex(DBKey.PUBLICATION_DATE, false,
+                .addIndex(DBKey.BOOK.PUBLICATION_DATE, false,
                           DOM_BOOK_DATE_PUBLISHED,
                           DOM_TITLE_OB);
 

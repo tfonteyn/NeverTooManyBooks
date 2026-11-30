@@ -90,14 +90,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Rule 34", book.getString(DBKey.TITLE, null));
-        assertEquals("9780441020348", book.getString(DBKey.ISBN, null));
+        assertEquals("9780441020348", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2011", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("Hardcover", book.getString(DBKey.FORMAT, null));
-        assertEquals("English", book.getString(DBKey.LANGUAGE, null));
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("2011", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("English", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith(
                                "<b>\"The most spectacular science fiction writer of recent years\" (Vernor Vinge"));
 

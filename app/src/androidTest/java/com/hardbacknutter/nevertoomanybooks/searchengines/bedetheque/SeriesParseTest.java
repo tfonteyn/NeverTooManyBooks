@@ -100,9 +100,9 @@ class SeriesParseTest
         final Series series = searchEngine.parseSeriesTitle(name, book);
         assertEquals(expected, series.getTitle(), "for name=`" + name + '`');
         if (lang == null) {
-            assertFalse(book.contains(DBKey.LANGUAGE), "for name=`" + name + '`');
+            assertFalse(book.contains(DBKey.BOOK.LANGUAGE), "for name=`" + name + '`');
         } else {
-            assertEquals(lang, book.getString(DBKey.LANGUAGE, null), "for name=`" + name + '`');
+            assertEquals(lang, book.getString(DBKey.BOOK.LANGUAGE, null), "for name=`" + name + '`');
         }
     }
 }

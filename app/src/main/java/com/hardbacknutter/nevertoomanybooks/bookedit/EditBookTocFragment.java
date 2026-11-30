@@ -561,7 +561,7 @@ public class EditBookTocFragment
     private void onIsfdbDataConfirmed(@NonNull final Book.ContentType contentType,
                                       @NonNull final Collection<TocEntry> tocEntries) {
         if (contentType != Book.ContentType.Book) {
-            final Field<Long, View> typeField = vm.requireField(DBKey.CONTENT_TYPE);
+            final Field<Long, View> typeField = vm.requireField(DBKey.BOOK.CONTENT_TYPE);
             // Don't bother updating the book, that is done automatically when saving the book
             typeField.setValue(contentType.getId());
         }
@@ -680,7 +680,7 @@ public class EditBookTocFragment
                         args.getParcelableArrayList(TocEntry.BKEY_LIST), TocEntry.BKEY_LIST);
 
                 final Book.ContentType bookContentType = Objects.requireNonNull(
-                        args.getParcelable(DBKey.CONTENT_TYPE), DBKey.CONTENT_TYPE);
+                        args.getParcelable(DBKey.BOOK.CONTENT_TYPE), DBKey.BOOK.CONTENT_TYPE);
                 final boolean hasOtherEditions = args.getBoolean(BKEY_HAS_OTHER_EDITIONS, false);
 
                 return new LauncherInput(requestKey, tocEntries, bookContentType, hasOtherEditions);
@@ -691,7 +691,7 @@ public class EditBookTocFragment
                 final Bundle args = new Bundle(4);
                 args.putString(DialogLauncher.BKEY_REQUEST_KEY, requestKey);
                 args.putParcelableArrayList(TocEntry.BKEY_LIST, new ArrayList<>(toc));
-                args.putParcelable(DBKey.CONTENT_TYPE, bookContentType);
+                args.putParcelable(DBKey.BOOK.CONTENT_TYPE, bookContentType);
                 args.putBoolean(BKEY_HAS_OTHER_EDITIONS, hasOtherEditions);
 
                 return args;
@@ -809,7 +809,7 @@ public class EditBookTocFragment
                 @NonNull
                 static Output fromBundle(@NonNull final Bundle args) {
                     final Book.ContentType contentType =
-                            args.getParcelable(DBKey.CONTENT_TYPE);
+                            args.getParcelable(DBKey.BOOK.CONTENT_TYPE);
                     final ArrayList<TocEntry> tocList =
                             args.getParcelableArrayList(TocEntry.BKEY_LIST);
                     final boolean fetchNextEditions = args.getBoolean(SEARCH_NEXT_EDITION);
@@ -832,7 +832,7 @@ public class EditBookTocFragment
                 public Bundle toBundle() {
                     final Bundle args = new Bundle(2);
                     if (bookContentType != null) {
-                        args.putParcelable(DBKey.CONTENT_TYPE, bookContentType);
+                        args.putParcelable(DBKey.BOOK.CONTENT_TYPE, bookContentType);
                     }
                     if (tocEntries != null) {
                         args.putParcelableArrayList(TocEntry.BKEY_LIST,

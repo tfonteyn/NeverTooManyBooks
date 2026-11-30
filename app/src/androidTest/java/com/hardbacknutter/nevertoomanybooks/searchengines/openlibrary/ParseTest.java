@@ -100,7 +100,7 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Slow reading", book.getString(DBKey.TITLE, null));
-        assertEquals("9780980200447", book.getString(DBKey.ISBN, null));
+        assertEquals("9780980200447", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("OL22853304M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
         assertEquals("2008054742", book.requireIdentifierValue(Identifier.SID_LCCN));
         assertEquals("8071257", book.requireIdentifierValue(Identifier.SID_LIBRARY_THING));
@@ -109,13 +109,13 @@ class ParseTest
         assertEquals("297222669", book.requireIdentifierValue(Identifier.SID_OCLC));
         assertEquals("4LQU1YwhY6kC", book.requireIdentifierValue(Identifier.SID_GOOGLE));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("A concise examination of the different meanings"));
-        assertEquals("92", book.getString(DBKey.PAGES, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2009-03", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals(Book.ContentType.Collection.getId(), book.getLong(DBKey.CONTENT_TYPE));
+        assertEquals("92", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2009-03", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals(Book.ContentType.Collection.getId(), book.getLong(DBKey.BOOK.CONTENT_TYPE));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -205,14 +205,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Wundersmith", book.getString(DBKey.TITLE, null));
-        assertEquals("9780734418227", book.getString(DBKey.ISBN, null));
+        assertEquals("9780734418227", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("OL47304760M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
 
         assertEquals("Source title: Wundersmith: The Calling of Morrigan Crow",
-                     book.getString(DBKey.DESCRIPTION, null));
-        assertEquals("473", book.getString(DBKey.PAGES, null));
-        assertEquals("paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
+                     book.getString(DBKey.BOOK.DESCRIPTION, null));
+        assertEquals("473", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -275,12 +275,12 @@ class ParseTest
 
         assertEquals("Percy Jackson and the Battle of the Labyrinth",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9780141346830", book.getString(DBKey.ISBN, null));
+        assertEquals("9780141346830", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("OL28508809M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
 
-        assertEquals("2013", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("352", book.getString(DBKey.PAGES, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("2013", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("352", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -359,19 +359,19 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Autokorrektur", book.getString(DBKey.TITLE, null));
-        assertEquals("9783103971422", book.getString(DBKey.ISBN, null));
+        assertEquals("9783103971422", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("OL36696710M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
         assertEquals("1244449636", book.requireIdentifierValue(Identifier.SID_DNB));
         assertEquals("lzexzgEACAAJ", book.requireIdentifierValue(Identifier.SID_GOOGLE));
         assertEquals("1282184385", book.requireIdentifierValue(Identifier.SID_OCLC));
 
-        assertEquals("2022-02-09", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("2022-02-09", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("2022", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
-        assertEquals("272", book.getString(DBKey.PAGES, null));
-        assertEquals("ger", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals(Book.ContentType.Collection.getId(), book.getLong(DBKey.CONTENT_TYPE));
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertEquals("272", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals(Book.ContentType.Collection.getId(), book.getLong(DBKey.BOOK.CONTENT_TYPE));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("Ein Plädoyer für eine inklusive und klimagerechte"));
 
         final List<Publisher> allPublishers = book.getPublishers();
@@ -512,16 +512,16 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Pacific Vortex!", book.getString(DBKey.TITLE, null));
-        assertEquals("9780553276329", book.getString(DBKey.ISBN, null));
+        assertEquals("9780553276329", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("OL7824144M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
         assertEquals("361081", book.requireIdentifierValue(Identifier.SID_GOODREADS));
         assertEquals("1182484", book.requireIdentifierValue(Identifier.SID_LIBRARY_THING));
 
-        assertEquals("1984-10", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("1984-10", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("1982", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
-        assertEquals("270", book.getString(DBKey.PAGES, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Mass Market Paperback", book.getString(DBKey.FORMAT, null));
+        assertEquals("270", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Mass Market Paperback", book.getString(DBKey.BOOK.FORMAT, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -615,15 +615,15 @@ class ParseTest
 
         assertEquals("Control Your Mind and Master Your Feelings",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9781691706631", book.getString(DBKey.ISBN, null));
+        assertEquals("9781691706631", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("OL33899062M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
 
-        assertEquals("2019", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("231", book.getString(DBKey.PAGES, null));
+        assertEquals("2019", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("231", book.getString(DBKey.BOOK.PAGES, null));
 
         assertTrue(book.getDescription().startsWith("We oftentimes look towards the outside"));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);

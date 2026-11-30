@@ -38,6 +38,6 @@ public class FormatDaoImpl
      * @param db Database Access
      */
     public FormatDaoImpl(@NonNull final SynchronizedDb db) {
-        super(db, TAG, DBKey.FORMAT);
+        super(db, TAG, DBKey.BOOK.FORMAT);
     }
 }

@@ -127,7 +127,7 @@ class UserCollectionTest
         assertTrue(collectionData.isWanted());
 
         assertPricePaid(b0, "45", MoneyParser.EUR, moneyParser);
-        assertEquals("2021-03-10", b0.getString(DBKey.DATE_ACQUIRED, null));
+        assertEquals("2021-03-10", b0.getString(DBKey.BOOK.DATE_ACQUIRED, null));
     }
 
     @Test

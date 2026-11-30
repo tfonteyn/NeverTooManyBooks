@@ -143,16 +143,16 @@ class IsfdbXmlPublicationTest
         assertNotNull(book);
 
         assertEquals("Triplanetary", book.getString(DBKey.TITLE, null));
-        assertEquals("0491001576", book.getString(DBKey.ISBN, null));
+        assertEquals("0491001576", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("425189", book.requireIdentifierValue(Identifier.SID_ISFDB));
         assertEquals("16190406", book.requireIdentifierValue(Identifier.SID_OCLC));
 
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("hc", book.getString(DBKey.FORMAT, null));
-        assertEquals("1971-02-15", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("254", book.getString(DBKey.PAGES, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("hc", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("1971-02-15", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("254", book.getString(DBKey.BOOK.PAGES, null));
         assertEquals("Data from OCLC. Publication date from Amazon.co.uk",
-                     book.getString(DBKey.DESCRIPTION, null));
+                     book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         assertEquals("NOVEL", book.getString(IsfdbSearchEngine.SiteField.BOOK_TYPE, null));
         assertEquals("TRPLNTRLBK1971", book.getString(IsfdbSearchEngine.SiteField.BOOK_TAG, null));

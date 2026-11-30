@@ -61,8 +61,8 @@ public class ViewBookOnSiteMenuHandler
         }
 
         // See if we can derive the ASIN from the ISBN
-        if (data.contains(DBKey.ISBN)) {
-            final ASIN asin = new ASIN(data.getString(DBKey.ISBN));
+        if (data.contains(DBKey.BOOK.ISBN)) {
+            final ASIN asin = new ASIN(data.getString(DBKey.BOOK.ISBN));
             if (asin.isValid()) {
                 ivs.add(new Identifier.Value(Identifier.SID_ASIN, asin.asText()));
             }

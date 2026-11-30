@@ -1158,7 +1158,7 @@ public class BooksOnBookshelfViewModel
             final List<Integer> positions = booklist
                     .updateBookReadStatus(book.getId(),
                                           book.isRead(),
-                                          book.getString(DBKey.READ_PROGRESS))
+                                          book.getString(DBKey.BOOK.READ_PROGRESS))
                     .stream()
                     .map(BooklistNode::getAdapterPosition)
                     .collect(Collectors.toList());
@@ -1277,7 +1277,7 @@ public class BooksOnBookshelfViewModel
             // 2024-12-03: for now we never receive a combination of the below keys,
             // hence we can 'return' when one (set of) key is present
 
-            if (keyList.contains(DBKey.READ__BOOL) || keyList.contains(DBKey.READ_PROGRESS)) {
+            if (keyList.contains(DBKey.BOOK.READ__BOOL) || keyList.contains(DBKey.BOOK.READ_PROGRESS)) {
                 onBookReadStatusChanged(book);
                 return;
             }

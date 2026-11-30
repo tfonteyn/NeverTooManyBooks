@@ -246,29 +246,29 @@ class CsvArchiveReaderTest
         final Book book = bookDao.findById(BOOK_ID_01);
         assertEquals(BOOK_ID_01, book.getId());
         assertEquals("Myths and Folk Tales of Ireland", book.getString(DBKey.TITLE, null));
-        assertEquals("0486224309", book.getString(DBKey.ISBN, null));
+        assertEquals("0486224309", book.getString(DBKey.BOOK.ISBN, null));
         // "1975-06-01" => day will be dropped
-        assertEquals("1975-06", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals(0.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("1975-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals(0.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
         assertFalse(book.isRead());
-        assertEquals("272", book.getString(DBKey.PAGES, null));
-        assertEquals("", book.getString(DBKey.PERSONAL_NOTES, null));
+        assertEquals("272", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("", book.getString(DBKey.BOOK.PERSONAL_NOTES, null));
 
-        assertEquals("12.95", book.getString(DBKey.PRICE_LISTED, null));
+        assertEquals("12.95", book.getString(DBKey.BOOK.PRICE_LISTED, null));
 
         assertEquals(Book.ContentType.Book, book.getContentType());
-        assertEquals("", book.getString(DBKey.LOCATION, null));
-        assertEquals("", book.getString(DBKey.READ_START__DATE, null));
-        assertEquals("", book.getString(DBKey.READ_END__DATE, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertFalse(book.getBoolean(DBKey.SIGNED__BOOL));
+        assertEquals("", book.getString(DBKey.BOOK.LOCATION, null));
+        assertEquals("", book.getString(DBKey.BOOK.READ_START__DATE, null));
+        assertEquals("", book.getString(DBKey.BOOK.READ_END__DATE, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertFalse(book.getBoolean(DBKey.BOOK.SIGNED__BOOL));
         assertEquals("", book.getString(DBKey.LOANEE_NAME, null));
-        assertEquals("Fearsome giants, magic spells, ...", book.getString(DBKey.DESCRIPTION, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("Fearsome giants, magic spells, ...", book.getString(DBKey.BOOK.DESCRIPTION, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2017-12-21 16:38:57", book.getString(DBKey.DATE_ADDED__UTC, null));
         assertEquals("1294006", book.requireIdentifierValue(Identifier.SID_GOODREADS));
         assertEquals("2017-12-21 16:38:57", book.getString(DBKey.DATE_LAST_UPDATED__UTC, null));
-        assertEquals("e9787a594f11549db20f163db56a3ec9", book.getString(DBKey.BOOK_UUID, null));
+        assertEquals("e9787a594f11549db20f163db56a3ec9", book.getString(DBKey.BOOK.BOOK_UUID, null));
 
         final List<Tag> bookTags = book.getTags();
         assertEquals(3, bookTags.size());
@@ -302,29 +302,29 @@ class CsvArchiveReaderTest
         final Book book = bookDao.findById(BOOK_ID_02);
         assertEquals(BOOK_ID_02, book.getId());
         assertEquals("Dracula", book.getString(DBKey.TITLE, null));
-        assertEquals("9780141439846", book.getString(DBKey.ISBN, null));
-        assertEquals("2003-04-29", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals(0.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals("9780141439846", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("2003-04-29", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals(0.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
         assertFalse(book.isRead());
-        assertEquals("454", book.getString(DBKey.PAGES, null));
-        assertEquals("", book.getString(DBKey.PERSONAL_NOTES, null));
+        assertEquals("454", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("", book.getString(DBKey.BOOK.PERSONAL_NOTES, null));
 
-        assertEquals("11", book.getString(DBKey.PRICE_LISTED, null));
+        assertEquals("11", book.getString(DBKey.BOOK.PRICE_LISTED, null));
 
         assertEquals(Book.ContentType.Book, book.getContentType());
-        assertEquals("", book.getString(DBKey.LOCATION, null));
-        assertEquals("", book.getString(DBKey.READ_START__DATE, null));
-        assertEquals("", book.getString(DBKey.READ_END__DATE, null));
-        assertEquals("Paperback", book.getString(DBKey.FORMAT, null));
-        assertFalse(book.getBoolean(DBKey.SIGNED__BOOL));
+        assertEquals("", book.getString(DBKey.BOOK.LOCATION, null));
+        assertEquals("", book.getString(DBKey.BOOK.READ_START__DATE, null));
+        assertEquals("", book.getString(DBKey.BOOK.READ_END__DATE, null));
+        assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertFalse(book.getBoolean(DBKey.BOOK.SIGNED__BOOL));
         assertEquals("", book.getString(DBKey.LOANEE_NAME, null));
         assertEquals("Jonathan Harker is travelling to Castle Dracula ...",
-                     book.getString(DBKey.DESCRIPTION, null));
-        assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
+                     book.getString(DBKey.BOOK.DESCRIPTION, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2017-12-21 16:39:24", book.getString(DBKey.DATE_ADDED__UTC, null));
         assertTrue(book.getIdentifierValue(Identifier.SID_GOODREADS).isEmpty());
         assertEquals("2017-12-21 16:39:24", book.getString(DBKey.DATE_LAST_UPDATED__UTC, null));
-        assertEquals("b483250f6016cbe775ce16bfbc6d64da", book.getString(DBKey.BOOK_UUID, null));
+        assertEquals("b483250f6016cbe775ce16bfbc6d64da", book.getString(DBKey.BOOK.BOOK_UUID, null));
 
         final List<Tag> bookTags = book.getTags();
         assertEquals(2, bookTags.size());
@@ -363,6 +363,6 @@ class CsvArchiveReaderTest
 
         final Book book = bookDao.findById(BOOK_ID_03);
         // "3,55"
-        assertEquals(3.5f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(3.5f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
     }
 }

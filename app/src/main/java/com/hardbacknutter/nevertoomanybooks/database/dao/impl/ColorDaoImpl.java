@@ -38,6 +38,6 @@ public class ColorDaoImpl
      * @param db Database Access
      */
     public ColorDaoImpl(@NonNull final SynchronizedDb db) {
-        super(db, TAG, DBKey.COLOR);
+        super(db, TAG, DBKey.BOOK.COLOR);
     }
 }

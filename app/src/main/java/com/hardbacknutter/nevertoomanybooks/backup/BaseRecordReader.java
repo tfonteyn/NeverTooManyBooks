@@ -151,7 +151,7 @@ public abstract class BaseRecordReader
     /**
      * Insert the given Book.
      * <ul>
-     *     <li>If the Book contains a {@link DBKey#BOOK_UUID}, it WILL be used</li>
+     *     <li>If the Book contains a {@link DBKey.BOOK#BOOK_UUID}, it WILL be used</li>
      *     <li>If the Book contains a {@link DBKey#PK_ID}, it WILL be used</li>
      * </ul>
      *
@@ -164,7 +164,7 @@ public abstract class BaseRecordReader
                             @NonNull final Book book)
             throws StorageException {
 
-        final String preImportUuid = book.getString(DBKey.BOOK_UUID, null);
+        final String preImportUuid = book.getString(DBKey.BOOK.BOOK_UUID, null);
         final long preImportId = book.getId();
 
         // explicitly allow the id to be reused if present
@@ -176,7 +176,7 @@ public abstract class BaseRecordReader
             LoggerFactory.getLogger().d(TAG, "insertBook",
                                         "preImport=" + preImportId, preImportUuid,
                                         "postImport=" + book.getId(),
-                                        book.getString(DBKey.BOOK_UUID, null),
+                                        book.getString(DBKey.BOOK.BOOK_UUID, null),
                                         book.getString(DBKey.TITLE, null));
         }
     }
@@ -185,7 +185,7 @@ public abstract class BaseRecordReader
      * Update (or skip) the given Book according to the user options and the respective
      * last-updated dates.
      * <p>
-     * The Book must contain both a valid/existing {@link DBKey#PK_ID} and {@link DBKey#BOOK_UUID}.
+     * The Book must contain both a valid/existing {@link DBKey#PK_ID} and {@link DBKey.BOOK#BOOK_UUID}.
      *
      * @param context Current context
      * @param book    to update
@@ -230,7 +230,7 @@ public abstract class BaseRecordReader
         if (BuildConfig.DEBUG && DEBUG_SWITCHES.IMPORT_BOOKS) {
             LoggerFactory.getLogger().d(TAG, "skipBook",
                                         updateOption,
-                                        "UUID=" + book.getString(DBKey.BOOK_UUID, null),
+                                        "UUID=" + book.getString(DBKey.BOOK.BOOK_UUID, null),
                                         "id=" + book.getId(),
                                         book.getString(DBKey.TITLE, null));
         }
@@ -253,7 +253,7 @@ public abstract class BaseRecordReader
             LoggerFactory.getLogger()
                          .d(TAG, "updateBook",
                             updateOption,
-                            "UUID=" + book.getString(DBKey.BOOK_UUID, null),
+                            "UUID=" + book.getString(DBKey.BOOK.BOOK_UUID, null),
                             "id=" + book.getId(),
                             book.getString(DBKey.TITLE, null));
         }

@@ -144,15 +144,15 @@ public class StripInfoSyncServer
                 new SyncFieldDef(SyncField.Type.LIST, Bookshelf.BKEY_LIST,
                                  DBKey.FK_BOOKSHELF));
         map.put(context.getString(R.string.lbl_date_acquired),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.DATE_ACQUIRED));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.DATE_ACQUIRED));
         map.put(context.getString(R.string.lbl_location),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.LOCATION));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.LOCATION));
         map.put(context.getString(R.string.lbl_personal_notes),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.PERSONAL_NOTES));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.PERSONAL_NOTES));
         map.put(context.getString(R.string.lbl_read),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.READ__BOOL));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.READ__BOOL));
         map.put(context.getString(R.string.lbl_price_paid),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.PRICE_PAID));
+                new SyncFieldDef(SyncField.Type.OTHER, DBKey.BOOK.PRICE_PAID));
 
         // see StripInfoSyncProcessor
         map.put(context.getString(R.string.site_stripinfo_be),
@@ -164,7 +164,7 @@ public class StripInfoSyncServer
 
         builder.addRelatedField(DBKey.COVER[0], Book.BKEY_TMP_FILE_SPEC[0])
                .addRelatedField(DBKey.COVER[1], Book.BKEY_TMP_FILE_SPEC[1])
-               .addRelatedField(DBKey.PRICE_PAID, DBKey.PRICE_PAID_CURRENCY);
+               .addRelatedField(DBKey.BOOK.PRICE_PAID, DBKey.BOOK.PRICE_PAID_CURRENCY);
 
         // The single external-id field is added at the end of the list.
         map.put(context.getString(R.string.lbl_identifiers),

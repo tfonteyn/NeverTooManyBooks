@@ -710,7 +710,7 @@ public class StripInfoSearchEngine
         authorResolverHelper.resolve(context, this, book);
 
         // It's extremely unlikely, but should the language be missing, add Dutch.
-        if (!book.contains(DBKey.LANGUAGE)) {
+        if (!book.contains(DBKey.BOOK.LANGUAGE)) {
             book.setLanguage("nld");
         }
 

@@ -82,7 +82,7 @@ public class BookLite
                     @NonNull final DateParser<PartialDate> parser) {
         this.id = id;
         this.title = rowData.getString(DBKey.TITLE);
-        this.language = rowData.getString(DBKey.LANGUAGE);
+        this.language = rowData.getString(DBKey.BOOK.LANGUAGE);
         this.primaryAuthor = primaryAuthor;
         this.firstPublicationDate = parser
                 .parse(rowData.getString(DBKey.FIRST_PUBLICATION_DATE))

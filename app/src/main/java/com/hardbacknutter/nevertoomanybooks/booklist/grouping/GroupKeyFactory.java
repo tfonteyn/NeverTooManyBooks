@@ -413,7 +413,7 @@ final class GroupKeyFactory {
                 return new GroupKey(id, R.string.lbl_rating, "rt",
                                     new DomainExpression(
                                             DOM_BOOK_RATING,
-                                            TBL_BOOKS.dot(DBKey.RATING),
+                                            TBL_BOOKS.dot(DBKey.BOOK.RATING),
                                             Sort.Desc));
             }
             case BooklistGroup.LENDING: {
@@ -519,7 +519,7 @@ final class GroupKeyFactory {
                                                     BooklistGroup.BlgDBKey.PUB_YEAR,
                                                     SqLiteDataType.Integer).build(),
                                             year(false,
-                                                 TBL_BOOKS.dot(DBKey.PUBLICATION_DATE)),
+                                                 TBL_BOOKS.dot(DBKey.BOOK.PUBLICATION_DATE)),
                                             Sort.Desc))
                         .addBaseDomain(BD_DATE_PUBLISHED);
             }
@@ -531,7 +531,7 @@ final class GroupKeyFactory {
                                                     BooklistGroup.BlgDBKey.PUB_MONTH,
                                                     SqLiteDataType.Integer).build(),
                                             month(false,
-                                                  TBL_BOOKS.dot(DBKey.PUBLICATION_DATE)),
+                                                  TBL_BOOKS.dot(DBKey.BOOK.PUBLICATION_DATE)),
                                             Sort.Desc))
                         .addBaseDomain(BD_DATE_PUBLISHED);
             }
@@ -571,7 +571,7 @@ final class GroupKeyFactory {
                                                     BooklistGroup.BlgDBKey.ACQUIRED_YEAR,
                                                     SqLiteDataType.Integer).build(),
                                             year(true,
-                                                 TBL_BOOKS.dot(DBKey.DATE_ACQUIRED),
+                                                 TBL_BOOKS.dot(DBKey.BOOK.DATE_ACQUIRED),
                                                  TBL_BOOKS.dot(DBKey.DATE_ADDED__UTC)),
                                             Sort.Desc))
                         .addBaseDomain(BD_DATE_ACQUIRED);
@@ -584,7 +584,7 @@ final class GroupKeyFactory {
                                                     BooklistGroup.BlgDBKey.ACQUIRED_MONTH,
                                                     SqLiteDataType.Integer).build(),
                                             month(true,
-                                                  TBL_BOOKS.dot(DBKey.DATE_ACQUIRED),
+                                                  TBL_BOOKS.dot(DBKey.BOOK.DATE_ACQUIRED),
                                                   TBL_BOOKS.dot(DBKey.DATE_ADDED__UTC)),
                                             Sort.Desc))
                         .addBaseDomain(BD_DATE_ACQUIRED);
@@ -597,7 +597,7 @@ final class GroupKeyFactory {
                                                     BooklistGroup.BlgDBKey.ACQUIRED_DAY,
                                                     SqLiteDataType.Integer).build(),
                                             day(true,
-                                                TBL_BOOKS.dot(DBKey.DATE_ACQUIRED),
+                                                TBL_BOOKS.dot(DBKey.BOOK.DATE_ACQUIRED),
                                                 TBL_BOOKS.dot(DBKey.DATE_ADDED__UTC)),
                                             Sort.Desc))
                         .addBaseDomain(BD_DATE_ACQUIRED);
@@ -688,7 +688,7 @@ final class GroupKeyFactory {
                                                     BooklistGroup.BlgDBKey.READ_YEAR,
                                                     SqLiteDataType.Integer).build(),
                                             year(true,
-                                                 TBL_BOOKS.dot(DBKey.READ_END__DATE)),
+                                                 TBL_BOOKS.dot(DBKey.BOOK.READ_END__DATE)),
                                             Sort.Desc))
                         .addBaseDomain(BD_DATE_READ_END)
                         .addGroupDomain(BD_BOOK_IS_READ);
@@ -701,7 +701,7 @@ final class GroupKeyFactory {
                                                     BooklistGroup.BlgDBKey.READ_MONTH,
                                                     SqLiteDataType.Integer).build(),
                                             month(true,
-                                                  TBL_BOOKS.dot(DBKey.READ_END__DATE)),
+                                                  TBL_BOOKS.dot(DBKey.BOOK.READ_END__DATE)),
                                             Sort.Desc))
                         .addBaseDomain(BD_DATE_READ_END)
                         .addGroupDomain(BD_BOOK_IS_READ);
@@ -714,7 +714,7 @@ final class GroupKeyFactory {
                                                     BooklistGroup.BlgDBKey.READ_DAY,
                                                     SqLiteDataType.Integer).build(),
                                             day(true,
-                                                TBL_BOOKS.dot(DBKey.READ_END__DATE)),
+                                                TBL_BOOKS.dot(DBKey.BOOK.READ_END__DATE)),
                                             Sort.Desc))
                         .addBaseDomain(BD_DATE_READ_END)
                         .addGroupDomain(BD_BOOK_IS_READ);

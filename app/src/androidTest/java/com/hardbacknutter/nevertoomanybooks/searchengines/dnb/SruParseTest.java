@@ -94,12 +94,12 @@ class SruParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Nemesis", book.getString(DBKey.TITLE, null));
-        assertEquals("9783453321892", book.getString(DBKey.ISBN, null));
+        assertEquals("9783453321892", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("1254682597", book.requireIdentifierValue(Identifier.SID_DNB));
 
-        assertEquals("ger", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2023-01", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("526", book.getString(DBKey.PAGES, null));
+        assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2023-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("526", book.getString(DBKey.BOOK.PAGES, null));
 
         final List<Tag> bookTags = book.getTags();
         assertEquals(1, bookTags.size());
@@ -160,12 +160,12 @@ class SruParseTest
 
         assertEquals("Totholz: was vergraben ist, ist nicht vergessen",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9783426226681", book.getString(DBKey.ISBN, null));
+        assertEquals("9783426226681", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("1308358113", book.requireIdentifierValue(Identifier.SID_DNB));
 
-        assertEquals("ger", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2024-06", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("378", book.getString(DBKey.PAGES, null));
+        assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2024-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("378", book.getString(DBKey.BOOK.PAGES, null));
 
         final List<Tag> bookTags = book.getTags();
         assertEquals(3, bookTags.size());
@@ -214,14 +214,14 @@ class SruParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Teurer Sieg", book.getString(DBKey.TITLE, null));
-        assertEquals("9783734163296", book.getString(DBKey.ISBN, null));
+        assertEquals("9783734163296", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("1272077195", book.requireIdentifierValue(Identifier.SID_DNB));
 
-        assertEquals("ger", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2023", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("747", book.getString(DBKey.PAGES, null));
-        assertEquals("Lesser evil", book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("eng", book.getString(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, null));
+        assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2023", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("747", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("Lesser evil", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, null));
 
         final List<Tag> bookTags = book.getTags();
         assertEquals(2, bookTags.size());
@@ -280,17 +280,17 @@ class SruParseTest
 
         assertEquals("Die Grimm Brothers: Eine Lucky-Luke-Hommage von Flix und Reinhard Kleist",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("9783770411849", book.getString(DBKey.ISBN, null));
+        assertEquals("9783770411849", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("1380522498", book.requireIdentifierValue(Identifier.SID_DNB));
         assertEquals("1548399680", book.requireIdentifierValue(Identifier.SID_OCLC));
 
-        assertEquals("ger", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("2026", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("48", book.getString(DBKey.PAGES, null));
+        assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("2026", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
         // These don't make sense, as there was NO original french version.
         // But the site returns them anyhow.
-        assertEquals("Lucky Luke", book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("fre", book.getString(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, null));
+        assertEquals("Lucky Luke", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("fre", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, null));
 
         assertPriceListed(book, "17.0", MoneyParser.EUR, moneyParser);
 

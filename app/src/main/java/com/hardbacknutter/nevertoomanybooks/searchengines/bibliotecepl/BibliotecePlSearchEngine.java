@@ -768,7 +768,7 @@ public class BibliotecePlSearchEngine
     private void parseRating(@NonNull final Element bookData,
                              @NonNull final Book book) {
         // Might already have come from a head/meta tag
-        if (book.contains(DBKey.RATING)) {
+        if (book.contains(DBKey.BOOK.RATING)) {
             return;
         }
         final Element ratingElement = bookData.selectFirst("span[itemprop=ratingValue]");

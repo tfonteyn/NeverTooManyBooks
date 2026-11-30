@@ -105,13 +105,13 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Haraf - Yan Boyamalı", book.getString(DBKey.TITLE, null));
-        assertEquals("9786255701831", book.getString(DBKey.ISBN, null));
-        assertEquals("624", book.getString(DBKey.PAGES, null));
-        assertEquals("tur", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("9786255701831", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("624", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("tur", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertPriceListed(book, "619", "TRY", moneyParser);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("Farah, babasının ölümüyle"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("Farah, babasının ölümüyle"));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -156,14 +156,14 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Algernona Çiçekler", book.getString(DBKey.TITLE, null));
-        assertEquals("9786054629862", book.getString(DBKey.ISBN, null));
-        assertEquals("325", book.getString(DBKey.PAGES, null));
-        assertEquals("tur", book.getString(DBKey.LANGUAGE, null));
-        assertEquals(4.5d, book.getFloat(DBKey.RATING, ratingNumberParser));
+        assertEquals("9786054629862", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("325", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("tur", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals(4.5d, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser));
 
         assertPriceListed(book, "360", "TRY", moneyParser);
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("Algernon’a Çiçekler, bugüne dek 27"));
 
         final List<Publisher> allPublishers = book.getPublishers();

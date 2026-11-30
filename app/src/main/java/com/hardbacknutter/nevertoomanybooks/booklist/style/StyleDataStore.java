@@ -162,31 +162,31 @@ public class StyleDataStore
         PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "bookshelves", DBKey.FK_BOOKSHELF);
 
         PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "original.title",
-                                         DBKey.TRANSLATION_ORIGINAL_TITLE);
+                                         DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE);
         PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "original.language",
-                                         DBKey.TRANSLATION_ORIGINAL_LANGUAGE);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "condition", DBKey.CONDITION_BOOK);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "isbn", DBKey.ISBN);
+                                         DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "condition", DBKey.BOOK.CONDITION_BOOK);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "isbn", DBKey.BOOK.ISBN);
         PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "publication.date",
-                                         DBKey.PUBLICATION_DATE);
+                                         DBKey.BOOK.PUBLICATION_DATE);
         PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "first.publication.date",
                                          DBKey.FIRST_PUBLICATION_DATE);
 
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "format", DBKey.FORMAT);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "language", DBKey.LANGUAGE);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "location", DBKey.LOCATION);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "rating", DBKey.RATING);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "pages", DBKey.PAGES);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "format", DBKey.BOOK.FORMAT);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "language", DBKey.BOOK.LANGUAGE);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "location", DBKey.BOOK.LOCATION);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "rating", DBKey.BOOK.RATING);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "pages", DBKey.BOOK.PAGES);
 
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "signed", DBKey.SIGNED__BOOL);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "edition", DBKey.EDITION_FLAGS);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "signed", DBKey.BOOK.SIGNED__BOOL);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "edition", DBKey.BOOK.EDITION_FLAGS);
         PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "loanee", DBKey.LOANEE_NAME);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "reading.progress", DBKey.READ_PROGRESS);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "read", DBKey.READ__BOOL);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "reading.progress", DBKey.BOOK.READ_PROGRESS);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "read", DBKey.BOOK.READ__BOOL);
 
         PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "date.added", DBKey.DATE_ADDED__UTC);
         PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "date.updated", DBKey.DATE_LAST_UPDATED__UTC);
-        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "date.acquired", DBKey.DATE_ACQUIRED);
+        PK_LIST_SHOW_FIELD_TO_DB_KEY.put(VIS_PREFIX + "date.acquired", DBKey.BOOK.DATE_ACQUIRED);
     }
 
     static {

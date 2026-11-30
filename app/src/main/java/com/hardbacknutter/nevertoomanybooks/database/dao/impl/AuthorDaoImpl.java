@@ -1180,7 +1180,7 @@ public class AuthorDaoImpl
                 + ',' + TBL_BOOKS.dotAs(DBKey.PK_ID, DBKey.TITLE, DBKey.TITLE_OB)
                 + ",SUBSTR(" + TBL_BOOKS.dot(DBKey.FIRST_PUBLICATION_DATE) + ",0,5)"
                 + _AS_ + DBKey.FIRST_PUBLICATION_DATE
-                + ',' + TBL_BOOKS.dotAs(DBKey.LANGUAGE)
+                + ',' + TBL_BOOKS.dotAs(DBKey.BOOK.LANGUAGE)
                 + ",1" + _AS_ + DBKey.BOOK_COUNT
                 + _FROM_ + TBL_BOOKS.startJoin(TBL_BOOK_AUTHOR);
         /**
@@ -1200,7 +1200,7 @@ public class AuthorDaoImpl
                 + ",SUBSTR(" + TBL_TOC_ENTRIES.dot(DBKey.FIRST_PUBLICATION_DATE) + ",0,5)"
                 + _AS_ + DBKey.FIRST_PUBLICATION_DATE
                 // The Toc table does not have a language field, just return an empty string
-                + ",''" + _AS_ + DBKey.LANGUAGE
+                + ",''" + _AS_ + DBKey.BOOK.LANGUAGE
                 // count the number of books this TOC entry is present in.
                 + ", COUNT(" + TBL_TOC_ENTRIES.dot(DBKey.PK_ID) + ")" + _AS_ + DBKey.BOOK_COUNT
                 // join with the books, so we can group by toc id, and get the number of books.

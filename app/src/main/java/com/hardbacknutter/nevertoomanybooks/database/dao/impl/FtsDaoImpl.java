@@ -443,19 +443,19 @@ public class FtsDaoImpl
 
             try (SynchronizedStatement stmt = db.compileStatement(sql)) {
                 bindStringOrNull(stmt, 1, rowData.getString(DBKey.TITLE));
-                bindStringOrNull(stmt, 2, rowData.getString(DBKey.TRANSLATION_ORIGINAL_TITLE));
+                bindStringOrNull(stmt, 2, rowData.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE));
                 // FTS_AUTHOR_NAME
                 bindStringOrNull(stmt, 3, authorList);
                 // SERIES_TITLE
                 bindStringOrNull(stmt, 4, seriesList);
 
-                bindStringOrNull(stmt, 5, rowData.getString(DBKey.DESCRIPTION));
-                bindStringOrNull(stmt, 6, rowData.getString(DBKey.PERSONAL_NOTES));
+                bindStringOrNull(stmt, 5, rowData.getString(DBKey.BOOK.DESCRIPTION));
+                bindStringOrNull(stmt, 6, rowData.getString(DBKey.BOOK.PERSONAL_NOTES));
 
                 bindStringOrNull(stmt, 7, publisherList);
 
-                bindStringOrNull(stmt, 8, rowData.getString(DBKey.LOCATION));
-                bindStringOrNull(stmt, 9, rowData.getString(DBKey.ISBN));
+                bindStringOrNull(stmt, 8, rowData.getString(DBKey.BOOK.LOCATION));
+                bindStringOrNull(stmt, 9, rowData.getString(DBKey.BOOK.ISBN));
 
                 // FTS_TOC_ENTRY_TITLE
                 bindStringOrNull(stmt, 10, tocList);
@@ -474,14 +474,14 @@ public class FtsDaoImpl
         /** the body of an INSERT INTO [table]. Used more than once. */
         static final String INSERT_BODY =
                 " (" + DBKey.TITLE
-                + ',' + DBKey.TRANSLATION_ORIGINAL_TITLE
+                + ',' + DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE
                 + ',' + DBKey.FTS.AUTHOR_NAME
                 + ',' + DBKey.SERIES.TITLE
-                + ',' + DBKey.DESCRIPTION
-                + ',' + DBKey.PERSONAL_NOTES
+                + ',' + DBKey.BOOK.DESCRIPTION
+                + ',' + DBKey.BOOK.PERSONAL_NOTES
                 + ',' + DBKey.PUBLISHER.NAME
-                + ',' + DBKey.LOCATION
-                + ',' + DBKey.ISBN
+                + ',' + DBKey.BOOK.LOCATION
+                + ',' + DBKey.BOOK.ISBN
                 + ',' + DBKey.FTS.TOC_ENTRY_TITLE
 
                 + ',' + DBKey.FTS.PK_BOOK_ID
@@ -501,14 +501,14 @@ public class FtsDaoImpl
         static final String UPDATE =
                 UPDATE_ + TBL_FTS_BOOKS.getName()
                 + _SET_ + DBKey.TITLE + "=?"
-                + ',' + DBKey.TRANSLATION_ORIGINAL_TITLE + "=?"
+                + ',' + DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE + "=?"
                 + ',' + DBKey.FTS.AUTHOR_NAME + "=?"
                 + ',' + DBKey.SERIES.TITLE + "=?"
-                + ',' + DBKey.DESCRIPTION + "=?"
-                + ',' + DBKey.PERSONAL_NOTES + "=?"
+                + ',' + DBKey.BOOK.DESCRIPTION + "=?"
+                + ',' + DBKey.BOOK.PERSONAL_NOTES + "=?"
                 + ',' + DBKey.PUBLISHER.NAME + "=?"
-                + ',' + DBKey.LOCATION + "=?"
-                + ',' + DBKey.ISBN + "=?"
+                + ',' + DBKey.BOOK.LOCATION + "=?"
+                + ',' + DBKey.BOOK.ISBN + "=?"
                 + ',' + DBKey.FTS.TOC_ENTRY_TITLE + "=?"
 
                 + _WHERE_ + DBKey.FTS.PK_BOOK_ID + "=?";
@@ -517,11 +517,11 @@ public class FtsDaoImpl
         static final String ALL_BOOKS =
                 SELECT_ + DBKey.PK_ID
                 + ',' + DBKey.TITLE
-                + ',' + DBKey.TRANSLATION_ORIGINAL_TITLE
-                + ',' + DBKey.DESCRIPTION
-                + ',' + DBKey.PERSONAL_NOTES
-                + ',' + DBKey.LOCATION
-                + ',' + DBKey.ISBN
+                + ',' + DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE
+                + ',' + DBKey.BOOK.DESCRIPTION
+                + ',' + DBKey.BOOK.PERSONAL_NOTES
+                + ',' + DBKey.BOOK.LOCATION
+                + ',' + DBKey.BOOK.ISBN
                 + _FROM_ + TBL_BOOKS.getName();
 
         /** Minimal column list. */
@@ -546,7 +546,7 @@ public class FtsDaoImpl
                 SELECT_ + TBL_TOC_ENTRIES.dotAs(DBKey.TITLE)
                 + _FROM_ + TBL_TOC_ENTRIES.startJoin(TBL_BOOK_TOC_ENTRIES)
                 + _WHERE_ + TBL_BOOK_TOC_ENTRIES.dot(DBKey.FK_BOOK) + "=?"
-                + _ORDER_BY_ + TBL_BOOK_TOC_ENTRIES.dot(DBKey.BOOK_TOC_ENTRY_POSITION);
+                + _ORDER_BY_ + TBL_BOOK_TOC_ENTRIES.dot(DBKey.TOC_ENTRY.POSITION);
 
         /** Minimal column list. Ordered by position. */
         static final String GET_SERIES_BY_BOOK_ID =

@@ -35,7 +35,7 @@ public class DeletedBooksCoder
     public JSONObject encode(@NonNull final Pair<String, String> element)
             throws JSONException {
         final JSONObject out = new JSONObject();
-        out.put(DBKey.BOOK_UUID, element.first);
+        out.put(DBKey.BOOK.BOOK_UUID, element.first);
         out.put(DBKey.DATE_ADDED__UTC, element.second);
         return out;
     }
@@ -44,7 +44,7 @@ public class DeletedBooksCoder
     @Override
     public Pair<String, String> decode(@NonNull final JSONObject data)
             throws JSONException {
-        return new Pair<>(data.getString(DBKey.BOOK_UUID),
+        return new Pair<>(data.getString(DBKey.BOOK.BOOK_UUID),
                           data.getString(DBKey.DATE_ADDED__UTC));
     }
 }

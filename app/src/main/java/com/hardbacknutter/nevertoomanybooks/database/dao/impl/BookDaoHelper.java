@@ -164,12 +164,12 @@ public class BookDaoHelper {
         }
 
         // normalise/store only valid bits
-        if (book.contains(DBKey.CONTENT_TYPE)) {
+        if (book.contains(DBKey.BOOK.CONTENT_TYPE)) {
             book.setContentType(book.getContentType());
         }
 
         // normalise/store only valid bits
-        if (book.contains(DBKey.EDITION_FLAGS)) {
+        if (book.contains(DBKey.BOOK.EDITION_FLAGS)) {
             book.setEditionFlags(book.getEditionFlags());
         }
 
@@ -196,10 +196,10 @@ public class BookDaoHelper {
     }
 
     /**
-     * If the {@link DBKey#PAGES} field is empty, and we have
-     * a total-pages value from the {@link DBKey#READ_PROGRESS} field,
+     * If the {@link DBKey.BOOK#PAGES} field is empty, and we have
+     * a total-pages value from the {@link DBKey.BOOK#READ_PROGRESS} field,
      * copy the value across.
-     * We do NOT overwrite existing {@link DBKey#PAGES} values!
+     * We do NOT overwrite existing {@link DBKey.BOOK#PAGES} values!
      *
      * @param book to process
      *
@@ -303,10 +303,10 @@ public class BookDaoHelper {
      * Columns of type
      * {@link  com.hardbacknutter.nevertoomanybooks.core.database.SqLiteDataType#Date}
      * Status on 2020-09-26:
-     * {@link com.hardbacknutter.nevertoomanybooks.database.DBKey#READ_START__DATE}
-     * {@link com.hardbacknutter.nevertoomanybooks.database.DBKey#READ_END__DATE}
-     * {@link com.hardbacknutter.nevertoomanybooks.database.DBKey#DATE_ACQUIRED}
-     * {@link com.hardbacknutter.nevertoomanybooks.database.DBKey#PUBLICATION_DATE}
+     * {@link DBKey.BOOK#READ_START__DATE}
+     * {@link DBKey.BOOK#READ_END__DATE}
+     * {@link DBKey.BOOK#DATE_ACQUIRED}
+     * {@link DBKey.BOOK#PUBLICATION_DATE}
      * {@link com.hardbacknutter.nevertoomanybooks.database.DBKey#FIRST_PUBLICATION_DATE}
      *
      * @param book to process

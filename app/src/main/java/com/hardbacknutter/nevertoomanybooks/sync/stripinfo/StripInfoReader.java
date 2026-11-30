@@ -353,7 +353,7 @@ public class StripInfoReader
         // sanity check, the book should always/already be on the mapped shelf.
         book.ensureBookshelf();
 
-        final String preImportUuid = book.getString(DBKey.BOOK_UUID, null);
+        final String preImportUuid = book.getString(DBKey.BOOK.BOOK_UUID, null);
         final long preImportId = book.getId();
 
         bookRepository.insert(context, book, EnumSet.of(BookDao.ImportFlag.RunInBatch));
@@ -363,7 +363,7 @@ public class StripInfoReader
             LoggerFactory.getLogger().d(TAG, "insertBook",
                                         "preImport=" + preImportId, preImportUuid,
                                         "postImport=" + book.getId(),
-                                        book.getString(DBKey.BOOK_UUID, null),
+                                        book.getString(DBKey.BOOK.BOOK_UUID, null),
                                         book.getString(DBKey.TITLE, null));
         }
     }

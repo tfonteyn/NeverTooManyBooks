@@ -236,9 +236,9 @@ public class DBCleaner {
         final RatingParser ratingParser = new RatingParser(5);
 
         try (Cursor cursor = db.rawQuery(
-                SELECT_ + DBKey.PK_ID + ',' + DBKey.RATING
+                SELECT_ + DBKey.PK_ID + ',' + DBKey.BOOK.RATING
                 + _FROM_ + TBL_BOOKS.getName()
-                + _WHERE_ + DBKey.RATING + _IS_NOT_NULL, null)) {
+                + _WHERE_ + DBKey.BOOK.RATING + _IS_NOT_NULL, null)) {
             while (cursor.moveToNext()) {
                 boolean modified = false;
                 final long id = cursor.getLong(0);
@@ -282,14 +282,14 @@ public class DBCleaner {
             toDelete.forEach(id -> sj.add(String.valueOf(id)));
             // just the one execute for performance
             try (SynchronizedStatement stmt = db.compileStatement(
-                    UPDATE_BOOKS_SET + ',' + DBKey.RATING + "=null"
+                    UPDATE_BOOKS_SET + ',' + DBKey.BOOK.RATING + "=null"
                     + _WHERE_ + DBKey.PK_ID + _IN_ + sj)) {
                 stmt.executeUpdateDelete(null);
             }
         }
         if (!toUpdate.isEmpty()) {
             try (SynchronizedStatement stmt = db.compileStatement(
-                    UPDATE_BOOKS_SET + ',' + DBKey.RATING + "=?"
+                    UPDATE_BOOKS_SET + ',' + DBKey.BOOK.RATING + "=?"
                     + _WHERE_ + DBKey.PK_ID + "=?")) {
 
                 for (final Map.Entry<Long, String> entry : toUpdate.entrySet()) {

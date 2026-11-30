@@ -174,7 +174,7 @@ public class BookDaoImpl
                 cv.put(DBKey.PK_ID, book.getId());
             }
             if (!book.getUuid().isEmpty()) {
-                cv.put(DBKey.BOOK_UUID, book.getUuid());
+                cv.put(DBKey.BOOK.BOOK_UUID, book.getUuid());
             }
         } else {
             // in all other circumstances, make absolutely sure we DO NOT pass in id/uuid
@@ -182,7 +182,7 @@ public class BookDaoImpl
             // The user will already have been notified that they are storing a duplicate
             // and they confirmed this is what they wanted.
             cv.remove(DBKey.PK_ID);
-            cv.remove(DBKey.BOOK_UUID);
+            cv.remove(DBKey.BOOK.BOOK_UUID);
         }
 
         // go!
@@ -218,8 +218,8 @@ public class BookDaoImpl
         final ContentValues cv = bookDaoHelper.process(context, book, false);
 
         // Disallow UUID updates
-        if (cv.containsKey(DBKey.BOOK_UUID)) {
-            cv.remove(DBKey.BOOK_UUID);
+        if (cv.containsKey(DBKey.BOOK.BOOK_UUID)) {
+            cv.remove(DBKey.BOOK.BOOK_UUID);
         }
 
         // Reminder: We're updating ONLY the fields present in the ContentValues.
@@ -448,7 +448,7 @@ public class BookDaoImpl
             return;
         }
 
-        final String sql = Sql.UPDATE_BOOKS_SET + ',' + DBKey.LOCATION + "=?"
+        final String sql = Sql.UPDATE_BOOKS_SET + ',' + DBKey.BOOK.LOCATION + "=?"
                            + _WHERE_ + Sql.inClause(DBKey.PK_ID, bookIds);
 
         try (SynchronizedStatement stmt = db.compileStatement(sql)) {
@@ -569,13 +569,13 @@ public class BookDaoImpl
 
         if (idList.size() == 1) {
             // optimise for single book
-            return getBookCursor(TBL_BOOKS.dot(DBKey.AUTO_UPDATE) + "=1"
+            return getBookCursor(TBL_BOOKS.dot(DBKey.BOOK.AUTO_UPDATE) + "=1"
                                  + _AND_ + TBL_BOOKS.dot(DBKey.PK_ID) + "=?",
                                  new String[]{String.valueOf(idList.get(0))},
                                  null);
 
         } else {
-            return getBookCursor(TBL_BOOKS.dot(DBKey.AUTO_UPDATE) + "=1"
+            return getBookCursor(TBL_BOOKS.dot(DBKey.BOOK.AUTO_UPDATE) + "=1"
                                  + _AND_ + Sql.inClause(TBL_BOOKS.dot(DBKey.PK_ID), idList),
                                  null,
                                  TBL_BOOKS.dot(DBKey.PK_ID));
@@ -585,7 +585,7 @@ public class BookDaoImpl
     @Override
     @NonNull
     public TypedCursor fetchForAutoUpdateFromIdOnwards(@IntRange(from = 1) final long id) {
-        return getBookCursor(TBL_BOOKS.dot(DBKey.AUTO_UPDATE) + "=1"
+        return getBookCursor(TBL_BOOKS.dot(DBKey.BOOK.AUTO_UPDATE) + "=1"
                              + _AND_ + TBL_BOOKS.dot(DBKey.PK_ID) + ">=?",
                              new String[]{String.valueOf(id)},
                              TBL_BOOKS.dot(DBKey.PK_ID));
@@ -700,10 +700,10 @@ public class BookDaoImpl
 
         if (list.size() == 1) {
             // optimise for single book
-            return getBookCursor(TBL_BOOKS.dot(DBKey.ISBN) + "=?",
+            return getBookCursor(TBL_BOOKS.dot(DBKey.BOOK.ISBN) + "=?",
                                  new String[]{list.get(0).asText()}, null);
         } else {
-            return getBookCursor(TBL_BOOKS.dot(DBKey.ISBN)
+            return getBookCursor(TBL_BOOKS.dot(DBKey.BOOK.ISBN)
                                  + list.stream()
                                        .map(s -> '\'' + s.asText() + '\'')
                                        .collect(Collectors.joining(",", " IN (", ")")),
@@ -880,7 +880,7 @@ public class BookDaoImpl
 
         /** Delete a {@link Book}. */
         static final String DELETE_BY_UUID =
-                DELETE_FROM_ + TBL_BOOKS.getName() + _WHERE_ + DBKey.BOOK_UUID + "=?";
+                DELETE_FROM_ + TBL_BOOKS.getName() + _WHERE_ + DBKey.BOOK.BOOK_UUID + "=?";
 
         /**
          * The base SQL to update a {@link Book}. Sets the last-updated column to 'now'.
@@ -895,9 +895,9 @@ public class BookDaoImpl
         /** Update a single Book's read status/progress and read_end date. */
         static final String UPDATE_READ_PROGRESS =
                 UPDATE_BOOKS_SET
-                + ',' + DBKey.READ__BOOL + "=?"
-                + ',' + DBKey.READ_END__DATE + "=?"
-                + ',' + DBKey.READ_PROGRESS + "=?"
+                + ',' + DBKey.BOOK.READ__BOOL + "=?"
+                + ',' + DBKey.BOOK.READ_END__DATE + "=?"
+                + ',' + DBKey.BOOK.READ_PROGRESS + "=?"
                 + _WHERE_ + DBKey.PK_ID + "=?";
 
         /**
@@ -906,10 +906,10 @@ public class BookDaoImpl
          */
         static final String UPDATE_READ_PROGRESS_AND_PAGE_COUNT =
                 UPDATE_BOOKS_SET
-                + ',' + DBKey.READ__BOOL + "=?"
-                + ',' + DBKey.READ_END__DATE + "=?"
-                + ',' + DBKey.READ_PROGRESS + "=?"
-                + ',' + DBKey.PAGES + "=?"
+                + ',' + DBKey.BOOK.READ__BOOL + "=?"
+                + ',' + DBKey.BOOK.READ_END__DATE + "=?"
+                + ',' + DBKey.BOOK.READ_PROGRESS + "=?"
+                + ',' + DBKey.BOOK.PAGES + "=?"
                 + _WHERE_ + DBKey.PK_ID + "=?";
 
         static final String TOUCH =
@@ -926,7 +926,7 @@ public class BookDaoImpl
          */
         static final String FIND_BY_ISBN_10_OR_13 =
                 SELECT_ + DBKey.PK_ID + ',' + DBKey.TITLE + _FROM_ + TBL_BOOKS.getName()
-                + _WHERE_ + DBKey.ISBN + " LIKE ? OR " + DBKey.ISBN + " LIKE ?";
+                + _WHERE_ + DBKey.BOOK.ISBN + " LIKE ? OR " + DBKey.BOOK.ISBN + " LIKE ?";
 
         /**
          * Find the {@link Book} id AND title.
@@ -935,17 +935,17 @@ public class BookDaoImpl
          */
         static final String FIND_BY_PRODUCT_CODE =
                 SELECT_ + DBKey.PK_ID + ',' + DBKey.TITLE + _FROM_ + TBL_BOOKS.getName()
-                + _WHERE_ + DBKey.ISBN + " LIKE ?";
+                + _WHERE_ + DBKey.BOOK.ISBN + " LIKE ?";
 
         /** Find the UUID of a {@link Book} by its id. */
         static final String FIND_UUID_BY_ID =
-                SELECT_ + DBKey.BOOK_UUID + _FROM_ + TBL_BOOKS.getName()
+                SELECT_ + DBKey.BOOK.BOOK_UUID + _FROM_ + TBL_BOOKS.getName()
                 + _WHERE_ + DBKey.PK_ID + "=?";
 
         /** Find the id of a {@link Book} by its UUID. */
         static final String FIND_ID_BY_UUID =
                 SELECT_ + DBKey.PK_ID + _FROM_ + TBL_BOOKS.getName()
-                + _WHERE_ + DBKey.BOOK_UUID + "=?";
+                + _WHERE_ + DBKey.BOOK.BOOK_UUID + "=?";
 
         /** Find the {@link DBKey#DATE_LAST_UPDATED__UTC} for a {@link Book} by its id. */
         static final String FIND_LAST_UPDATE_DATE_BY_BOOK_ID =
@@ -982,7 +982,7 @@ public class BookDaoImpl
 
         /** Book UUID only, for accessing all cover image files. */
         static final String SELECT_ALL_UUID =
-                SELECT_ + DBKey.BOOK_UUID + _FROM_ + TBL_BOOKS.getName();
+                SELECT_ + DBKey.BOOK.BOOK_UUID + _FROM_ + TBL_BOOKS.getName();
 
         /**
          * The Book columns for a SELECT.
@@ -995,32 +995,32 @@ public class BookDaoImpl
          */
         static final String BOOK_COLUMNS =
                 TBL_BOOKS.dotAs(
-                        DBKey.PK_ID, DBKey.BOOK_UUID,
+                        DBKey.PK_ID, DBKey.BOOK.BOOK_UUID,
                         DBKey.TITLE,
-                        DBKey.TRANSLATION_ORIGINAL_TITLE,
-                        DBKey.TRANSLATION_ORIGINAL_LANGUAGE,
+                        DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE,
+                        DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE,
 
-                        DBKey.ISBN, DBKey.CONTENT_TYPE,
-                        DBKey.PUBLICATION_DATE, DBKey.PRINT_RUN,
-                        DBKey.PRICE_LISTED, DBKey.PRICE_LISTED_CURRENCY,
+                        DBKey.BOOK.ISBN, DBKey.BOOK.CONTENT_TYPE,
+                        DBKey.BOOK.PUBLICATION_DATE, DBKey.BOOK.PRINT_RUN,
+                        DBKey.BOOK.PRICE_LISTED, DBKey.BOOK.PRICE_LISTED_CURRENCY,
                         DBKey.FIRST_PUBLICATION_DATE,
-                        DBKey.FORMAT, DBKey.COLOR, DBKey.LANGUAGE, DBKey.PAGES,
+                        DBKey.BOOK.FORMAT, DBKey.BOOK.COLOR, DBKey.BOOK.LANGUAGE, DBKey.BOOK.PAGES,
                         // Main/public description about the content/publication
-                        DBKey.DESCRIPTION,
+                        DBKey.BOOK.DESCRIPTION,
                         // partially edition info, partially user-owned info.
-                        DBKey.EDITION_FLAGS,
-                        DBKey.EDITION_INFO,
+                        DBKey.BOOK.EDITION_FLAGS,
+                        DBKey.BOOK.EDITION_INFO,
                         // user notes
-                        DBKey.PERSONAL_NOTES,
-                        DBKey.CONDITION_BOOK, DBKey.CONDITION_COVER,
-                        DBKey.LOCATION, DBKey.SIGNED__BOOL, DBKey.RATING,
-                        DBKey.READ__BOOL, DBKey.READ_PROGRESS,
-                        DBKey.READ_START__DATE, DBKey.READ_END__DATE,
-                        DBKey.DATE_ACQUIRED,
-                        DBKey.PRICE_PAID, DBKey.PRICE_PAID_CURRENCY,
+                        DBKey.BOOK.PERSONAL_NOTES,
+                        DBKey.BOOK.CONDITION_BOOK, DBKey.BOOK.CONDITION_COVER,
+                        DBKey.BOOK.LOCATION, DBKey.BOOK.SIGNED__BOOL, DBKey.BOOK.RATING,
+                        DBKey.BOOK.READ__BOOL, DBKey.BOOK.READ_PROGRESS,
+                        DBKey.BOOK.READ_START__DATE, DBKey.BOOK.READ_END__DATE,
+                        DBKey.BOOK.DATE_ACQUIRED,
+                        DBKey.BOOK.PRICE_PAID, DBKey.BOOK.PRICE_PAID_CURRENCY,
                         // added/updated
                         DBKey.DATE_ADDED__UTC, DBKey.DATE_LAST_UPDATED__UTC,
-                        DBKey.AUTO_UPDATE);
+                        DBKey.BOOK.AUTO_UPDATE);
 
         private static final String CALIBRE_COLUMNS =
                 TBL_CALIBRE_BOOKS.dotAs(DBKey.CALIBRE.BOOK.ID,
@@ -1042,7 +1042,7 @@ public class BookDaoImpl
                 SELECT_ + DBKey.PK_ID
                 + ',' + DBKey.TITLE
                 + ',' + DBKey.TITLE_OB
-                + ',' + DBKey.LANGUAGE
+                + ',' + DBKey.BOOK.LANGUAGE
                 + _FROM_ + TBL_BOOKS.getName();
 
         private static final String OB_REBUILD =

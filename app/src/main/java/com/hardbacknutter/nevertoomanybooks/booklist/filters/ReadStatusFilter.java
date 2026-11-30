@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -43,7 +43,7 @@ class ReadStatusFilter
         extends PEntityListFilter<ReadStatus> {
 
     ReadStatusFilter() {
-        super(DBKey.READ__BOOL, DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_READ,
+        super(DBKey.BOOK.READ__BOOL, DBDefinitions.TBL_BOOKS, DBDefinitions.DOM_BOOK_READ,
               ReadStatus::getAll);
     }
 

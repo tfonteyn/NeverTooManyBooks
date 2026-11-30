@@ -250,8 +250,8 @@ public class DefaultBookCoder
         // "read_end"="a valid date"
         // GitHub #205: force the "read" flag to =1 if a read_end" is present
         // after the above validation of the date fields.
-        if (book.contains(DBKey.READ_END__DATE)) {
-            book.putBoolean(DBKey.READ__BOOL, true);
+        if (book.contains(DBKey.BOOK.READ_END__DATE)) {
+            book.putBoolean(DBKey.BOOK.READ__BOOL, true);
         }
 
         mappers.forEach(mapper -> mapper.map(context, book));
@@ -273,7 +273,7 @@ public class DefaultBookCoder
             // The original writer must have been writing isbn numbers as floating-point values.
             // We're explicitly discarding these.
             if ("9.78E+12".equals(codeStr) || "9.79E+12".equals(codeStr)) {
-                book.remove(DBKey.ISBN);
+                book.remove(DBKey.BOOK.ISBN);
                 return;
             }
 
@@ -534,19 +534,19 @@ public class DefaultBookCoder
         // Read the values as String and parse to verify they are valid.
         // The order of the "if" statements is important!
 
-        if (book.contains(DBKey.RATING)) {
+        if (book.contains(DBKey.BOOK.RATING)) {
             // If the key DBKey.RATING is present, we ALWAYS use it even if it's 0/empty
-            ratingParser.parse(book.getString(DBKey.RATING)).ifPresent(book::setRating);
+            ratingParser.parse(book.getString(DBKey.BOOK.RATING)).ifPresent(book::setRating);
         }
     }
 
     private void processPrice(@NonNull final Book book) {
-        if (book.contains(DBKey.PRICE_LISTED)) {
-            final String s = book.getString(DBKey.PRICE_LISTED);
+        if (book.contains(DBKey.BOOK.PRICE_LISTED)) {
+            final String s = book.getString(DBKey.BOOK.PRICE_LISTED);
             if (!s.isBlank()) {
                 try {
                     final BigDecimal v = moneyParser.getRealNumberParser().parseBigDecimal(s);
-                    book.putBigDecimal(DBKey.PRICE_LISTED, v);
+                    book.putBigDecimal(DBKey.BOOK.PRICE_LISTED, v);
                     return;
                 } catch (@NonNull final NumberFormatException ignore) {
                     // ignore, drop the field
@@ -554,9 +554,9 @@ public class DefaultBookCoder
             }
 
             // remove failures to parse and empty values
-            book.remove(DBKey.PRICE_LISTED);
+            book.remove(DBKey.BOOK.PRICE_LISTED);
             // Future compatibility
-            book.remove(DBKey.PRICE_LISTED_CURRENCY);
+            book.remove(DBKey.BOOK.PRICE_LISTED_CURRENCY);
         }
     }
 

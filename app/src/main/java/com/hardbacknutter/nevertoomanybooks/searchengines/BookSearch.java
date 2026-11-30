@@ -266,7 +266,7 @@ class BookSearch {
         @Nullable
         final String suggestedPrice = barcode.getSuggestedPrice();
         // if the book has no list-price set yet, use the suggested price if present
-        if (suggestedPrice != null && !book.contains(DBKey.PRICE_LISTED)) {
+        if (suggestedPrice != null && !book.contains(DBKey.BOOK.PRICE_LISTED)) {
             final List<Locale> userLocales = LocaleListUtils.asList(
                     context.getResources().getConfiguration().getLocales());
 

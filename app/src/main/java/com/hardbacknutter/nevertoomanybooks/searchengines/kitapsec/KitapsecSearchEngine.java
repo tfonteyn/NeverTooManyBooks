@@ -379,7 +379,7 @@ public class KitapsecSearchEngine
         }
 
         // Unless present, add the default language
-        if (!book.contains(DBKey.LANGUAGE)) {
+        if (!book.contains(DBKey.BOOK.LANGUAGE)) {
             book.setLanguage("tur");
         }
 

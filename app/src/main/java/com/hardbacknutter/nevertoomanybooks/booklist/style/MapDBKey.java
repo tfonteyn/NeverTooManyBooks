@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -42,10 +42,10 @@ public final class MapDBKey {
      * value: the domain name as it appears in the Cursor/DataHolder
      */
     private static final Map<String, String> DB_KEY_TO_DOMAIN_NAME = Map.ofEntries(
-            Map.entry(DBKey.COVER[0], DBKey.BOOK_UUID),
-            Map.entry(DBKey.COVER[1], DBKey.BOOK_UUID),
-            Map.entry(DBKey.COVER[2], DBKey.BOOK_UUID),
-            Map.entry(DBKey.COVER[3], DBKey.BOOK_UUID),
+            Map.entry(DBKey.COVER[0], DBKey.BOOK.BOOK_UUID),
+            Map.entry(DBKey.COVER[1], DBKey.BOOK.BOOK_UUID),
+            Map.entry(DBKey.COVER[2], DBKey.BOOK.BOOK_UUID),
+            Map.entry(DBKey.COVER[3], DBKey.BOOK.BOOK_UUID),
 
             Map.entry(DBKey.FK_AUTHOR, DBKey.AUTHOR.FORMATTED_FULL_NAME),
             Map.entry(DBKey.FK_BOOKSHELF, DBKey.BOOKSHELF.BOOK_BOOKSHELF_NAMES_AS_CSV),
@@ -70,15 +70,15 @@ public final class MapDBKey {
                     Map.entry(DBKey.COVER[3], R.string.lbl_image_3),
 
                     Map.entry(DBKey.AUTHOR.BOOK_AUTHOR_ROLE, R.string.lbl_author_role),
-                    Map.entry(DBKey.COLOR, R.string.lbl_color),
-                    Map.entry(DBKey.CONDITION_BOOK, R.string.lbl_condition),
-                    Map.entry(DBKey.CONDITION_COVER, R.string.lbl_dust_cover),
-                    Map.entry(DBKey.DATE_ACQUIRED, R.string.lbl_date_acquired),
+                    Map.entry(DBKey.BOOK.COLOR, R.string.lbl_color),
+                    Map.entry(DBKey.BOOK.CONDITION_BOOK, R.string.lbl_condition),
+                    Map.entry(DBKey.BOOK.CONDITION_COVER, R.string.lbl_dust_cover),
+                    Map.entry(DBKey.BOOK.DATE_ACQUIRED, R.string.lbl_date_acquired),
                     Map.entry(DBKey.DATE_ADDED__UTC, R.string.lbl_date_added),
                     Map.entry(DBKey.DATE_LAST_UPDATED__UTC, R.string.lbl_date_last_updated),
-                    Map.entry(DBKey.DESCRIPTION, R.string.lbl_description),
-                    Map.entry(DBKey.EDITION_FLAGS, R.string.lbl_edition),
-                    Map.entry(DBKey.EDITION_INFO, R.string.lbl_edition_info),
+                    Map.entry(DBKey.BOOK.DESCRIPTION, R.string.lbl_description),
+                    Map.entry(DBKey.BOOK.EDITION_FLAGS, R.string.lbl_edition),
+                    Map.entry(DBKey.BOOK.EDITION_INFO, R.string.lbl_edition_info),
                     Map.entry(DBKey.FIRST_PUBLICATION_DATE, R.string.lbl_date_first_publication),
                     Map.entry(DBKey.FK_AUTHOR, R.string.lbl_author),
                     Map.entry(DBKey.FK_AUTHOR_REAL_AUTHOR, R.string.lbl_author_pseudonym),
@@ -88,27 +88,27 @@ public final class MapDBKey {
                     Map.entry(DBKey.FK_SERIES, R.string.lbl_series),
                     Map.entry(DBKey.FK_TAG, R.string.lbl_tags),
                     Map.entry(DBKey.FK_TOC_ENTRY, R.string.lbl_table_of_content),
-                    Map.entry(DBKey.FORMAT, R.string.lbl_format),
-                    Map.entry(DBKey.ISBN, R.string.lbl_isbn),
-                    Map.entry(DBKey.LANGUAGE, R.string.lbl_language),
+                    Map.entry(DBKey.BOOK.FORMAT, R.string.lbl_format),
+                    Map.entry(DBKey.BOOK.ISBN, R.string.lbl_isbn),
+                    Map.entry(DBKey.BOOK.LANGUAGE, R.string.lbl_language),
                     Map.entry(DBKey.LOANEE_NAME, R.string.lbl_lending),
-                    Map.entry(DBKey.LOCATION, R.string.lbl_location),
-                    Map.entry(DBKey.PAGES, R.string.lbl_pages),
-                    Map.entry(DBKey.PERSONAL_NOTES, R.string.lbl_personal_notes),
-                    Map.entry(DBKey.PRICE_LISTED, R.string.lbl_price_listed),
-                    Map.entry(DBKey.PRICE_PAID, R.string.lbl_price_paid),
-                    Map.entry(DBKey.PRINT_RUN, R.string.lbl_print_run),
-                    Map.entry(DBKey.PUBLICATION_DATE, R.string.lbl_date_published),
-                    Map.entry(DBKey.RATING, R.string.lbl_rating),
-                    Map.entry(DBKey.READ_END__DATE, R.string.lbl_read_end),
-                    Map.entry(DBKey.READ_PROGRESS, R.string.lbl_track_progress),
-                    Map.entry(DBKey.READ_START__DATE, R.string.lbl_read_start),
-                    Map.entry(DBKey.READ__BOOL, R.string.lbl_read),
-                    Map.entry(DBKey.SIGNED__BOOL, R.string.lbl_signed),
+                    Map.entry(DBKey.BOOK.LOCATION, R.string.lbl_location),
+                    Map.entry(DBKey.BOOK.PAGES, R.string.lbl_pages),
+                    Map.entry(DBKey.BOOK.PERSONAL_NOTES, R.string.lbl_personal_notes),
+                    Map.entry(DBKey.BOOK.PRICE_LISTED, R.string.lbl_price_listed),
+                    Map.entry(DBKey.BOOK.PRICE_PAID, R.string.lbl_price_paid),
+                    Map.entry(DBKey.BOOK.PRINT_RUN, R.string.lbl_print_run),
+                    Map.entry(DBKey.BOOK.PUBLICATION_DATE, R.string.lbl_date_published),
+                    Map.entry(DBKey.BOOK.RATING, R.string.lbl_rating),
+                    Map.entry(DBKey.BOOK.READ_END__DATE, R.string.lbl_read_end),
+                    Map.entry(DBKey.BOOK.READ_PROGRESS, R.string.lbl_track_progress),
+                    Map.entry(DBKey.BOOK.READ_START__DATE, R.string.lbl_read_start),
+                    Map.entry(DBKey.BOOK.READ__BOOL, R.string.lbl_read),
+                    Map.entry(DBKey.BOOK.SIGNED__BOOL, R.string.lbl_signed),
                     Map.entry(DBKey.TAGS.TAG, R.string.lbl_tags),
                     Map.entry(DBKey.TITLE, R.string.lbl_title),
-                    Map.entry(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, R.string.lbl_original_language),
-                    Map.entry(DBKey.TRANSLATION_ORIGINAL_TITLE, R.string.lbl_original_title),
+                    Map.entry(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, R.string.lbl_original_language),
+                    Map.entry(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, R.string.lbl_original_title),
 
                     // The BooklistGroup specific domains for sorting
                     // NEWTHINGS: BooklistGroup add BlgDBKey.SORT_ as needed

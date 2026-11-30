@@ -561,14 +561,14 @@ public class TocEntryDaoImpl
                 SELECT_ + DBKey.FK_TOC_ENTRY
                 + _FROM_ + TBL_BOOK_TOC_ENTRIES.getName()
                 + _WHERE_ + DBKey.FK_BOOK + "=?"
-                + _ORDER_BY_ + DBKey.BOOK_TOC_ENTRY_POSITION;
+                + _ORDER_BY_ + DBKey.TOC_ENTRY.POSITION;
 
         /** Insert the link between a {@link Book} and a {@link TocEntry}. */
         static final String INSERT_BOOK_LINK =
                 INSERT_INTO_ + TBL_BOOK_TOC_ENTRIES.getName()
                 + '(' + DBKey.FK_TOC_ENTRY
                 + ',' + DBKey.FK_BOOK
-                + ',' + DBKey.BOOK_TOC_ENTRY_POSITION
+                + ',' + DBKey.TOC_ENTRY.POSITION
                 + ") VALUES (?,?,?)";
 
         /**
@@ -668,7 +668,7 @@ public class TocEntryDaoImpl
                 + TBL_TOC_ENTRIES.startJoin(TBL_BOOK_TOC_ENTRIES)
                 + TBL_TOC_ENTRIES.join(TBL_AUTHORS)
                 + _WHERE_ + TBL_BOOK_TOC_ENTRIES.dot(DBKey.FK_BOOK) + "=?"
-                + _ORDER_BY_ + TBL_BOOK_TOC_ENTRIES.dot(DBKey.BOOK_TOC_ENTRY_POSITION);
+                + _ORDER_BY_ + TBL_BOOK_TOC_ENTRIES.dot(DBKey.TOC_ENTRY.POSITION);
 
 
         /** All Book id's for a given {@link TocEntry}. */
@@ -681,7 +681,7 @@ public class TocEntryDaoImpl
         static final String FIND_BOOK_TITLES_BY_TOC_ENTRY_ID =
                 SELECT_ + TBL_BOOKS.dotAs(DBKey.PK_ID,
                                           DBKey.TITLE,
-                                          DBKey.LANGUAGE,
+                                          DBKey.BOOK.LANGUAGE,
                                           DBKey.FIRST_PUBLICATION_DATE)
                 + _FROM_ + TBL_BOOK_TOC_ENTRIES.startJoin(TBL_BOOKS)
                 + _WHERE_ + TBL_BOOK_TOC_ENTRIES.dot(DBKey.FK_TOC_ENTRY) + "=?"
@@ -691,7 +691,7 @@ public class TocEntryDaoImpl
                 SELECT_ + DBKey.FK_BOOK
                 + _FROM_
                 + '(' + SELECT_ + DBKey.FK_BOOK
-                + ",MIN(" + DBKey.BOOK_TOC_ENTRY_POSITION + ')' + _AS_ + "mp"
+                + ",MIN(" + DBKey.TOC_ENTRY.POSITION + ')' + _AS_ + "mp"
                 + _FROM_ + TBL_BOOK_TOC_ENTRIES.getName()
                 + _GROUP_BY_ + DBKey.FK_BOOK
                 + ')'

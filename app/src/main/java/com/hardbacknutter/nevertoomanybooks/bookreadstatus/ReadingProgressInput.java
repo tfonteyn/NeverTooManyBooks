@@ -48,7 +48,7 @@ class ReadingProgressInput {
                 DialogLauncher.BKEY_REQUEST_KEY);
         @SuppressWarnings("deprecation")
         final ReadingProgress readingProgress = Objects.requireNonNull(
-                args.getParcelable(DBKey.READ_PROGRESS));
+                args.getParcelable(DBKey.BOOK.READ_PROGRESS));
 
         return new ReadingProgressInput(requestKey, readingProgress);
     }
@@ -57,7 +57,7 @@ class ReadingProgressInput {
     Bundle tobundle() {
         final Bundle args = new Bundle(2);
         args.putString(DialogLauncher.BKEY_REQUEST_KEY, requestKey);
-        args.putParcelable(DBKey.READ_PROGRESS, readingProgress);
+        args.putParcelable(DBKey.BOOK.READ_PROGRESS, readingProgress);
 
         return args;
     }

@@ -196,7 +196,7 @@ class BookTest
         book = bookDao.findById(bookId);
         assertEquals(bookId, book.getId());
 
-        final String uuid = book.getString(DBKey.BOOK_UUID, null);
+        final String uuid = book.getString(DBKey.BOOK.BOOK_UUID, null);
         assertNotNull(uuid);
         assertFalse(uuid.isEmpty());
 
@@ -268,7 +268,7 @@ class BookTest
 
         // reload
         book = bookDao.findById(bookId);
-        final String uuid = book.getString(DBKey.BOOK_UUID, null);
+        final String uuid = book.getString(DBKey.BOOK.BOOK_UUID, null);
 
         assertBookHasPersistedCover(context, book, 0);
         assertBookHasPersistedCover(context, book, 1);
@@ -384,7 +384,7 @@ class BookTest
 
         assertEquals(EntityStage.Stage.Clean, book.getStage());
 
-        final String uuid = book.getString(DBKey.BOOK_UUID, null);
+        final String uuid = book.getString(DBKey.BOOK.BOOK_UUID, null);
         assertNotNull(uuid);
         assertFalse(uuid.isEmpty());
         assertEquals(TestConstants.BOOK_TITLE[bookIdx], book.getString(DBKey.TITLE, null));
@@ -460,7 +460,7 @@ class BookTest
 
         assertEquals(originalImageSize[cIdx], cover.length());
 
-        final String uuid = book.getString(DBKey.BOOK_UUID, null);
+        final String uuid = book.getString(DBKey.BOOK.BOOK_UUID, null);
         assertNotNull(uuid);
         assertFalse(uuid.isEmpty());
         final String expectedFilename = uuid + (cIdx == 0 ? "" : "_" + cIdx) + EXT_JPG;

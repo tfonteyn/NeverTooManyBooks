@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -83,7 +83,7 @@ class CollectionParser {
                        @NonNull final Book book) {
 
         jSoupParserHelper.getBoolean(root, nameAttr)
-                         .ifPresent(value -> book.putBoolean(DBKey.READ__BOOL, true));
+                         .ifPresent(value -> book.putBoolean(DBKey.BOOK.READ__BOOL, true));
     }
 
     @AnyThread
@@ -149,7 +149,7 @@ class CollectionParser {
                 // we could use the date parser...
                 // but that would be overkill for this website
                 // ISO formatted {@code "YYYY-MM-DD"}
-                book.putString(DBKey.DATE_ACQUIRED,
+                book.putString(DBKey.BOOK.DATE_ACQUIRED,
                                value.substring(6, 10)
                                + '-' + value.substring(3, 5)
                                + '-' + value.substring(0, 2));

@@ -333,7 +333,7 @@ class IsfdbPublicationListHandler
                     break;
                 }
                 case XML_YEAR: {
-                    if (!book.contains(DBKey.PUBLICATION_DATE)) {
+                    if (!book.contains(DBKey.BOOK.PUBLICATION_DATE)) {
                         final String dateStr = builder.toString().strip();
                         // Ignore the locale, the format is always iso
                         partialDateParser.parse(dateStr)
@@ -347,7 +347,7 @@ class IsfdbPublicationListHandler
                 }
                 case XML_CATALOG: {
                     // keep the ISBN if we have one, otherwise add the catalog id
-                    if (!book.contains(DBKey.ISBN)) {
+                    if (!book.contains(DBKey.BOOK.ISBN)) {
                         book.setRawProductCode(builder.toString().strip());
                     }
                     break;

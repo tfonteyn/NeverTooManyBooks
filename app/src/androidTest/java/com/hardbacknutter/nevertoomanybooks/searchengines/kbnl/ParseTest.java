@@ -68,16 +68,16 @@ class ParseTest
 
     private static void verify9020612476(@NonNull final Book book) {
         assertEquals("De Discus valt aan", book.getString(DBKey.TITLE, null));
-        assertEquals("9020612476", book.getString(DBKey.ISBN, null));
+        assertEquals("9020612476", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("428377971", book.getIdentifierValue(Identifier.SID_KBNL).orElse(null));
 
-        assertEquals("[2e dr.]", book.getString(DBKey.EDITION_INFO, null));
-        assertEquals("1973", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("157", book.getString(DBKey.PAGES, null));
-        assertEquals("nld", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("zw. ill", book.getString(DBKey.COLOR, null));
+        assertEquals("[2e dr.]", book.getString(DBKey.BOOK.EDITION_INFO, null));
+        assertEquals("1973", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("157", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("nld", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("zw. ill", book.getString(DBKey.BOOK.COLOR, null));
 
-        assertEquals("1e dr.: 1970", book.getString(DBKey.DESCRIPTION, null));
+        assertEquals("1e dr.: 1970", book.getString(DBKey.BOOK.DESCRIPTION, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -175,18 +175,18 @@ class ParseTest
 
         assertEquals("De Foundation", book.getString(DBKey.TITLE, null));
 
-        assertEquals("1983", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("9022953351", book.getString(DBKey.ISBN, null));
+        assertEquals("1983", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("9022953351", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("833191217", book.requireIdentifierValue(Identifier.SID_KBNL));
 
         assertEquals("Foundation. - Cop. 1951",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("[3e dr.]", book.getString(DBKey.EDITION_INFO, null));
-        assertEquals("geb.", book.getString(DBKey.FORMAT, null));
-        assertEquals("156", book.getString(DBKey.PAGES, null));
-        assertEquals("nld", book.getString(DBKey.LANGUAGE, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("[3e dr.]", book.getString(DBKey.BOOK.EDITION_INFO, null));
+        assertEquals("geb.", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("156", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("nld", book.getString(DBKey.BOOK.LANGUAGE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("Vert. van: Foundation"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("Vert. van: Foundation"));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -243,19 +243,19 @@ class ParseTest
                                           R.raw.kbnl_comic_1_xml);
 
         assertEquals("De buitengewone reis", book.getString(DBKey.TITLE, null));
-        assertEquals("9789463731454", book.getString(DBKey.ISBN, null));
+        assertEquals("9789463731454", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("422449148", book.requireIdentifierValue(Identifier.SID_KBNL));
 
-        assertEquals("2019", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("paperback", book.getString(DBKey.FORMAT, null));
-        assertEquals("48", book.getString(DBKey.PAGES, null));
-        assertEquals("nld", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("gekleurde illustraties", book.getString(DBKey.COLOR, null));
+        assertEquals("2019", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("paperback", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("nld", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("gekleurde illustraties", book.getString(DBKey.BOOK.COLOR, null));
 
         assertEquals("Le voyage extraordinaire. - Editions Glénat/Vents d'Ouest, 2012",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION)
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("Beeldverhaal Vertaling van: Le voyage extraordinaire"));
 
         final List<Publisher> allPublishers = book.getPublishers();
@@ -412,13 +412,13 @@ class ParseTest
 
         assertEquals("Eos magazine : technologie voor de mens Eos Eos wetenschap",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("07720084", book.getString(DBKey.ISBN, null));
+        assertEquals("07720084", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("851212786", book.requireIdentifierValue(Identifier.SID_KBNL));
 
-        assertEquals("nld", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("1983", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("nld", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("1983", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("Ondertitel varieert"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("Ondertitel varieert"));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);

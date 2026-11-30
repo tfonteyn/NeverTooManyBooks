@@ -43,9 +43,9 @@ public class LanguageDaoImpl
 
     /** Code only, ordered by last-used. */
     private static final String SELECT_ALL =
-            SELECT_DISTINCT_ + DBKey.LANGUAGE
+            SELECT_DISTINCT_ + DBKey.BOOK.LANGUAGE
             + _FROM_ + DBDefinitions.TBL_BOOKS.getName()
-            + _WHERE_ + DBKey.LANGUAGE + "<> ''"
+            + _WHERE_ + DBKey.BOOK.LANGUAGE + "<> ''"
             + _ORDER_BY_ + DBKey.DATE_LAST_UPDATED__UTC + _DESC;
     @NonNull
     private final Supplier<Languages> languagesSupplier;
@@ -59,7 +59,7 @@ public class LanguageDaoImpl
      */
     public LanguageDaoImpl(@NonNull final SynchronizedDb db,
                            @NonNull final Supplier<Languages> languagesSupplier) {
-        super(db, TAG, DBKey.LANGUAGE);
+        super(db, TAG, DBKey.BOOK.LANGUAGE);
         this.languagesSupplier = languagesSupplier;
     }
 

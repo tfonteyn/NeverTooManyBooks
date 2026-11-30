@@ -427,7 +427,7 @@ public class KbNlHtmlSearchEngine
 
         // There is no language field; e.g. French books data is the same as Dutch ones.
         // just add Dutch and hope for the best.
-        if (!book.contains(DBKey.LANGUAGE)) {
+        if (!book.contains(DBKey.BOOK.LANGUAGE)) {
             book.setLanguage("nld");
         }
     }
@@ -500,7 +500,7 @@ public class KbNlHtmlSearchEngine
 
     private void parseDatePublished(@NonNull final Element td,
                                     @NonNull final Book book) {
-        if (book.contains(DBKey.PUBLICATION_DATE)) {
+        if (book.contains(DBKey.BOOK.PUBLICATION_DATE)) {
             return;
         }
         final Element span = td.selectFirst("span");
@@ -514,7 +514,7 @@ public class KbNlHtmlSearchEngine
 
     private void parsePages(@NonNull final Element td,
                             @NonNull final Book book) {
-        if (book.contains(DBKey.PAGES)) {
+        if (book.contains(DBKey.BOOK.PAGES)) {
             return;
         }
         final Element span = td.selectFirst("span");

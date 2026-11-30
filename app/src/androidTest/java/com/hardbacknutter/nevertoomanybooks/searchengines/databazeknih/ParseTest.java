@@ -111,19 +111,19 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Případ levoruké dámy", book.getString(DBKey.TITLE, null));
-        assertEquals("9788025368626", book.getString(DBKey.ISBN, null));
+        assertEquals("9788025368626", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("546691", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH));
-        assertEquals("2024", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("ces", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("192", book.getString(DBKey.PAGES, null));
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
-        assertEquals("pevná / vázaná", book.getString(DBKey.FORMAT, null));
+        assertEquals("2024", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("ces", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("192", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
+        assertEquals("pevná / vázaná", book.getString(DBKey.BOOK.FORMAT, null));
 
         assertEquals("The Case of the Left-Handed Lady",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
         assertEquals("2007", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("Enola se stále skrývá před svým bratrem"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("Enola se stále skrývá před svým bratrem"));
 
         final List<Tag> bookTags = book.getTags();
 
@@ -202,16 +202,16 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("P.S.", book.getString(DBKey.TITLE, null));
-        assertEquals("9788024929613", book.getString(DBKey.ISBN, null));
+        assertEquals("9788024929613", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("267961", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH));
-        assertEquals("2015", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("ces", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("216", book.getString(DBKey.PAGES, null));
-        assertEquals(3.5f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
-        assertEquals("pevná / vázaná", book.getString(DBKey.FORMAT, null));
+        assertEquals("2015", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("ces", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("216", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals(3.5f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
+        assertEquals("pevná / vázaná", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("2015", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("Soubor fejetonů, kterými herečka Aňa Geislerová"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("Soubor fejetonů, kterými herečka Aňa Geislerová"));
 
         final List<Tag> bookTags = book.getTags();
 
@@ -283,19 +283,19 @@ class ParseTest
 
         assertEquals("Sonety / Milenčin nářek (dvojjazyčná kniha)",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("8072210041", book.getString(DBKey.ISBN, null));
+        assertEquals("8072210041", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("694", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH));
-        assertEquals("1997", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("1997", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         // language=jiný -> "other", not stored
-        assertNull(book.getString(DBKey.LANGUAGE, null));
-        assertEquals("352", book.getString(DBKey.PAGES, null));
-        assertEquals(4.5f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
-        assertEquals("pevná / vázaná s přebalem", book.getString(DBKey.FORMAT, null));
+        assertNull(book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("352", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals(4.5f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
+        assertEquals("pevná / vázaná s přebalem", book.getString(DBKey.BOOK.FORMAT, null));
 
         assertEquals("Sonnets / A lover's complaint",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("Dvojjazyčné vydání /česky a anglicky"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("Dvojjazyčné vydání /česky a anglicky"));
 
         final List<Tag> bookTags = book.getTags();
 
@@ -378,18 +378,18 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Nadace", book.getString(DBKey.TITLE, null));
-        assertEquals("9788025701331", book.getString(DBKey.ISBN, null));
+        assertEquals("9788025701331", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("15829", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH));
-        assertEquals("2009", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("ces", book.getString(DBKey.LANGUAGE, null));
-        assertEquals("204", book.getString(DBKey.PAGES, null));
-        assertEquals(4.5f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
-        assertEquals("pevná / vázaná s přebalem", book.getString(DBKey.FORMAT, null));
+        assertEquals("2009", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("ces", book.getString(DBKey.BOOK.LANGUAGE, null));
+        assertEquals("204", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals(4.5f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
+        assertEquals("pevná / vázaná s přebalem", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("1951", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
 
-        assertTrue(book.getString(DBKey.DESCRIPTION).startsWith("Po dlouhých dvanácti tisíciletích existence spěje galaktická Říše"));
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith("Po dlouhých dvanácti tisíciletích existence spěje galaktická Říše"));
         assertEquals("Foundation",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
 
         final List<Tag> bookTags = book.getTags();
 

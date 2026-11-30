@@ -49,7 +49,7 @@ public class RMLanguage
 
     public RMLanguage(@NonNull final BooksOnBookshelfViewModel vm) {
         editLanguageLauncher = new EditInLineStringLauncher(
-                DBKey.LANGUAGE,
+                DBKey.BOOK.LANGUAGE,
                 EditLanguageDialogFragment::new,
                 EditLanguageBottomSheet::new);
         editLanguageLauncher.setOnEditListener(
@@ -69,7 +69,7 @@ public class RMLanguage
                              @NonNull final Menu menu,
                              @NonNull final DataHolder rowData) {
 
-        if (!rowData.getString(DBKey.LANGUAGE).isEmpty()) {
+        if (!rowData.getString(DBKey.BOOK.LANGUAGE).isEmpty()) {
             final Resources res = context.getResources();
             menu.add(Menu.NONE, R.id.MENU_LANGUAGE_EDIT,
                      res.getInteger(R.integer.MENU_ORDER_EDIT),
@@ -93,7 +93,7 @@ public class RMLanguage
                                       @NonNull final DataHolder rowData,
                                       final int adapterPosition) {
         if (menuItemId == R.id.MENU_LANGUAGE_EDIT) {
-            final String text = rowData.getString(DBKey.LANGUAGE);
+            final String text = rowData.getString(DBKey.BOOK.LANGUAGE);
             final String editLang;
             if (text.length() > 3) {
                 editLang = text;

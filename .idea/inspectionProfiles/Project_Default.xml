@@ -339,6 +339,10 @@
           <option value="checkstyle:IllegalCatch" />
           <option value="OverlyBroadCatchBlock" />
           <option value="CodeBlock2Expr" />
+          <option value="checkstyle:AbbreviationAsWordInName" />
+          <option value="checkstyle:TypeName" />
+          <option value="checkstyle:ConstantName" />
+          <option value="checkstyle:MultipleStringLiterals" />
         </list>
       </option>
     </inspection_tool>

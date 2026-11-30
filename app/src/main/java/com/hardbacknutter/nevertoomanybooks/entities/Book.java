@@ -350,7 +350,7 @@ public class Book
         final Book duplicate = new Book();
 
         duplicate.setTitle(getString(DBKey.TITLE, null));
-        duplicate.setRawProductCode(getString(DBKey.ISBN, null));
+        duplicate.setRawProductCode(getString(DBKey.BOOK.ISBN, null));
 
         if (contains(Bookshelf.BKEY_LIST)) {
             duplicate.setBookshelves(getBookshelves());
@@ -371,48 +371,48 @@ public class Book
             duplicate.setTags(getTags());
         }
 
-        duplicate.setTranslatedFromTitle(getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        duplicate.setTranslatedFromLanguage(getString(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, null));
+        duplicate.setTranslatedFromTitle(getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        duplicate.setTranslatedFromLanguage(getString(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, null));
 
-        duplicate.setPrintRun(getString(DBKey.PRINT_RUN, null));
+        duplicate.setPrintRun(getString(DBKey.BOOK.PRINT_RUN, null));
         duplicate.setContentType(getContentType());
-        duplicate.setPublicationDate(getString(DBKey.PUBLICATION_DATE, null));
+        duplicate.setPublicationDate(getString(DBKey.BOOK.PUBLICATION_DATE, null));
         duplicate.setFirstPublicationDate(getString(DBKey.FIRST_PUBLICATION_DATE, null));
 
-        copyMoneyIfSet(DBKey.PRICE_LISTED, duplicate, realNumberParser);
+        copyMoneyIfSet(DBKey.BOOK.PRICE_LISTED, duplicate, realNumberParser);
 
-        duplicate.setFormat(getString(DBKey.FORMAT, null));
-        duplicate.setColor(getString(DBKey.COLOR, null));
-        duplicate.setLanguage(getString(DBKey.LANGUAGE, null));
-        duplicate.setPages(getString(DBKey.PAGES, null));
-        duplicate.setDescription(getString(DBKey.DESCRIPTION, null));
+        duplicate.setFormat(getString(DBKey.BOOK.FORMAT, null));
+        duplicate.setColor(getString(DBKey.BOOK.COLOR, null));
+        duplicate.setLanguage(getString(DBKey.BOOK.LANGUAGE, null));
+        duplicate.setPages(getString(DBKey.BOOK.PAGES, null));
+        duplicate.setDescription(getString(DBKey.BOOK.DESCRIPTION, null));
 
         // edition info: partially user data
-        if (contains(DBKey.EDITION_FLAGS)) {
+        if (contains(DBKey.BOOK.EDITION_FLAGS)) {
             duplicate.setEditionFlags(getEditionFlags());
         }
-        duplicate.setEditionInfo(getString(DBKey.EDITION_INFO, null));
+        duplicate.setEditionInfo(getString(DBKey.BOOK.EDITION_INFO, null));
 
         // user data
 
         // put/getBoolean is 'right', but as a copy, might as well just use long
-        copyLongIfSet(DBKey.SIGNED__BOOL, duplicate);
+        copyLongIfSet(DBKey.BOOK.SIGNED__BOOL, duplicate);
 
         duplicate.setRating(getRating(realNumberParser));
-        duplicate.setNotes(getString(DBKey.PERSONAL_NOTES, null));
+        duplicate.setNotes(getString(DBKey.BOOK.PERSONAL_NOTES, null));
 
         // put/getBoolean is 'right', but as a copy, might as well just use long
-        copyLongIfSet(DBKey.READ__BOOL, duplicate);
-        copyStringIfSet(DBKey.READ_PROGRESS, duplicate);
-        copyStringIfSet(DBKey.READ_START__DATE, duplicate);
-        copyStringIfSet(DBKey.READ_END__DATE, duplicate);
+        copyLongIfSet(DBKey.BOOK.READ__BOOL, duplicate);
+        copyStringIfSet(DBKey.BOOK.READ_PROGRESS, duplicate);
+        copyStringIfSet(DBKey.BOOK.READ_START__DATE, duplicate);
+        copyStringIfSet(DBKey.BOOK.READ_END__DATE, duplicate);
 
-        copyStringIfSet(DBKey.DATE_ACQUIRED, duplicate);
+        copyStringIfSet(DBKey.BOOK.DATE_ACQUIRED, duplicate);
 
-        copyMoneyIfSet(DBKey.PRICE_PAID, duplicate, realNumberParser);
+        copyMoneyIfSet(DBKey.BOOK.PRICE_PAID, duplicate, realNumberParser);
 
-        copyIntIfSet(DBKey.CONDITION_BOOK, duplicate);
-        copyIntIfSet(DBKey.CONDITION_COVER, duplicate);
+        copyIntIfSet(DBKey.BOOK.CONDITION_BOOK, duplicate);
+        copyIntIfSet(DBKey.BOOK.CONDITION_COVER, duplicate);
 
         return duplicate;
     }
@@ -492,7 +492,7 @@ public class Book
      */
     @NonNull
     public String getUuid() {
-        return getString(DBKey.BOOK_UUID);
+        return getString(DBKey.BOOK.BOOK_UUID);
     }
 
     /**
@@ -502,9 +502,9 @@ public class Book
      */
     public void setUuid(@Nullable final String uuid) {
         if (uuid != null && !uuid.isEmpty()) {
-            putString(DBKey.BOOK_UUID, uuid);
+            putString(DBKey.BOOK.BOOK_UUID, uuid);
         } else {
-            remove(DBKey.BOOK_UUID);
+            remove(DBKey.BOOK.BOOK_UUID);
         }
     }
 
@@ -567,7 +567,7 @@ public class Book
      */
     @NonNull
     public PartialDate getPublicationDate() {
-        return partialDateParser.parse(getString(DBKey.PUBLICATION_DATE))
+        return partialDateParser.parse(getString(DBKey.BOOK.PUBLICATION_DATE))
                                 .orElse(PartialDate.NOT_SET);
     }
 
@@ -578,9 +578,9 @@ public class Book
      */
     public void setPublicationDate(@Nullable final LocalDateTime date) {
         if (date != null) {
-            putString(DBKey.PUBLICATION_DATE, date.format(DateTimeFormatter.ISO_LOCAL_DATE));
+            putString(DBKey.BOOK.PUBLICATION_DATE, date.format(DateTimeFormatter.ISO_LOCAL_DATE));
         } else {
-            remove(DBKey.PUBLICATION_DATE);
+            remove(DBKey.BOOK.PUBLICATION_DATE);
         }
     }
 
@@ -591,9 +591,9 @@ public class Book
      */
     public void setPublicationDate(@Nullable final PartialDate date) {
         if (date != null) {
-            putString(DBKey.PUBLICATION_DATE, date.getIsoString());
+            putString(DBKey.BOOK.PUBLICATION_DATE, date.getIsoString());
         } else {
-            remove(DBKey.PUBLICATION_DATE);
+            remove(DBKey.BOOK.PUBLICATION_DATE);
         }
     }
 
@@ -604,9 +604,9 @@ public class Book
      */
     public void setPublicationDate(@IntRange(from = 0) final int year) {
         if (year > 0) {
-            putString(DBKey.PUBLICATION_DATE, String.valueOf(year));
+            putString(DBKey.BOOK.PUBLICATION_DATE, String.valueOf(year));
         } else {
-            remove(DBKey.PUBLICATION_DATE);
+            remove(DBKey.BOOK.PUBLICATION_DATE);
         }
     }
 
@@ -625,9 +625,9 @@ public class Book
     @Discouraged(message = "Whenever possible, use one of the other setPublicationDate(...)")
     public void setPublicationDate(@Nullable final String dateStr) {
         if (dateStr != null && !dateStr.isBlank()) {
-            putString(DBKey.PUBLICATION_DATE, dateStr);
+            putString(DBKey.BOOK.PUBLICATION_DATE, dateStr);
         } else {
-            remove(DBKey.PUBLICATION_DATE);
+            remove(DBKey.BOOK.PUBLICATION_DATE);
         }
     }
 
@@ -706,7 +706,7 @@ public class Book
      * @return {@code true} if present
      */
     public boolean hasProductCode() {
-        final String codeStr = getString(DBKey.ISBN, null);
+        final String codeStr = getString(DBKey.BOOK.ISBN, null);
         return codeStr != null && !codeStr.isEmpty();
     }
 
@@ -718,7 +718,7 @@ public class Book
      */
     @Nullable
     public ProductCode getProductCode() {
-        final String codeStr = getString(DBKey.ISBN, null);
+        final String codeStr = getString(DBKey.BOOK.ISBN, null);
         if (codeStr != null && !codeStr.isEmpty()) {
             return ISBN.parse(codeStr);
         }
@@ -732,7 +732,7 @@ public class Book
      */
     @NonNull
     public String getRawProductCode() {
-        return getString(DBKey.ISBN);
+        return getString(DBKey.BOOK.ISBN);
     }
 
     /**
@@ -742,9 +742,9 @@ public class Book
      */
     public void setRawProductCode(@Nullable final String codeStr) {
         if (codeStr != null && !codeStr.isEmpty()) {
-            putString(DBKey.ISBN, codeStr);
+            putString(DBKey.BOOK.ISBN, codeStr);
         } else {
-            remove(DBKey.ISBN);
+            remove(DBKey.BOOK.ISBN);
         }
     }
 
@@ -755,7 +755,7 @@ public class Book
      */
     @NonNull
     public String getDescription() {
-        return getString(DBKey.DESCRIPTION);
+        return getString(DBKey.BOOK.DESCRIPTION);
     }
 
     /**
@@ -765,9 +765,9 @@ public class Book
      */
     public void setDescription(@Nullable final String description) {
         if (description != null && !description.isBlank()) {
-            putString(DBKey.DESCRIPTION, description);
+            putString(DBKey.BOOK.DESCRIPTION, description);
         } else {
-            remove(DBKey.DESCRIPTION);
+            remove(DBKey.BOOK.DESCRIPTION);
         }
     }
 
@@ -778,7 +778,7 @@ public class Book
      */
     @NonNull
     public String getNotes() {
-        return getString(DBKey.PERSONAL_NOTES);
+        return getString(DBKey.BOOK.PERSONAL_NOTES);
     }
 
     /**
@@ -788,9 +788,9 @@ public class Book
      */
     public void setNotes(@Nullable final String notes) {
         if (notes != null && !notes.isBlank()) {
-            putString(DBKey.PERSONAL_NOTES, notes);
+            putString(DBKey.BOOK.PERSONAL_NOTES, notes);
         } else {
-            remove(DBKey.PERSONAL_NOTES);
+            remove(DBKey.BOOK.PERSONAL_NOTES);
         }
     }
 
@@ -801,7 +801,7 @@ public class Book
      */
     @NonNull
     public String getLocation() {
-        return getString(DBKey.LOCATION);
+        return getString(DBKey.BOOK.LOCATION);
     }
 
     /**
@@ -811,9 +811,9 @@ public class Book
      */
     public void setLocation(@Nullable final String location) {
         if (location != null && !location.isBlank()) {
-            putString(DBKey.LOCATION, location);
+            putString(DBKey.BOOK.LOCATION, location);
         } else {
-            remove(DBKey.LOCATION);
+            remove(DBKey.BOOK.LOCATION);
         }
     }
 
@@ -824,9 +824,9 @@ public class Book
      */
     public void setColor(@Nullable final String color) {
         if (color != null && !color.isBlank()) {
-            putString(DBKey.COLOR, color);
+            putString(DBKey.BOOK.COLOR, color);
         } else {
-            remove(DBKey.COLOR);
+            remove(DBKey.BOOK.COLOR);
         }
     }
 
@@ -837,7 +837,7 @@ public class Book
      */
     @NonNull
     public String getFormat() {
-        return getString(DBKey.FORMAT);
+        return getString(DBKey.BOOK.FORMAT);
     }
 
     /**
@@ -847,9 +847,9 @@ public class Book
      */
     public void setFormat(@Nullable final String format) {
         if (format != null && !format.isBlank()) {
-            putString(DBKey.FORMAT, format);
+            putString(DBKey.BOOK.FORMAT, format);
         } else {
-            remove(DBKey.FORMAT);
+            remove(DBKey.BOOK.FORMAT);
         }
     }
 
@@ -860,7 +860,7 @@ public class Book
      */
     @NonNull
     public String getPages() {
-        return getString(DBKey.PAGES);
+        return getString(DBKey.BOOK.PAGES);
     }
 
     /**
@@ -879,9 +879,9 @@ public class Book
      */
     public void setPages(@Nullable final String description) {
         if (description != null && !description.isBlank()) {
-            putString(DBKey.PAGES, description);
+            putString(DBKey.BOOK.PAGES, description);
         } else {
-            remove(DBKey.PAGES);
+            remove(DBKey.BOOK.PAGES);
         }
     }
 
@@ -892,9 +892,9 @@ public class Book
      */
     public void setPrintRun(@Nullable final String printRun) {
         if (printRun != null && !printRun.isBlank()) {
-            putString(DBKey.PRINT_RUN, printRun);
+            putString(DBKey.BOOK.PRINT_RUN, printRun);
         } else {
-            remove(DBKey.PRINT_RUN);
+            remove(DBKey.BOOK.PRINT_RUN);
         }
     }
 
@@ -905,10 +905,10 @@ public class Book
      */
     public void setPriceListed(@Nullable final Money price) {
         if (price != null) {
-            putMoney(DBKey.PRICE_LISTED, price);
+            putMoney(DBKey.BOOK.PRICE_LISTED, price);
         } else {
-            remove(DBKey.PRICE_LISTED);
-            remove(DBKey.PRICE_LISTED_CURRENCY);
+            remove(DBKey.BOOK.PRICE_LISTED);
+            remove(DBKey.BOOK.PRICE_LISTED_CURRENCY);
         }
     }
 
@@ -919,10 +919,10 @@ public class Book
      */
     public void setPricePaid(@Nullable final Money price) {
         if (price != null) {
-            putMoney(DBKey.PRICE_PAID, price);
+            putMoney(DBKey.BOOK.PRICE_PAID, price);
         } else {
-            remove(DBKey.PRICE_PAID);
-            remove(DBKey.PRICE_PAID_CURRENCY);
+            remove(DBKey.BOOK.PRICE_PAID);
+            remove(DBKey.BOOK.PRICE_PAID_CURRENCY);
         }
     }
 
@@ -933,7 +933,7 @@ public class Book
      */
     @NonNull
     public String getLanguage() {
-        return getString(DBKey.LANGUAGE);
+        return getString(DBKey.BOOK.LANGUAGE);
     }
 
     /**
@@ -945,9 +945,9 @@ public class Book
      */
     public void setLanguage(@Nullable final String language) {
         if (language != null && !language.isBlank()) {
-            putString(DBKey.LANGUAGE, language);
+            putString(DBKey.BOOK.LANGUAGE, language);
         } else {
-            remove(DBKey.LANGUAGE);
+            remove(DBKey.BOOK.LANGUAGE);
         }
     }
 
@@ -977,7 +977,7 @@ public class Book
     @NonNull
     public Optional<Locale> getLocaleAndUpdateLanguage(@NonNull final Locale userLocale,
                                                        final boolean updateLanguage) {
-        final String lang = getString(DBKey.LANGUAGE, null);
+        final String lang = getString(DBKey.BOOK.LANGUAGE, null);
         if (lang == null || lang.isBlank()) {
             return Optional.empty();
         }
@@ -985,7 +985,7 @@ public class Book
         final Optional<Locale> bookLocale = ServiceLocator.getInstance().getAppLocale()
                                                           .getLocale(lang, userLocale);
         if (bookLocale.isPresent() && updateLanguage) {
-            putString(DBKey.LANGUAGE, bookLocale.get().getISO3Language());
+            putString(DBKey.BOOK.LANGUAGE, bookLocale.get().getISO3Language());
         }
 
         return bookLocale;
@@ -1427,7 +1427,7 @@ public class Book
      */
     @NonNull
     public ContentType getContentType() {
-        return ContentType.byId(getInt(DBKey.CONTENT_TYPE));
+        return ContentType.byId(getInt(DBKey.BOOK.CONTENT_TYPE));
     }
 
     /**
@@ -1436,7 +1436,7 @@ public class Book
      * @param type to set
      */
     public void setContentType(@NonNull final ContentType type) {
-        putLong(DBKey.CONTENT_TYPE, type.getId());
+        putLong(DBKey.BOOK.CONTENT_TYPE, type.getId());
     }
 
     /**
@@ -1459,7 +1459,7 @@ public class Book
      */
     @Edition.Bitmask
     public long getEditionFlags() {
-        return getLong(DBKey.EDITION_FLAGS) & Edition.BITMASK_ALL_BITS;
+        return getLong(DBKey.BOOK.EDITION_FLAGS) & Edition.BITMASK_ALL_BITS;
     }
 
     /**
@@ -1470,7 +1470,7 @@ public class Book
      * @see Edition
      */
     public void setEditionFlags(@Edition.Bitmask final long bitmask) {
-        putLong(DBKey.EDITION_FLAGS, bitmask & Edition.BITMASK_ALL_BITS);
+        putLong(DBKey.BOOK.EDITION_FLAGS, bitmask & Edition.BITMASK_ALL_BITS);
     }
 
     /**
@@ -1480,7 +1480,7 @@ public class Book
      */
     @NonNull
     public String getEditionInfo() {
-        return getString(DBKey.EDITION_INFO);
+        return getString(DBKey.BOOK.EDITION_INFO);
     }
 
     /**
@@ -1490,9 +1490,9 @@ public class Book
      */
     public void setEditionInfo(@Nullable final String notes) {
         if (notes != null && !notes.isBlank()) {
-            putString(DBKey.EDITION_INFO, notes);
+            putString(DBKey.BOOK.EDITION_INFO, notes);
         } else {
-            remove(DBKey.EDITION_INFO);
+            remove(DBKey.BOOK.EDITION_INFO);
         }
     }
 
@@ -1505,7 +1505,7 @@ public class Book
      */
     @FloatRange(from = 0, to = 5)
     public float getRating(@NonNull final RealNumberParser parser) {
-        return getFloat(DBKey.RATING, parser);
+        return getFloat(DBKey.BOOK.RATING, parser);
     }
 
     /**
@@ -1515,9 +1515,9 @@ public class Book
      */
     public void setRating(@FloatRange(from = 0, to = 5) final float rating) {
         if (rating > 0) {
-            putFloat(DBKey.RATING, rating);
+            putFloat(DBKey.BOOK.RATING, rating);
         } else {
-            remove(DBKey.RATING);
+            remove(DBKey.BOOK.RATING);
         }
     }
 
@@ -1670,14 +1670,14 @@ public class Book
      * @param userLocale Current Locale
      */
     public void ensureLanguage(@NonNull final Locale userLocale) {
-        final String lang = getString(DBKey.LANGUAGE, null);
+        final String lang = getString(DBKey.BOOK.LANGUAGE, null);
         if (lang == null || lang.isEmpty()) {
             final List<String> previouslyUsed = ServiceLocator.getInstance()
                                                               .getLanguageDao().getList();
             if (previouslyUsed.isEmpty()) {
-                putString(DBKey.LANGUAGE, userLocale.getISO3Language());
+                putString(DBKey.BOOK.LANGUAGE, userLocale.getISO3Language());
             } else {
-                putString(DBKey.LANGUAGE, previouslyUsed.get(0));
+                putString(DBKey.BOOK.LANGUAGE, previouslyUsed.get(0));
             }
         }
     }
@@ -1687,9 +1687,9 @@ public class Book
      * If the book does not, set it to {@link Book#CONDITION_AS_NEW}.
      */
     public void ensureCondition() {
-        if (ServiceLocator.getInstance().isFieldEnabled(DBKey.CONDITION_BOOK)
-            && !contains(DBKey.CONDITION_BOOK)) {
-            putInt(DBKey.CONDITION_BOOK, Book.CONDITION_AS_NEW);
+        if (ServiceLocator.getInstance().isFieldEnabled(DBKey.BOOK.CONDITION_BOOK)
+            && !contains(DBKey.BOOK.CONDITION_BOOK)) {
+            putInt(DBKey.BOOK.CONDITION_BOOK, Book.CONDITION_AS_NEW);
         }
     }
 
@@ -1698,8 +1698,8 @@ public class Book
      * If the book does not, set it to {@code now}.
      */
     public void ensureDateAcquired() {
-        if (!contains(DBKey.DATE_ACQUIRED)) {
-            putLocalDateTime(DBKey.DATE_ACQUIRED, LocalDateTime.now());
+        if (!contains(DBKey.BOOK.DATE_ACQUIRED)) {
+            putLocalDateTime(DBKey.BOOK.DATE_ACQUIRED, LocalDateTime.now());
         }
     }
 
@@ -1738,7 +1738,7 @@ public class Book
      */
     @NonNull
     public String getTranslatedFromTitle() {
-        return getString(DBKey.TRANSLATION_ORIGINAL_TITLE);
+        return getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE);
     }
 
     /**
@@ -1752,18 +1752,18 @@ public class Book
      */
     public void setTranslatedFromTitle(@Nullable final String originalTitle) {
         if (originalTitle != null && !originalTitle.isBlank()) {
-            putString(DBKey.TRANSLATION_ORIGINAL_TITLE, originalTitle);
+            putString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, originalTitle);
 
-            if (!contains(DBKey.TRANSLATION_ORIGINAL_LANGUAGE)) {
+            if (!contains(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE)) {
                 // a wild attempt at guessing the language...
                 final String lc = originalTitle.toLowerCase(Locale.ENGLISH);
                 if (lc.startsWith("the ") || lc.contains(" the ")) {
-                    putString(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, "eng");
+                    putString(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, "eng");
                 }
             }
 
         } else {
-            remove(DBKey.TRANSLATION_ORIGINAL_TITLE);
+            remove(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE);
         }
     }
 
@@ -1776,9 +1776,9 @@ public class Book
      */
     public void setTranslatedFromLanguage(@Nullable final String originalLanguage) {
         if (originalLanguage != null && !originalLanguage.isBlank()) {
-            putString(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, originalLanguage);
+            putString(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, originalLanguage);
         } else {
-            remove(DBKey.TRANSLATION_ORIGINAL_LANGUAGE);
+            remove(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE);
         }
     }
 
@@ -1790,7 +1790,7 @@ public class Book
      * @return {@code true} if this book was read/finished.
      */
     public boolean isRead() {
-        return getBoolean(DBKey.READ__BOOL);
+        return getBoolean(DBKey.BOOK.READ__BOOL);
     }
 
     /**
@@ -1819,7 +1819,7 @@ public class Book
         if (isRead()) {
             readingProgress = ReadingProgress.finished(true);
         } else {
-            readingProgress = ReadingProgress.fromJson(getString(DBKey.READ_PROGRESS));
+            readingProgress = ReadingProgress.fromJson(getString(DBKey.BOOK.READ_PROGRESS));
         }
 
         // Copy the total number of pages if needed/possible.
@@ -1827,7 +1827,7 @@ public class Book
         if (readingProgress.getTotalPages() <= 1) {
             // We didn't have a total-pages,
             // try to coerce the detailed TEXT value into a raw number
-            final String pageCountStr = getString(DBKey.PAGES);
+            final String pageCountStr = getString(DBKey.BOOK.PAGES);
             if (!pageCountStr.isEmpty()) {
                 try {
                     final int totalPages = Integer.parseInt(pageCountStr);
@@ -1862,7 +1862,7 @@ public class Book
         // If the separate page-count field is empty, and we have a total-pages value,
         // set it as well.
         // Keep in sync with {@link BookDaoHelper#processReadProgress()} !
-        String pageCount = getString(DBKey.PAGES);
+        String pageCount = getString(DBKey.BOOK.PAGES);
         if (!progress.asPercentage() && pageCount.isEmpty()) {
             pageCount = String.valueOf(progress.getTotalPages());
         }
@@ -1877,14 +1877,14 @@ public class Book
      * <p>
      * Dev. note: using this method forces us to keep the related fields in a consistent state.
      *
-     * @param read    value for {@link DBKey#READ__BOOL}
-     * @param endDate value for {@link DBKey#READ_END__DATE}
+     * @param read    value for {@link DBKey.BOOK#READ__BOOL}
+     * @param endDate value for {@link DBKey.BOOK#READ_END__DATE}
      */
     public void internalSetReadingProgress(final boolean read,
                                            @NonNull final String endDate) {
-        putBoolean(DBKey.READ__BOOL, read);
-        putString(DBKey.READ_END__DATE, endDate);
-        putString(DBKey.READ_PROGRESS, "");
+        putBoolean(DBKey.BOOK.READ__BOOL, read);
+        putString(DBKey.BOOK.READ_END__DATE, endDate);
+        putString(DBKey.BOOK.READ_PROGRESS, "");
     }
 
     /**
@@ -1894,17 +1894,17 @@ public class Book
      * <p>
      * Dev. note: using this method forces us to keep the related fields in a consistent state.
      *
-     * @param readingProgress value for {@link DBKey#READ_PROGRESS}
-     * @param endDate         value for {@link DBKey#READ_END__DATE}
-     * @param pageCount       value for {@link DBKey#PAGES}
+     * @param readingProgress value for {@link DBKey.BOOK#READ_PROGRESS}
+     * @param endDate         value for {@link DBKey.BOOK#READ_END__DATE}
+     * @param pageCount       value for {@link DBKey.BOOK#PAGES}
      */
     public void internalSetReadingProgress(@NonNull final ReadingProgress readingProgress,
                                            @NonNull final String endDate,
                                            @NonNull final String pageCount) {
-        putBoolean(DBKey.READ__BOOL, readingProgress.isRead());
-        putString(DBKey.READ_END__DATE, endDate);
-        putString(DBKey.READ_PROGRESS, readingProgress.toJson());
-        putString(DBKey.PAGES, pageCount);
+        putBoolean(DBKey.BOOK.READ__BOOL, readingProgress.isRead());
+        putString(DBKey.BOOK.READ_END__DATE, endDate);
+        putString(DBKey.BOOK.READ_PROGRESS, readingProgress.toJson());
+        putString(DBKey.BOOK.PAGES, pageCount);
     }
 
 
@@ -1951,7 +1951,7 @@ public class Book
             }
         } else {
             // Get the permanent, UUID based, cover file for this book.
-            final String uuid = getString(DBKey.BOOK_UUID, null);
+            final String uuid = getString(DBKey.BOOK.BOOK_UUID, null);
             if (uuid != null && !uuid.isEmpty()) {
                 return ServiceLocator.getInstance().getCoverStorage().getPersistedFile(uuid, cIdx);
             }
@@ -2021,7 +2021,7 @@ public class Book
 
         } else {
             // we're in read-only mode, use the UUID storage based file name
-            final String uuid = getString(DBKey.BOOK_UUID, null);
+            final String uuid = getString(DBKey.BOOK.BOOK_UUID, null);
             if (uuid == null || uuid.isEmpty()) {
                 throw new IllegalStateException("Missing uuid");
             }
@@ -2138,7 +2138,7 @@ public class Book
     }
 
     /**
-     * Database representation of column {@link DBKey#CONTENT_TYPE}.
+     * Database representation of column {@link DBKey.BOOK#CONTENT_TYPE}.
      */
     public enum ContentType
             implements Entity, Parcelable {
@@ -2226,7 +2226,7 @@ public class Book
     }
 
     /**
-     * Database representation of column {@link DBKey#EDITION_FLAGS}.
+     * Database representation of column {@link DBKey.BOOK#EDITION_FLAGS}.
      * <p>
      * 0b00000000 = a generic edition, or we simply don't know what edition it is.
      * 0b00000001 = first edition

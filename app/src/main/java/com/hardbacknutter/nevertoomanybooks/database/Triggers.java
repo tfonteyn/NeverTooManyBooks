@@ -129,7 +129,7 @@ final class Triggers {
                // the TBL_DELETED_BOOKS contains a UUID which we imported from another device,
                // and we're syncing the delete operation on the local device.
                + " INSERT OR IGNORE INTO " + TBL_DELETED_BOOKS.getName()
-               + " (" + DBKey.BOOK_UUID + ") VALUES(OLD." + DBKey.BOOK_UUID + ");"
+               + " (" + DBKey.BOOK.BOOK_UUID + ") VALUES(OLD." + DBKey.BOOK.BOOK_UUID + ");"
                + _END;
 
         db.execSQL(DROP_TRIGGER_IF_EXISTS_ + name);
@@ -138,11 +138,11 @@ final class Triggers {
         /*
          * When the ISBN of a {@link Book} is changed, remove all other Identifiers for that book.
          */
-        name = "after_update_of_" + DBKey.ISBN + "_on_" + TBL_BOOKS.getName();
-        body = AFTER_UPDATE_OF_ + DBKey.ISBN + " ON " + TBL_BOOKS.getName()
+        name = "after_update_of_" + DBKey.BOOK.ISBN + "_on_" + TBL_BOOKS.getName();
+        body = AFTER_UPDATE_OF_ + DBKey.BOOK.ISBN + " ON " + TBL_BOOKS.getName()
                + _FOR_EACH_ROW
                // only if the field itself was changed
-               + " WHEN OLD." + DBKey.ISBN + " IS NOT NEW." + DBKey.ISBN
+               + " WHEN OLD." + DBKey.BOOK.ISBN + " IS NOT NEW." + DBKey.BOOK.ISBN
 
                + _BEGIN_
                + DELETE_FROM_ + TBL_BOOK_IDENTIFIER.getName()

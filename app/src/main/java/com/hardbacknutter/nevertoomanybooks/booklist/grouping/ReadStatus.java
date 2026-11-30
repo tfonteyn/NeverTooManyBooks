@@ -76,12 +76,12 @@ public enum ReadStatus
 
     /** WHEN/WHERE clause. */
     public static final String W_READING =
-            DBDefinitions.TBL_BOOKS.dot(DBKey.READ_START__DATE) + "<>''"
-            + " AND " + DBDefinitions.TBL_BOOKS.dot(DBKey.READ_END__DATE) + "=''";
+            DBDefinitions.TBL_BOOKS.dot(DBKey.BOOK.READ_START__DATE) + "<>''"
+            + " AND " + DBDefinitions.TBL_BOOKS.dot(DBKey.BOOK.READ_END__DATE) + "=''";
     /** WHEN/WHERE clause. */
-    public static final String W_READ = DBDefinitions.TBL_BOOKS.dot(DBKey.READ__BOOL) + "=1";
+    public static final String W_READ = DBDefinitions.TBL_BOOKS.dot(DBKey.BOOK.READ__BOOL) + "=1";
     /** WHEN/WHERE clause. */
-    public static final String W_UNREAD = DBDefinitions.TBL_BOOKS.dot(DBKey.READ__BOOL) + "=0";
+    public static final String W_UNREAD = DBDefinitions.TBL_BOOKS.dot(DBKey.BOOK.READ__BOOL) + "=0";
 
     private final int id;
 

@@ -38,6 +38,6 @@ public class LocationDaoImpl
      * @param db Database Access
      */
     public LocationDaoImpl(@NonNull final SynchronizedDb db) {
-        super(db, TAG, DBKey.LOCATION);
+        super(db, TAG, DBKey.BOOK.LOCATION);
     }
 }

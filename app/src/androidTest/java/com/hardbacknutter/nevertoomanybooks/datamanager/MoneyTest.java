@@ -106,90 +106,90 @@ class MoneyTest
 
     @Test
     void putMoney() {
-        dataManager.putMoney(DBKey.PRICE_LISTED, money);
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
+        dataManager.putMoney(DBKey.BOOK.PRICE_LISTED, money);
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
     }
 
     @Test
     void putObject() {
         // Test for put(.., Object); do NOT replace with putMoney
-        dataManager.put(DBKey.PRICE_LISTED, money);
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
+        dataManager.put(DBKey.BOOK.PRICE_LISTED, money);
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
     }
 
 
     @Test
     void putComponentsBigDecimal() {
-        dataManager.putBigDecimal(DBKey.PRICE_LISTED, BD_VALUE);
-        dataManager.putString(DBKey.PRICE_LISTED_CURRENCY, MoneyParser.GBP);
+        dataManager.putBigDecimal(DBKey.BOOK.PRICE_LISTED, BD_VALUE);
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED_CURRENCY, MoneyParser.GBP);
 
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
     }
 
     @Test
     void putComponentsBigDouble() {
         // EXPLICITLY USE putDouble FOR TESTING
-        dataManager.putDouble(DBKey.PRICE_LISTED, D_VALUE);
-        dataManager.putString(DBKey.PRICE_LISTED_CURRENCY, MoneyParser.GBP);
+        dataManager.putDouble(DBKey.BOOK.PRICE_LISTED, D_VALUE);
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED_CURRENCY, MoneyParser.GBP);
 
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
     }
 
     @Test
     void putComponentsString() {
-        dataManager.putString(DBKey.PRICE_LISTED, S_VALUE);
-        dataManager.putString(DBKey.PRICE_LISTED_CURRENCY, MoneyParser.GBP);
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED, S_VALUE);
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED_CURRENCY, MoneyParser.GBP);
 
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, MoneyParser.GBP);
     }
 
     @Test
     void putValueOnlyBigDecimal() {
-        dataManager.putBigDecimal(DBKey.PRICE_LISTED, BD_VALUE);
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, null);
+        dataManager.putBigDecimal(DBKey.BOOK.PRICE_LISTED, BD_VALUE);
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, null);
     }
 
     @Test
     void putValueOnlyBigDouble() {
         // EXPLICITLY USE putDouble FOR TESTING
-        dataManager.putDouble(DBKey.PRICE_LISTED, D_VALUE);
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, null);
+        dataManager.putDouble(DBKey.BOOK.PRICE_LISTED, D_VALUE);
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, null);
     }
 
     @Test
     void putValueOnlyBigString() {
-        dataManager.putString(DBKey.PRICE_LISTED, S_VALUE);
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, null);
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED, S_VALUE);
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, null);
     }
 
     @Test
     void putValueAndIllegalCurrencyBigDecimal() {
-        dataManager.putBigDecimal(DBKey.PRICE_LISTED, BD_VALUE);
-        dataManager.putString(DBKey.PRICE_LISTED_CURRENCY, "chocolates");
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, "chocolates");
+        dataManager.putBigDecimal(DBKey.BOOK.PRICE_LISTED, BD_VALUE);
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED_CURRENCY, "chocolates");
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, "chocolates");
     }
 
     @Test
     void putValueAndIllegalCurrencyDouble() {
         // EXPLICITLY USE putDouble FOR TESTING
-        dataManager.putDouble(DBKey.PRICE_LISTED, D_VALUE);
-        dataManager.putString(DBKey.PRICE_LISTED_CURRENCY, "chocolates");
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, "chocolates");
+        dataManager.putDouble(DBKey.BOOK.PRICE_LISTED, D_VALUE);
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED_CURRENCY, "chocolates");
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, "chocolates");
     }
 
     @Test
     void putValueAndIllegalCurrencyString() {
-        dataManager.putString(DBKey.PRICE_LISTED, S_VALUE);
-        dataManager.putString(DBKey.PRICE_LISTED_CURRENCY, "chocolates");
-        checkPriceData(dataManager, DBKey.PRICE_LISTED, BD_VALUE, "chocolates");
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED, S_VALUE);
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED_CURRENCY, "chocolates");
+        checkPriceData(dataManager, DBKey.BOOK.PRICE_LISTED, BD_VALUE, "chocolates");
     }
 
     @SuppressWarnings("deprecation")
     @Test
     void putSentiment() {
-        dataManager.putString(DBKey.PRICE_LISTED, "Far to much dosh");
+        dataManager.putString(DBKey.BOOK.PRICE_LISTED, "Far to much dosh");
 
-        final Object out = dataManager.getRawData().get(DBKey.PRICE_LISTED);
+        final Object out = dataManager.getRawData().get(DBKey.BOOK.PRICE_LISTED);
         assertNotNull(out);
         assertInstanceOf(String.class, out);
         assertEquals("Far to much dosh", out);

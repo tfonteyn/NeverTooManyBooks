@@ -78,7 +78,7 @@ public class BaseDBTest {
                                             @NonNull final String expectedValue,
                                             @Nullable final String expectedCurrency,
                                             @NonNull final MoneyParser parser) {
-        assertPriceEqual(book, DBKey.PRICE_LISTED,
+        assertPriceEqual(book, DBKey.BOOK.PRICE_LISTED,
                          new BigDecimal(expectedValue), expectedCurrency, parser);
     }
 
@@ -86,7 +86,7 @@ public class BaseDBTest {
                                             @NonNull final BigDecimal expectedValue,
                                             @Nullable final String expectedCurrency,
                                             @NonNull final MoneyParser parser) {
-        assertPriceEqual(book, DBKey.PRICE_LISTED,
+        assertPriceEqual(book, DBKey.BOOK.PRICE_LISTED,
                          expectedValue, expectedCurrency, parser);
     }
 
@@ -94,7 +94,7 @@ public class BaseDBTest {
                                           @NonNull final String expectedValue,
                                           @Nullable final String expectedCurrency,
                                           @NonNull final MoneyParser parser) {
-        assertPriceEqual(book, DBKey.PRICE_PAID,
+        assertPriceEqual(book, DBKey.BOOK.PRICE_PAID,
                          new BigDecimal(expectedValue), expectedCurrency, parser);
     }
 
@@ -102,7 +102,7 @@ public class BaseDBTest {
                                           @NonNull final BigDecimal expectedValue,
                                           @Nullable final String expectedCurrency,
                                           @NonNull final MoneyParser moneyParser) {
-        assertPriceEqual(book, DBKey.PRICE_PAID,
+        assertPriceEqual(book, DBKey.BOOK.PRICE_PAID,
                          expectedValue, expectedCurrency, moneyParser);
     }
 

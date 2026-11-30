@@ -116,7 +116,7 @@ class BookDaoTest
         book.setTitle("Streifzüge durch New York 1");
         book.setLanguage("deu");
         book.setPublicationDate("2026");
-        book.putString(DBKey.DATE_ACQUIRED, "2026-08-21");
+        book.putString(DBKey.BOOK.DATE_ACQUIRED, "2026-08-21");
         book.setRawProductCode("9783956405136");
         book.setPages("164");
         book.setPriceListed(new Money(BigDecimal.valueOf(16), Money.EURO));

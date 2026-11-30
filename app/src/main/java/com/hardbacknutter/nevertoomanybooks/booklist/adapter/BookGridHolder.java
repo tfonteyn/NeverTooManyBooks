@@ -184,7 +184,7 @@ public class BookGridHolder
         vb.content.setVisibility(View.VISIBLE);
 
         final boolean hasImage = coverHelper
-                .setImageView(vb.coverImage0, rowData.getString(DBKey.BOOK_UUID), 0);
+                .setImageView(vb.coverImage0, rowData.getString(DBKey.BOOK.BOOK_UUID), 0);
         if (hasImage) {
             vb.coverImage0.setVisibility(View.VISIBLE);
 

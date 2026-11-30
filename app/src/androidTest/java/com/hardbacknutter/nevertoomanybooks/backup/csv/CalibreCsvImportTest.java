@@ -156,11 +156,11 @@ class CalibreCsvImportTest
             final Book book = Book.from(cursor);
 
             assertEquals("Creatures of Light and Darkness", book.getString(DBKey.TITLE, null));
-            assertEquals("9780061936456", book.getString(DBKey.ISBN, null));
-            assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
-            assertEquals("epub", book.getString(DBKey.FORMAT, null));
-            assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-            assertEquals("2010-04-13", book.getString(DBKey.PUBLICATION_DATE, null));
+            assertEquals("9780061936456", book.getString(DBKey.BOOK.ISBN, null));
+            assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
+            assertEquals("epub", book.getString(DBKey.BOOK.FORMAT, null));
+            assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+            assertEquals("2010-04-13", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
             assertEquals("0061936456", book.requireIdentifierValue(Identifier.SID_ASIN));
             assertEquals("V-A-l-a7qE0C", book.requireIdentifierValue(Identifier.SID_GOOGLE));
@@ -208,10 +208,10 @@ class CalibreCsvImportTest
 
             assertEquals("The Adventures of Tom Bombadil, and Other Verses From the Red Book",
                          book.getString(DBKey.TITLE, null));
-            assertEquals("9780044407263", book.getString(DBKey.ISBN, null));
-            assertEquals("mobi", book.getString(DBKey.FORMAT, null));
-            assertEquals("eng", book.getString(DBKey.LANGUAGE, null));
-            assertEquals("2018-08-06", book.getString(DBKey.PUBLICATION_DATE, null));
+            assertEquals("9780044407263", book.getString(DBKey.BOOK.ISBN, null));
+            assertEquals("mobi", book.getString(DBKey.BOOK.FORMAT, null));
+            assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
+            assertEquals("2018-08-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
             final ReadingProgress readingProgress = book.getReadingProgress();
             assertTrue(readingProgress.asPercentage());

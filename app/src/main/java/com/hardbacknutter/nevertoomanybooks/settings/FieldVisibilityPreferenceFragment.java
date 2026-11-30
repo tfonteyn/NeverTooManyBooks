@@ -88,76 +88,76 @@ public class FieldVisibilityPreferenceFragment
         // bit: 5
         factory.bool(DBKey.FK_PUBLISHER, R.string.lbl_publisher, true);
         // bit: 6
-        factory.bool(DBKey.CONTENT_TYPE, R.string.lbl_table_of_content, true);
+        factory.bool(DBKey.BOOK.CONTENT_TYPE, R.string.lbl_table_of_content, true);
 
         // bit 7: Lending is handled elsewhere
 
         // bit: 8
         factory.bool(DBKey.AUTHOR.BOOK_AUTHOR_ROLE, R.string.lbl_author_role, true);
         // bit: 9
-        factory.bool(DBKey.CONDITION_BOOK, R.string.lbl_condition, true);
+        factory.bool(DBKey.BOOK.CONDITION_BOOK, R.string.lbl_condition, true);
         // bit: 10
-        factory.bool(DBKey.CONDITION_COVER, R.string.lbl_dust_cover, true);
+        factory.bool(DBKey.BOOK.CONDITION_COVER, R.string.lbl_dust_cover, true);
         // bit: 11
-        factory.bool(DBKey.ISBN, R.string.lbl_isbn, true);
+        factory.bool(DBKey.BOOK.ISBN, R.string.lbl_isbn, true);
         // bit: 12
-        factory.bool(DBKey.PUBLICATION_DATE, R.string.lbl_date_published, true);
+        factory.bool(DBKey.BOOK.PUBLICATION_DATE, R.string.lbl_date_published, true);
         // bit: 13
-        factory.bool(DBKey.COLOR, R.string.lbl_color, true);
+        factory.bool(DBKey.BOOK.COLOR, R.string.lbl_color, true);
         // bit: 14
-        factory.bool(DBKey.DESCRIPTION, R.string.lbl_description, true);
+        factory.bool(DBKey.BOOK.DESCRIPTION, R.string.lbl_description, true);
         // bit: 15
         // This is the icon/flag only.
         // The free-form text field is bit 40
-        factory.bool(DBKey.EDITION_FLAGS, R.string.lbl_edition, true);
+        factory.bool(DBKey.BOOK.EDITION_FLAGS, R.string.lbl_edition, true);
         // bit: 16
         factory.bool(DBKey.FIRST_PUBLICATION_DATE, R.string.lbl_date_first_publication, true);
         // bit: 17
-        factory.bool(DBKey.FORMAT, R.string.lbl_format, true);
+        factory.bool(DBKey.BOOK.FORMAT, R.string.lbl_format, true);
         // bit: 18
         factory.bool(DBKey.FK_TAG, R.string.lbl_tags, true);
         // bit: 19
-        factory.bool(DBKey.LANGUAGE, R.string.lbl_language, true);
+        factory.bool(DBKey.BOOK.LANGUAGE, R.string.lbl_language, true);
         // bit: 20
-        factory.bool(DBKey.LOCATION, R.string.lbl_location, true);
+        factory.bool(DBKey.BOOK.LOCATION, R.string.lbl_location, true);
         // bit: 21
-        factory.bool(DBKey.PAGES, R.string.lbl_pages, true);
+        factory.bool(DBKey.BOOK.PAGES, R.string.lbl_pages, true);
         // bit: 22
-        factory.bool(DBKey.PRICE_LISTED, R.string.lbl_price_listed, true);
+        factory.bool(DBKey.BOOK.PRICE_LISTED, R.string.lbl_price_listed, true);
         // bit: 23
-        factory.bool(DBKey.PRICE_PAID, R.string.lbl_price_paid, true);
+        factory.bool(DBKey.BOOK.PRICE_PAID, R.string.lbl_price_paid, true);
         // bit: 24
-        factory.bool(DBKey.PERSONAL_NOTES, R.string.lbl_personal_notes, true);
+        factory.bool(DBKey.BOOK.PERSONAL_NOTES, R.string.lbl_personal_notes, true);
         // bit: 25
-        factory.bool(DBKey.RATING, R.string.lbl_rating, true);
+        factory.bool(DBKey.BOOK.RATING, R.string.lbl_rating, true);
         // bit: 26
-        factory.bool(DBKey.SIGNED__BOOL, R.string.lbl_signed, true);
+        factory.bool(DBKey.BOOK.SIGNED__BOOL, R.string.lbl_signed, true);
         // bit: 27
         // This is the icon/flag only.
         // The detailed status is determined by DBKey.READ_PROGRESS (bit 34)
-        factory.bool(DBKey.READ__BOOL, R.string.lbl_read, true);
+        factory.bool(DBKey.BOOK.READ__BOOL, R.string.lbl_read, true);
         // bit: 28
-        factory.bool(DBKey.READ_START__DATE, R.string.lbl_read_start, true);
+        factory.bool(DBKey.BOOK.READ_START__DATE, R.string.lbl_read_start, true);
         // bit: 29
-        factory.bool(DBKey.READ_END__DATE, R.string.lbl_read_end, true);
+        factory.bool(DBKey.BOOK.READ_END__DATE, R.string.lbl_read_end, true);
         // bit: 30
         factory.bool(DBKey.DATE_ADDED__UTC, R.string.lbl_date_added, true);
         // bit: 31
         factory.bool(DBKey.DATE_LAST_UPDATED__UTC, R.string.lbl_date_last_updated, true);
         // bit: 32
-        factory.bool(DBKey.TRANSLATION_ORIGINAL_TITLE, R.string.lbl_original_title, true);
+        factory.bool(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, R.string.lbl_original_title, true);
         // bit: 33
         factory.bool(DBKey.FK_AUTHOR_REAL_AUTHOR, R.string.lbl_author_pseudonym, true);
         // bit: 34
         // This is the detailed progress only.
         // The read/unread status is determined by DBKey.READ__BOOL (bit 27)
-        factory.bool(DBKey.READ_PROGRESS, R.string.lbl_track_progress, true);
+        factory.bool(DBKey.BOOK.READ_PROGRESS, R.string.lbl_track_progress, true);
         // bit: 35
-        factory.bool(DBKey.PRINT_RUN, R.string.lbl_print_run, true);
+        factory.bool(DBKey.BOOK.PRINT_RUN, R.string.lbl_print_run, true);
         // bit: 36
-        factory.bool(DBKey.DATE_ACQUIRED, R.string.lbl_date_acquired, true);
+        factory.bool(DBKey.BOOK.DATE_ACQUIRED, R.string.lbl_date_acquired, true);
         // bit: 37
-        factory.bool(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, R.string.lbl_original_language, true);
+        factory.bool(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, R.string.lbl_original_language, true);
         // bit: 38
         factory.bool(DBKey.COVER[2], R.string.lbl_image_2, true);
         // bit: 39
@@ -165,7 +165,7 @@ public class FieldVisibilityPreferenceFragment
         // bit: 40
         // This is the free-form text
         // For the icon see bit 15
-        factory.bool(DBKey.EDITION_INFO, R.string.lbl_edition_info, true);
+        factory.bool(DBKey.BOOK.EDITION_INFO, R.string.lbl_edition_info, true);
 
         return factory;
     }

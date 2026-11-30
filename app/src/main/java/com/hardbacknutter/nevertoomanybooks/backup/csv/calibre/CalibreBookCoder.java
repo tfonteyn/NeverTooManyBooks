@@ -257,7 +257,7 @@ public class CalibreBookCoder
                     }
                     case "rating": {
                         // don't overwrite the "#rating" field
-                        if (!book.contains(DBKey.RATING)) {
+                        if (!book.contains(DBKey.BOOK.RATING)) {
                             if (!NumberParser.isZero(value)) {
                                 // if we have a non-zero, we use it.
                                 ratingParser.parse(value).ifPresent(book::setRating);
@@ -346,8 +346,8 @@ public class CalibreBookCoder
 
         // GitHub #205: force the "read" flag to =1 if a read_end" is present
         // after the above validation of the date fields.
-        if (book.contains(DBKey.READ_END__DATE)) {
-            book.putBoolean(DBKey.READ__BOOL, true);
+        if (book.contains(DBKey.BOOK.READ_END__DATE)) {
+            book.putBoolean(DBKey.BOOK.READ__BOOL, true);
         }
 
         mappers.forEach(mapper -> mapper.map(context, book));

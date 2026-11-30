@@ -117,7 +117,7 @@ class ParseTest
         searchEngine.parse(context, document, new boolean[]{false, false, false, false}, book);
         Log.d(TAG, book.toString());
 
-        assertEquals("8321331963", book.getString(DBKey.ISBN, null));
+        assertEquals("8321331963", book.getString(DBKey.BOOK.ISBN, null));
     }
 
     @Test
@@ -138,16 +138,16 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Zieleń - Kolory zła", book.getString(DBKey.TITLE, null));
-        assertEquals("9788384252963", book.getString(DBKey.ISBN, null));
+        assertEquals("9788384252963", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2026", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("2026", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("2025", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
-        assertEquals("pl", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertEquals("6985469", book.requireIdentifierValue(
                 Identifier.SID_BIBLIOTECE_PL));
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(description.startsWith("Nowy kolor bestsellerowej"));
         assertTrue(description.endsWith("metodami śledczymi. [Azymut]"));
@@ -206,17 +206,17 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Ona i dom, który tańczy", book.getString(DBKey.TITLE, null));
-        assertEquals("9788380837744", book.getString(DBKey.ISBN, null));
-        assertEquals("2024", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("9788380837744", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("2024", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("2017", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
 
-        assertEquals(1.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(1.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertEquals("pl", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertEquals("3451326", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL));
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(description.startsWith("Trzy kobiety, których"));
         assertTrue(description.endsWith("trosk jego mieszkańców."));
@@ -284,18 +284,18 @@ class ParseTest
 
         assertEquals("Studnia wstąpienia - The well of ascension",
                      book.getString(DBKey.TITLE, null));
-        assertEquals("Well of ascension", book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("9788367023290", book.getString(DBKey.ISBN, null));
-        assertEquals("2023", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("Well of ascension", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("9788367023290", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("2023", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("2008", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
 
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertEquals("pl", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertEquals("2261259", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL));
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(description.startsWith("Doskonała kontynuacja Z mgły"));
         assertTrue(description.endsWith("Orson Scott Card"));
@@ -407,16 +407,16 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Ruchome miasto", book.getString(DBKey.TITLE, null));
-        assertEquals("Cité mouvante", book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("9788328172241", book.getString(DBKey.ISBN, null));
-        assertEquals("2025", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("Cité mouvante", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("9788328172241", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("2025", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("2025", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
 
-        assertEquals("pl", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertEquals("6976045", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL));
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(description.startsWith("Komiks, piąty tom cyklu. Thorgal"));
 
@@ -554,19 +554,19 @@ class ParseTest
         assertEquals("Krótkie odpowiedzi na wielkie pytania - 22066",
                      book.getString(DBKey.TITLE, null));
         assertEquals("Brief answers to the big questions",
-                     book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("eng", book.getString(DBKey.TRANSLATION_ORIGINAL_LANGUAGE, null));
-        assertEquals("9788377052730", book.getString(DBKey.ISBN, null));
-        assertEquals("2023", book.getString(DBKey.PUBLICATION_DATE, null));
+                     book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("eng", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE, null));
+        assertEquals("9788377052730", book.getString(DBKey.BOOK.ISBN, null));
+        assertEquals("2023", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("2007", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
 
-        assertEquals(4.0f, book.getFloat(DBKey.RATING, ratingNumberParser), 0.1f);
+        assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertEquals("pl", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertEquals("3779215", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL));
 
-        final String description = book.getString(DBKey.DESCRIPTION, null);
+        final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
         assertTrue(description.startsWith("Krótkie odpowiedzi na wielkie"));
         assertTrue(description.endsWith("inne materiały archiwalne."));

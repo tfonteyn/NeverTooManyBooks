@@ -155,7 +155,7 @@ class SearchBookUpdatesViewModelTest
         assertEquals(BOOK_ID, delta.getId());
 
         // Added
-        assertEquals("remote colour", delta.getString(DBKey.COLOR, null));
+        assertEquals("remote colour", delta.getString(DBKey.BOOK.COLOR, null));
 
         // Append
         final List<Author> authors = delta.getAuthors();

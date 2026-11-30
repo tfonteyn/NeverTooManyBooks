@@ -47,7 +47,7 @@ public class RMFormat
 
     public RMFormat(@NonNull final BooksOnBookshelfViewModel vm) {
         editFormatLauncher = new EditInLineStringLauncher(
-                DBKey.FORMAT,
+                DBKey.BOOK.FORMAT,
                 EditFormatDialogFragment::new,
                 EditFormatBottomSheet::new);
         editFormatLauncher.setOnEditListener(
@@ -66,7 +66,7 @@ public class RMFormat
                              @NonNull final MenuInflater menuInflater,
                              @NonNull final Menu menu,
                              @NonNull final DataHolder rowData) {
-        if (!rowData.getString(DBKey.FORMAT).isEmpty()) {
+        if (!rowData.getString(DBKey.BOOK.FORMAT).isEmpty()) {
             final Resources res = context.getResources();
             menu.add(Menu.NONE, R.id.MENU_FORMAT_EDIT,
                      res.getInteger(R.integer.MENU_ORDER_EDIT),
@@ -90,7 +90,7 @@ public class RMFormat
                                       @NonNull final DataHolder rowData,
                                       final int adapterPosition) {
         if (menuItemId == R.id.MENU_FORMAT_EDIT) {
-            editFormatLauncher.edit(context, rowData.getString(DBKey.FORMAT));
+            editFormatLauncher.edit(context, rowData.getString(DBKey.BOOK.FORMAT));
             return true;
         }
         return false;

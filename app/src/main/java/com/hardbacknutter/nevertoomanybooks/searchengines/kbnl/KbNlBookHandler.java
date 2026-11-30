@@ -62,7 +62,7 @@ class KbNlBookHandler
 
         // There is no language field; e.g. French books data is the same as Dutch ones.
         // just add Dutch and hope for the best.
-        if (!book.isEmpty() && !book.contains(DBKey.LANGUAGE)) {
+        if (!book.isEmpty() && !book.contains(DBKey.BOOK.LANGUAGE)) {
             book.setLanguage("nld");
         }
     }
@@ -525,7 +525,7 @@ class KbNlBookHandler
      * @param currentData content of {@code labelledData}
      */
     private void parseDatePublished(@NonNull final List<CurrentData> currentData) {
-        if (book.contains(DBKey.PUBLICATION_DATE)) {
+        if (book.contains(DBKey.BOOK.PUBLICATION_DATE)) {
             return;
         }
         final String text = currentData.get(0).data;
@@ -559,7 +559,7 @@ class KbNlBookHandler
      * @param currentData content of {@code labelledData}
      */
     private void processPages(@NonNull final List<CurrentData> currentData) {
-        if (book.contains(DBKey.PAGES)) {
+        if (book.contains(DBKey.BOOK.PAGES)) {
             return;
         }
         final String text = currentData.get(0).data;

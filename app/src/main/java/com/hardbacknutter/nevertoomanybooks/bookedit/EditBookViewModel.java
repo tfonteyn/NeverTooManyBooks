@@ -386,27 +386,27 @@ public class EditBookViewModel
         //validatorConfig.addValidator(BKEY_BOOKSHELF_LIST,
         //                             nonBlankValidator, R.string.lbl_bookshelf);
 
-        validatorConfig.addValidator(DBKey.LANGUAGE,
+        validatorConfig.addValidator(DBKey.BOOK.LANGUAGE,
                                      nonBlankValidator, R.string.lbl_language);
 
         // FIXME: do we really need a validator on EDITION_FLAGS ?
-        validatorConfig.addValidator(DBKey.EDITION_FLAGS,
+        validatorConfig.addValidator(DBKey.BOOK.EDITION_FLAGS,
                                      longValidator, R.string.lbl_edition);
         // FIXME: do we really need a validator on CONTENT_TYPE ?
-        validatorConfig.addValidator(DBKey.CONTENT_TYPE,
+        validatorConfig.addValidator(DBKey.BOOK.CONTENT_TYPE,
                                      longValidator, R.string.lbl_table_of_content);
 
-        validatorConfig.addValidator(DBKey.PRICE_LISTED,
+        validatorConfig.addValidator(DBKey.BOOK.PRICE_LISTED,
                                      priceValidator, R.string.lbl_price_listed);
-        validatorConfig.addValidator(DBKey.PRICE_PAID,
+        validatorConfig.addValidator(DBKey.BOOK.PRICE_PAID,
                                      priceValidator, R.string.lbl_price_paid);
 
         validatorConfig.addCrossValidator((c, book) -> {
-            final String start = book.getString(DBKey.READ_START__DATE);
+            final String start = book.getString(DBKey.BOOK.READ_START__DATE);
             if (start.isEmpty()) {
                 return;
             }
-            final String end = book.getString(DBKey.READ_END__DATE);
+            final String end = book.getString(DBKey.BOOK.READ_END__DATE);
             if (end.isEmpty()) {
                 return;
             }
@@ -619,9 +619,9 @@ public class EditBookViewModel
 
         // If we are setting the read-end date,
         // then we must set the read-flag/progress accordingly
-        if (DBKey.READ_END__DATE.equals(fieldKey) && !dateStr.isEmpty()) {
-            book.putBoolean(DBKey.READ__BOOL, true);
-            book.putString(DBKey.READ_PROGRESS, "");
+        if (DBKey.BOOK.READ_END__DATE.equals(fieldKey) && !dateStr.isEmpty()) {
+            book.putBoolean(DBKey.BOOK.READ__BOOL, true);
+            book.putString(DBKey.BOOK.READ_PROGRESS, "");
             // Update *this* fragment + the ReadStatusFragment
             updateReadStatus(false);
         }
@@ -636,7 +636,7 @@ public class EditBookViewModel
     }
 
     boolean isAnthology() {
-        final Field<Long, View> typeField = requireField(DBKey.CONTENT_TYPE);
+        final Field<Long, View> typeField = requireField(DBKey.BOOK.CONTENT_TYPE);
         return Objects.equals(typeField.getValue(), Book.ContentType.Anthology.getId());
     }
 
@@ -903,7 +903,7 @@ public class EditBookViewModel
     private List<String> getAllListPriceCurrencies() {
         if (listPriceCurrencies == null) {
             final Set<String> set = new LinkedHashSet<>(
-                    bookDao.getCurrencies(DBKey.PRICE_LISTED));
+                    bookDao.getCurrencies(DBKey.BOOK.PRICE_LISTED));
             set.addAll(getDefaultCurrencies());
             listPriceCurrencies = new ArrayList<>(set);
         }
@@ -921,7 +921,7 @@ public class EditBookViewModel
     private List<String> getAllPricePaidCurrencies() {
         if (pricePaidCurrencies == null) {
             final Set<String> set = new LinkedHashSet<>(
-                    bookDao.getCurrencies(DBKey.PRICE_PAID));
+                    bookDao.getCurrencies(DBKey.BOOK.PRICE_PAID));
             set.addAll(getDefaultCurrencies());
             pricePaidCurrencies = new ArrayList<>(set);
         }
@@ -1292,28 +1292,28 @@ public class EditBookViewModel
                 .setValidator(field -> field.setErrorIfEmpty(errStrNonBlankRequired)));
 
         addField(fragmentId, new EditTextField<>(R.id.original_title,
-                                                 DBKey.TRANSLATION_ORIGINAL_TITLE)
+                                                 DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE)
                 .setTextInputLayoutId(R.id.lbl_original_title)
                 .setCapitalization(EditTextField.Capitalization.Title)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
 
         addField(fragmentId, new AutoCompleteTextField(R.id.original_language,
-                                                       DBKey.TRANSLATION_ORIGINAL_LANGUAGE,
+                                                       DBKey.BOOK.TRANSLATION_ORIGINAL_LANGUAGE,
                                                        c -> getAllLanguagesCodes())
                 .setFormatter(languageFormatter, true)
                 .setTextInputLayoutId(R.id.lbl_original_language));
 
-        addField(fragmentId, new EditTextField<>(R.id.description, DBKey.DESCRIPTION)
+        addField(fragmentId, new EditTextField<>(R.id.description, DBKey.BOOK.DESCRIPTION)
                 .setTextInputLayoutId(R.id.lbl_description)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
 
         // Not using a EditIsbn custom View, as we want to be able to enter all product-codes here.
-        addField(fragmentId, new EditTextField<>(R.id.isbn, DBKey.ISBN)
+        addField(fragmentId, new EditTextField<>(R.id.isbn, DBKey.BOOK.ISBN)
                 .setTextInputLayoutId(R.id.lbl_isbn));
         // don't do this for now. There is a scan icon as end-icon.
         //                  .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT)
 
-        addField(fragmentId, new AutoCompleteTextField(R.id.language, DBKey.LANGUAGE,
+        addField(fragmentId, new AutoCompleteTextField(R.id.language, DBKey.BOOK.LANGUAGE,
                                                        c -> getAllLanguagesCodes())
                 .setFormatter(languageFormatter, true)
                 .setTextInputLayoutId(R.id.lbl_language)
@@ -1339,11 +1339,11 @@ public class EditBookViewModel
         }
         initFieldsPublication = true;
 
-        addField(fragmentId, new AutoCompleteTextField(R.id.format, DBKey.FORMAT,
+        addField(fragmentId, new AutoCompleteTextField(R.id.format, DBKey.BOOK.FORMAT,
                                                        this::getAllFormats)
                 .setTextInputLayoutId(R.id.lbl_format));
 
-        addField(fragmentId, new AutoCompleteTextField(R.id.color, DBKey.COLOR,
+        addField(fragmentId, new AutoCompleteTextField(R.id.color, DBKey.BOOK.COLOR,
                                                        this::getAllColors)
                 .setTextInputLayoutId(R.id.lbl_color));
 
@@ -1359,39 +1359,39 @@ public class EditBookViewModel
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
 
         addField(fragmentId, new TextViewField<>(R.id.date_published,
-                                                 DBKey.PUBLICATION_DATE,
+                                                 DBKey.BOOK.PUBLICATION_DATE,
                                                  dateFormatter)
                 .setTextInputLayoutId(R.id.lbl_date_published)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
 
-        addField(fragmentId, new EditTextField<>(R.id.pages, DBKey.PAGES)
+        addField(fragmentId, new EditTextField<>(R.id.pages, DBKey.BOOK.PAGES)
                 .setTextInputLayoutId(R.id.lbl_pages)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
 
 
         // MUST be defined before the currency field is defined.
         final DecimalEditTextField plField =
-                new DecimalEditTextField(R.id.price_listed, DBKey.PRICE_LISTED);
+                new DecimalEditTextField(R.id.price_listed, DBKey.BOOK.PRICE_LISTED);
         plField.setFormatter(bigDecimalFormatter, false)
                .setTextInputLayoutId(R.id.lbl_price_listed)
                .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT)
                // Copy PRICE_LISTED to PRICE_PAID field if applicable
                .addOnFocusChangeListener((view, hasFocus) -> {
                    if (!hasFocus) {
-                       getField(DBKey.PRICE_PAID).ifPresent(destField -> {
+                       getField(DBKey.BOOK.PRICE_PAID).ifPresent(destField -> {
                            if (destField.isUsed()) {
                                // Test the value from the book!
                                // The field might not have been loaded yet if the
                                // fragment containing it has not been shown yet
-                               final String pps = getBook().getString(DBKey.PRICE_PAID, null);
+                               final String pps = getBook().getString(DBKey.BOOK.PRICE_PAID, null);
                                if (NumberParser.isZero(pps)) {
                                    // Paranoia... parse it.
                                    final Object source =
-                                           requireField(DBKey.PRICE_LISTED).getValue();
+                                           requireField(DBKey.BOOK.PRICE_LISTED).getValue();
                                    try {
                                        final BigDecimal value = moneyParser.toBigDecimal(source);
                                        // Update BOTH the book and the field
-                                       getBook().putBigDecimal(DBKey.PRICE_PAID, value);
+                                       getBook().putBigDecimal(DBKey.BOOK.PRICE_PAID, value);
                                        destField.setValue(value);
                                    } catch (@NonNull final NumberFormatException ignore) {
                                        // ignore
@@ -1409,24 +1409,24 @@ public class EditBookViewModel
 
         final AutoCompleteTextField plcField =
                 new AutoCompleteTextField(R.id.price_listed_currency,
-                                          DBKey.PRICE_LISTED_CURRENCY,
+                                          DBKey.BOOK.PRICE_LISTED_CURRENCY,
                                           c -> getAllListPriceCurrencies());
-        plcField.setUsedKey(DBKey.PRICE_LISTED);
+        plcField.setUsedKey(DBKey.BOOK.PRICE_LISTED);
         plcField.setTextInputLayoutId(R.id.lbl_price_listed_currency)
                 // Copy to price_paid_currency field if applicable
                 .addOnFocusChangeListener((v, hasFocus) -> {
                     if (!hasFocus) {
-                        getField(DBKey.PRICE_PAID_CURRENCY).ifPresent(destField -> {
+                        getField(DBKey.BOOK.PRICE_PAID_CURRENCY).ifPresent(destField -> {
                             if (destField.isUsed()) {
                                 // Test the value from the book!
                                 // The field might not have been loaded yet if the
                                 // fragment containing it has not been shown yet
-                                if (getBook().getString(DBKey.PRICE_PAID_CURRENCY).isBlank()) {
+                                if (getBook().getString(DBKey.BOOK.PRICE_PAID_CURRENCY).isBlank()) {
                                     final String source = (String)
-                                            requireField(DBKey.PRICE_LISTED_CURRENCY).getValue();
+                                            requireField(DBKey.BOOK.PRICE_LISTED_CURRENCY).getValue();
                                     if (source != null) {
                                         // Update BOTH the book and the field
-                                        getBook().putString(DBKey.PRICE_PAID_CURRENCY, source);
+                                        getBook().putString(DBKey.BOOK.PRICE_PAID_CURRENCY, source);
                                         destField.setValue(source);
                                     }
                                 }
@@ -1436,15 +1436,15 @@ public class EditBookViewModel
                 });
         addField(fragmentId, plcField);
 
-        addField(fragmentId, new EditTextField<>(R.id.print_run, DBKey.PRINT_RUN)
+        addField(fragmentId, new EditTextField<>(R.id.print_run, DBKey.BOOK.PRINT_RUN)
                 .setTextInputLayoutId(R.id.lbl_print_run)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
 
-        addField(fragmentId, new BitmaskChipGroupField(R.id.edition_flags, DBKey.EDITION_FLAGS,
+        addField(fragmentId, new BitmaskChipGroupField(R.id.edition_flags, DBKey.BOOK.EDITION_FLAGS,
                                                        Book.Edition::getAll)
                 .addRelatedViews(R.id.lbl_edition));
 
-        addField(fragmentId, new EditTextField<>(R.id.edition_info, DBKey.EDITION_INFO)
+        addField(fragmentId, new EditTextField<>(R.id.edition_info, DBKey.BOOK.EDITION_INFO)
                 .setTextInputLayoutId(R.id.lbl_edition_info)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
     }
@@ -1456,16 +1456,16 @@ public class EditBookViewModel
         }
         initFieldsNotes = true;
 
-        addField(fragmentId, new CompoundButtonField(R.id.cbx_signed, DBKey.SIGNED__BOOL));
+        addField(fragmentId, new CompoundButtonField(R.id.cbx_signed, DBKey.BOOK.SIGNED__BOOL));
 
-        addField(fragmentId, new RatingBarEditField(R.id.rating, DBKey.RATING));
+        addField(fragmentId, new RatingBarEditField(R.id.rating, DBKey.BOOK.RATING));
 
-        addField(fragmentId, new EditTextField<>(R.id.notes, DBKey.PERSONAL_NOTES)
+        addField(fragmentId, new EditTextField<>(R.id.notes, DBKey.BOOK.PERSONAL_NOTES)
                 .setTextInputLayoutId(R.id.lbl_notes)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
 
         // MUST be defined before the currency.
-        addField(fragmentId, new DecimalEditTextField(R.id.price_paid, DBKey.PRICE_PAID)
+        addField(fragmentId, new DecimalEditTextField(R.id.price_paid, DBKey.BOOK.PRICE_PAID)
                 .setFormatter(bigDecimalFormatter, false)
                 .setTextInputLayoutId(R.id.lbl_price_paid)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT)
@@ -1474,37 +1474,37 @@ public class EditBookViewModel
                                  R.id.price_paid_currency));
 
         addField(fragmentId, new AutoCompleteTextField(R.id.price_paid_currency,
-                                                       DBKey.PRICE_PAID_CURRENCY,
+                                                       DBKey.BOOK.PRICE_PAID_CURRENCY,
                                                        c -> getAllPricePaidCurrencies())
                 .setTextInputLayoutId(R.id.lbl_price_paid_currency)
-                .setUsedKey(DBKey.PRICE_PAID));
+                .setUsedKey(DBKey.BOOK.PRICE_PAID));
 
         addField(fragmentId, new StringArrayDropDownMenuField(R.id.condition,
-                                                              DBKey.CONDITION_BOOK,
+                                                              DBKey.BOOK.CONDITION_BOOK,
                                                               R.array.lbl_book_condition)
                 .setTextInputLayoutId(R.id.lbl_condition));
 
         addField(fragmentId, new StringArrayDropDownMenuField(R.id.condition_cover,
-                                                              DBKey.CONDITION_COVER,
+                                                              DBKey.BOOK.CONDITION_COVER,
                                                               R.array.lbl_dust_cover_condition)
                 .setTextInputLayoutId(R.id.lbl_condition_cover));
 
-        addField(fragmentId, new AutoCompleteTextField(R.id.location, DBKey.LOCATION,
+        addField(fragmentId, new AutoCompleteTextField(R.id.location, DBKey.BOOK.LOCATION,
                                                        c -> getAllLocations())
                 .setTextInputLayoutId(R.id.lbl_location));
 
-        addField(fragmentId, new TextViewField<>(R.id.date_acquired, DBKey.DATE_ACQUIRED,
+        addField(fragmentId, new TextViewField<>(R.id.date_acquired, DBKey.BOOK.DATE_ACQUIRED,
                                                  dateFormatter)
                 .setTextInputLayoutId(R.id.lbl_date_acquired)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT));
 
-        addField(fragmentId, new TextViewField<>(R.id.read_start, DBKey.READ_START__DATE,
+        addField(fragmentId, new TextViewField<>(R.id.read_start, DBKey.BOOK.READ_START__DATE,
                                                  dateFormatter)
                 .setTextInputLayoutId(R.id.lbl_read_start)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT)
                 .setValidator(this::validateReadStartAndEndFields));
 
-        addField(fragmentId, new TextViewField<>(R.id.read_end, DBKey.READ_END__DATE,
+        addField(fragmentId, new TextViewField<>(R.id.read_end, DBKey.BOOK.READ_END__DATE,
                                                  dateFormatter)
                 .setTextInputLayoutId(R.id.lbl_read_end)
                 .setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT)
@@ -1514,8 +1514,8 @@ public class EditBookViewModel
     private boolean validateReadStartAndEndFields(@NonNull final Field<String, TextView> field) {
 
         // we ignore the passed field, so we can use this validator for both fields.
-        final Field<String, TextView> startField = requireField(DBKey.READ_START__DATE);
-        final Field<String, TextView> endField = requireField(DBKey.READ_END__DATE);
+        final Field<String, TextView> startField = requireField(DBKey.BOOK.READ_START__DATE);
+        final Field<String, TextView> endField = requireField(DBKey.BOOK.READ_END__DATE);
 
         final String start = startField.getValue();
         if (start == null || start.isEmpty()) {
@@ -1549,7 +1549,7 @@ public class EditBookViewModel
         initFieldsToc = true;
 
         addField(fragmentId, new EntityListDropDownMenuField<>(R.id.book_type,
-                                                               DBKey.CONTENT_TYPE,
+                                                               DBKey.BOOK.CONTENT_TYPE,
                                                                Book.ContentType.getAll())
                 .setTextInputLayoutId(R.id.lbl_book_type));
     }
@@ -1562,7 +1562,7 @@ public class EditBookViewModel
         initFieldsExternalId = true;
 
         addField(fragmentId, new CompoundButtonField(R.id.btn_auto_update_allowed,
-                                                     DBKey.AUTO_UPDATE));
+                                                     DBKey.BOOK.AUTO_UPDATE));
 
         // Identifiers are all 'String' values.
         // Use a custom formatter to keep the field empty instead of displaying "0" values.

@@ -114,12 +114,12 @@ class ParseTest
         Log.d(TAG, book.toString());
 
         assertEquals("Η γαλέρα του Οβελίξ", book.getString(DBKey.TITLE, null));
-        assertEquals("La Galère d'Obélix", book.getString(DBKey.TRANSLATION_ORIGINAL_TITLE, null));
-        assertEquals("9789603211495", book.getString(DBKey.ISBN, null));
+        assertEquals("La Galère d'Obélix", book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
+        assertEquals("9789603211495", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("2008-01", book.getString(DBKey.PUBLICATION_DATE, null));
-        assertEquals("Μαλακό εξώφυλλο", book.getString(DBKey.FORMAT, null));
-        assertEquals("48", book.getString(DBKey.PAGES, null));
+        assertEquals("2008-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
+        assertEquals("Μαλακό εξώφυλλο", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
 
         final String description = book.getDescription();
         assertTrue(description.startsWith("Η γαλέρα του αυτοκράτορα καταλαμβάνεται"));
@@ -196,13 +196,13 @@ class ParseTest
         assertEquals(
                 "Ο Κωνσταντίνος Χατζόπουλος ως συγγραφέας και θεωρητικός - Πρακτικά επιστημονικό συμποσίου: Αγρίνιο, 14-17 Μαΐου 1993, Δημοτικό θέατρο",
                 book.getString(DBKey.TITLE, null));
-        assertEquals("9789602489147", book.getString(DBKey.ISBN, null));
+        assertEquals("9789602489147", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("1998-06", book.getString(DBKey.PUBLICATION_DATE, null));
+        assertEquals("1998-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("1998-06", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
-        assertEquals("Μαλακό εξώφυλλο", book.getString(DBKey.FORMAT, null));
-        assertEquals("603", book.getString(DBKey.PAGES, null));
-        assertEquals("ell", book.getString(DBKey.LANGUAGE, null));
+        assertEquals("Μαλακό εξώφυλλο", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("603", book.getString(DBKey.BOOK.PAGES, null));
+        assertEquals("ell", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertTrue(book.getDescription().startsWith("Εισηγητές: Καρβέλης, Τάκης - Ιλίνσκαγια,"));
 

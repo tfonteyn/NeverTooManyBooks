@@ -169,11 +169,11 @@ class ResultsAccumulator {
                 } else if (LIST_KEYS.contains(key)) {
                     processList(key, result, book);
 
-                } else if (DBKey.RATING.equals(key)) {
+                } else if (DBKey.BOOK.RATING.equals(key)) {
                     //ENHANCE: don't take first rating, but calc the average
                     processRating(key, result, book, realNumberParser);
 
-                } else if (DBKey.ISBN.equals(key)) {
+                } else if (DBKey.BOOK.ISBN.equals(key)) {
                     // We need to check isbn-13 versus isbn-10 values specifically
                     processIsbn(key, result, book);
                 } else {

@@ -149,7 +149,7 @@ public class CalibreCustomFieldCoder {
                     final int total = Integer.parseInt(split[1]);
                     if (total > 0) {
                         book.setReadingProgress(new ReadingProgress(page, total));
-                        if (!book.contains(DBKey.PAGES)) {
+                        if (!book.contains(DBKey.BOOK.PAGES)) {
                             book.setPages(total);
                         }
                     }

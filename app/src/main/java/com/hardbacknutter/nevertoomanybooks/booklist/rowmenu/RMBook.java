@@ -110,7 +110,7 @@ public class RMBook
         }
         menuHandlers.forEach(h -> h.onCreateMenu(context, menuInflater, menu, rowData));
 
-        final boolean isRead = rowData.getBoolean(DBKey.READ__BOOL);
+        final boolean isRead = rowData.getBoolean(DBKey.BOOK.READ__BOOL);
         menu.findItem(R.id.MENU_BOOK_SET_READ).setVisible(!isRead);
         menu.findItem(R.id.MENU_BOOK_SET_UNREAD).setVisible(isRead);
 
@@ -140,7 +140,7 @@ public class RMBook
         if (menuItemId == R.id.MENU_BOOK_SET_READ
             || menuItemId == R.id.MENU_BOOK_SET_UNREAD) {
             // toggle the read status
-            final boolean status = !rowData.getBoolean(DBKey.READ__BOOL);
+            final boolean status = !rowData.getBoolean(DBKey.BOOK.READ__BOOL);
             vm.setBookRead(bookId, status);
             return true;
 
