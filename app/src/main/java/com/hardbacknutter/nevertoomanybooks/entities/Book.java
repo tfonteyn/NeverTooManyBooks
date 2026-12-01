@@ -88,7 +88,7 @@ import com.hardbacknutter.nevertoomanybooks.entities.merging.SeriesPruner;
 import com.hardbacknutter.nevertoomanybooks.entities.merging.TagPruner;
 import com.hardbacknutter.nevertoomanybooks.entities.merging.TocEntryPruner;
 import com.hardbacknutter.nevertoomanybooks.localsearch.LocalSearchCriteria;
-import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreBookData;
 import com.hardbacknutter.nevertoomanybooks.sync.stripinfo.StripInfoCollectionData;
 import com.hardbacknutter.nevertoomanybooks.utils.ReorderHelper;
 import com.hardbacknutter.util.logger.LoggerFactory;
@@ -299,8 +299,7 @@ public class Book
         setIdentifiers(serviceLocator.getBookIdentifierDao().getByFkId(bookId));
         setTags(serviceLocator.getTagDao().getByBookId(bookId));
 
-        // do NOT preload the full Calibre library object. We hardly ever need it as such.
-        // see #getCalibreLibrary
+        setCalibreBookData(serviceLocator.getCalibreDao().getByBookId(bookId));
     }
 
     /**
@@ -1565,80 +1564,26 @@ public class Book
     }
 
     /**
-     * Get the {@link CalibreLibrary}.
+     * Get the Calibre book data.
      *
-     * @return library
+     * @return data
      */
     @NonNull
-    public Optional<CalibreLibrary> getCalibreLibrary() {
-        // The below could be replaced by a simple:
-        //    return getCalibreBookData().flatMap(CalibreBookData::getCalibreLibrary);
-        // but that is potentially TWO trips to the database.
-        // For now, we keep using the below optimized version
-
-        // Sanity check: the library id must be present, or else this is NOT a Calibre book
-        if (!contains(DBKey.FK_CALIBRE_LIBRARY)) {
-            return Optional.empty();
-        }
-
-        // We MIGHT have the cached CalibreLibrary.
-        final CalibreLibrary library = getParcelable(CalibreLibrary.BKEY_LIST);
-        if (library != null) {
-            return Optional.of(library);
-        }
-
-        // but if not, go explicitly fetch it.
-        final Optional<CalibreLibrary> oLibrary = ServiceLocator
-                .getInstance()
-                .getCalibreLibraryDao()
-                .findById(getLong(DBKey.FK_CALIBRE_LIBRARY));
-
-        // cache it for reuse
-        oLibrary.ifPresent(lib -> putParcelable(CalibreLibrary.BKEY_LIST, lib));
-
-        return oLibrary;
+    public Optional<CalibreBookData> getCalibreBookData() {
+        return Optional.ofNullable(getParcelable(CalibreBookData.BKEY));
     }
 
     /**
-     * Set the {@link CalibreLibrary}.
+     * Set or remove the Calibre book data.
      *
-     * @param library to set; use {@code null} to remove.
+     * @param data to set; use {@code null} to remove.
      */
-    public void setCalibreLibrary(@Nullable final CalibreLibrary library) {
-        if (library != null) {
-            // Always add the ID separately
-            putLong(DBKey.FK_CALIBRE_LIBRARY, library.getId());
-            // and cache the object itself
-            putParcelable(CalibreLibrary.BKEY_LIST, library);
+    public void setCalibreBookData(@Nullable final CalibreBookData data) {
+        if (data != null) {
+            putParcelable(CalibreBookData.BKEY, data);
         } else {
-            removeCalibreData();
+            remove(CalibreBookData.BKEY);
         }
-    }
-
-    /**
-     * Check if this book has all the Calibre keys needed.
-     * <p>
-     * FIXME: for now {@code BookDaoImpl#getBookCursor} will always left-join
-     *  the calibre fields for a book. Hence, this simple test is fine for now.
-     *
-     * @return {@code true} is this book <strong>is</strong> a CalibreBook
-     */
-    public boolean isCalibreBook() {
-        // DBKey.CALIBRE.BOOK_MAIN_FORMAT is considered optional
-        return contains(DBKey.FK_CALIBRE_LIBRARY)
-               && contains(DBKey.CALIBRE.BOOK.ID)
-               && !getString(DBKey.CALIBRE.BOOK.UUID).isEmpty();
-    }
-    
-    private void removeCalibreData() {
-        // Remove a potentially cached CalibreLibrary
-        remove(CalibreLibrary.BKEY_LIST);
-
-        // Remove the CalibreBookData keys
-        remove(DBKey.FK_CALIBRE_LIBRARY);
-        remove(DBKey.CALIBRE.BOOK.ID);
-        remove(DBKey.CALIBRE.BOOK.UUID);
-        remove(DBKey.CALIBRE.BOOK.MAIN_FORMAT);
     }
 
     /**

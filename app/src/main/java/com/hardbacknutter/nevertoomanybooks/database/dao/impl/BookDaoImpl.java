@@ -512,6 +512,10 @@ public class BookDaoImpl
 
     /**
      * Return a Cursor with all Books selected by the passed arguments.
+     * <p>
+     * The cursor will contain all the standard book-table columns
+     * and the potential loanee name.
+     * NO other tables are joined with.
      *
      * @param whereClause   without the {@code where} keyword, can be {@code null} or {@code ""}
      * @param selectionArgs You may include ?s in where clause in the query,
@@ -526,25 +530,21 @@ public class BookDaoImpl
                                       @Nullable final String[] selectionArgs,
                                       @Nullable final CharSequence orderByClause) {
 
-        final String sql = SELECT_
-                           + Sql.BOOK_COLUMNS
+        final String sql =
+                SELECT_ + Sql.BOOK_COLUMNS
 
-                           // LEFT OUTER JOIN, COALESCE nulls to ""
-                           + ",COALESCE(" + TBL_BOOK_LOANEE.dot(DBKey.LOANEE_NAME) + ", '')"
-                           + _AS_ + DBKey.LOANEE_NAME
+                // LEFT OUTER JOIN, COALESCE nulls to ""
+                + ",COALESCE(" + TBL_BOOK_LOANEE.dot(DBKey.LOANEE_NAME) + ", '')"
+                + _AS_ + DBKey.LOANEE_NAME
 
-                           // LEFT OUTER JOIN, columns default to NULL
-                           + ',' + Sql.CALIBRE_COLUMNS
+                + _FROM_ + TBL_BOOKS.as() + TBL_BOOKS.leftOuterJoin(TBL_BOOK_LOANEE)
 
-                           + _FROM_ + TBL_BOOKS.as()
-                           + TBL_BOOKS.leftOuterJoin(TBL_BOOK_LOANEE)
-                           + TBL_BOOKS.leftOuterJoin(TBL_CALIBRE_BOOKS)
-                           + (whereClause != null && whereClause.length() > 0
-                              ? _WHERE_ + whereClause : "")
-                           + (orderByClause != null && orderByClause.length() > 0
-                              ? _ORDER_BY_ + orderByClause : "")
+                + (whereClause != null && whereClause.length() > 0
+                   ? _WHERE_ + whereClause : "")
+                + (orderByClause != null && orderByClause.length() > 0
+                   ? _ORDER_BY_ + orderByClause : "")
 
-                           + _COLLATION;
+                + _COLLATION;
 
         return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
     }
@@ -632,10 +632,7 @@ public class BookDaoImpl
                     SqlEncode.dateTime(sinceDateTime)};
         }
 
-        final String sql = SELECT_
-                           + Sql.BOOK_COLUMNS
-                           + ',' + Sql.CALIBRE_COLUMNS
-
+        final String sql = SELECT_ + Sql.BOOK_COLUMNS
                            + _FROM_ + TBL_BOOKS.as()
                            + TBL_BOOKS.leftOuterJoin(TBL_CALIBRE_BOOKS)
                            + _WHERE_ + whereClause
@@ -670,12 +667,7 @@ public class BookDaoImpl
             selectionArgs = new String[]{SqlEncode.dateTime(sinceDateTime)};
         }
 
-        final String sql = SELECT_
-                           + Sql.BOOK_COLUMNS
-
-                           // LEFT OUTER JOIN, columns default to NULL
-                           + ',' + Sql.STRIPINFO_COLUMNS
-
+        final String sql = SELECT_ + Sql.BOOK_COLUMNS
                            + _FROM_ + TBL_BOOKS.as()
                            + TBL_BOOKS.leftOuterJoin(TBL_STRIPINFO_COLLECTION)
                            + _WHERE_ + whereClause
@@ -1014,21 +1006,6 @@ public class BookDaoImpl
                         // added/updated
                         DBKey.DATE_ADDED__UTC, DBKey.DATE_LAST_UPDATED__UTC,
                         DBKey.BOOK.AUTO_UPDATE);
-
-        private static final String CALIBRE_COLUMNS =
-                TBL_CALIBRE_BOOKS.dotAs(DBKey.CALIBRE.BOOK.ID,
-                                        DBKey.CALIBRE.BOOK.UUID,
-                                        DBKey.CALIBRE.BOOK.MAIN_FORMAT,
-                                        DBKey.FK_CALIBRE_LIBRARY);
-
-        private static final String STRIPINFO_COLUMNS =
-                TBL_STRIPINFO_COLLECTION.dotAs(DBKey.STRIP_INFO.BOOK_ID,
-                                               DBKey.STRIP_INFO.COLLECTION_ID,
-                                               DBKey.STRIP_INFO.OWNED,
-                                               DBKey.STRIP_INFO.DIGITAL,
-                                               DBKey.STRIP_INFO.WANTED,
-                                               DBKey.STRIP_INFO.AMOUNT,
-                                               DBKey.STRIP_INFO.LAST_SYNC_DATE__UTC);
 
         /** All Book titles for a rebuild of the {@link DBKey#TITLE_OB} column. */
         private static final String OB_REBUILD_TITLES =
