@@ -23,8 +23,9 @@ import android.content.Context;
 
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import java.util.Optional;
+import java.util.NoSuchElementException;
 
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreBookData;
@@ -39,6 +40,8 @@ public interface CalibreDao {
      * @param book    to process
      *
      * @return {@code true} if any changes were made
+     *
+     * @throws NoSuchElementException (debug)
      */
     boolean insertOrUpdate(@NonNull Context context,
                            @NonNull Book book);
@@ -53,6 +56,8 @@ public interface CalibreDao {
      *
      * @return {@code true} if an insert was done.
      *         {@code false} if no insert was <strong>attempted</strong>
+     *
+     * @throws NoSuchElementException (debug)
      */
     boolean insert(@NonNull Context context,
                    @NonNull Book book);
@@ -66,6 +71,8 @@ public interface CalibreDao {
      * @param book    to process
      *
      * @return {@code true} if any changes were made
+     *
+     * @throws NoSuchElementException (debug)
      */
     boolean update(@NonNull Context context,
                    @NonNull Book book);
@@ -87,4 +94,14 @@ public interface CalibreDao {
      */
     @IntRange(from = 0)
     long getBookIdFromCalibreUuid(@NonNull String uuid);
+
+    /**
+     * Get the Calibre data for the given local book id.
+     *
+     * @param bookId the local book id
+     *
+     * @return data
+     */
+    @Nullable
+    CalibreBookData getByBookId(@IntRange(from = 1) long bookId);
 }

@@ -26,11 +26,10 @@ import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BuildConfig;
-import com.hardbacknutter.nevertoomanybooks.DEBUG_SWITCHES;
-import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.core.database.SynchronizedDb;
 import com.hardbacknutter.nevertoomanybooks.core.database.SynchronizedStatement;
 import com.hardbacknutter.nevertoomanybooks.core.database.TransactionException;
@@ -38,7 +37,6 @@ import com.hardbacknutter.nevertoomanybooks.database.CursorRow;
 import com.hardbacknutter.nevertoomanybooks.database.DBDefinitions;
 import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.database.dao.CalibreDao;
-import com.hardbacknutter.nevertoomanybooks.database.dao.CalibreLibraryDao;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreBookData;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
@@ -52,8 +50,8 @@ public class CalibreDaoImpl
 
     private static final String ERROR_INSERT_FROM = "Insert from\n";
     private static final String ERROR_UPDATE_FROM = "Update from\n";
-
-    private final CalibreLibraryDao calibreLibraryDao;
+    private static final String ERROR_NO_CALIBRE_LIBRARY_FOUND_FOR_BOOK =
+            "No Calibre Library found for book: ";
 
     /**
      * Constructor.
@@ -62,26 +60,19 @@ public class CalibreDaoImpl
      */
     public CalibreDaoImpl(@NonNull final SynchronizedDb db) {
         super(db, TAG);
-        calibreLibraryDao = ServiceLocator.getInstance().getCalibreLibraryDao();
     }
 
-    /**
-     * Get the Calibre data for the given local book id.
-     *
-     * @param bookId the local book id
-     *
-     * @return data
-     */
-    @NonNull
-    public Optional<CalibreBookData> findByLocalBookId(@IntRange(from = 1) final long bookId) {
+    @Nullable
+    @Override
+    public CalibreBookData getByBookId(@IntRange(from = 1) final long bookId) {
         try (Cursor cursor = db.rawQuery(Sql.FIND_BY_LOCAL_BOOK_ID,
                                          new String[]{String.valueOf(bookId)})) {
-            final CursorRow rowData = new CursorRow(cursor);
             if (cursor.moveToFirst()) {
-                return Optional.of(new CalibreBookData(rowData));
+                final CursorRow rowData = new CursorRow(cursor);
+                return new CalibreBookData(rowData);
             }
         }
-        return Optional.empty();
+        return null;
     }
 
     @Override
@@ -95,7 +86,8 @@ public class CalibreDaoImpl
 
     @Override
     public boolean insertOrUpdate(@NonNull final Context context,
-                               @NonNull final Book book) {
+                                  @NonNull final Book book)
+            throws NoSuchElementException {
 
         if (BuildConfig.DEBUG /* always */) {
             if (!db.inTransaction()) {
@@ -103,66 +95,24 @@ public class CalibreDaoImpl
             }
         }
 
-        final Optional<CalibreBookData> oExisting = findByLocalBookId(book.getId());
-        if (oExisting.isPresent()) {
-            if (oExisting.get().equals(book)) {
+        final CalibreBookData incoming = book.getCalibreBookData().orElseThrow();
+        final CalibreBookData existing = getByBookId(book.getId());
+        if (existing != null) {
+            if (existing.equals(incoming)) {
                 return false;
             }
 
             return update(context, book);
+
         } else {
             return insert(context, book);
         }
     }
 
-    @Nullable
-    private CalibreLibrary getOrCreateLibrary(@NonNull final Context context,
-                                              @NonNull final Book book) {
-        final CalibreLibrary library;
-
-        if (book.contains(CalibreLibrary.BKEY_LIST)) {
-            //reminder: do not use book.getCalibreLibrary();
-            // There is no point in trying to find the library when we're actively
-            // only now going to insert it.
-            library = book.getParcelable(CalibreLibrary.BKEY_LIST);
-
-            //noinspection DataFlowIssue
-            calibreLibraryDao.fixId(context, library);
-            if (library.getId() == 0) {
-                calibreLibraryDao.insert(library);
-            }
-        } else if (book.contains(DBKey.FK_CALIBRE_LIBRARY)) {
-            library = calibreLibraryDao.findById(book.getLong(DBKey.FK_CALIBRE_LIBRARY))
-                                       .orElse(null);
-            if (library == null) {
-                // The book did not have a full library object;
-                // It did have a library id, but that library does not exist.
-                // This can happen if the import data contained old (pre) v2.5.1
-                // encoded library data.
-                // Log and bail out but do NOT throw an error!
-                if (BuildConfig.DEBUG && DEBUG_SWITCHES.IMPORT_CALIBRE_BOOKS) {
-                    LoggerFactory.getLogger()
-                                 .d(TAG, "CalibreLibrary invalid(1) for book=" + book.getId());
-                }
-                return null;
-            }
-        } else {
-            // This can happen if the import data contained old (pre) v2.5.1
-            // encoded library data.
-            // Log and bail out but do NOT throw an error!
-            if (BuildConfig.DEBUG && DEBUG_SWITCHES.IMPORT_CALIBRE_BOOKS) {
-                LoggerFactory.getLogger()
-                             .d(TAG, "CalibreLibrary invalid(2) for book=" + book.getId());
-            }
-            return null;
-        }
-
-        return library;
-    }
-
     @Override
     public boolean insert(@NonNull final Context context,
-                          @NonNull final Book book) {
+                          @NonNull final Book book)
+            throws NoSuchElementException {
 
         if (BuildConfig.DEBUG /* always */) {
             if (!db.inTransaction()) {
@@ -170,18 +120,23 @@ public class CalibreDaoImpl
             }
         }
 
-        final CalibreLibrary library = getOrCreateLibrary(context, book);
-        if (library == null) {
-            // bail out but do NOT throw an error!
+        final CalibreBookData data = book.getCalibreBookData().orElseThrow();
+
+        final Optional<CalibreLibrary> library = data.getCalibreLibrary();
+        // In theory the Library will always be present at this point
+        // unless the user has duplicated their CCS library and gave it a different name.
+        // We're sure they will log an issue if they ever do this and see it fails to sync...
+        if (library.isEmpty()) {
+            LoggerFactory.getLogger().e(TAG, ERROR_NO_CALIBRE_LIBRARY_FOUND_FOR_BOOK + book);
             return false;
         }
 
         try (SynchronizedStatement stmt = db.compileStatement(Sql.INSERT)) {
             stmt.bindLong(1, book.getId());
-            stmt.bindLong(2, library.getId());
-            stmt.bindLong(3, book.getInt(DBKey.CALIBRE.BOOK.ID));
-            stmt.bindString(4, book.getString(DBKey.CALIBRE.BOOK.UUID));
-            stmt.bindString(5, book.getString(DBKey.CALIBRE.BOOK.MAIN_FORMAT));
+            stmt.bindLong(2, library.get().getId());
+            stmt.bindLong(3, data.getCalibreBookId());
+            stmt.bindString(4, data.getCalibreBookUuid());
+            stmt.bindString(5, data.getFileFormat());
 
             stmt.executeInsert(() -> ERROR_INSERT_FROM + book);
         }
@@ -190,7 +145,8 @@ public class CalibreDaoImpl
 
     @Override
     public boolean update(@NonNull final Context context,
-                          @NonNull final Book book) {
+                          @NonNull final Book book)
+            throws NoSuchElementException {
 
         if (BuildConfig.DEBUG /* always */) {
             if (!db.inTransaction()) {
@@ -198,17 +154,22 @@ public class CalibreDaoImpl
             }
         }
 
-        final CalibreLibrary library = getOrCreateLibrary(context, book);
-        if (library == null) {
-            // bail out but do NOT throw an error!
+        final CalibreBookData data = book.getCalibreBookData().orElseThrow();
+
+        final Optional<CalibreLibrary> library = data.getCalibreLibrary();
+        // In theory the Library will always be present at this point
+        // unless the user has duplicated their CCS library and gave it a different name.
+        // We're sure they will log an issue if they ever do this and see it fails to sync...
+        if (library.isEmpty()) {
+            LoggerFactory.getLogger().e(TAG, ERROR_NO_CALIBRE_LIBRARY_FOUND_FOR_BOOK + book);
             return false;
         }
 
         try (SynchronizedStatement stmt = db.compileStatement(Sql.UPDATE)) {
-            stmt.bindLong(1, library.getId());
-            stmt.bindLong(2, book.getInt(DBKey.CALIBRE.BOOK.ID));
-            stmt.bindString(3, book.getString(DBKey.CALIBRE.BOOK.UUID));
-            stmt.bindString(4, book.getString(DBKey.CALIBRE.BOOK.MAIN_FORMAT));
+            stmt.bindLong(1, library.get().getId());
+            stmt.bindLong(2, data.getCalibreBookId());
+            stmt.bindString(3, data.getCalibreBookUuid());
+            stmt.bindString(4, data.getFileFormat());
 
             stmt.bindLong(5, book.getId());
 
@@ -237,11 +198,11 @@ public class CalibreDaoImpl
                 + ") VALUES (?,?,?,?,?)";
 
         static final String UPDATE =
-                UPDATE_ + DBDefinitions.TBL_CALIBRE_BOOKS.getName() + _SET_
-                + DBKey.FK_CALIBRE_LIBRARY + "=?"
-                + DBKey.CALIBRE.BOOK.ID + "=?"
-                + DBKey.CALIBRE.BOOK.UUID + "=?"
-                + DBKey.CALIBRE.BOOK.MAIN_FORMAT + "=?"
+                UPDATE_ + DBDefinitions.TBL_CALIBRE_BOOKS.getName()
+                + _SET_ + DBKey.FK_CALIBRE_LIBRARY + "=?"
+                + ',' + DBKey.CALIBRE.BOOK.ID + "=?"
+                + ',' + DBKey.CALIBRE.BOOK.UUID + "=?"
+                + ',' + DBKey.CALIBRE.BOOK.MAIN_FORMAT + "=?"
                 + _WHERE_ + DBKey.FK_BOOK + "=?";
 
         /** Get the id of a {@link Book} by its Calibre-book UUID. */
