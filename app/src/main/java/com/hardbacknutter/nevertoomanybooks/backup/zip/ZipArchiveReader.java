@@ -62,6 +62,11 @@ import com.hardbacknutter.nevertoomanybooks.io.RecordType;
  * Currently supported formats.
  * <ul>
  *     <li>
+ *         v11: app version 8.3.0
+ *               {@link com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreBookData}
+ *               is now written as separate object(list)
+ *     </li>
+ *     <li>
  *         v10: app version 8.1.0
  *               Prices (Money) is now written as BigDecimal/Strings.
  *     </li>
