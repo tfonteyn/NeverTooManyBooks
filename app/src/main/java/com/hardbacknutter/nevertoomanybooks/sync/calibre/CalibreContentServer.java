@@ -98,7 +98,6 @@ import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
 import com.hardbacknutter.nevertoomanybooks.covers.ImageDownloader;
 import com.hardbacknutter.nevertoomanybooks.covers.ImageFileInfo;
 import com.hardbacknutter.nevertoomanybooks.covers.ImageStorageException;
-import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.database.dao.BookshelfDao;
 import com.hardbacknutter.nevertoomanybooks.database.dao.CalibreLibraryDao;
 import com.hardbacknutter.nevertoomanybooks.entities.Author;
@@ -724,8 +723,8 @@ public final class CalibreContentServer
                     }
                 }
 
-                // Using the UUID, or fallback on the id, and check if we already
-                // have the library in our local database
+                // Using the UUID, or fallback on the stringId,
+                // and check if we already have the library in our local database
                 @Nullable
                 CalibreLibrary library = null;
                 if (!uuid.isEmpty()) {
@@ -774,7 +773,7 @@ public final class CalibreContentServer
                     final JSONArray calibreIds = bookIds.optJSONArray(RESPONSE_TAG_BOOK_IDS);
                     // There will either be none in which case we CANNOT get the custom fields,
                     // or a single id and after getting the full book,
-                    // we can extract the  custom fields
+                    // we can extract the  custom field definitions
                     if (calibreIds != null && !calibreIds.isEmpty()) {
                         final JSONObject calibreBook = getBookById(library.getLibraryStringId(),
                                                                    calibreIds.getInt(0));
@@ -1382,9 +1381,10 @@ public final class CalibreContentServer
 
         final DocumentFile destFile = getDocumentFile(context, book, folder, true);
 
-        final int id = book.getInt(DBKey.CALIBRE.BOOK.ID);
-        final String fileFormat = book.getString(DBKey.CALIBRE.BOOK.MAIN_FORMAT);
-        final long libraryId = book.getLong(DBKey.FK_CALIBRE_LIBRARY);
+        final CalibreBookData calibreBookData = book.getCalibreBookData().orElseThrow();
+        final int id = calibreBookData.getCalibreBookId();
+        final String fileFormat = calibreBookData.getFileFormat();
+        final long libraryId = calibreBookData.getLibraryId();
 
         final CalibreLibrary calibreLibrary = libraries
                 .stream()
@@ -1464,7 +1464,7 @@ public final class CalibreContentServer
         final DocumentFile authorFolder = getAuthorFolder(context, root, book, createIfMissing);
 
         final String fileName = createFilename(context, book);
-        final String fileFormat = book.getString(DBKey.CALIBRE.BOOK.MAIN_FORMAT);
+        final String fileFormat = book.getCalibreBookData().orElseThrow().getFileFormat();
 
         DocumentFile bookFile = authorFolder.findFile(fileName + '.' + fileFormat);
 
