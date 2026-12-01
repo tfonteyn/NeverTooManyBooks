@@ -67,6 +67,65 @@ public class CalibreLibraryCoder
         bookshelfDao = ServiceLocator.getInstance().getBookshelfDao();
     }
 
+    /**
+     * Encode a reference to the given {@link CalibreLibrary}.
+     * <p>
+     * Reference is {@link DBKey.CALIBRE#LIBRARY_UUID} <strong>OR</strong>,
+     * if not available, the {@link DBKey.CALIBRE#LIBRARY_STRING_ID}.
+     *
+     * @param library to encode
+     *
+     * @return the encoded CalibreLibrary
+     *
+     * @see #decodeReference(JSONObject)
+     */
+    @NonNull
+    @Override
+    public JSONObject encodeReference(@NonNull final CalibreLibrary library)
+            throws JSONException {
+        final JSONObject out = new JSONObject();
+        final String uuid = library.getUuid();
+        if (uuid.isEmpty()) {
+            out.put(DBKey.CALIBRE.LIBRARY_STRING_ID, library.getLibraryStringId());
+        } else {
+            // The UUID is only present if our extension is installed on the CCS
+            out.put(DBKey.CALIBRE.LIBRARY_UUID, uuid);
+        }
+        return out;
+    }
+
+    /**
+     * Decode a {@link CalibreLibrary} referenced by {@link DBKey.CALIBRE#LIBRARY_UUID}
+     * <strong>OR</strong> the {@link DBKey.CALIBRE#LIBRARY_STRING_ID}.
+     *
+     * @param data json object
+     *
+     * @return the resolved library
+     *
+     * @see #encodeReference(CalibreLibrary)
+     */
+    @NonNull
+    @Override
+    public Optional<CalibreLibrary> decodeReference(@NonNull final JSONObject data)
+            throws JSONException {
+
+        final Optional<CalibreLibrary> library;
+        String s = data.optString(DBKey.CALIBRE.LIBRARY_UUID);
+        if (s != null && !s.isEmpty()) {
+            library = ServiceLocator.getInstance().getCalibreLibraryDao().findLibraryByUuid(s);
+            // only return if we got one, otherwise drop through
+            if (library.isPresent()) {
+                return library;
+            }
+        }
+
+        s = data.optString(DBKey.CALIBRE.LIBRARY_STRING_ID);
+        if (s != null && !s.isEmpty()) {
+            return ServiceLocator.getInstance().getCalibreLibraryDao().findLibraryByStringId(s);
+        }
+        return Optional.empty();
+    }
+
     @NonNull
     @Override
     public JSONObject encode(@NonNull final CalibreLibrary library)
@@ -108,65 +167,6 @@ public class CalibreLibraryCoder
             data.put(TAG_VL, vlArray);
         }
         return data;
-    }
-
-    /**
-     * Encode a reference to the given {@link CalibreLibrary}.
-     * <p>
-     * Reference is {@link DBKey.CALIBRE#LIBRARY_UUID} <strong>OR</strong>,
-     * if not available, the {@link DBKey.CALIBRE#LIBRARY_STRING_ID}.
-     *
-     * @param library to encode
-     *
-     * @return the encoded CalibreLibrary
-     *
-     * @see #decodeReference(JSONObject)
-     */
-    @NonNull
-    @Override
-    public JSONObject encodeReference(@NonNull final CalibreLibrary library)
-            throws JSONException {
-        final JSONObject data = new JSONObject();
-        final String uuid = library.getUuid();
-        if (uuid.isEmpty()) {
-            data.put(DBKey.CALIBRE.LIBRARY_STRING_ID, library.getLibraryStringId());
-        } else {
-            // The UUID is only present if our extension is installed on the CCS
-            data.put(DBKey.CALIBRE.LIBRARY_UUID, uuid);
-        }
-        return data;
-    }
-
-    /**
-     * Decode a {@link CalibreLibrary} referenced by {@link DBKey.CALIBRE#LIBRARY_UUID}
-     * <strong>OR</strong> the {@link DBKey.CALIBRE#LIBRARY_STRING_ID}.
-     *
-     * @param data json object
-     *
-     * @return the resolved library
-     *
-     * @see #encodeReference(CalibreLibrary)
-     */
-    @NonNull
-    @Override
-    public Optional<CalibreLibrary> decodeReference(@NonNull final JSONObject data)
-            throws JSONException {
-
-        final Optional<CalibreLibrary> library;
-        String s = data.optString(DBKey.CALIBRE.LIBRARY_UUID);
-        if (s != null && !s.isEmpty()) {
-            library = ServiceLocator.getInstance().getCalibreLibraryDao().findLibraryByUuid(s);
-            // only return if we got one, otherwise drop through
-            if (library.isPresent()) {
-                return library;
-            }
-        }
-
-        s = data.optString(DBKey.CALIBRE.LIBRARY_STRING_ID);
-        if (s != null && !s.isEmpty()) {
-            return ServiceLocator.getInstance().getCalibreLibraryDao().findLibraryByStringId(s);
-        }
-        return Optional.empty();
     }
 
     @NonNull
