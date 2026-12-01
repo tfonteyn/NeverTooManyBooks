@@ -658,6 +658,9 @@ public class BookDaoImpl
         @Nullable
         final String[] selectionArgs;
 
+        // The StripInfo sync support is currently limited to ONLY the
+        // books which were previously pulled down from StripInfo,
+        // i.e. the ones which have a StripInfoCollectionData row.
         if (sinceDateTime == null) {
             whereClause =
                     TBL_STRIPINFO_COLLECTION.dot(
@@ -682,8 +685,7 @@ public class BookDaoImpl
                            + _FROM_ + TBL_BOOKS.as()
                            + TBL_BOOKS.leftOuterJoin(TBL_STRIPINFO_COLLECTION)
                            + _WHERE_ + whereClause
-                           + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID)
-                           + _COLLATION;
+                           + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID);
 
         final TypedCursor cursor = db.rawQueryWithTypedCursor(sql, selectionArgs, null);
         // force the TypedCursor to retrieve the real column types.
