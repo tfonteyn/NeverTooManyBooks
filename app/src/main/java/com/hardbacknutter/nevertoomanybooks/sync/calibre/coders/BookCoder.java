@@ -55,6 +55,7 @@ import com.hardbacknutter.nevertoomanybooks.entities.Publisher;
 import com.hardbacknutter.nevertoomanybooks.entities.Series;
 import com.hardbacknutter.nevertoomanybooks.entities.Tag;
 import com.hardbacknutter.nevertoomanybooks.entities.merging.IdentifierValuePruner;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreBookData;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreContentServer;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreCustomField;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreIdentifiers;
@@ -367,20 +368,41 @@ public final class BookCoder {
 
         // NEWTHINGS: Calibre adding a field, or a custom field
 
-        book.putInt(DBKey.CALIBRE.BOOK.ID, calibreBookId);
-        book.putString(DBKey.CALIBRE.BOOK.UUID, calibreBook.getString(CalibreBookJsonKey.UUID));
+        final CalibreBookData calibreBookData = new CalibreBookData(
+                library.getId(),
+                calibreBookId,
+                calibreBook.getString(CalibreBookJsonKey.UUID),
+                null);
+        book.setCalibreBookData(calibreBookData);
 
-        // Always add the current library; i.e. the library the book came from.
-        book.setCalibreLibrary(library);
+        if (!calibreBook.isNull(CalibreBookJsonKey.TITLE)) {
+            book.setTitle(calibreBook.getString(CalibreBookJsonKey.TITLE));
+        }
 
-        decodeDate(calibreBook, CalibreBookJsonKey.LAST_MODIFIED)
-                .ifPresent(book::setLastModified);
+        decodeAuthors(context, calibreBook, book);
+
+        if (!calibreBook.isNull(CalibreBookJsonKey.LANGUAGES_ARRAY)) {
+            decodeLanguages(calibreBook, book);
+        }
+
+        if (!calibreBook.isNull(CalibreBookJsonKey.PUBLISHER)) {
+            decodePublisher(calibreBook, book);
+        }
+
         decodeDate(calibreBook, CalibreBookJsonKey.PUBLICATION_DATE)
                 .ifPresent(book::setPublicationDate);
 
-        // paranoia ...
-        if (!calibreBook.isNull(CalibreBookJsonKey.TITLE)) {
-            book.setTitle(calibreBook.getString(CalibreBookJsonKey.TITLE));
+        // Identifiers includes the ISNB
+        if (!calibreBook.isNull(CalibreBookJsonKey.IDENTIFIERS)) {
+            decodeIdentifiers(calibreBook, book);
+        }
+
+        if (!calibreBook.isNull(CalibreBookJsonKey.TAGS_ARRAY)) {
+            decodeTags(calibreBook, book);
+        }
+
+        if (!calibreBook.isNull(CalibreBookJsonKey.SERIES)) {
+            decodeSeries(calibreBook, book);
         }
 
         if (!calibreBook.isNull(CalibreBookJsonKey.COMMENTS)) {
@@ -414,37 +436,21 @@ public final class BookCoder {
             ratingParser.parse(rating).ifPresent(book::setRating);
         }
 
-        if (!calibreBook.isNull(CalibreBookJsonKey.LANGUAGES_ARRAY)) {
-            decodeLanguages(calibreBook, book);
-        }
-
-        if (!calibreBook.isNull(CalibreBookJsonKey.TAGS_ARRAY)) {
-            decodeTags(calibreBook, book);
-        }
-        decodeAuthors(context, calibreBook, book);
-
-        if (!calibreBook.isNull(CalibreBookJsonKey.SERIES)) {
-            decodeSeries(calibreBook, book);
-        }
-
-        if (!calibreBook.isNull(CalibreBookJsonKey.PUBLISHER)) {
-            decodePublisher(calibreBook, book);
-        }
-
-        if (!calibreBook.isNull(CalibreBookJsonKey.IDENTIFIERS)) {
-            decodeIdentifiers(calibreBook, book);
-        }
-
         if (!calibreBook.isNull(CalibreBookJsonKey.USER_METADATA)) {
             decodeCustomFields(library, calibreBook, book);
         }
 
+        decodeDate(calibreBook, CalibreBookJsonKey.LAST_MODIFIED)
+                .ifPresent(book::setLastModified);
+
+        // The file format; NOT the book format
         if (!calibreBook.isNull(CalibreBookJsonKey.EBOOK_FORMAT)) {
             decodeFormat(calibreBook, book);
         }
 
+        // Set the library name as the first bookshelf (mapped shelf)
         addLibraryBookshelf(context, library, book);
-
+        // Add virtual library mapped bookshelves if applicable
         decodeVirtualLibraries(context, library, calibreBook, book);
 
         return book;
@@ -781,7 +787,7 @@ public final class BookCoder {
         if (it.hasNext()) {
             final String format = it.next();
             if (format != null && !format.isEmpty()) {
-                book.putString(DBKey.CALIBRE.BOOK.MAIN_FORMAT, format);
+                book.getCalibreBookData().orElseThrow().setFileFormat(format);
             }
         }
     }
@@ -918,40 +924,43 @@ public final class BookCoder {
 
         // Empty fields MUST be included to make the server remove the data.
         final JSONObject calibreBook = new JSONObject();
+
+        // We're not sending the UUID.
+        // When we're updating, we're never changing it.
+        // When adding a new books, we need Calibre to generate one.
+
         calibreBook.put(CalibreBookJsonKey.TITLE,
                         localBook.getTitle());
-        calibreBook.put(CalibreBookJsonKey.COMMENTS,
-                        localBook.getDescription());
-        // we don't read this field, but we DO write it.
-        calibreBook.put(CalibreBookJsonKey.PUBLICATION_DATE,
-                        localBook.getString(DBKey.BOOK.PUBLICATION_DATE));
-        calibreBook.put(CalibreBookJsonKey.LAST_MODIFIED,
-                        localBook.getString(DBKey.DATE_LAST_UPDATED__UTC));
-        calibreBook.put(CalibreBookJsonKey.RATING,
-                        encodeRating(localBook));
-
         calibreBook.put(CalibreBookJsonKey.AUTHOR_ARRAY,
                         encodeAuthors(localBook));
-
-        encodeSeries(localBook, calibreBook);
-
+        calibreBook.put(CalibreBookJsonKey.LANGUAGES_ARRAY,
+                        encodeLanguages(localBook));
         calibreBook.put(CalibreBookJsonKey.PUBLISHER,
                         localBook.getPrimaryPublisher()
                                  .map(Publisher::getName)
-                                 .orElse(""));
-
+                                 .orElse("" /* none */));
+        calibreBook.put(CalibreBookJsonKey.PUBLICATION_DATE,
+                        localBook.getString(DBKey.BOOK.PUBLICATION_DATE));
+        // Identifiers includes the ISNB
+        calibreBook.put(CalibreBookJsonKey.IDENTIFIERS,
+                        encodeIdentifiers(calibreBookIdentifiers, localBook));
         calibreBook.put(CalibreBookJsonKey.TAGS_ARRAY,
                         encodeTags(localBook));
 
-        calibreBook.put(CalibreBookJsonKey.LANGUAGES_ARRAY,
-                        encodeLanguages(localBook));
+        encodeSeries(localBook, calibreBook);
 
-        calibreBook.put(CalibreBookJsonKey.IDENTIFIERS,
-                        encodeIdentifiers(calibreBookIdentifiers, localBook));
+        calibreBook.put(CalibreBookJsonKey.COMMENTS,
+                        localBook.getDescription());
 
         encodePages(localBook, calibreBook);
 
+        calibreBook.put(CalibreBookJsonKey.RATING,
+                        encodeRating(localBook));
+
         customFieldCoder.encode(library, localBook, calibreBook);
+
+        calibreBook.put(CalibreBookJsonKey.LAST_MODIFIED,
+                        localBook.getString(DBKey.DATE_LAST_UPDATED__UTC));
 
         return calibreBook;
     }
@@ -1005,7 +1014,11 @@ public final class BookCoder {
         }
 
         calibreBook.put(CalibreBookJsonKey.SERIES, seriesTitle);
-        calibreBook.put(CalibreBookJsonKey.SERIES_INDEX, number);
+        if (seriesTitle.isEmpty()) {
+            calibreBook.put(CalibreBookJsonKey.SERIES_INDEX, (Object) null);
+        } else {
+            calibreBook.put(CalibreBookJsonKey.SERIES_INDEX, number);
+        }
     }
 
     @NonNull
