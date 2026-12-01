@@ -48,7 +48,6 @@ import com.hardbacknutter.nevertoomanybooks.core.parsers.ISODateParser;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.RealNumberParser;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
 import com.hardbacknutter.nevertoomanybooks.core.utils.LocaleListUtils;
-import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.database.cleaning.Purger;
 import com.hardbacknutter.nevertoomanybooks.database.dao.BookDao;
 import com.hardbacknutter.nevertoomanybooks.database.dao.CalibreDao;
@@ -217,7 +216,8 @@ public class CalibreContentServerWriter
                 final Map<Integer, Book> books = new HashMap<>(batchSize);
                 for (int i = 0; i < batchSize && cursor.moveToNext(); i++) {
                     final Book localBook = Book.from(cursor);
-                    final int calibreBookId = localBook.getInt(DBKey.CALIBRE.BOOK.ID);
+                    final int calibreBookId =
+                            localBook.getCalibreBookData().orElseThrow().getCalibreBookId();
                     books.put(calibreBookId, localBook);
                 }
 
@@ -239,7 +239,8 @@ public class CalibreContentServerWriter
                     final Book localBook = books.get(calBookId);
                     // Sanity check, the book might have been deleted from the server
                     if (localBook != null) {
-                        final int calibreBookId = localBook.getInt(DBKey.CALIBRE.BOOK.ID);
+                        final int calibreBookId =
+                                localBook.getCalibreBookData().orElseThrow().getCalibreBookId();
                         // Don't decode the full calibreBook!
                         // We only have/need the last-modified and the identifier fields.
                         final JSONObject calibreBook = calibreBookData
@@ -341,7 +342,7 @@ public class CalibreContentServerWriter
             throws IOException {
 
         final long bookId = book.getId();
-        final int calibreBookId = book.getInt(DBKey.CALIBRE.BOOK.ID);
+        final int calibreBookId = book.getCalibreBookData().orElseThrow().getCalibreBookId();
 
         try {
             server.pushChanges(library.getLibraryStringId(), calibreBookId, delta);
@@ -354,7 +355,7 @@ public class CalibreContentServerWriter
             } else {
                 // keep the book but remove the calibre data for it
                 calibreDao.delete(book);
-                book.setCalibreLibrary(null);
+                book.setCalibreBookData(null);
             }
             return true;
 
