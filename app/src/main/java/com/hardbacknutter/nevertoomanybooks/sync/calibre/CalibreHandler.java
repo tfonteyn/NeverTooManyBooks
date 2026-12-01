@@ -48,7 +48,6 @@ import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.GetDirectoryUriContract;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.TaskProgress;
-import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.dialogs.ErrorDialog;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.tasks.ProgressDelegate;
@@ -167,7 +166,8 @@ public class CalibreHandler {
                               @NonNull final Menu menu,
                               @NonNull final Book book) {
 
-        if (book.isCalibreBook()) {
+        final Optional<CalibreBookData> oCalibreBookData = book.getCalibreBookData();
+        if (oCalibreBookData.isPresent()) {
             menu.findItem(R.id.SUBMENU_CALIBRE).setVisible(true);
             if (CalibreContentServer.getFolderUri(context).isPresent()) {
                 // conditional
@@ -175,7 +175,7 @@ public class CalibreHandler {
                     .setVisible(vm.existsLocally(context, book));
 
                 final MenuItem item = menu.findItem(R.id.MENU_CALIBRE_DOWNLOAD);
-                final String fileFormat = book.getString(DBKey.CALIBRE.BOOK.MAIN_FORMAT, null);
+                final String fileFormat = oCalibreBookData.get().getFileFormat();
                 if (fileFormat != null && !fileFormat.isBlank()) {
                     item.setTitle(context.getString(
                             R.string.option_download_ebook_format, fileFormat));
