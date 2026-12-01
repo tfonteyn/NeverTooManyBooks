@@ -29,10 +29,10 @@ import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncField;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncProcessor;
 
-public class StripInfoSyncProcessor
+class StripInfoSyncProcessor
         extends SyncProcessor {
 
-    public StripInfoSyncProcessor(@NonNull final Context context,
+    StripInfoSyncProcessor(@NonNull final Context context,
                                   @NonNull final Builder builder) {
         super(context, builder);
     }
@@ -41,11 +41,12 @@ public class StripInfoSyncProcessor
     @Override
     protected FilterResult filter(@NonNull final SyncField field,
                                   @NonNull final Book currentData) {
+        // Always add our sync data field
         if (StripInfoCollectionData.BKEY.equals(field.getKey())) {
             return FilterResult.Add;
-        } else {
-            return FilterResult.ApplyDefault;
         }
+
+        return super.filter(field, currentData);
     }
 
     @Override
@@ -54,7 +55,7 @@ public class StripInfoSyncProcessor
                               @NonNull final Book currentData,
                               @NonNull final Book incomingData,
                               @NonNull final SyncField field) {
-        // When present, we always/effectively do a SyncAction.Overwrite
+        // Enforce {@link SyncAction#Overwrite} for our sync data field
         return StripInfoCollectionData.BKEY.equals(field.getKey());
     }
 }

@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.AnyThread;
+import androidx.annotation.CallSuper;
 import androidx.annotation.EmptySuper;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
@@ -161,7 +162,7 @@ public class SyncProcessor {
      *
      * @return {@link FilterResult}
      */
-    @EmptySuper
+    @CallSuper
     @NonNull
     protected FilterResult filter(@NonNull final SyncField field,
                                   @NonNull final Book currentData) {
@@ -301,7 +302,8 @@ public class SyncProcessor {
      * @param incomingData the data to merge with #currentData
      * @param field        to process
      *
-     * @return {@code true} when handled, {@code false} to apply default processing
+     * @return {@code true} when {@link SyncAction#Overwrite} must be enforced,
+     *         {@code false} to apply default processing
      *
      * @throws IOException on <strong>very serious</strong> io issues.
      *                     Less serious io issues are swallowed/ignored
@@ -341,7 +343,7 @@ public class SyncProcessor {
         }
 
         switch (field.getAction()) {
-            case CopyIfBlank:
+            case CopyIfBlank: {
                 // If currentData already has this field, remove it from the incomingData
                 final boolean hasData;
                 if (field.getType() == SyncField.Type.LIST) {
@@ -354,21 +356,22 @@ public class SyncProcessor {
                     incomingData.remove(field.getKey());
                 }
                 break;
-
-            case Append:
+            }
+            case Append: {
                 processAppend(context, currentData, incomingData, field.getKey());
                 break;
-
-            case Overwrite:
+            }
+            case Overwrite: {
                 // no action needed, the incomingData will overwrite our currentData.
                 // At this moment, empty/zero fields in the incomingData are kept.
                 // They will be removed once we process it in the BookDaoHelper
                 break;
-
+            }
             case Skip:
-            default:
+            default: {
                 // Skip is N/A as fields to skip will have removed during filtering
                 break;
+            }
         }
     }
 
