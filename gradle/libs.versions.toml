@@ -48,7 +48,7 @@ material = '1.14.0'
 # jsoup HTML parser library @ https://jsoup.org/
 jsoup = "1.24.1"
 # jsoup uses/needs https://github.com/google/re2j
-re2j = "1.8"
+re2j = "1.9"
 
 # https://github.com/square/okhttp
 okhttpAndroid = "5.5.1"
