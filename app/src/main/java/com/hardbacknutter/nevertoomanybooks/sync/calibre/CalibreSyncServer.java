@@ -120,12 +120,13 @@ public class CalibreSyncServer
             @NonNull final DataReader.Updates updateOption,
             @NonNull final Bundle extraArgs)
             throws DataReaderException, CertificateException, CredentialsException, IOException {
+
         // Use either the custom passed-in, or the built-in default.
         final SyncProcessor syncProcessor =
                 Objects.requireNonNullElseGet(
                                syncProcessorBuilder,
                                () -> createSyncProcessorBuilder(context))
-                       .build(context);
+                       .build(builder -> new CalibreSyncProcessor(context, builder));
 
         //noinspection deprecation
         final CalibreLibrary library = extraArgs.getParcelable(BKEY_LIBRARY);
@@ -192,11 +193,9 @@ public class CalibreSyncServer
 
         // The site specific fields
 
-        // FIXME: this should really be "Calibre book id"
+        // see CalibreSyncProcessor
         map.put(context.getString(R.string.site_calibre),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.CALIBRE.BOOK.ID));
-        map.put(context.getString(R.string.lbl_ebook_file_type),
-                new SyncFieldDef(SyncField.Type.OTHER, DBKey.CALIBRE.BOOK.MAIN_FORMAT));
+                new SyncFieldDef(SyncField.Type.OTHER, CalibreBookData.BKEY));
 
         // The site specific CustomFields
         ServiceLocator.getInstance()
@@ -206,6 +205,7 @@ public class CalibreSyncServer
                       .map(CalibreCustomField::getDbKey)
                       .forEach(dbKey -> {
                           try {
+                              // and add the DBKey for the custom field.
                               map.put(MapDBKey.getLabel(context, dbKey),
                                       new SyncFieldDef(SyncField.Type.OTHER, dbKey));
                           } catch (@NonNull final IllegalArgumentException ignore) {
@@ -215,12 +215,10 @@ public class CalibreSyncServer
                           }
                       });
 
-
         map.forEach((label, def) -> builder.add(
                 label, def.type, def.fieldKey, def.enabledKey));
 
-        builder.addRelatedField(DBKey.COVER[0], Book.BKEY_TMP_FILE_SPEC[0])
-               .addRelatedField(DBKey.CALIBRE.BOOK.ID, DBKey.CALIBRE.BOOK.UUID);
+        builder.addRelatedField(DBKey.COVER[0], Book.BKEY_TMP_FILE_SPEC[0]);
 
         return builder;
     }
