@@ -406,8 +406,11 @@ public class CalibreContentServerReader
                             @NonNull final Book calibreBook)
             throws IOException {
         try {
-            final String calibreBookUuid = calibreBook.getString(DBKey.CALIBRE.BOOK.UUID);
+
+            final CalibreBookData calibreBookData = calibreBook.getCalibreBookData().orElseThrow();
+
             // check if we already have the calibre book in the local database
+            final String calibreBookUuid = calibreBookData.getCalibreBookUuid();
             final long localBookId = calibreDao.getBookIdFromCalibreUuid(calibreBookUuid);
             if (localBookId == 0) {
                 // We don't have it yet
@@ -430,8 +433,7 @@ public class CalibreContentServerReader
                             if (BuildConfig.DEBUG && DEBUG_SWITCHES.IMPORT_CALIBRE_BOOKS) {
                                 LoggerFactory.getLogger().d(
                                         TAG, "importBook", updateOption, "Skip",
-                                        "calibreBookUuid="
-                                        + calibreBook.getString(DBKey.CALIBRE.BOOK.UUID, null),
+                                        "calibreBookData=" + calibreBookData,
                                         "book=" + book.getId(),
                                         book.getString(DBKey.TITLE, null));
                             }
@@ -443,8 +445,7 @@ public class CalibreContentServerReader
                         if (BuildConfig.DEBUG && DEBUG_SWITCHES.IMPORT_CALIBRE_BOOKS) {
                             LoggerFactory.getLogger().d(
                                     TAG, "importBook", updateOption,
-                                    "calibreBookUuid="
-                                    + calibreBook.getString(DBKey.CALIBRE.BOOK.UUID, null),
+                                    "calibreBookData=" + calibreBookData,
                                     calibreBook.getString(CalibreBookJsonKey.TITLE, null));
                         }
                         break;
@@ -515,8 +516,7 @@ public class CalibreContentServerReader
         if (BuildConfig.DEBUG && DEBUG_SWITCHES.IMPORT_CALIBRE_BOOKS) {
             LoggerFactory.getLogger().d(
                     TAG, "updateBook", updateOption,
-                    "calibreBookUuid="
-                    + calibreBook.getString(DBKey.CALIBRE.BOOK.UUID, null),
+                    "calibreBookData=" + calibreBook.getCalibreBookData().orElse(null),
                     "book=" + book.getId(),
                     book.getString(DBKey.TITLE, null));
         }
@@ -538,8 +538,7 @@ public class CalibreContentServerReader
         if (BuildConfig.DEBUG && DEBUG_SWITCHES.IMPORT_CALIBRE_BOOKS) {
             LoggerFactory.getLogger().d(
                     TAG, "insertBook", updateOption,
-                    "calibreBookUuid="
-                    + book.getString(DBKey.CALIBRE.BOOK.UUID, null),
+                    "calibreBookData=" + book.getCalibreBookData().orElse(null),
                     "book=" + book.getId(),
                     book.getString(DBKey.TITLE, null));
         }
