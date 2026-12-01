@@ -52,7 +52,7 @@ import com.hardbacknutter.util.insets.InsetsListenerBuilder;
  * The user can specify the usual import/export options for new and/or updated books.
  * We do not yet support updating single books, nor a list of book ids.
  * <p>
- * The sync-date is set on the <strong>Library</strong> and NOT on individual books.
+ * The last-sync-date is set on the <strong>Library</strong> and NOT on individual books.
  */
 @Keep
 public class CalibreSyncFragment
