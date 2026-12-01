@@ -617,29 +617,40 @@ public class BookDaoImpl
 
     @Override
     @NonNull
-    public TypedCursor fetchBooksForExportToCalibre(@IntRange(from = 1) final long libraryId,
+    public TypedCursor fetchBooksForExportToCalibre(@IntRange(from = 0) final long libraryId,
                                                     @Nullable final LocalDateTime sinceDateTime) {
-        final String whereClause;
-        final String[] selectionArgs;
 
-        if (sinceDateTime == null) {
-            whereClause = TBL_CALIBRE_BOOKS.dot(DBKey.FK_CALIBRE_LIBRARY) + "=?";
-            selectionArgs = new String[]{String.valueOf(libraryId)};
+        if (libraryId == 0) {
+            return fetchBooksForExport(sinceDateTime);
+
         } else {
-            whereClause = TBL_CALIBRE_BOOKS.dot(DBKey.FK_CALIBRE_LIBRARY) + "=?"
-                          + _AND_ + TBL_BOOKS.dot(DBKey.DATE_LAST_UPDATED__UTC) + ">=?";
-            selectionArgs = new String[]{String.valueOf(libraryId),
-                    SqlEncode.dateTime(sinceDateTime)};
+            final String whereClause;
+            final String[] selectionArgs;
+
+            // We have a Library passed in, so we're only going to push
+            // books which were previously pulled down from Calibre,
+            // i.e. the ones which have a CalibreBookData row.
+            if (sinceDateTime == null) {
+                // All those.
+                whereClause = TBL_CALIBRE_BOOKS.dot(DBKey.FK_CALIBRE_LIBRARY) + "=?";
+                selectionArgs = new String[]{String.valueOf(libraryId)};
+            } else {
+                // Limited by sinceDateTime / last-modification-date
+                whereClause = TBL_CALIBRE_BOOKS.dot(DBKey.FK_CALIBRE_LIBRARY) + "=?"
+                              + _AND_
+                              + TBL_BOOKS.dot(DBKey.DATE_LAST_UPDATED__UTC) + ">=?";
+                selectionArgs = new String[]{
+                        String.valueOf(libraryId),
+                        SqlEncode.dateTime(sinceDateTime)};
+            }
+
+            final String sql = SELECT_ + Sql.BOOK_COLUMNS + _FROM_ + TBL_BOOKS.as()
+                  + TBL_BOOKS.leftOuterJoin(TBL_CALIBRE_BOOKS)
+                  + _WHERE_ + whereClause
+                  + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID);
+
+            return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
         }
-
-        final String sql = SELECT_ + Sql.BOOK_COLUMNS
-                           + _FROM_ + TBL_BOOKS.as()
-                           + TBL_BOOKS.leftOuterJoin(TBL_CALIBRE_BOOKS)
-                           + _WHERE_ + whereClause
-                           + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID)
-                           + _COLLATION;
-
-        return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
     }
 
     @Override

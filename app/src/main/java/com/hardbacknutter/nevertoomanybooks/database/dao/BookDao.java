@@ -284,8 +284,12 @@ public interface BookDao {
 
     /**
      * Same as {@link #fetchBooksForExport(LocalDateTime)} but for a specific Calibre library.
+     * <p>
+     * Calling this method with the {@code libraryId} set to {@code 0} is
+     * identical to calling {@link #fetchBooksForExport(LocalDateTime)}.
      *
-     * @param libraryId     row id for the physical library
+     * @param libraryId     row id for the physical library to limit the books selected.
+     *                      Can be {@code 0} for *all* books.
      * @param sinceDateTime (optional) select all books modified or added since that
      *                      date/time (UTC based). Set to {@code null} for *all* books.
      *
