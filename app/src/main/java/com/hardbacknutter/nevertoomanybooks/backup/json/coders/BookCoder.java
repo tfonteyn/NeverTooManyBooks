@@ -24,6 +24,7 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
@@ -41,6 +42,7 @@ import com.hardbacknutter.nevertoomanybooks.entities.Publisher;
 import com.hardbacknutter.nevertoomanybooks.entities.Series;
 import com.hardbacknutter.nevertoomanybooks.entities.Tag;
 import com.hardbacknutter.nevertoomanybooks.entities.TocEntry;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreBookData;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
 import com.hardbacknutter.nevertoomanybooks.sync.stripinfo.StripInfoCollectionData;
 import com.hardbacknutter.nevertoomanybooks.utils.mappers.TagMapper;
@@ -64,16 +66,17 @@ public class BookCoder
 
 
     private final JsonCoder<Author> authorCoder = new AuthorCoder();
-    @NonNull
-    private final JsonCoder<Bookshelf> bookshelfCoder;
-    @NonNull
-    private final JsonCoder<CalibreLibrary> calibreLibraryCoder;
-    private final JsonCoder<StripInfoCollectionData> stripInfoDataCoder = new StripInfoDataCoder();
+    private final JsonCoder<Identifier.Value> identifierValueCoder = new IdentifierValueCoder();
     private final JsonCoder<Publisher> publisherCoder = new PublisherCoder();
     private final JsonCoder<Series> seriesCoder = new SeriesCoder();
-    private final JsonCoder<TocEntry> tocEntryCoder = new TocEntryCoder();
+    private final JsonCoder<StripInfoCollectionData> stripInfoDataCoder = new StripInfoDataCoder();
     private final JsonCoder<Tag> tagCoder = new TagCoder();
-    private final JsonCoder<Identifier.Value> identifierValueCoder = new IdentifierValueCoder();
+    private final JsonCoder<TocEntry> tocEntryCoder = new TocEntryCoder();
+
+    private final JsonCoder<Bookshelf> bookshelfCoder;
+    private final JsonCoder<CalibreLibrary> calibreLibraryCoder;
+    private final CalibreBookDataCoder calibreDataCoder;
+
     @NonNull
     private final Context context;
 
@@ -94,6 +97,7 @@ public class BookCoder
 
         bookshelfCoder = new BookshelfCoder(defaultStyle);
         calibreLibraryCoder = new CalibreLibraryCoder(context, defaultStyle);
+        calibreDataCoder = new CalibreBookDataCoder(calibreLibraryCoder);
 
         tagMapper = new TagMapper(context.getResources().getConfiguration().getLocales().get(0));
     }
@@ -173,18 +177,20 @@ public class BookCoder
                 }
                 return;
             }
-            case DBKey.FK_CALIBRE_LIBRARY: {
-                // FK as it's a reference
-                book.getCalibreLibrary().ifPresent(library -> out
-                        .put(DBKey.FK_CALIBRE_LIBRARY,
-                             calibreLibraryCoder.encodeReference(library)));
+            case CalibreBookData.BKEY: {
+                book.getCalibreBookData()
+                    .ifPresent(data -> {
+                        // ENHANCE: already encoded as a LIST for potential future support
+                        //  of multiple libraries
+                        final List<CalibreBookData> list = List.of(data);
+                        out.put(key, calibreDataCoder.encode(list));
+                    });
                 return;
             }
             case StripInfoCollectionData.BKEY: {
-                book.getStripInfoCollectionData().ifPresent(scd -> out.put(
-                        StripInfoCollectionData.BKEY, stripInfoDataCoder.encode(scd)));
+                book.getStripInfoCollectionData()
+                    .ifPresent(scd -> out.put(key, stripInfoDataCoder.encode(scd)));
                 return;
-
             }
         }
 
@@ -262,14 +268,12 @@ public class BookCoder
                     book.setToc(tocEntryCoder.decode(data.getJSONArray(key)));
                     break;
                 }
-
-                case DBKey.FK_CALIBRE_LIBRARY: {
-                    // Reference as written by archive version 4+
-                    // If the reference is not found,
-                    // the Calibre data is removed from the book
-                    book.setCalibreLibrary(
-                            calibreLibraryCoder.decodeReference(data.getJSONObject(key))
-                                               .orElse(null));
+                case CalibreBookData.BKEY: {
+                    // ENHANCE: already encoded as a LIST for potential future support
+                    //  of multiple libraries
+                    final Collection<CalibreBookData> list =
+                            calibreDataCoder.decode(data.getJSONArray(key));
+                    book.setCalibreBookData(list.iterator().next());
                     break;
                 }
                 case StripInfoCollectionData.BKEY: {
@@ -309,9 +313,24 @@ public class BookCoder
                 book.setBookshelves(bookshelfCoder.decode(data.getJSONArray(key)));
                 return true;
             }
+            case "clb_lib_id": {
+                // Reference as written by archive version 4..10
+                calibreLibraryCoder.decodeReference(data.getJSONObject(key)).ifPresent(
+                        library -> decodeLegacyCalibreData(library, data, book));
+                return true;
+            }
             case "calibre_library": {
                 // Full object as written by archive version 2..3
-                book.setCalibreLibrary(calibreLibraryCoder.decode(data.getJSONObject(key)));
+                final CalibreLibrary library = calibreLibraryCoder.decode(data.getJSONObject(key));
+                if (library != null) {
+                    decodeLegacyCalibreData(library, data, book);
+                }
+                return true;
+            }
+            case DBKey.CALIBRE.BOOK.ID:
+            case DBKey.CALIBRE.BOOK.UUID:
+            case DBKey.CALIBRE.BOOK.MAIN_FORMAT: {
+                // skip, already decoded by the above legacy library keys
                 return true;
             }
             case "genre": {
@@ -329,8 +348,21 @@ public class BookCoder
                     book.setIdentifierValue(identifierKey, sid);
                     return true;
                 }
+                break;
             }
         }
+
+        // key not handled
         return false;
+    }
+
+    private void decodeLegacyCalibreData(@NonNull final CalibreLibrary library,
+                                         @NonNull final JSONObject data,
+                                         @NonNull final Book book) {
+
+        final CalibreBookData calibreBookData = calibreDataCoder.decode(library, data);
+        if (calibreBookData != null) {
+            book.setCalibreBookData(calibreBookData);
+        }
     }
 }
