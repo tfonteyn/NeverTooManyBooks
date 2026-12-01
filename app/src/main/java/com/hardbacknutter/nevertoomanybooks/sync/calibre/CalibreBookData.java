@@ -53,9 +53,11 @@ public class CalibreBookData
         }
     };
 
-    private static final String TAG = "CalibreBookData";
-    /** Bundle key to pass this object around. */
-    public static final String BKEY = TAG + ":data";
+    /**
+     * Bundle key for {@code Parcelable<CalibreBookData>}.
+     * <strong>Used in export/import, NEVER change the string</strong>
+     */
+    public static final String BKEY = "calibre_book_data";
 
     /**
      * FK to {@link DBDefinitions#TBL_CALIBRE_LIBRARIES}.
@@ -76,12 +78,12 @@ public class CalibreBookData
     @Nullable
     private CalibreLibrary library;
     @Nullable
-    private final String fileFormat;
+    private String fileFormat;
 
     /**
      * Constructor.
      *
-     * @param libraryId       the raw Calibre library id
+     * @param libraryId       row id for the Calibre library
      * @param calibreBookId   numeric Calibre book id
      * @param calibreBookUuid Calibre book UUID
      * @param fileFormat      (optional) the main file format
@@ -168,11 +170,16 @@ public class CalibreBookData
     /**
      * The file-format field is considered optional.
      *
-     * @return file format (the extension); can be {@code null}.
+     * @return file format (the extension); can be {@code ""} for unknown/absent,
+     * but never {@code null}.
      */
-    @Nullable
+    @NonNull
     public String getFileFormat() {
-        return fileFormat;
+        return fileFormat != null ? fileFormat : "";
+    }
+
+    public void setFileFormat(@Nullable final String fileFormat) {
+        this.fileFormat = fileFormat;
     }
 
     /**
@@ -195,18 +202,6 @@ public class CalibreBookData
                 .orElse(null);
 
         return Optional.ofNullable(library);
-    }
-
-    public boolean equals(@Nullable final DataHolder dataHolder) {
-        if (dataHolder == null) {
-            return false;
-        }
-        return libraryId == dataHolder.getLong(DBKey.FK_CALIBRE_LIBRARY)
-               && calibreBookId == dataHolder.getInt(DBKey.CALIBRE.BOOK.ID)
-               && Objects.equals(calibreBookUuid,
-                                 dataHolder.getString(DBKey.CALIBRE.BOOK.UUID, null))
-               && Objects.equals(fileFormat,
-                                 dataHolder.getString(DBKey.CALIBRE.BOOK.MAIN_FORMAT, null));
     }
 
     /**
