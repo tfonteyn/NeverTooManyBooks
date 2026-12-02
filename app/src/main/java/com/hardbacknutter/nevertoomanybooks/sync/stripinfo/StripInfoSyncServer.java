@@ -88,7 +88,8 @@ public class StripInfoSyncServer
     public DataWriter<SyncWriterResults> createWriter(@NonNull final Context context,
                                                       @NonNull final Set<RecordType> recordTypes,
                                                       final boolean incremental,
-                                                      final boolean deleteLocalBook) {
+                                                      final boolean deleteLocalBook,
+                                                      @NonNull final Bundle extraArgs) {
         return new StripInfoWriter(context, incremental, deleteLocalBook);
     }
 

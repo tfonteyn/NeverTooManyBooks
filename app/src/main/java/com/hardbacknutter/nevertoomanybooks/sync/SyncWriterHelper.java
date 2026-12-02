@@ -102,9 +102,11 @@ public class SyncWriterHelper
         }
 
         try {
-            dataWriter = syncServer.createWriter(context, getRecordTypes(),
-                                                 isIncremental(), deleteLocalBooks
-            );
+            dataWriter = syncServer.createWriter(context,
+                                                 getRecordTypes(),
+                                                 isIncremental(),
+                                                 deleteLocalBooks,
+                                                 extraArgs);
             return dataWriter.write(context, progressListener);
         } finally {
             close();

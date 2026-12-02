@@ -95,7 +95,8 @@ public class CalibreSyncServer
     public DataWriter<SyncWriterResults> createWriter(@NonNull final Context context,
                                                       @NonNull final Set<RecordType> recordTypes,
                                                       final boolean incremental,
-                                                      final boolean deleteLocalBook)
+                                                      final boolean deleteLocalBook,
+                                                      @NonNull final Bundle extraArgs)
             throws CertificateException {
 
         return new CalibreContentServerWriter(context, recordTypes,

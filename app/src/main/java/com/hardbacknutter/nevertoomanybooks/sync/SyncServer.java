@@ -86,6 +86,7 @@ public interface SyncServer {
      * @param incremental     flag: if the last-sync-date setting should
      *                        be used to do an incremental write
      * @param deleteLocalBook flag: delete the local book if it no longer exists on the remote
+     * @param extraArgs       Bundle with writer specific arguments
      *
      * @return a new writer
      *
@@ -96,7 +97,8 @@ public interface SyncServer {
     DataWriter<SyncWriterResults> createWriter(@NonNull Context context,
                                                @NonNull Set<RecordType> recordTypes,
                                                boolean incremental,
-                                               boolean deleteLocalBook)
+                                               boolean deleteLocalBook,
+                                               @NonNull Bundle extraArgs)
             throws CertificateException;
 
     /**
