@@ -198,10 +198,24 @@ public class CalibreLibrary
         return lastSyncDate;
     }
 
+    /**
+     * Set the last time this Library was synced with the server (push or pull action).
+     *
+     * @param lastSyncDate date as an ISO string (no checks are made)
+     *
+     * @see #setLastSyncDate(LocalDateTime)
+     */
     public void setLastSyncDate(@NonNull final String lastSyncDate) {
         this.lastSyncDate = lastSyncDate;
     }
 
+    /**
+     * Set the last time this Library was synced with the server (push or pull action).
+     *
+     * @param lastSyncDate date
+     *
+     * @see #setLastSyncDate(String)
+     */
     void setLastSyncDate(@Nullable final LocalDateTime lastSyncDate) {
         if (lastSyncDate != null) {
             this.lastSyncDate = lastSyncDate.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
