@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ @Copyright 2018-2025 HardBackNutter
+  ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
   ~
   ~ This file is part of NeverTooManyBooks.
@@ -36,5 +36,8 @@
     <dimen name="til_fixed_width_year">120dp</dimen>
     <!-- full date -->
     <dimen name="til_fixed_width_date">160dp</dimen>
+
+    <!-- Calibre Library name -->
+    <dimen name="til_min_width_library_name">200dp</dimen>
 
 </resources>

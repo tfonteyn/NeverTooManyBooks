@@ -55,6 +55,7 @@
             style="@style/Button.DropdownMenu"
             android:layout_marginStart="@dimen/field_margin_start"
             android:layout_marginTop="@dimen/section_margin_top"
+            android:minWidth="@dimen/til_min_width_library_name"
             android:hint="@string/lbl_library"
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
