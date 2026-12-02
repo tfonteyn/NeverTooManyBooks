@@ -147,9 +147,12 @@ public class SyncReaderFragment
         //noinspection DataFlowIssue
         toolbar.setTitle(vm.getSourceDisplayName(getContext()));
 
-        vm.onReadMetaDataFinished().observe(getViewLifecycleOwner(), this::onMetaDataRead);
-        vm.onReadMetaDataCancelled().observe(getViewLifecycleOwner(), this::onMetaDataCancelled);
-        vm.onReadMetaDataFailure().observe(getViewLifecycleOwner(), this::onImportFailure);
+        vm.onReadMetaDataFinished()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataFinished);
+        vm.onReadMetaDataCancelled()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataCancelled);
+        vm.onReadMetaDataFailure()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataFailure);
 
         vm.onReadDataFinished().observe(getViewLifecycleOwner(), this::onImportFinished);
         vm.onReadDataCancelled().observe(getViewLifecycleOwner(), this::onImportCancelled);
@@ -215,6 +218,7 @@ public class SyncReaderFragment
             showMetaData(metaData.get());
         } else {
             readMetaData();
+            // Hide the section until we receive the data from the server
             showMetaData(null);
         }
 
@@ -268,18 +272,29 @@ public class SyncReaderFragment
         vm.readMetaData();
     }
 
-    private void onMetaDataRead(@NonNull final LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+    private void onReadMetaDataFinished(@NonNull final
+                                        LiveDataEvent<Optional<SyncReaderMetaData>> message) {
         closeProgressDialog();
 
         message.process(optMetaData -> optMetaData.ifPresent(this::showMetaData));
     }
 
     @SuppressWarnings("WeakerAccess")
-    protected void onMetaDataCancelled(@NonNull final LiveDataEvent<Optional<SyncReaderMetaData>>
-                                               message) {
+    protected void onReadMetaDataCancelled(@NonNull final
+                                           LiveDataEvent<Optional<SyncReaderMetaData>> message) {
         closeProgressDialog();
 
         message.process(ignored -> showMessageAndFinishActivity(getString(R.string.cancelled)));
+    }
+
+    private void onReadMetaDataFailure(@NonNull final LiveDataEvent<Throwable> message) {
+        closeProgressDialog();
+
+        message.process(e -> {
+            //noinspection DataFlowIssue
+            ErrorDialog.show(getContext(), TAG, e, getString(R.string.error_import_failed),
+                             (d, w) -> getActivity().finish());
+        });
     }
 
     /**
@@ -390,42 +405,6 @@ public class SyncReaderFragment
         vb.syncDate.setText(DateUtils.displayDate(getContext(), lastSyncDate));
     }
 
-
-    private void onProgress(@NonNull final LiveDataEvent<TaskProgress> message) {
-        message.process(progress -> {
-            if (progressDelegate == null) {
-                progressDelegate = new ProgressDelegate(getProgressFrame())
-                        .setTitle(R.string.lbl_importing)
-                        .setPreventSleep(true)
-                        .setOnCancelListener(v -> vm.cancelTask(progress.taskId))
-                        .show();
-            }
-            progressDelegate.onProgress(progress);
-        });
-    }
-
-    private void onImportFailure(@NonNull final LiveDataEvent<Throwable> message) {
-        closeProgressDialog();
-
-        message.process(e -> {
-            //noinspection DataFlowIssue
-            ErrorDialog.show(getContext(), TAG, e, getString(R.string.error_import_failed),
-                             (d, w) -> getActivity().finish());
-        });
-    }
-
-    private void onImportCancelled(@NonNull final LiveDataEvent<ReaderResults> message) {
-        closeProgressDialog();
-
-        message.process(optReaderResults -> {
-            if (optReaderResults != null) {
-                onImportFinished(R.string.info_import_partially_complete, optReaderResults);
-            } else {
-                showMessageAndFinishActivity(getString(R.string.cancelled));
-            }
-        });
-    }
-
     /**
      * Import finished: Step 1: Process the message.
      *
@@ -466,6 +445,41 @@ public class SyncReaderFragment
                 })
                 .create()
                 .show();
+    }
+
+    private void onImportCancelled(@NonNull final LiveDataEvent<ReaderResults> message) {
+        closeProgressDialog();
+
+        message.process(optReaderResults -> {
+            if (optReaderResults != null) {
+                onImportFinished(R.string.info_import_partially_complete, optReaderResults);
+            } else {
+                showMessageAndFinishActivity(getString(R.string.cancelled));
+            }
+        });
+    }
+
+    private void onImportFailure(@NonNull final LiveDataEvent<Throwable> message) {
+        closeProgressDialog();
+
+        message.process(e -> {
+            //noinspection DataFlowIssue
+            ErrorDialog.show(getContext(), TAG, e, getString(R.string.error_import_failed),
+                             (d, w) -> getActivity().finish());
+        });
+    }
+
+    private void onProgress(@NonNull final LiveDataEvent<TaskProgress> message) {
+        message.process(progress -> {
+            if (progressDelegate == null) {
+                progressDelegate = new ProgressDelegate(getProgressFrame())
+                        .setTitle(R.string.lbl_importing)
+                        .setPreventSleep(true)
+                        .setOnCancelListener(v -> vm.cancelTask(progress.taskId))
+                        .show();
+            }
+            progressDelegate.onProgress(progress);
+        });
     }
 
     private void closeProgressDialog() {

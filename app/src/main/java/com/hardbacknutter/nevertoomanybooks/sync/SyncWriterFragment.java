@@ -106,10 +106,11 @@ public class SyncWriterFragment
         //noinspection DataFlowIssue
         toolbar.setTitle(vm.getDestinationDisplayName(getContext()));
 
-        vm.onProgress().observe(getViewLifecycleOwner(), this::onProgress);
+        vm.onWriteDataFinished().observe(getViewLifecycleOwner(), this::onExportFinished);
         vm.onWriteDataCancelled().observe(getViewLifecycleOwner(), this::onExportCancelled);
         vm.onWriteDataFailure().observe(getViewLifecycleOwner(), this::onExportFailure);
-        vm.onWriteDataFinished().observe(getViewLifecycleOwner(), this::onExportFinished);
+
+        vm.onProgress().observe(getViewLifecycleOwner(), this::onProgress);
 
         // This is for visualising only, books are always sync'd... there would be no point
         vb.cbxBooks.setChecked(true);
@@ -171,21 +172,6 @@ public class SyncWriterFragment
         }
     }
 
-    private void onExportCancelled(@NonNull final LiveDataEvent<SyncWriterResults> message) {
-        closeProgressDialog();
-
-        message.process(ignored -> showMessageAndFinishActivity(getString(R.string.cancelled)));
-    }
-
-    private void onExportFailure(@NonNull final LiveDataEvent<Throwable> message) {
-        closeProgressDialog();
-        // TODO: give user detailed information why the export failed
-        message.process(e -> {
-            //noinspection DataFlowIssue
-            ErrorDialog.show(getContext(), TAG, e, getString(R.string.error_export_failed),
-                             (d, w) -> getActivity().finish());
-        });
-    }
 
     /**
      * Export finished/failed: Process the result.
@@ -247,6 +233,22 @@ public class SyncWriterFragment
                                 String.valueOf(result.getImagesUpdated())));
         }
         return items;
+    }
+
+    private void onExportCancelled(@NonNull final LiveDataEvent<SyncWriterResults> message) {
+        closeProgressDialog();
+
+        message.process(ignored -> showMessageAndFinishActivity(getString(R.string.cancelled)));
+    }
+
+    private void onExportFailure(@NonNull final LiveDataEvent<Throwable> message) {
+        closeProgressDialog();
+        // TODO: give user detailed information why the export failed
+        message.process(e -> {
+            //noinspection DataFlowIssue
+            ErrorDialog.show(getContext(), TAG, e, getString(R.string.error_export_failed),
+                             (d, w) -> getActivity().finish());
+        });
     }
 
     private void onProgress(@NonNull final LiveDataEvent<TaskProgress> message) {
