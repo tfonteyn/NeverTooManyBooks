@@ -21,7 +21,6 @@ package com.hardbacknutter.nevertoomanybooks.sync.calibre;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDoneException;
-import android.os.Bundle;
 import android.os.LocaleList;
 
 import androidx.annotation.AnyThread;
@@ -146,28 +145,27 @@ public class CalibreContentServerReader
      *
      * @param context       Current context
      * @param recordTypes   the record types to accept and read
+     * @param library       (optional) to read from; if not set, the default server library is used
      * @param syncProcessor synchronization configuration
-     * @param syncDate      optional cut-off date
+     * @param syncDate      (optional) cut-off date
      * @param updateOption  options
-     * @param extraArgs     Bundle with reader specific arguments
      *
      * @throws CertificateException on failures related to a user installed CA.
      */
     CalibreContentServerReader(@NonNull final Context context,
                                @NonNull final Set<RecordType> recordTypes,
+                               @Nullable final CalibreLibrary library,
                                @NonNull final SyncProcessor syncProcessor,
                                @Nullable final LocalDateTime syncDate,
-                               @NonNull final Updates updateOption,
-                               @NonNull final Bundle extraArgs)
+                               @NonNull final Updates updateOption)
             throws CertificateException {
 
-        this.updateOption = updateOption;
-        this.syncDate = syncDate;
+        this.library = library;
         this.syncProcessor = syncProcessor;
+        this.syncDate = syncDate;
+        this.updateOption = updateOption;
 
         doCovers = recordTypes.contains(RecordType.Cover);
-        //noinspection deprecation
-        library = extraArgs.getParcelable(CalibreContentServer.BKEY_LIBRARY);
 
         server = new CalibreContentServer.Builder(context).build();
 

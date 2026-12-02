@@ -120,11 +120,13 @@ public class CalibreSyncServer
                                () -> createSyncProcessorBuilder(context))
                        .build(context);
 
+        //noinspection deprecation
+        final CalibreLibrary library = extraArgs.getParcelable(CalibreContentServer.BKEY_LIBRARY);
+
         final DataReader<SyncReaderMetaData, ReaderResults> reader =
                 new CalibreContentServerReader(context, recordTypes,
-                                               syncProcessor, syncDate,
-                                               updateOption,
-                                               extraArgs);
+                                               library, syncProcessor, syncDate,
+                                               updateOption);
         reader.validate(context);
         return reader;
     }
