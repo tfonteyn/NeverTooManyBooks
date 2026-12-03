@@ -493,11 +493,12 @@ public class SynchronizedDb
      * <p>
      * Runs the provided SQL and returns a cursor over the result set.
      *
-     * @param sql           the SQL query. The SQL string must not be ; terminated
-     * @param selectionArgs You may include ?s in where clause in the query,
-     *                      which will be replaced by the values from selectionArgs. The
-     *                      values will be bound as Strings.
-     * @param editTable     the name of the first table, which is editable
+     * @param sql             the SQL query. The SQL string must not be ; terminated
+     * @param selectionArgs   You may include ?s in where clause in the query,
+     *                        which will be replaced by the values from selectionArgs. The
+     *                        values will be bound as Strings.
+     * @param tableDefinition the table for which to fetch the <strong>real column types</strong>
+     *                        See {@link TypedCursor}.
      *
      * @return A {@link TypedCursor} object, which is positioned before the first entry.
      *         Note that {@link Cursor}s are not synchronized,
@@ -506,7 +507,7 @@ public class SynchronizedDb
     @NonNull
     public TypedCursor rawQueryWithTypedCursor(@NonNull final String sql,
                                                @Nullable final String[] selectionArgs,
-                                               @Nullable final String editTable) {
+                                               @NonNull final TableDefinition tableDefinition) {
         Synchronizer.SyncLock txLock = null;
         if (currentTxLock == null) {
             txLock = synchronizer.getSharedLock();
@@ -517,11 +518,16 @@ public class SynchronizedDb
             // which in fact does NOT use the parameter at all (and it's private).
             // The only place where it could be used, is when using a cursory factory,
             // which in our case means the typedCursorFactory -> TypedCursor,
-            // and we don't use it.... so passing in null is no issue.
+            // and we don't use it.... so passing in null should be no issue.
             // If the SQLiteCursor ever starts using... we might crash... that'll be the day...
             //noinspection DataFlowIssue
-            return (TypedCursor) sqLiteDatabase
-                    .rawQueryWithFactory(typedCursorFactory, sql, selectionArgs, editTable);
+            final TypedCursor typedCursor = (TypedCursor) sqLiteDatabase
+                    .rawQueryWithFactory(typedCursorFactory, sql, selectionArgs, null);
+
+            // force the TypedCursor to retrieve the real column types.
+            typedCursor.setDb(this, tableDefinition);
+
+            return typedCursor;
         } finally {
             if (txLock != null) {
                 txLock.unlock();

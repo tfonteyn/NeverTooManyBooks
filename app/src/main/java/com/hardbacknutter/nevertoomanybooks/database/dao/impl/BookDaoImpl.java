@@ -546,10 +546,7 @@ public class BookDaoImpl
 
                            + _COLLATION;
 
-        final TypedCursor cursor = db.rawQueryWithTypedCursor(sql, selectionArgs, null);
-        // force the TypedCursor to retrieve the real column types.
-        cursor.setDb(db, TBL_BOOKS);
-        return cursor;
+        return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
     }
 
     @Override
@@ -645,10 +642,7 @@ public class BookDaoImpl
                            + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID)
                            + _COLLATION;
 
-        final TypedCursor cursor = db.rawQueryWithTypedCursor(sql, selectionArgs, null);
-        // force the TypedCursor to retrieve the real column types.
-        cursor.setDb(db, TBL_BOOKS);
-        return cursor;
+        return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
     }
 
     @Override
@@ -687,10 +681,7 @@ public class BookDaoImpl
                            + _WHERE_ + whereClause
                            + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID);
 
-        final TypedCursor cursor = db.rawQueryWithTypedCursor(sql, selectionArgs, null);
-        // force the TypedCursor to retrieve the real column types.
-        cursor.setDb(db, TBL_BOOKS);
-        return cursor;
+        return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
     }
 
     @Override
