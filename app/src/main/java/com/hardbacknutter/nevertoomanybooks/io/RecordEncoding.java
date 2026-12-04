@@ -49,6 +49,8 @@ public enum RecordEncoding {
     /** Log tag. */
     private static final String TAG = "RecordEncoding";
 
+    private static final String ERROR_NO_WRITER_AVAILABLE = "No writer available";
+
     @NonNull
     private final Pattern pattern;
 
@@ -131,7 +133,7 @@ public enum RecordEncoding {
             default:
                 break;
         }
-        throw new IllegalStateException(DataWriter.ERROR_NO_WRITER_AVAILABLE);
+        throw new IllegalStateException(ERROR_NO_WRITER_AVAILABLE);
     }
 
     /**

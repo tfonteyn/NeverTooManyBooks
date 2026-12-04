@@ -85,6 +85,8 @@ public enum ArchiveWriterEncoding
     /** Log tag. */
     private static final String TAG = "ArchiveEncoding";
 
+    private static final String ERROR_NO_WRITER_AVAILABLE = "No writer available";
+
     /** The <strong>proposed</strong> archive filename extension to write to. */
     @NonNull
     private final String fileExt;
@@ -160,7 +162,7 @@ public enum ArchiveWriterEncoding
                 return new JsonArchiveWriter(recordTypes, sinceDateTime, destFile);
             }
             default:
-                throw new IllegalStateException(DataWriter.ERROR_NO_WRITER_AVAILABLE);
+                throw new IllegalStateException(ERROR_NO_WRITER_AVAILABLE);
         }
     }
 

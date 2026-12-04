@@ -42,8 +42,6 @@ import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
 public interface DataWriter<RESULT>
         extends Closeable {
 
-    String ERROR_NO_WRITER_AVAILABLE = "No writer available";
-
     /**
      * Perform a full write.
      *
