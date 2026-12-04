@@ -140,8 +140,8 @@ public class CalibreContentServerReader
      * Constructor.
      *
      * @param context       Current context
-     * @param recordTypes   the record types to accept and read
      * @param library       (optional) to read from; if not set, the default server library is used
+     * @param recordTypes   the record types to accept and read
      * @param syncProcessor synchronization configuration
      * @param syncDate      (optional) cut-off date
      * @param updateOption  options
@@ -149,14 +149,15 @@ public class CalibreContentServerReader
      * @throws CertificateException on failures related to a user installed CA.
      */
     CalibreContentServerReader(@NonNull final Context context,
-                               @NonNull final Set<RecordType> recordTypes,
                                @Nullable final CalibreLibrary library,
+                               @NonNull final Set<RecordType> recordTypes,
                                @NonNull final SyncProcessor syncProcessor,
                                @Nullable final LocalDateTime syncDate,
                                @NonNull final Updates updateOption)
             throws CertificateException {
 
         this.library = library;
+
         this.syncProcessor = syncProcessor;
         this.syncDate = syncDate;
         this.updateOption = updateOption;

@@ -131,8 +131,9 @@ public class CalibreSyncServer
         final CalibreLibrary library = extraArgs.getParcelable(BKEY_LIBRARY);
 
         final DataReader<SyncReaderMetaData, ReaderResults> reader =
-                new CalibreContentServerReader(context, recordTypes,
-                                               library, syncProcessor, syncDate,
+                new CalibreContentServerReader(context, library,
+                                               recordTypes,
+                                               syncProcessor, syncDate,
                                                updateOption);
         reader.validate(context);
         return reader;
