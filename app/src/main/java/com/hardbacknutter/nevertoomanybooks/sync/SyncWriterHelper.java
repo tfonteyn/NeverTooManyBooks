@@ -28,7 +28,6 @@ import androidx.annotation.WorkerThread;
 
 import java.io.IOException;
 import java.security.cert.CertificateException;
-import java.util.EnumSet;
 import java.util.Objects;
 
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
@@ -60,8 +59,7 @@ public class SyncWriterHelper
         this.syncServer = syncServerId.create();
 
         // set the default
-        getRecordTypes().addAll(EnumSet.of(RecordType.Books,
-                                           RecordType.Cover));
+        addRecordType(RecordType.Books, RecordType.Cover);
     }
 
     @NonNull
