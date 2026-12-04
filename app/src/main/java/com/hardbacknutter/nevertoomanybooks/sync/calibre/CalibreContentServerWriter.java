@@ -315,7 +315,8 @@ public class CalibreContentServerWriter
     private boolean isLocalBookNewer(@NonNull final Book book,
                                      @NonNull final JSONObject calibreBook) {
         final Optional<LocalDateTime> localDate = book.getLastModified(dateParser);
-        final Optional<LocalDateTime> remoteDate = bookCoder.decodeLastModifiedDate(calibreBook);
+        final Optional<LocalDateTime> remoteDate = bookCoder
+                .decodeDate(calibreBook, CalibreBookJsonKey.LAST_MODIFIED);
 
         // Both should always be present, but paranoia...
         return localDate.isPresent() && remoteDate.isPresent()

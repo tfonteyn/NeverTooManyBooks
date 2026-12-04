@@ -373,7 +373,10 @@ public final class BookCoder {
         // Always add the current library; i.e. the library the book came from.
         book.setCalibreLibrary(library);
 
-        decodeLastModifiedDate(calibreBook).ifPresent(book::setLastModified);
+        decodeDate(calibreBook, CalibreBookJsonKey.LAST_MODIFIED)
+                .ifPresent(book::setLastModified);
+        decodeDate(calibreBook, CalibreBookJsonKey.PUBLICATION_DATE)
+                .ifPresent(book::setPublicationDate);
 
         // paranoia ...
         if (!calibreBook.isNull(CalibreBookJsonKey.TITLE)) {
@@ -446,18 +449,20 @@ public final class BookCoder {
     }
 
     /**
-     * Decode the last-modifed field and parse it.
+     * Decode a date field and parse it.
      *
-     * @param calibreBook to decode
+     * @param calibreBook  to decode
+     * @param calibreKey   key into {@code calibreBook}
      *
      * @return datetime stamp
      */
     @NonNull
-    public Optional<LocalDateTime> decodeLastModifiedDate(@NonNull final JSONObject calibreBook) {
-        if (!calibreBook.isNull(CalibreBookJsonKey.LAST_MODIFIED)) {
+    public Optional<LocalDateTime> decodeDate(@NonNull final JSONObject calibreBook,
+                                              @NonNull final String calibreKey) {
+        if (!calibreBook.isNull(calibreKey)) {
             try {
-                // "last_modified": "2020-11-20T11:17:51+00:00",
-                final String dateStr = calibreBook.getString(CalibreBookJsonKey.LAST_MODIFIED);
+                // format: "2020-11-20T11:17:51+00:00",
+                final String dateStr = calibreBook.getString(calibreKey);
                 return dateParser.parse(dateStr);
             } catch (@NonNull final JSONException ignore) {
                 // ignore

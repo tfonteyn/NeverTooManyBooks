@@ -92,10 +92,6 @@ import com.hardbacknutter.util.logger.LoggerFactory;
  *     <li>date_read (datetime) -> read_end</li>
  *     <li>notes (text)</li>
  * </ul>
- *
- * <p>
- * Note we're not taking "books.pubdate"; most metadata downloaded by Calibre contains
- * bad/incorrect dates (at least the ones we've seen)
  */
 public class CalibreContentServerReader
         implements DataReader<SyncReaderMetaData, ReaderResults> {
