@@ -288,10 +288,8 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
                 throws DataReaderException,
                        CertificateException,
                        CredentialsException,
-                       StorageException,
                        IOException {
             final Context context = ServiceLocator.getInstance().getLocalizedAppContext();
-
 
             //noinspection DataFlowIssue
             return helper.readMetaData(context);

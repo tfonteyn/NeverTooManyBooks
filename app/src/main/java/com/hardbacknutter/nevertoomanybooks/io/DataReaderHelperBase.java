@@ -169,7 +169,6 @@ public abstract class DataReaderHelperBase<METADATA, RESULTS> {
      *
      * @throws DataReaderException  on failure to read the metadata
      * @throws CredentialsException on authentication/login failures
-     * @throws StorageException     on image storage failures
      * @throws IOException          on generic/other IO failures
      * @throws CertificateException on failures related to a user installed CA.
      * @see DataReader
@@ -179,7 +178,6 @@ public abstract class DataReaderHelperBase<METADATA, RESULTS> {
             throws CredentialsException,
                    CertificateException,
                    DataReaderException,
-                   StorageException,
                    IOException {
 
         try {
