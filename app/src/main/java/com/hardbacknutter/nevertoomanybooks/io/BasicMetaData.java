@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -122,7 +122,7 @@ public class BasicMetaData {
     @Override
     @NonNull
     public String toString() {
-        return "SyncReaderMetaData{"
+        return "BasicMetaData{"
                + "data=" + data
                + '}';
     }
