@@ -28,6 +28,7 @@ import androidx.annotation.WorkerThread;
 
 import java.io.IOException;
 import java.security.cert.CertificateException;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.Set;
 
@@ -74,6 +75,34 @@ public abstract class DataWriterHelperBase<RESULTS> {
     private boolean incremental;
 
     /**
+     * Add the given {@link RecordType}s. Typically used to set the defaults.
+     *
+     * @param recordTypes to add
+     */
+    public void addRecordType(@NonNull final RecordType... recordTypes) {
+        if (recordTypes.length > 0) {
+            this.recordTypes.addAll(Arrays.asList(recordTypes));
+        }
+    }
+
+    /**
+     * Add or remove the given {@link RecordType}.
+     *
+     * @param add         {@code true} to add, {@code false} to remove
+     * @param recordTypes to add/remove
+     */
+    public void setRecordType(final boolean add,
+                              @NonNull final RecordType... recordTypes) {
+        if (recordTypes.length > 0) {
+            if (add) {
+                this.recordTypes.addAll(Arrays.asList(recordTypes));
+            } else {
+                Arrays.asList(recordTypes).forEach(this.recordTypes::remove);
+            }
+        }
+    }
+
+    /**
      * Get the Set of RecordType.
      *
      * @return the set
@@ -94,6 +123,11 @@ public abstract class DataWriterHelperBase<RESULTS> {
         return incremental;
     }
 
+    /**
+     * Will this write be incremental.
+     *
+     * @param incremental {@code true} for incremental, {@code false} for full.
+     */
     void setIncremental(final boolean incremental) {
         this.incremental = incremental;
     }

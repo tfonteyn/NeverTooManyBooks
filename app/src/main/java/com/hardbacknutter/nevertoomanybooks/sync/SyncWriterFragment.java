@@ -126,7 +126,7 @@ public class SyncWriterFragment
                 .setIncremental(checkedId == vb.rbExportNewAndUpdated.getId()));
 
         vb.cbxDeleteRemovedBooks.setOnCheckedChangeListener((v, isChecked) -> vm
-                .setDeleteLocalBooks(isChecked));
+                .getDataWriterHelper().setDeleteLocalBooks(isChecked));
 
         final FloatingActionButton fab = getFab();
         fab.setImageResource(R.drawable.upload_24px);
@@ -163,7 +163,7 @@ public class SyncWriterFragment
         if (vm.isReadyToGo()) {
             // prevent impatient users too start us twice
             getFab().setEnabled(false);
-            vm.startExport();
+            vm.writeData();
         } else {
             //noinspection DataFlowIssue
             Snackbar.make(getView(), R.string.warning_nothing_selected, Snackbar.LENGTH_SHORT)

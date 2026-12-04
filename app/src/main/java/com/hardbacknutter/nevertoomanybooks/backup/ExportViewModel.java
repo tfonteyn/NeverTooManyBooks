@@ -189,8 +189,8 @@ public class ExportViewModel
         }
 
         Objects.requireNonNull(exportHelper);
-
         exportHelper.setUri(uri);
-        startWritingData(exportHelper);
+
+        writeData();
     }
 }

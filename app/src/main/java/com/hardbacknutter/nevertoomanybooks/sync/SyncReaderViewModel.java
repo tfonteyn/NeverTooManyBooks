@@ -20,7 +20,6 @@
 package com.hardbacknutter.nevertoomanybooks.sync;
 
 import android.content.Context;
-import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -35,7 +34,7 @@ import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 public class SyncReaderViewModel
         extends DataReaderViewModel<SyncReaderMetaData, ReaderResults> {
 
-    private static final String ERROR_SYNC_READER_HELPER = "syncReaderHelper";
+    private static final String ERROR_SYNC_HELPER = "syncReaderHelper";
     @Nullable
     private SyncReaderHelper syncReaderHelper;
 
@@ -52,10 +51,21 @@ public class SyncReaderViewModel
         }
     }
 
+    @Override
+    @NonNull
+    protected SyncReaderHelper getDataReaderHelper() {
+        return Objects.requireNonNull(syncReaderHelper, ERROR_SYNC_HELPER);
+    }
+
     @NonNull
     @Override
     public String getSourceDisplayName(@NonNull final Context context) {
         return getDataReaderHelper().getSyncServer().getLabel(context);
+    }
+
+    @Override
+    public boolean isReadyToGo() {
+        return getDataReaderHelper().isReadyToGo();
     }
 
     /**
@@ -87,22 +97,5 @@ public class SyncReaderViewModel
      */
     void setSyncDate(@Nullable final LocalDateTime syncDate) {
         getDataReaderHelper().setSyncDate(syncDate);
-    }
-
-    @NonNull
-    Bundle getExtraArgs() {
-        return getDataReaderHelper().getExtraArgs();
-    }
-
-    @Override
-    @NonNull
-    protected SyncReaderHelper getDataReaderHelper() {
-        return Objects.requireNonNull(syncReaderHelper, ERROR_SYNC_READER_HELPER);
-    }
-
-    @Override
-    public boolean isReadyToGo() {
-        Objects.requireNonNull(syncReaderHelper, ERROR_SYNC_READER_HELPER);
-        return syncReaderHelper.isReadyToGo();
     }
 }

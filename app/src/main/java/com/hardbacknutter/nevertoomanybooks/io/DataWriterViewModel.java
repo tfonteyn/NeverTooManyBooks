@@ -74,16 +74,31 @@ public abstract class DataWriterViewModel<RESULTS>
         return writerTask.onFailure();
     }
 
+    /**
+     * Observable to receive cancellations.
+     *
+     * @return the result which may be partial
+     */
     @NonNull
     public LiveData<LiveDataEvent<RESULTS>> onWriteDataCancelled() {
         return writerTask.onCancelled();
     }
 
+    /**
+     * Observable to receive success.
+     *
+     * @return the result
+     */
     @NonNull
     public LiveData<LiveDataEvent<RESULTS>> onWriteDataFinished() {
         return writerTask.onFinished();
     }
 
+    /**
+     * Get the underlying helper/worker.
+     *
+     * @return helper
+     */
     @NonNull
     protected abstract DataWriterHelperBase<RESULTS> getDataWriterHelper();
 
@@ -112,11 +127,7 @@ public abstract class DataWriterViewModel<RESULTS>
      */
     public void setRecordType(final boolean add,
                               @NonNull final RecordType recordType) {
-        if (add) {
-            getDataWriterHelper().getRecordTypes().add(recordType);
-        } else {
-            getDataWriterHelper().getRecordTypes().remove(recordType);
-        }
+        getDataWriterHelper().setRecordType(add, recordType);
     }
 
     /**
@@ -129,23 +140,49 @@ public abstract class DataWriterViewModel<RESULTS>
         return getDataWriterHelper().getRecordTypes();
     }
 
+    /**
+     * Will this write be incremental.
+     *
+     * @return {@code true} for incremental, {@code false} for full.
+     */
     public boolean isIncremental() {
         return getDataWriterHelper().isIncremental();
     }
 
+    /**
+     * Will this write be incremental.
+     *
+     * @param incremental {@code true} for incremental, {@code false} for full.
+     */
     public void setIncremental(final boolean incremental) {
         getDataWriterHelper().setIncremental(incremental);
     }
 
+    /**
+     * Start the data writer task.
+     *
+     */
     @UiThread
-    protected void startWritingData(@NonNull final DataWriterHelperBase<RESULTS> helper) {
-        writerTask.start(helper);
+    public void writeData() {
+        writerTask.start(getDataWriterHelper());
     }
 
+    /**
+     * Is a task currently running.
+     *
+     * @return flag
+     */
     public boolean isRunning() {
         return writerTask.isActive();
     }
 
+    /**
+     * Cancel the given task.
+     *
+     * @param taskId to cancel
+     *
+     * @throws IllegalArgumentException (debug) if the taskId does not match
+     */
     public void cancelTask(@IdRes final int taskId) {
         if (taskId == writerTask.getTaskId()) {
             writerTask.cancel();

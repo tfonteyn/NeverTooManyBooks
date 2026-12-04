@@ -58,26 +58,6 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
     }
 
     /**
-     * Observable to receive failure.
-     *
-     * @return the result is the Exception
-     */
-    @NonNull
-    public LiveData<LiveDataEvent<Throwable>> onReadMetaDataFailure() {
-        return metaDataTask.onFailure();
-    }
-
-    @NonNull
-    public LiveData<LiveDataEvent<Optional<METADATA>>> onReadMetaDataCancelled() {
-        return metaDataTask.onCancelled();
-    }
-
-    @NonNull
-    public LiveData<LiveDataEvent<Optional<METADATA>>> onReadMetaDataFinished() {
-        return metaDataTask.onFinished();
-    }
-
-    /**
      * Observable to receive progress.
      *
      * @return a {@link TaskProgress} with the progress counter, a text message, ...
@@ -93,32 +73,70 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
      * @return the result is the Exception
      */
     @NonNull
+    public LiveData<LiveDataEvent<Throwable>> onReadMetaDataFailure() {
+        return metaDataTask.onFailure();
+    }
+
+    /**
+     * Observable to receive cancellations.
+     *
+     * @return the result which may be partial
+     */
+    @NonNull
+    public LiveData<LiveDataEvent<Optional<METADATA>>> onReadMetaDataCancelled() {
+        return metaDataTask.onCancelled();
+    }
+
+    /**
+     * Observable to receive success.
+     *
+     * @return the result
+     */
+    @NonNull
+    public LiveData<LiveDataEvent<Optional<METADATA>>> onReadMetaDataFinished() {
+        return metaDataTask.onFinished();
+    }
+
+    /**
+     * Observable to receive failure.
+     *
+     * @return the result is the Exception
+     */
+    @NonNull
     public LiveData<LiveDataEvent<Throwable>> onReadDataFailure() {
         return readerTask.onFailure();
     }
 
+    /**
+     * Observable to receive cancellations.
+     *
+     * @return the result which may be partial
+     */
     @NonNull
     public LiveData<LiveDataEvent<RESULTS>> onReadDataCancelled() {
         return readerTask.onCancelled();
     }
 
+    /**
+     * Observable to receive success.
+     *
+     * @return the result
+     */
     @NonNull
     public LiveData<LiveDataEvent<RESULTS>> onReadDataFinished() {
         return readerTask.onFinished();
     }
 
     /**
-     * Check if we have sufficient data to start an import.
+     * Get the underlying helper/worker.
      *
-     * @return {@code true} if the "Go" button should be made available
+     * @return helper
      */
-    public abstract boolean isReadyToGo();
-
     @NonNull
     protected abstract DataReaderHelperBase<METADATA, RESULTS> getDataReaderHelper();
 
     /**
-     * Get a user-displayable name for the source of the read.
+     * Get a user-displayable name for the source of the read operation.
      *
      * @param context Current context
      *
@@ -127,11 +145,12 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
     @NonNull
     public abstract String getSourceDisplayName(@NonNull Context context);
 
-
-    @UiThread
-    public void readMetaData() {
-        metaDataTask.start(getDataReaderHelper());
-    }
+    /**
+     * Check if we have sufficient data to start an import.
+     *
+     * @return {@code true} if the "Go" button should be made available
+     */
+    public abstract boolean isReadyToGo();
 
     /**
      * Add or remove the given {@link RecordType}.
@@ -173,20 +192,48 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
         getDataReaderHelper().setUpdateOption(updateOption);
     }
 
+    /**
+     * Get the previously read metadata.
+     *
+     * @return metadata; will be empty if {@link #readMetaData()} has not been called yet.
+     */
     @NonNull
     public Optional<METADATA> getMetaData() {
         return getDataReaderHelper().getMetaData();
     }
 
+    /**
+     * Start the metadata reader task.
+     */
+    @UiThread
+    public void readMetaData() {
+        metaDataTask.start(getDataReaderHelper());
+    }
+
+    /**
+     * Start the data reader task.
+     */
     @UiThread
     public void readData() {
         readerTask.start(getDataReaderHelper());
     }
 
+    /**
+     * Is a task currently running.
+     *
+     * @return flag
+     */
     public boolean isRunning() {
-        return readerTask.isActive();
+        return metaDataTask.isActive() || readerTask.isActive();
     }
 
+    /**
+     * Cancel the given task.
+     *
+     * @param taskId to cancel
+     *
+     * @throws IllegalArgumentException (debug) if the taskId does not match
+     */
     public void cancelTask(@IdRes final int taskId) {
         if (taskId == metaDataTask.getTaskId()) {
             metaDataTask.cancel();

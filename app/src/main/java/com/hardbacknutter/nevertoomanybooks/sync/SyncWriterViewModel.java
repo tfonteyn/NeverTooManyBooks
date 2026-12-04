@@ -22,14 +22,18 @@ package com.hardbacknutter.nevertoomanybooks.sync;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
 import com.hardbacknutter.nevertoomanybooks.io.DataWriterViewModel;
 
+@SuppressWarnings("WeakerAccess")
 public class SyncWriterViewModel
         extends DataWriterViewModel<SyncWriterResults> {
 
+    private static final String ERROR_SYNC_HELPER = "syncWriterHelper";
+    @Nullable
     private SyncWriterHelper syncWriterHelper;
 
     /**
@@ -45,11 +49,7 @@ public class SyncWriterViewModel
 
     @NonNull
     protected SyncWriterHelper getDataWriterHelper() {
-        return syncWriterHelper;
-    }
-
-    void setDeleteLocalBooks(final boolean deleteLocalBooks) {
-        getDataWriterHelper().setDeleteLocalBooks(deleteLocalBooks);
+        return Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
     }
 
     @NonNull
@@ -60,11 +60,17 @@ public class SyncWriterViewModel
 
     @Override
     public boolean isReadyToGo() {
-        return !syncWriterHelper.getRecordTypes().isEmpty();
+        return !getDataWriterHelper().getRecordTypes().isEmpty();
     }
 
-    void startExport() {
-        Objects.requireNonNull(syncWriterHelper, "helper");
-        startWritingData(syncWriterHelper);
+    /**
+     * Set the flag to delete locale books or not.
+     * <p>
+     * Dev. note: There is no 'get' as we ALWAYS want the default to be 'false'
+     *
+     * @param deleteLocalBooks flag
+     */
+    void setDeleteLocalBooks(final boolean deleteLocalBooks) {
+        getDataWriterHelper().setDeleteLocalBooks(deleteLocalBooks);
     }
 }
