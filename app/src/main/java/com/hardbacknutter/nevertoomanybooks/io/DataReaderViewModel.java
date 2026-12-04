@@ -25,6 +25,7 @@ import androidx.annotation.AnyThread;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RestrictTo;
 import androidx.annotation.UiThread;
 import androidx.annotation.WorkerThread;
 import androidx.lifecycle.LiveData;
@@ -132,6 +133,7 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
      *
      * @return helper
      */
+    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
     @NonNull
     protected abstract DataReaderHelperBase<METADATA, RESULTS> getDataReaderHelper();
 

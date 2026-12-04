@@ -20,9 +20,11 @@
 package com.hardbacknutter.nevertoomanybooks.sync;
 
 import android.content.Context;
+import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RestrictTo;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -51,6 +53,7 @@ public class SyncReaderViewModel
         }
     }
 
+    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
     @Override
     @NonNull
     protected SyncReaderHelper getDataReaderHelper() {
@@ -97,5 +100,10 @@ public class SyncReaderViewModel
      */
     void setSyncDate(@Nullable final LocalDateTime syncDate) {
         getDataReaderHelper().setSyncDate(syncDate);
+    }
+
+    @NonNull
+    Bundle getExtraArgs() {
+        return getDataReaderHelper().getExtraArgs();
     }
 }

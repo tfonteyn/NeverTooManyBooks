@@ -24,6 +24,7 @@ import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RestrictTo;
 import androidx.core.util.Pair;
 
 import java.util.ArrayList;
@@ -66,6 +67,8 @@ public class ExportViewModel
         exportHelper = new ExportHelper();
     }
 
+    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
+    @Override
     @NonNull
     protected ExportHelper getDataWriterHelper() {
         return Objects.requireNonNull(exportHelper);

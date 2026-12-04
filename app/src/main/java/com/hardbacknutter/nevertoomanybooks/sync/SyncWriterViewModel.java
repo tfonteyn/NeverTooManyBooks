@@ -20,9 +20,11 @@
 package com.hardbacknutter.nevertoomanybooks.sync;
 
 import android.content.Context;
+import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RestrictTo;
 
 import java.util.Objects;
 
@@ -47,13 +49,15 @@ public class SyncWriterViewModel
         }
     }
 
+    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
+    @Override
     @NonNull
     protected SyncWriterHelper getDataWriterHelper() {
         return Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
     }
 
-    @NonNull
     @Override
+    @NonNull
     public String getDestinationDisplayName(@NonNull final Context context) {
         return getDataWriterHelper().getSyncServer().getLabel(context);
     }
@@ -63,14 +67,13 @@ public class SyncWriterViewModel
         return !getDataWriterHelper().getRecordTypes().isEmpty();
     }
 
-    /**
-     * Set the flag to delete locale books or not.
-     * <p>
-     * Dev. note: There is no 'get' as we ALWAYS want the default to be 'false'
-     *
-     * @param deleteLocalBooks flag
-     */
+
     void setDeleteLocalBooks(final boolean deleteLocalBooks) {
         getDataWriterHelper().setDeleteLocalBooks(deleteLocalBooks);
+    }
+
+    @NonNull
+    Bundle getExtraArgs() {
+        return getDataWriterHelper().getExtraArgs();
     }
 }

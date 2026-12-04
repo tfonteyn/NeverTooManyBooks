@@ -354,8 +354,7 @@ public class SyncReaderFragment
 
             // First check for the one we WANT
             @SuppressWarnings("deprecation")
-            CalibreLibrary library = vm.getDataReaderHelper()
-                                       .getExtraArgs()
+            CalibreLibrary library = vm.getExtraArgs()
                                        .getParcelable(CalibreSyncServer.BKEY_LIBRARY);
             // Fallback to the default from the server
             if (library == null) {
@@ -377,8 +376,7 @@ public class SyncReaderFragment
                                             getString(R.string.lbl_books),
                                             String.valueOf(library.getTotalBooks())));
 
-        vm.getDataReaderHelper()
-          .getExtraArgs()
+        vm.getExtraArgs()
           .putParcelable(CalibreSyncServer.BKEY_LIBRARY, library);
     }
 

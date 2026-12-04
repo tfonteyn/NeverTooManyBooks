@@ -24,6 +24,7 @@ import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RestrictTo;
 
 import java.io.FileNotFoundException;
 import java.util.Objects;
@@ -110,6 +111,7 @@ public class ImportViewModel
         return Optional.empty();
     }
 
+    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
     @Override
     @NonNull
     protected ImportHelper getDataReaderHelper() {

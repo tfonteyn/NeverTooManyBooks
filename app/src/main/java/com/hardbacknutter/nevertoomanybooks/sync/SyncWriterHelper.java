@@ -72,14 +72,17 @@ public class SyncWriterHelper
     }
 
     @NonNull
-    public Bundle getExtraArgs() {
+    Bundle getExtraArgs() {
         return extraArgs;
     }
 
-    public boolean isDeleteLocalBooks() {
-        return deleteLocalBooks;
-    }
-
+    /**
+     * Set the flag to delete locale books or not.
+     * <p>
+     * Dev. note: There is no 'get' as we ALWAYS want the default to be 'false'
+     *
+     * @param deleteLocalBooks flag
+     */
     void setDeleteLocalBooks(final boolean deleteLocalBooks) {
         this.deleteLocalBooks = deleteLocalBooks;
     }

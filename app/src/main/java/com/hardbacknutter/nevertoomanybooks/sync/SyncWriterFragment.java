@@ -126,7 +126,7 @@ public class SyncWriterFragment
                 .setIncremental(checkedId == vb.rbExportNewAndUpdated.getId()));
 
         vb.cbxDeleteRemovedBooks.setOnCheckedChangeListener((v, isChecked) -> vm
-                .getDataWriterHelper().setDeleteLocalBooks(isChecked));
+                .setDeleteLocalBooks(isChecked));
 
         final FloatingActionButton fab = getFab();
         fab.setImageResource(R.drawable.upload_24px);
