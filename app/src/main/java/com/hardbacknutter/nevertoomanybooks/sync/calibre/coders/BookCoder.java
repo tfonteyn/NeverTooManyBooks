@@ -301,7 +301,7 @@ import com.hardbacknutter.util.logger.LoggerFactory;
  *         }
  *     },
  * </pre>
- *
+ * <p>
  * Note that the 'libray' is not set in the constructor, but must be passed in to encode/decode.
  * For 'decode' we could do that, but for 'encode' we can't as we always push ALL libraries.
  */
@@ -443,6 +443,8 @@ public final class BookCoder {
             decodeFormat(calibreBook, book);
         }
 
+        addLibraryBookshelf(context, library, book);
+
         decodeVirtualLibraries(context, library, calibreBook, book);
 
         return book;
@@ -451,8 +453,8 @@ public final class BookCoder {
     /**
      * Decode a date field and parse it.
      *
-     * @param calibreBook  to decode
-     * @param calibreKey   key into {@code calibreBook}
+     * @param calibreBook to decode
+     * @param calibreKey  key into {@code calibreBook}
      *
      * @return datetime stamp
      */
@@ -784,11 +786,18 @@ public final class BookCoder {
         }
     }
 
-    private void decodeVirtualLibraries(@NonNull final Context context,
-                                        @NonNull final CalibreLibrary library,
-                                        @NonNull final JSONObject calibreBook,
-                                        @NonNull final Book book) {
-        // Current list, will be empty for new books
+    /**
+     * Add the mapped {@link Bookshelf} for the physical Library.
+     * If none was set, add the default Bookshelf.
+     *
+     * @param context Current context
+     * @param library to use
+     * @param book    to update
+     */
+    private void addLibraryBookshelf(@NonNull final Context context,
+                                     @NonNull final CalibreLibrary library,
+                                     @NonNull final Book book) {
+
         final List<Bookshelf> bookShelves = book.getBookshelves();
 
         // Add the physical library mapped Bookshelf
@@ -797,52 +806,56 @@ public final class BookCoder {
                 .or(bookshelfDao::findCurrent)
                 .orElseGet(bookshelfDao::getDefault);
 
-        // 2026-10-05: I don't think we need to check this.
-        // It will always be a new book anyhow.
-        // Still, leaving as-is for now.
-        if (bookShelves.isEmpty()) {
-            // new book
-            bookShelves.add(mappedBookshelf);
-        } else {
-            // updating, check before adding
-            if (bookShelves.stream()
-                           .map(Bookshelf::getId)
-                           .noneMatch(id -> id == mappedBookshelf.getId())) {
-                bookShelves.add(mappedBookshelf);
-            }
-        }
+        bookShelves.add(mappedBookshelf);
+        book.setBookshelves(bookShelves);
+    }
+
+    /**
+     * If there are any virtual libraries, add their mapped Bookshelves.
+     *
+     * @param context     Current context
+     * @param library     to use
+     * @param calibreBook to decode
+     * @param book        to update
+     */
+    private void decodeVirtualLibraries(@NonNull final Context context,
+                                        @NonNull final CalibreLibrary library,
+                                        @NonNull final JSONObject calibreBook,
+                                        @NonNull final Book book) {
 
         final JSONArray virtualLibs = calibreBook.optJSONArray(
                 CalibreBookJsonKey.NTMB_VIRTUAL_LIBRARY_LIST);
 
-        if (virtualLibs != null && !virtualLibs.isEmpty()) {
-            for (int i = 0; i < virtualLibs.length(); i++) {
-                final String name = virtualLibs.getString(i);
-
-                // lookup the matching virtual library.
-                // TODO: we may want to create a hashmap before starting the loop
-                library.getVirtualLibraries()
-                       .stream()
-                       .filter(vlib -> vlib.getName().equals(name))
-                       .findFirst()
-                       // it will always be present of course.
-                       .ifPresent(vlib -> {
-                           final Bookshelf vlibMappedBookshelf = bookshelfDao
-                                   .findBookshelf(context, vlib.getMappedBookshelfId())
-                                   .or(() -> bookshelfDao.findBookshelf(
-                                           context, library.getMappedBookshelfId()))
-                                   .orElseThrow();
-
-                           // add the vlib mapped bookshelf if not already present.
-                           if (bookShelves.stream()
-                                          .map(Bookshelf::getId)
-                                          .noneMatch(id -> id == vlibMappedBookshelf.getId())) {
-                               bookShelves.add(vlibMappedBookshelf);
-                           }
-                       });
-            }
+        if (virtualLibs == null || virtualLibs.isEmpty()) {
+            return;
         }
 
+        final List<Bookshelf> bookShelves = book.getBookshelves();
+        for (int i = 0; i < virtualLibs.length(); i++) {
+            final String name = virtualLibs.getString(i);
+
+            // lookup the matching virtual library.
+            // TODO: we may want to create a hashmap before starting the loop
+            library.getVirtualLibraries()
+                   .stream()
+                   .filter(vlib -> vlib.getName().equals(name))
+                   .findFirst()
+                   // it will always be present of course.
+                   .ifPresent(vlib -> {
+                       final Bookshelf vlibMappedBookshelf = bookshelfDao
+                               .findBookshelf(context, vlib.getMappedBookshelfId())
+                               .or(() -> bookshelfDao.findBookshelf(
+                                       context, library.getMappedBookshelfId()))
+                               .orElseThrow();
+
+                       // add the vlib mapped bookshelf if not already present.
+                       if (bookShelves.stream()
+                                      .map(Bookshelf::getId)
+                                      .noneMatch(id -> id == vlibMappedBookshelf.getId())) {
+                           bookShelves.add(vlibMappedBookshelf);
+                       }
+                   });
+        }
         book.setBookshelves(bookShelves);
     }
 
