@@ -207,6 +207,7 @@ public final class SyncField
             implements Parcelable {
         /**
          * {@code List} fields.
+         * Add the key to {@link SyncProcessor}#processAppend.
          */
         LIST(SyncAction.Append, List.of(
                 SyncAction.Skip,
@@ -217,8 +218,7 @@ public final class SyncField
         )),
         /**
          * A {@code String} for which we support {@link SyncAction#Append}.
-         * Add the key to {@link SyncProcessor}#processAppend
-         * if you use this type!
+         * Add the key to {@link SyncProcessor}#processAppend.
          */
         APPENDABLE_STRING(SyncAction.CopyIfBlank, List.of(
                 SyncAction.Skip,
