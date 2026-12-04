@@ -106,9 +106,9 @@ public class SyncWriterFragment
         //noinspection DataFlowIssue
         toolbar.setTitle(vm.getDestinationDisplayName(getContext()));
 
-        vm.onWriteDataFinished().observe(getViewLifecycleOwner(), this::onExportFinished);
-        vm.onWriteDataCancelled().observe(getViewLifecycleOwner(), this::onExportCancelled);
-        vm.onWriteDataFailure().observe(getViewLifecycleOwner(), this::onExportFailure);
+        vm.onWriteDataFinished().observe(getViewLifecycleOwner(), this::onWriteDataFinished);
+        vm.onWriteDataCancelled().observe(getViewLifecycleOwner(), this::onWriteDataCancelled);
+        vm.onWriteDataFailure().observe(getViewLifecycleOwner(), this::onWriteDataFailure);
 
         vm.onProgress().observe(getViewLifecycleOwner(), this::onProgress);
 
@@ -132,7 +132,7 @@ public class SyncWriterFragment
         fab.setImageResource(R.drawable.upload_24px);
         // GONE here; will be made visible in showOptions() together with the full UI.
         fab.setVisibility(View.GONE);
-        fab.setOnClickListener(v -> startExport());
+        fab.setOnClickListener(v -> writeData());
 
         // If the user rotated the screen while the task was already started,
         // we won't show the options... this simplifies things a little.
@@ -146,6 +146,7 @@ public class SyncWriterFragment
      * Show the options screen to the user.
      */
     private void showOptions() {
+
         final Set<RecordType> recordTypes = vm.getRecordTypes();
         vb.cbxCovers.setChecked(recordTypes.contains(RecordType.Cover));
 
@@ -159,10 +160,18 @@ public class SyncWriterFragment
         vb.getRoot().setVisibility(View.VISIBLE);
     }
 
-    private void startExport() {
+    private void writeData() {
         if (vm.isReadyToGo()) {
             // prevent impatient users too start us twice
             getFab().setEnabled(false);
+
+            if (progressDelegate == null) {
+                progressDelegate = new ProgressDelegate(getProgressFrame())
+                        .setTitle(R.string.action_sync_push)
+                        .setPreventSleep(true)
+                        .setOnCancelListener(v -> vm.cancelTask(R.id.TASK_ID_IMPORT));
+            }
+            progressDelegate.show();
             vm.writeData();
         } else {
             //noinspection DataFlowIssue
@@ -178,7 +187,7 @@ public class SyncWriterFragment
      *
      * @param message to process
      */
-    private void onExportFinished(@NonNull final LiveDataEvent<SyncWriterResults> message) {
+    private void onWriteDataFinished(@NonNull final LiveDataEvent<SyncWriterResults> message) {
         closeProgressDialog();
 
         message.process(writerResults -> {
@@ -235,13 +244,13 @@ public class SyncWriterFragment
         return items;
     }
 
-    private void onExportCancelled(@NonNull final LiveDataEvent<SyncWriterResults> message) {
+    private void onWriteDataCancelled(@NonNull final LiveDataEvent<SyncWriterResults> message) {
         closeProgressDialog();
 
         message.process(ignored -> showMessageAndFinishActivity(getString(R.string.cancelled)));
     }
 
-    private void onExportFailure(@NonNull final LiveDataEvent<Throwable> message) {
+    private void onWriteDataFailure(@NonNull final LiveDataEvent<Throwable> message) {
         closeProgressDialog();
         // TODO: give user detailed information why the export failed
         message.process(e -> {
@@ -255,7 +264,7 @@ public class SyncWriterFragment
         message.process(progress -> {
             if (progressDelegate == null) {
                 progressDelegate = new ProgressDelegate(getProgressFrame())
-                        .setTitle(R.string.title_backup_and_export)
+                        .setTitle(R.string.action_sync_push)
                         .setPreventSleep(true)
                         .setOnCancelListener(v -> vm.cancelTask(progress.taskId))
                         .show();

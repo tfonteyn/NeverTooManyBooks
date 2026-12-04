@@ -154,9 +154,9 @@ public class SyncReaderFragment
         vm.onReadMetaDataFailure()
           .observe(getViewLifecycleOwner(), this::onReadMetaDataFailure);
 
-        vm.onReadDataFinished().observe(getViewLifecycleOwner(), this::onImportFinished);
-        vm.onReadDataCancelled().observe(getViewLifecycleOwner(), this::onImportCancelled);
-        vm.onReadDataFailure().observe(getViewLifecycleOwner(), this::onImportFailure);
+        vm.onReadDataFinished().observe(getViewLifecycleOwner(), this::onReadDataFinished);
+        vm.onReadDataCancelled().observe(getViewLifecycleOwner(), this::onReadDataCancelled);
+        vm.onReadDataFailure().observe(getViewLifecycleOwner(), this::onReadDataFailure);
 
         vm.onProgress().observe(getViewLifecycleOwner(), this::onProgress);
 
@@ -194,10 +194,14 @@ public class SyncReaderFragment
 
         final FloatingActionButton fab = getFab();
         fab.setImageResource(R.drawable.download_24px);
-        fab.setVisibility(View.VISIBLE);
-        fab.setOnClickListener(v -> startReading());
+        // GONE here; will be made visible in showOptions() together with the full UI.
+        fab.setVisibility(View.GONE);
+        fab.setOnClickListener(v -> readData());
 
+        // If the user rotated the screen while the task was already started,
+        // we won't show the options... this simplifies things a little.
         if (!vm.isRunning()) {
+            // The task is NOT yet running.
             showOptions();
         }
     }
@@ -238,14 +242,20 @@ public class SyncReaderFragment
 
         updateSyncDateVisibility();
 
+        final FloatingActionButton fab = getFab();
+        fab.setVisibility(View.VISIBLE);
+        fab.setEnabled(true);
         vb.getRoot().setVisibility(View.VISIBLE);
     }
 
-    private void startReading() {
+    private void readData() {
         if (vm.isReadyToGo()) {
+            // prevent impatient users too start us twice
+            getFab().setEnabled(false);
+
             if (progressDelegate == null) {
                 progressDelegate = new ProgressDelegate(getProgressFrame())
-                        .setTitle(R.string.lbl_importing)
+                        .setTitle(R.string.action_sync_pull)
                         .setPreventSleep(true)
                         .setOnCancelListener(v -> vm.cancelTask(R.id.TASK_ID_IMPORT));
             }
@@ -255,6 +265,7 @@ public class SyncReaderFragment
             //noinspection DataFlowIssue
             Snackbar.make(getView(), R.string.warning_nothing_selected, Snackbar.LENGTH_SHORT)
                     .show();
+            getFab().setEnabled(true);
         }
     }
 
@@ -413,11 +424,11 @@ public class SyncReaderFragment
      *
      * @param message to process
      */
-    private void onImportFinished(@NonNull final LiveDataEvent<ReaderResults> message) {
+    private void onReadDataFinished(@NonNull final LiveDataEvent<ReaderResults> message) {
         closeProgressDialog();
 
         message.process(readerResults ->
-                                onImportFinished(R.string.info_import_complete, readerResults));
+                                onReadDataFinished(R.string.info_import_complete, readerResults));
     }
 
     /**
@@ -426,8 +437,8 @@ public class SyncReaderFragment
      * @param titleId for the dialog title; reports success or cancelled.
      * @param result  of the import
      */
-    private void onImportFinished(@StringRes final int titleId,
-                                  @NonNull final ReaderResults result) {
+    private void onReadDataFinished(@StringRes final int titleId,
+                                    @NonNull final ReaderResults result) {
         final Context context = getContext();
         final String report;
         //noinspection DataFlowIssue
@@ -450,19 +461,19 @@ public class SyncReaderFragment
                 .show();
     }
 
-    private void onImportCancelled(@NonNull final LiveDataEvent<ReaderResults> message) {
+    private void onReadDataCancelled(@NonNull final LiveDataEvent<ReaderResults> message) {
         closeProgressDialog();
 
         message.process(optReaderResults -> {
             if (optReaderResults != null) {
-                onImportFinished(R.string.info_import_partially_complete, optReaderResults);
+                onReadDataFinished(R.string.info_import_partially_complete, optReaderResults);
             } else {
                 showMessageAndFinishActivity(getString(R.string.cancelled));
             }
         });
     }
 
-    private void onImportFailure(@NonNull final LiveDataEvent<Throwable> message) {
+    private void onReadDataFailure(@NonNull final LiveDataEvent<Throwable> message) {
         closeProgressDialog();
 
         message.process(e -> {
@@ -476,7 +487,7 @@ public class SyncReaderFragment
         message.process(progress -> {
             if (progressDelegate == null) {
                 progressDelegate = new ProgressDelegate(getProgressFrame())
-                        .setTitle(R.string.lbl_importing)
+                        .setTitle(R.string.action_sync_pull)
                         .setPreventSleep(true)
                         .setOnCancelListener(v -> vm.cancelTask(progress.taskId))
                         .show();
