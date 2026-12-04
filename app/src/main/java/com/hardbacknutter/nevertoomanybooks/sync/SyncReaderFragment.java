@@ -60,9 +60,9 @@ import com.hardbacknutter.nevertoomanybooks.entities.EntityArrayAdapter;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
-import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreContentServer;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncReaderMetaData;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncServer;
 import com.hardbacknutter.nevertoomanybooks.tasks.ProgressDelegate;
 import com.hardbacknutter.nevertoomanybooks.utils.dates.DateUtils;
 import com.hardbacknutter.util.insets.InsetsListenerBuilder;
@@ -345,7 +345,7 @@ public class SyncReaderFragment
             @SuppressWarnings("deprecation")
             CalibreLibrary library = vm.getDataReaderHelper()
                                        .getExtraArgs()
-                                       .getParcelable(CalibreContentServer.BKEY_LIBRARY);
+                                       .getParcelable(CalibreSyncServer.BKEY_LIBRARY);
             // Fallback to the default from the server
             if (library == null) {
                 library = metaData.getLibrary();
@@ -368,7 +368,7 @@ public class SyncReaderFragment
 
         vm.getDataReaderHelper()
           .getExtraArgs()
-          .putParcelable(CalibreContentServer.BKEY_LIBRARY, library);
+          .putParcelable(CalibreSyncServer.BKEY_LIBRARY, library);
     }
 
     private void onSyncDateSet(@NonNull final String[] fieldKeys,

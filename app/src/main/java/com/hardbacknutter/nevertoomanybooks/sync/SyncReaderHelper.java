@@ -36,8 +36,8 @@ import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderHelperBase;
 import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
-import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreContentServer;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncServer;
 
 public final class SyncReaderHelper
         extends DataReaderHelperBase<SyncReaderMetaData, ReaderResults> {
@@ -136,7 +136,7 @@ public final class SyncReaderHelper
                 @SuppressWarnings("deprecation")
                 @Nullable
                 final CalibreLibrary selected = extraArgs
-                        .getParcelable(CalibreContentServer.BKEY_LIBRARY);
+                        .getParcelable(CalibreSyncServer.BKEY_LIBRARY);
                 return selected != null && selected.getTotalBooks() > 0;
             }
             case StripInfo:

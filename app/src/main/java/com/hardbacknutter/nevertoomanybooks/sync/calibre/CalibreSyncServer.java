@@ -68,6 +68,12 @@ public class CalibreSyncServer
 
     private static final String TAG = "CalibreSyncServer";
 
+    /**
+     * Custom field for the {@code extraArgs} when creating
+     * a new {@link CalibreContentServerReader} / {@link CalibreContentServerWriter}.
+     */
+    public static final String BKEY_LIBRARY = TAG + ":lib";
+
     @NonNull
     @Override
     public SyncServerId getId() {
@@ -122,7 +128,7 @@ public class CalibreSyncServer
                        .build(context);
 
         //noinspection deprecation
-        final CalibreLibrary library = extraArgs.getParcelable(CalibreContentServer.BKEY_LIBRARY);
+        final CalibreLibrary library = extraArgs.getParcelable(BKEY_LIBRARY);
 
         final DataReader<SyncReaderMetaData, ReaderResults> reader =
                 new CalibreContentServerReader(context, recordTypes,

@@ -177,12 +177,6 @@ public final class CalibreContentServer
     /** Log tag. */
     static final String TAG = "CalibreContentServer";
 
-    /**
-     * Custom field for the {@code extraArgs} when creating
-     * a new {@link CalibreContentServerReader}.
-     */
-    public static final String BKEY_LIBRARY = TAG + ":defLib";
-
     private static final String PK_HOST_URL =
             PREFERENCE_KEY + '.' + SearchEngineConfig.PK_HOST_URL;
     private static final String PK_HOST_USER =
