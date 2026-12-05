@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
 
+import androidx.annotation.AnyThread;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
@@ -37,6 +38,7 @@ import java.security.cert.CertificateException;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Optional;
@@ -49,15 +51,15 @@ import com.hardbacknutter.nevertoomanybooks.core.parsers.ISODateParser;
 import com.hardbacknutter.nevertoomanybooks.core.storage.FileUtils;
 import com.hardbacknutter.nevertoomanybooks.core.storage.StorageException;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
+import com.hardbacknutter.nevertoomanybooks.io.DataWriter;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriterException;
-import com.hardbacknutter.nevertoomanybooks.io.DataWriterHelperBase;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
 
 /**
  * The glue between the ViewModel and the underlying business logic to perform an export/backup.
  */
 public class ExportHelper
-        extends DataWriterHelperBase<ExportResults> {
+        implements DataWriter<ExportResults> {
 
     /** Number of app startup's between offers to back up. */
     public static final int BACKUP_COUNTDOWN_DEFAULT = 5;
@@ -70,12 +72,26 @@ public class ExportHelper
     private static final String ERROR_NO_URI = "uri";
     @NonNull
     private final DateParser<LocalDateTime> dateParser;
+    /** <strong>What</strong> is going to be exported. */
+    @NonNull
+    private final EnumSet<RecordType> recordTypes = EnumSet.noneOf(RecordType.class);
+    @SuppressWarnings("FieldNotUsedInToString")
+    @Nullable
+    private DataWriter<ExportResults> dataWriter;
     /** <strong>Where</strong> we write to. */
     @Nullable
     private Uri uri;
     /** <strong>How</strong> to write to the Uri. */
     @NonNull
     private ArchiveWriterEncoding encoding;
+    /**
+     * Do an incremental export. Definition of incremental depends on the writer.
+     * <ul>
+     *     <li>{@code false}: all books</li>
+     *     <li>{@code true}: books added/updated</li>
+     * </ul>
+     */
+    private boolean incremental;
 
     /**
      * Constructor.
@@ -89,7 +105,6 @@ public class ExportHelper
                         RecordType.Cover),
              new ISODateParser(ServiceLocator.getInstance().getSystemLocaleList().get(0)));
     }
-
 
     /**
      * Constructor for testing individual options.
@@ -155,6 +170,53 @@ public class ExportHelper
      */
     public boolean isBackup() {
         return encoding == ArchiveWriterEncoding.Zip;
+    }
+
+    /**
+     * Add or remove the given {@link RecordType}.
+     *
+     * @param add         {@code true} to add, {@code false} to remove
+     * @param recordTypes to add/remove
+     */
+    public void setRecordType(final boolean add,
+                              @NonNull final RecordType... recordTypes) {
+        if (recordTypes.length > 0) {
+            if (add) {
+                this.recordTypes.addAll(Arrays.asList(recordTypes));
+            } else {
+                Arrays.asList(recordTypes).forEach(this.recordTypes::remove);
+            }
+        }
+    }
+
+    /**
+     * Get the Set of RecordType.
+     *
+     * @return the set
+     */
+    @NonNull
+    public Set<RecordType> getRecordTypes() {
+        // sanity check
+        recordTypes.remove(RecordType.MetaData);
+        return recordTypes;
+    }
+
+    /**
+     * Will this write be incremental.
+     *
+     * @return {@code true} for incremental, {@code false} for full.
+     */
+    public boolean isIncremental() {
+        return incremental;
+    }
+
+    /**
+     * Will this write be incremental.
+     *
+     * @param incremental {@code true} for incremental, {@code false} for full.
+     */
+    public void setIncremental(final boolean incremental) {
+        this.incremental = incremental;
     }
 
     @WorkerThread
@@ -271,11 +333,38 @@ public class ExportHelper
         }
     }
 
+    public void close()
+            throws IOException {
+        synchronized (this) {
+            if (dataWriter != null) {
+                dataWriter.close();
+                dataWriter = null;
+            }
+        }
+    }
+
+    /**
+     * Request to cancel the operation.
+     * <p>
+     * Override if the implementation needs to clean up or cancel something.
+     */
+    @AnyThread
+    public void cancel() {
+        synchronized (this) {
+            if (dataWriter != null) {
+                dataWriter.cancel();
+            }
+        }
+    }
+
     @Override
     @NonNull
     public String toString() {
         return "ExportHelper{"
-               + super.toString()
+               + "DataWriterHelperBase{"
+               + "recordTypes=" + recordTypes
+               + ", incremental=" + isIncremental()
+               + '}'
                + ", uri=" + uri
                + ", encoding=" + encoding
                + ", dateParser=" + dateParser
