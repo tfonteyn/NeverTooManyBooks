@@ -25,7 +25,6 @@ import androidx.annotation.AnyThread;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RestrictTo;
 import androidx.annotation.UiThread;
 import androidx.annotation.WorkerThread;
 import androidx.lifecycle.LiveData;
@@ -33,20 +32,26 @@ import androidx.lifecycle.ViewModel;
 
 import java.io.IOException;
 import java.security.cert.CertificateException;
-import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
 import com.hardbacknutter.nevertoomanybooks.core.storage.StorageException;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.MTask;
+import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.TaskProgress;
 import com.hardbacknutter.util.livedataevent.LiveDataEvent;
 
-public abstract class DataWriterViewModel<RESULTS>
+/**
+ * Encapsulates the tasks for reading metadata and data.
+ * Provide observers, start/cancel and status methods.
+ *
+ * @param <RESULT>  the result object from a {@link DataWriter#write(Context, ProgressListener)}
+ */
+public abstract class DataWriterViewModel<RESULT>
         extends ViewModel {
 
-    private final DataWriterTask<RESULTS> writerTask = new DataWriterTask<>();
+    private final DataWriterTask<RESULT> writerTask = new DataWriterTask<>();
 
     @Override
     protected void onCleared() {
@@ -79,7 +84,7 @@ public abstract class DataWriterViewModel<RESULTS>
      * @return the result which may be partial
      */
     @NonNull
-    public LiveData<LiveDataEvent<RESULTS>> onWriteDataCancelled() {
+    public LiveData<LiveDataEvent<RESULT>> onWriteDataCancelled() {
         return writerTask.onCancelled();
     }
 
@@ -89,82 +94,18 @@ public abstract class DataWriterViewModel<RESULTS>
      * @return the result
      */
     @NonNull
-    public LiveData<LiveDataEvent<RESULTS>> onWriteDataFinished() {
+    public LiveData<LiveDataEvent<RESULT>> onWriteDataFinished() {
         return writerTask.onFinished();
-    }
-
-    /**
-     * Get the underlying helper/worker.
-     *
-     * @return helper
-     */
-    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
-    @NonNull
-    protected abstract DataWriterHelperBase<RESULTS> getDataWriterHelper();
-
-    /**
-     * Get a user-displayable name for the destination of the write operation.
-     *
-     * @param context Current context
-     *
-     * @return name
-     */
-    @NonNull
-    public abstract String getDestinationDisplayName(@NonNull Context context);
-
-    /**
-     * Check if we have sufficient data to start an export.
-     *
-     * @return {@code true} if the "Go" button should be made available
-     */
-    public abstract boolean isReadyToGo();
-
-    /**
-     * Add or remove the given {@link RecordType}.
-     *
-     * @param add        {@code true} to add, {@code false} to remove
-     * @param recordType to add/remove
-     */
-    public void setRecordType(final boolean add,
-                              @NonNull final RecordType recordType) {
-        getDataWriterHelper().setRecordType(add, recordType);
-    }
-
-    /**
-     * Get the Set of RecordType.
-     *
-     * @return an immutable Set
-     */
-    @NonNull
-    public Set<RecordType> getRecordTypes() {
-        return getDataWriterHelper().getRecordTypes();
-    }
-
-    /**
-     * Will this write be incremental.
-     *
-     * @return {@code true} for incremental, {@code false} for full.
-     */
-    public boolean isIncremental() {
-        return getDataWriterHelper().isIncremental();
-    }
-
-    /**
-     * Will this write be incremental.
-     *
-     * @param incremental {@code true} for incremental, {@code false} for full.
-     */
-    public void setIncremental(final boolean incremental) {
-        getDataWriterHelper().setIncremental(incremental);
     }
 
     /**
      * Start the data writer task.
      *
+     * @param dataWriter to use
      */
     @UiThread
-    public void writeData() {
-        writerTask.start(getDataWriterHelper());
+    public void writeData(@NonNull final DataWriter<RESULT> dataWriter) {
+        writerTask.start(dataWriter);
     }
 
     /**

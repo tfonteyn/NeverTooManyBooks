@@ -128,7 +128,7 @@ public abstract class DataWriterHelperBase<RESULT>
      *
      * @param incremental {@code true} for incremental, {@code false} for full.
      */
-    void setIncremental(final boolean incremental) {
+    public void setIncremental(final boolean incremental) {
         this.incremental = incremental;
     }
 

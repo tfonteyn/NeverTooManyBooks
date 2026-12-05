@@ -24,7 +24,6 @@ import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RestrictTo;
 import androidx.core.util.Pair;
 
 import java.util.ArrayList;
@@ -58,21 +57,7 @@ public class ExportViewModel
             ArchiveWriterEncoding.SqLiteDb};
 
     @Nullable
-    private final ExportHelper exportHelper;
-
-    /**
-     * Constructor.
-     */
-    public ExportViewModel() {
-        exportHelper = new ExportHelper();
-    }
-
-    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
-    @Override
-    @NonNull
-    protected ExportHelper getDataWriterHelper() {
-        return Objects.requireNonNull(exportHelper);
-    }
+    private final ExportHelper exportHelper = new ExportHelper();
 
     /**
      * Is this a backup or an export.
@@ -81,7 +66,8 @@ public class ExportViewModel
      *         {@code false} when it's considered an export.
      */
     public boolean isBackup() {
-        return getDataWriterHelper().isBackup();
+        Objects.requireNonNull(exportHelper);
+        return exportHelper.isBackup();
     }
 
     /**
@@ -93,38 +79,15 @@ public class ExportViewModel
      */
     @NonNull
     public Uri getUri() {
-        return getDataWriterHelper().getUri();
-    }
-
-    @NonNull
-    @Override
-    public String getDestinationDisplayName(@NonNull final Context context) {
-        return new UriInfo(getDataWriterHelper().getUri()).getDisplayName(context);
+        Objects.requireNonNull(exportHelper);
+        return exportHelper.getUri();
     }
 
     @NonNull
     Pair<String, Long> getDestination(@NonNull final Context context) {
-        final UriInfo uriInfo = new UriInfo(getDataWriterHelper().getUri());
+        Objects.requireNonNull(exportHelper);
+        final UriInfo uriInfo = new UriInfo(exportHelper.getUri());
         return new Pair<>(uriInfo.getDisplayName(context), uriInfo.getSize(context));
-    }
-
-    /**
-     * Get the type of archive (file) to write to.
-     *
-     * @return encoding
-     */
-    @NonNull
-    public ArchiveWriterEncoding getEncoding() {
-        return getDataWriterHelper().getEncoding();
-    }
-
-    /**
-     * Set the type of archive (file) to write to.
-     *
-     * @param encoding to use
-     */
-    public void setEncoding(@NonNull final ArchiveWriterEncoding encoding) {
-        getDataWriterHelper().setEncoding(encoding);
     }
 
     /**
@@ -137,6 +100,27 @@ public class ExportViewModel
     @NonNull
     ArchiveWriterEncoding getEncoding(final int position) {
         return ENCODINGS[position];
+    }
+
+    /**
+     * Get the type of archive (file) to write to.
+     *
+     * @return encoding
+     */
+    @NonNull
+    public ArchiveWriterEncoding getEncoding() {
+        Objects.requireNonNull(exportHelper);
+        return exportHelper.getEncoding();
+    }
+
+    /**
+     * Set the type of archive (file) to write to.
+     *
+     * @param encoding to use
+     */
+    public void setEncoding(@NonNull final ArchiveWriterEncoding encoding) {
+        Objects.requireNonNull(exportHelper);
+        exportHelper.setEncoding(encoding);
     }
 
     /**
@@ -165,7 +149,54 @@ public class ExportViewModel
         return new Pair<>(initialPos, list);
     }
 
-    @Override
+    /**
+     * Add or remove the given {@link RecordType}.
+     *
+     * @param add        {@code true} to add, {@code false} to remove
+     * @param recordType to add/remove
+     */
+    public void setRecordType(final boolean add,
+                              @NonNull final RecordType recordType) {
+        Objects.requireNonNull(exportHelper);
+        exportHelper.setRecordType(add, recordType);
+    }
+
+    /**
+     * Get the Set of RecordType.
+     *
+     * @return an immutable Set
+     */
+    @NonNull
+    public Set<RecordType> getRecordTypes() {
+        Objects.requireNonNull(exportHelper);
+        return exportHelper.getRecordTypes();
+    }
+
+    /**
+     * Will this write be incremental.
+     *
+     * @return {@code true} for incremental, {@code false} for full.
+     */
+    public boolean isIncremental() {
+        Objects.requireNonNull(exportHelper);
+        return exportHelper.isIncremental();
+    }
+
+    /**
+     * Will this write be incremental.
+     *
+     * @param incremental {@code true} for incremental, {@code false} for full.
+     */
+    public void setIncremental(final boolean incremental) {
+        Objects.requireNonNull(exportHelper);
+        exportHelper.setIncremental(incremental);
+    }
+
+    /**
+     * Check if we have sufficient data to start an export.
+     *
+     * @return {@code true} if the "Go" button should be made available
+     */
     public boolean isReadyToGo() {
         // GitHub #128; see also startExport
         if (isRunning()) {
@@ -180,7 +211,12 @@ public class ExportViewModel
         return recordTypes.contains(RecordType.Books) || recordTypes.contains(RecordType.Cover);
     }
 
-    void startExport(@NonNull final Uri uri) {
+    /**
+     * Start the data writer task.
+     *
+     * @param uri to write to
+     */
+    void writeData(@NonNull final Uri uri) {
         // GitHub #128
         if (isRunning()) {
             // this is not a "solution" but we can only get here
@@ -194,6 +230,6 @@ public class ExportViewModel
         Objects.requireNonNull(exportHelper);
         exportHelper.setUri(uri);
 
-        writeData();
+        writeData(exportHelper);
     }
 }

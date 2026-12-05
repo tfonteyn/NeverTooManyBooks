@@ -24,11 +24,13 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RestrictTo;
+import androidx.annotation.UiThread;
 
 import java.util.Objects;
+import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.io.DataWriterViewModel;
+import com.hardbacknutter.nevertoomanybooks.io.RecordType;
 
 @SuppressWarnings("WeakerAccess")
 public class SyncWriterViewModel
@@ -41,7 +43,7 @@ public class SyncWriterViewModel
     /**
      * Pseudo constructor.
      *
-     * @param args    all arguments
+     * @param args all arguments
      */
     public void init(@NonNull final SyncServerInput args) {
         if (syncWriterHelper == null) {
@@ -49,31 +51,90 @@ public class SyncWriterViewModel
         }
     }
 
-    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
-    @Override
-    @NonNull
-    protected SyncWriterHelper getDataWriterHelper() {
-        return Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
-    }
-
-    @Override
+    /**
+     * Get a user-displayable name for the destination of the write operation.
+     *
+     * @param context Current context
+     *
+     * @return name
+     */
     @NonNull
     public String getDestinationDisplayName(@NonNull final Context context) {
-        return getDataWriterHelper().getSyncServer().getLabel(context);
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        return syncWriterHelper.getSyncServer().getLabel(context);
     }
-
-    @Override
-    public boolean isReadyToGo() {
-        return !getDataWriterHelper().getRecordTypes().isEmpty();
-    }
-
 
     void setDeleteLocalBooks(final boolean deleteLocalBooks) {
-        getDataWriterHelper().setDeleteLocalBooks(deleteLocalBooks);
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        syncWriterHelper.setDeleteLocalBooks(deleteLocalBooks);
     }
 
     @NonNull
     Bundle getExtraArgs() {
-        return getDataWriterHelper().getExtraArgs();
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        return syncWriterHelper.getExtraArgs();
+    }
+
+    /**
+     * Add or remove the given {@link RecordType}.
+     *
+     * @param add        {@code true} to add, {@code false} to remove
+     * @param recordType to add/remove
+     */
+    public void setRecordType(final boolean add,
+                              @NonNull final RecordType recordType) {
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        syncWriterHelper.setRecordType(add, recordType);
+    }
+
+    /**
+     * Get the Set of RecordType.
+     *
+     * @return an immutable Set
+     */
+    @NonNull
+    public Set<RecordType> getRecordTypes() {
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        return syncWriterHelper.getRecordTypes();
+    }
+
+    /**
+     * Will this write be incremental.
+     *
+     * @return {@code true} for incremental, {@code false} for full.
+     */
+    public boolean isIncremental() {
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        return syncWriterHelper.isIncremental();
+    }
+
+    /**
+     * Will this write be incremental.
+     *
+     * @param incremental {@code true} for incremental, {@code false} for full.
+     */
+    public void setIncremental(final boolean incremental) {
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        syncWriterHelper.setIncremental(incremental);
+    }
+
+    /**
+     * Check if we have sufficient data to start an export.
+     *
+     * @return {@code true} if the "Go" button should be made available
+     */
+    public boolean isReadyToGo() {
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        return !syncWriterHelper.getRecordTypes().isEmpty();
+    }
+
+    /**
+     * Start the data writer task.
+     *
+     */
+    @UiThread
+    public void writeData() {
+        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_HELPER);
+        writeData(syncWriterHelper);
     }
 }

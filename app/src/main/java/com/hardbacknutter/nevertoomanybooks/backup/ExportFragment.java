@@ -83,7 +83,7 @@ public class ExportFragment
     private final ActivityResultLauncher<GetContentUriForWritingContract.Input>
             createDocumentLauncher =
             registerForActivityResult(new GetContentUriForWritingContract(),
-                                      o -> o.ifPresent(uri -> vm.startExport(uri)));
+                                      o -> o.ifPresent(uri -> vm.writeData(uri)));
 
     /** View Binding. */
     private FragmentExportBinding vb;
