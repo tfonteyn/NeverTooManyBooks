@@ -27,6 +27,7 @@ import androidx.annotation.WorkerThread;
 
 import java.io.Closeable;
 import java.io.IOException;
+import java.security.cert.CertificateException;
 
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
 import com.hardbacknutter.nevertoomanybooks.core.storage.StorageException;
@@ -54,11 +55,13 @@ public interface DataWriter<RESULT>
      *                              The embedded Exception has the details,
      *                              should be reported to the user,
      *                              but action is optional.
+     * @throws CredentialsException on authentication/login failures.
+     *                              The user MUST take action on it NOW.
+     * @throws CertificateException on failures related to certificates
+     *                              The user MUST take action on it NOW.
      * @throws StorageException     on image storage failures.
      *                              The user MUST take action on it NOW.
      * @throws IOException          on generic/other IO failures.
-     * @throws CredentialsException on authentication/login failures.
-     *                              The user MUST take action on it NOW.
      */
     @WorkerThread
     @NonNull
@@ -66,6 +69,7 @@ public interface DataWriter<RESULT>
                  @NonNull ProgressListener progressListener)
             throws DataWriterException,
                    CredentialsException,
+                   CertificateException,
                    StorageException,
                    IOException;
 

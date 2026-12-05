@@ -34,7 +34,6 @@ import androidx.lifecycle.ViewModel;
 import java.io.IOException;
 import java.security.cert.CertificateException;
 import java.util.Set;
-import javax.net.ssl.SSLException;
 
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
@@ -47,7 +46,6 @@ import com.hardbacknutter.util.livedataevent.LiveDataEvent;
 public abstract class DataWriterViewModel<RESULTS>
         extends ViewModel {
 
-    @NonNull
     private final DataWriterTask<RESULTS> writerTask = new DataWriterTask<>();
 
     @Override
@@ -199,7 +197,7 @@ public abstract class DataWriterViewModel<RESULTS>
         private static final String TAG = "DataWriterTask";
 
         @Nullable
-        private DataWriterHelperBase<RESULTS> helper;
+        private DataWriter<RESULTS> dataWriter;
 
         DataWriterTask() {
             super(R.id.TASK_ID_EXPORT, TAG);
@@ -208,11 +206,11 @@ public abstract class DataWriterViewModel<RESULTS>
         /**
          * Start the task.
          *
-         * @param exportHelper configuration
+         * @param dataWriter configuration
          */
         @UiThread
-        void start(@NonNull final DataWriterHelperBase<RESULTS> exportHelper) {
-            helper = exportHelper;
+        void start(@NonNull final DataWriter<RESULTS> dataWriter) {
+            this.dataWriter = dataWriter;
             execute();
         }
 
@@ -221,8 +219,8 @@ public abstract class DataWriterViewModel<RESULTS>
         public void cancel() {
             synchronized (this) {
                 super.cancel();
-                if (helper != null) {
-                    helper.cancel();
+                if (dataWriter != null) {
+                    dataWriter.cancel();
                 }
             }
         }
@@ -232,16 +230,15 @@ public abstract class DataWriterViewModel<RESULTS>
         @NonNull
         protected RESULTS doWork()
                 throws DataWriterException,
-                       CertificateException,
                        CredentialsException,
-                       SSLException,
+                       CertificateException,
                        StorageException,
                        IOException {
+
             final Context context = ServiceLocator.getInstance().getLocalizedAppContext();
 
-
             //noinspection DataFlowIssue
-            return helper.write(context, this);
+            return dataWriter.write(context, this);
         }
     }
 }

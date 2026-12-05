@@ -30,6 +30,7 @@ import androidx.annotation.WorkerThread;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.cert.CertificateException;
 import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -224,9 +225,10 @@ public enum ArchiveReaderEncoding
      * @return a new reader
      *
      * @throws DataReaderException      if the input is not recognised
-     * @throws IOException              on generic/other IO failures
-     * @throws IllegalArgumentException if there are no record types set
      * @throws CredentialsException     on authentication/login failures
+     * @throws CertificateException     on failures related to certificates.
+     * @throws IOException              on generic/other IO failures
+     * @throws IllegalArgumentException (debug) if there are no record types set
      * @see DataReader
      */
     @WorkerThread
@@ -238,6 +240,7 @@ public enum ArchiveReaderEncoding
             @NonNull final Set<RecordType> recordTypes)
             throws DataReaderException,
                    CredentialsException,
+                   CertificateException,
                    IOException {
 
         if (recordTypes.isEmpty()) {

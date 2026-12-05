@@ -53,8 +53,8 @@ final class ConnectionValidatorFactory {
      *
      * @return new instance
      *
-     * @throws CertificateException     on failures related to a user installed CA
-     * @throws IllegalArgumentException for site which do not support connection validation
+     * @throws CertificateException     on failures related to certificates.
+     * @throws IllegalArgumentException (debug) if a site does not support connection validation
      */
     @NonNull
     static ConnectionValidator create(@NonNull final Context context,
@@ -83,9 +83,6 @@ final class ConnectionValidatorFactory {
             return new StripInfoAuth(searchEngine.getHttpFutureFactory());
         }
 
-        // The error message is slightly misleading but will have to do.
-        // We should never get here anyway as that would be bug... flw
-        throw new IllegalArgumentException(context.getString(R.string.error_unknown_host,
-                                                             context.getString(siteResId)));
+        throw new IllegalArgumentException("Unsupported site: " + context.getString(siteResId));
     }
 }

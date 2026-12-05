@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -27,6 +27,7 @@ import androidx.annotation.VisibleForTesting;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.security.cert.CertificateException;
 
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
@@ -134,6 +135,7 @@ public final class ImportHelper
             @NonNull final Context context)
             throws DataReaderException,
                    CredentialsException,
+                   CertificateException,
                    IOException {
         return encoding.createReader(context, uri,
                                      getUpdateOption(),

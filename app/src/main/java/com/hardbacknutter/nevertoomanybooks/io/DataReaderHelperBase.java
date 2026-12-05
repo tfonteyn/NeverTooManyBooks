@@ -54,17 +54,18 @@ import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
  *    <li>{@link IOException}:           Generic IO issues.</li>
  * </ul>
  *
- * @param <METADATA> the result object from a {@link #readMetaData(Context)}
- * @param <RESULTS>  the result object from a {@link #read(Context, ProgressListener)}
+ * @param <METADATA> the result object from a {@link DataReader#readMetaData(Context)}
+ * @param <RESULT>  the result object from a {@link DataReader#read(Context, ProgressListener)}
  */
-public abstract class DataReaderHelperBase<METADATA, RESULTS> {
+public abstract class DataReaderHelperBase<METADATA, RESULT>
+        implements DataReader<METADATA, RESULT> {
 
     /** <strong>What</strong> is going to be imported. */
     @NonNull
     private final EnumSet<RecordType> recordTypes = EnumSet.noneOf(RecordType.class);
     @SuppressWarnings("FieldNotUsedInToString")
     @Nullable
-    private DataReader<METADATA, RESULTS> dataReader;
+    private DataReader<METADATA, RESULT> dataReader;
     @Nullable
     private METADATA metadata;
 
@@ -149,12 +150,12 @@ public abstract class DataReaderHelperBase<METADATA, RESULTS> {
      * @return reader
      *
      * @throws DataReaderException  on failure to produce a supported reader
-     * @throws IOException          on generic/other IO failures
      * @throws CredentialsException on authentication/login failures
-     * @throws CertificateException on failures related to a user installed CA.
+     * @throws CertificateException on failures related to certificates.
+     * @throws IOException          on generic/other IO failures
      */
     @NonNull
-    protected abstract DataReader<METADATA, RESULTS> createReader(@NonNull Context context)
+    protected abstract DataReader<METADATA, RESULT> createReader(@NonNull Context context)
             throws DataReaderException,
                    CredentialsException,
                    CertificateException,
@@ -169,15 +170,15 @@ public abstract class DataReaderHelperBase<METADATA, RESULTS> {
      *
      * @throws DataReaderException  on failure to read the metadata
      * @throws CredentialsException on authentication/login failures
+     * @throws CertificateException on failures related to certificates.
      * @throws IOException          on generic/other IO failures
-     * @throws CertificateException on failures related to a user installed CA.
      * @see DataReader
      */
     @NonNull
     public Optional<METADATA> readMetaData(@NonNull final Context context)
-            throws CredentialsException,
+            throws DataReaderException,
+                   CredentialsException,
                    CertificateException,
-                   DataReaderException,
                    IOException {
 
         try {
@@ -205,19 +206,19 @@ public abstract class DataReaderHelperBase<METADATA, RESULTS> {
      *
      * @throws DataReaderException      on failure to read the data
      * @throws CredentialsException     on authentication/login failures
+     * @throws CertificateException     on failures related to certificates.
      * @throws StorageException         on image storage failures
      * @throws IOException              on generic/other IO failures
-     * @throws CertificateException     on failures related to a user installed CA
      * @throws IllegalArgumentException if there are no record-types to read
      * @see DataReader
      */
     @NonNull
     @WorkerThread
-    public RESULTS read(@NonNull final Context context,
-                        @NonNull final ProgressListener progressListener)
-            throws CertificateException,
+    public RESULT read(@NonNull final Context context,
+                       @NonNull final ProgressListener progressListener)
+            throws DataReaderException,
                    CredentialsException,
-                   DataReaderException,
+                   CertificateException,
                    StorageException,
                    IOException {
 

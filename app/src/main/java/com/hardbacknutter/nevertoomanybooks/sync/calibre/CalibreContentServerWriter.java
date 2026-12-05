@@ -108,7 +108,7 @@ public class CalibreContentServerWriter
      *                        be used to do an incremental write
      * @param deleteLocalBook flag: delete the local book if it no longer exists on the remote
      *
-     * @throws CertificateException on failures related to a user installed CA.
+     * @throws CertificateException on failures related to certificates.
      */
     CalibreContentServerWriter(@NonNull final Context context,
                                @NonNull final Set<RecordType> recordTypes,

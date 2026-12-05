@@ -146,7 +146,7 @@ public class CalibreContentServerReader
      * @param syncDate      (optional) cut-off date
      * @param updateOption  options
      *
-     * @throws CertificateException on failures related to a user installed CA.
+     * @throws CertificateException on failures related to certificates.
      */
     CalibreContentServerReader(@NonNull final Context context,
                                @Nullable final CalibreLibrary library,

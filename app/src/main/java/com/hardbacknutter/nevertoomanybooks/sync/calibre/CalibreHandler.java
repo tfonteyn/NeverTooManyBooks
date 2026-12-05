@@ -87,7 +87,7 @@ public class CalibreHandler {
      * @param view                the hosting component root view
      * @param viewModelStoreOwner the object which will own the internal ViewModel in this class.
      *
-     * @throws CertificateException on failures related to a user installed CA.
+     * @throws CertificateException on failures related to certificates.
      */
     public CalibreHandler(@NonNull final View view,
                           @NonNull final ViewModelStoreOwner viewModelStoreOwner)

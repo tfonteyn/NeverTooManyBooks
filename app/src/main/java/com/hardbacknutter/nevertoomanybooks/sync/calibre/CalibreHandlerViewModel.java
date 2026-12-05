@@ -54,7 +54,7 @@ public class CalibreHandlerViewModel
      *
      * @param context Current context
      *
-     * @throws CertificateException on failures related to a user installed CA.
+     * @throws CertificateException on failures related to certificates.
      */
     public void init(@NonNull final Context context)
             throws CertificateException {

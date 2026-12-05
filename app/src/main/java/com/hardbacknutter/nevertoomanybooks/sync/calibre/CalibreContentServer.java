@@ -554,7 +554,7 @@ public final class CalibreContentServer
      *
      * @return the certificate
      *
-     * @throws CertificateException on failures related to a user installed CA
+     * @throws CertificateException on failures related to certificates.
      * @throws IOException          on generic/other IO failures
      */
     @NonNull
@@ -573,7 +573,7 @@ public final class CalibreContentServer
      *
      * @return an SSLContext, or {@code null} if the custom CA file (certificate) was not found.
      *
-     * @throws CertificateException on failures related to a user installed CA.
+     * @throws CertificateException on failures related to certificates.
      */
     @SuppressWarnings("MethodOnlyUsedFromInnerClass")
     @Nullable
@@ -1923,7 +1923,7 @@ public final class CalibreContentServer
          *
          * @return new instance
          *
-         * @throws CertificateException on failures related to a user installed CA
+         * @throws CertificateException on failures related to certificates.
          */
         @NonNull
         public CalibreContentServer build()

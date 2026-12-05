@@ -27,7 +27,7 @@ import androidx.annotation.WorkerThread;
 
 import java.io.Closeable;
 import java.io.IOException;
-import java.util.Optional;
+import java.security.cert.CertificateException;
 
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
 import com.hardbacknutter.nevertoomanybooks.core.storage.StorageException;
@@ -42,31 +42,7 @@ import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
  */
 @FunctionalInterface
 public interface DataReader<METADATA, RESULT>
-        extends Closeable {
-
-    /**
-     * Read the meta-data about what we'll attempt to import.
-     *
-     * @param context Current context
-     *
-     * @return Optional with {@link METADATA}
-     *
-     * @throws DataReaderException  on a decoding/parsing of data issue.
-     *                              The embedded Exception has the details,
-     *                              should be reported to the user,
-     *                              but action is optional.
-     * @throws IOException          on generic/other IO failures
-     * @throws CredentialsException on authentication/login failures
-     *                              The user MUST take action on it NOW.
-     */
-    @WorkerThread
-    @NonNull
-    default Optional<METADATA> readMetaData(@NonNull final Context context)
-            throws DataReaderException,
-                   CredentialsException,
-                   IOException {
-        return Optional.empty();
-    }
+        extends MetaDataReader<METADATA>, Closeable {
 
     /**
      * Checks if the current archive looks valid.
@@ -80,14 +56,17 @@ public interface DataReader<METADATA, RESULT>
      *                              The embedded Exception has the details,
      *                              should be reported to the user,
      *                              but action is optional.
-     * @throws IOException          on generic/other IO failures
      * @throws CredentialsException on authentication/login failures
      *                              The user MUST take action on it NOW.
+     * @throws CertificateException on failures related to certificates.
+     *                              The user MUST take action on it NOW.
+     * @throws IOException          on generic/other IO failures
      */
     @WorkerThread
     default void validate(@NonNull final Context context)
             throws DataReaderException,
                    CredentialsException,
+                   CertificateException,
                    IOException {
         // do nothing
     }
@@ -104,11 +83,13 @@ public interface DataReader<METADATA, RESULT>
      *                              The embedded Exception has the details,
      *                              should be reported to the user,
      *                              but action is optional.
+     * @throws CredentialsException on authentication/login failures
+     *                              The user MUST take action on it NOW.
+     * @throws CertificateException on failures related to certificates.
+     *                              The user MUST take action on it NOW.
      * @throws StorageException     on image storage failures
      *                              The user MUST take action on it NOW.
      * @throws IOException          on generic/other IO failures
-     * @throws CredentialsException on authentication/login failures
-     *                              The user MUST take action on it NOW.
      */
     @WorkerThread
     @NonNull
@@ -116,6 +97,7 @@ public interface DataReader<METADATA, RESULT>
                 @NonNull ProgressListener progressListener)
             throws DataReaderException,
                    CredentialsException,
+                   CertificateException,
                    StorageException,
                    IOException;
 

@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -33,6 +33,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.security.cert.CertificateException;
 import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.R;
@@ -82,7 +83,10 @@ public class DbArchiveReader
     @WorkerThread
     @Override
     public void validate(@NonNull final Context context)
-            throws DataReaderException, IOException, CredentialsException {
+            throws DataReaderException,
+                   CredentialsException,
+                   CertificateException,
+                   IOException {
 
         // copy from the Uri and open the (now private) database
         if (sqLiteDatabase == null) {
@@ -121,6 +125,7 @@ public class DbArchiveReader
     public Optional<ArchiveMetaData> readMetaData(@NonNull final Context context)
             throws DataReaderException,
                    CredentialsException,
+                   CertificateException,
                    IOException {
         if (delegateDataReader != null) {
             return delegateDataReader.readMetaData(context);
@@ -137,6 +142,7 @@ public class DbArchiveReader
                               @NonNull final ProgressListener progressListener)
             throws DataReaderException,
                    CredentialsException,
+                   CertificateException,
                    StorageException,
                    IOException {
 

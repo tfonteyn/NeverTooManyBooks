@@ -24,7 +24,6 @@ import android.content.Context;
 import androidx.annotation.AnyThread;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.WorkerThread;
 
 import java.io.IOException;
 import java.security.cert.CertificateException;
@@ -53,9 +52,10 @@ import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
  *    <li>{@link IOException}:           Generic IO issues.</li>
  * </ul>
  *
- * @param <RESULTS> the result object from a {@link #write(Context, ProgressListener)}
+ * @param <RESULT> the result object from a {@link DataWriter#write(Context, ProgressListener)}
  */
-public abstract class DataWriterHelperBase<RESULTS> {
+public abstract class DataWriterHelperBase<RESULT>
+        implements DataWriter<RESULT> {
 
     /** <strong>What</strong> is going to be exported. */
     @NonNull
@@ -63,7 +63,7 @@ public abstract class DataWriterHelperBase<RESULTS> {
 
     @SuppressWarnings("FieldNotUsedInToString")
     @Nullable
-    protected DataWriter<RESULTS> dataWriter;
+    protected DataWriter<RESULT> dataWriter;
 
     /**
      * Do an incremental export. Definition of incremental depends on the writer.
@@ -132,32 +132,7 @@ public abstract class DataWriterHelperBase<RESULTS> {
         this.incremental = incremental;
     }
 
-    /**
-     * Perform a full write.
-     *
-     * @param context          Current context
-     * @param progressListener Progress and cancellation interface
-     *
-     * @return results summary
-     *
-     * @throws CredentialsException on authentication/login failures
-     * @throws StorageException     on image storage failures
-     * @throws IOException          on generic/other IO failures
-     * @throws CertificateException on failures related to a user installed CA
-     * @throws DataWriterException  on a decoding/parsing of data issue
-     * @see DataWriter
-     */
-    @WorkerThread
-    @NonNull
-    public abstract RESULTS write(@NonNull Context context,
-                                  @NonNull ProgressListener progressListener)
-            throws DataWriterException,
-                   CertificateException,
-                   CredentialsException,
-                   StorageException,
-                   IOException;
-
-    protected void close()
+    public void close()
             throws IOException {
         synchronized (this) {
             if (dataWriter != null) {
@@ -189,5 +164,4 @@ public abstract class DataWriterHelperBase<RESULTS> {
                + ", incremental=" + incremental
                + '}';
     }
-
 }

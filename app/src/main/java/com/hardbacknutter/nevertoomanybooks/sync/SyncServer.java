@@ -90,7 +90,7 @@ public interface SyncServer {
      *
      * @return a new writer
      *
-     * @throws CertificateException on failures related to a user installed CA.
+     * @throws CertificateException on failures related to certificates.
      */
     @WorkerThread
     @NonNull
@@ -113,9 +113,9 @@ public interface SyncServer {
      *
      * @return a new reader
      *
-     * @throws CertificateException on failures related to a user installed CA.
-     * @throws CredentialsException on authentication/login failures
      * @throws DataReaderException  if the input is not recognised
+     * @throws CredentialsException on authentication/login failures
+     * @throws CertificateException on failures related to certificates.
      * @throws IOException          on generic/other IO failures
      * @see DataReader
      */

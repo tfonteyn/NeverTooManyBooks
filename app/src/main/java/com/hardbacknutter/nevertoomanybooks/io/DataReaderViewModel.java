@@ -47,10 +47,8 @@ import com.hardbacknutter.util.livedataevent.LiveDataEvent;
 public abstract class DataReaderViewModel<METADATA, RESULTS>
         extends ViewModel {
 
-    private final MetaDataReaderTask<METADATA, RESULTS> metaDataTask =
-            new MetaDataReaderTask<>();
-    private final DataReaderTask<METADATA, RESULTS> readerTask =
-            new DataReaderTask<>();
+    private final MetaDataReaderTask<METADATA> metaDataTask = new MetaDataReaderTask<>();
+    private final DataReaderTask<METADATA, RESULTS> readerTask = new DataReaderTask<>();
 
     @Override
     protected void onCleared() {
@@ -247,62 +245,13 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
         }
     }
 
-    private static class MetaDataReaderTask<METADATA, RESULTS>
-            extends MTask<Optional<METADATA>> {
-
-        private static final String TAG = "MetaDataReaderTask";
-
-        @Nullable
-        private DataReaderHelperBase<METADATA, RESULTS> helper;
-
-        MetaDataReaderTask() {
-            super(R.id.TASK_ID_READ_META_DATA, TAG);
-        }
-
-        /**
-         * Start the task.
-         *
-         * @param helper configuration
-         */
-        @UiThread
-        void start(@NonNull final DataReaderHelperBase<METADATA, RESULTS> helper) {
-            this.helper = helper;
-            execute();
-        }
-
-        @Override
-        @AnyThread
-        public void cancel() {
-            synchronized (this) {
-                super.cancel();
-                if (helper != null) {
-                    helper.cancel();
-                }
-            }
-        }
-
-        @Override
-        @WorkerThread
-        @NonNull
-        protected Optional<METADATA> doWork()
-                throws DataReaderException,
-                       CertificateException,
-                       CredentialsException,
-                       IOException {
-            final Context context = ServiceLocator.getInstance().getLocalizedAppContext();
-
-            //noinspection DataFlowIssue
-            return helper.readMetaData(context);
-        }
-    }
-
     private static class DataReaderTask<METADATA, RESULTS>
             extends MTask<RESULTS> {
 
         private static final String TAG = "DataReaderTask";
 
         @Nullable
-        private DataReaderHelperBase<METADATA, RESULTS> helper;
+        private DataReader<METADATA, RESULTS> dataReader;
 
         DataReaderTask() {
             super(R.id.TASK_ID_IMPORT, TAG);
@@ -311,11 +260,11 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
         /**
          * Start the task.
          *
-         * @param helper configuration
+         * @param dataReader configuration
          */
         @UiThread
-        void start(@NonNull final DataReaderHelperBase<METADATA, RESULTS> helper) {
-            this.helper = helper;
+        void start(@NonNull final DataReader<METADATA, RESULTS> dataReader) {
+            this.dataReader = dataReader;
             execute();
         }
 
@@ -324,8 +273,8 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
         public void cancel() {
             synchronized (this) {
                 super.cancel();
-                if (helper != null) {
-                    helper.cancel();
+                if (dataReader != null) {
+                    dataReader.cancel();
                 }
             }
         }
@@ -334,16 +283,16 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
         @WorkerThread
         @NonNull
         protected RESULTS doWork()
-                throws CertificateException,
+                throws DataReaderException,
                        CredentialsException,
-                       DataReaderException,
+                       CertificateException,
                        StorageException,
                        IOException {
+
             final Context context = ServiceLocator.getInstance().getLocalizedAppContext();
 
-
             //noinspection DataFlowIssue
-            return helper.read(context, this);
+            return dataReader.read(context, this);
         }
     }
 }

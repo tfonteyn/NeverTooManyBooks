@@ -33,6 +33,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.security.cert.CertificateException;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
@@ -163,6 +164,7 @@ public class ExportHelper
                                @NonNull final ProgressListener progressListener)
             throws DataWriterException,
                    CredentialsException,
+                   CertificateException,
                    StorageException,
                    IOException {
 
