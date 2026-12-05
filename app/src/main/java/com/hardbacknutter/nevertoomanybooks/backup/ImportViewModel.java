@@ -112,26 +112,13 @@ public class ImportViewModel
         return Optional.empty();
     }
 
-    @NonNull
-    private ImportHelper getDataReaderHelper() {
-        return Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
-    }
-
     /**
      * Check if we have sufficient data to start an import.
      *
      * @return {@code true} if the "Go" button should be made available
      */
     public boolean isReadyToGo() {
-        if (importHelper == null) {
-            // duh...
-            return false;
-        }
-        if (importHelper.getRecordTypes().isEmpty()) {
-            // nothing to do
-            return false;
-        }
-        return importHelper.getMetaData().isPresent();
+        return importHelper != null && importHelper.isReadyToGo();
     }
 
     boolean isRemoveDeletedBooksAfterImport() {
@@ -180,7 +167,8 @@ public class ImportViewModel
      */
     @NonNull
     public DataReader.Updates getUpdateOption() {
-        return getDataReaderHelper().getUpdateOption();
+        Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
+        return importHelper.getUpdateOption();
     }
 
     /**
@@ -189,7 +177,8 @@ public class ImportViewModel
      * @param updateOption to set
      */
     void setUpdateOption(@NonNull final DataReader.Updates updateOption) {
-        getDataReaderHelper().setUpdateOption(updateOption);
+        Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
+        importHelper.setUpdateOption(updateOption);
     }
 
     /**
@@ -200,7 +189,8 @@ public class ImportViewModel
      */
     void setRecordType(final boolean add,
                               @NonNull final RecordType... recordTypes) {
-        getDataReaderHelper().setRecordType(add, recordTypes);
+        Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
+        importHelper.setRecordType(add, recordTypes);
     }
 
     /**
@@ -210,7 +200,8 @@ public class ImportViewModel
      */
     @NonNull
     Set<RecordType> getRecordTypes() {
-        return getDataReaderHelper().getRecordTypes();
+        Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
+        return importHelper.getRecordTypes();
     }
 
 
@@ -219,7 +210,8 @@ public class ImportViewModel
      */
     @UiThread
     public void readMetaData() {
-        readMetaData(getDataReaderHelper());
+        Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
+        readMetaData(importHelper);
     }
 
     /**
@@ -229,7 +221,8 @@ public class ImportViewModel
      */
     @NonNull
     Optional<ArchiveMetaData> getMetaData() {
-        return getDataReaderHelper().getMetaData();
+        Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
+        return importHelper.getMetaData();
     }
 
     /**
@@ -237,6 +230,7 @@ public class ImportViewModel
      */
     @UiThread
     void readData() {
-        readData(getDataReaderHelper());
+        Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
+        readData(importHelper);
     }
 }

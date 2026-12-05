@@ -22,36 +22,63 @@ package com.hardbacknutter.nevertoomanybooks.sync;
 import android.content.Context;
 import android.os.Bundle;
 
+import androidx.annotation.AnyThread;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.WorkerThread;
 
 import java.io.IOException;
 import java.security.cert.CertificateException;
 import java.time.LocalDateTime;
-import java.util.Collection;
+import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.Optional;
+import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
+import com.hardbacknutter.nevertoomanybooks.core.storage.StorageException;
+import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
-import com.hardbacknutter.nevertoomanybooks.io.DataReaderHelperBase;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
 import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncServer;
 
-public final class SyncReaderHelper
-        extends DataReaderHelperBase<SyncReaderMetaData, ResultCounters> {
+final class SyncReaderHelper
+        implements DataReader<SyncReaderMetaData, ResultCounters> {
+
+    /** <strong>What</strong> is going to be imported. */
+    @NonNull
+    private final EnumSet<RecordType> recordTypes = EnumSet.noneOf(RecordType.class);
 
     /** <strong>Where</strong> we read from. */
     @NonNull
     private final SyncServer syncServer;
-    /** Extra arguments for specific readers. The reader must define them. */
-    private final Bundle extraArgs = new Bundle();
-    /** <strong>How</strong> to handle individual fields. Can be {@code null}. aka unused. */
+
+    /** <strong>How</strong> to handle individual fields. Can be {@code null} when unused. */
     @NonNull
     private final SyncProcessor.Builder syncProcessorBuilder;
+
+    /** Extra arguments for specific readers. The reader must define them. */
+    private final Bundle extraArgs = new Bundle();
+
+    /**
+     * <strong>How</strong> to handle existing books/covers.
+     * New Books/Covers are always imported according to {@link #recordTypes}.
+     */
+    @NonNull
+    private Updates updateOption = Updates.Skip;
+
     @Nullable
     private LocalDateTime syncDate;
+
+    @SuppressWarnings("FieldNotUsedInToString")
+    @Nullable
+    private DataReader<SyncReaderMetaData, ResultCounters> dataReader;
+    @Nullable
+    private SyncReaderMetaData metadata;
+
 
     /**
      * Constructor.
@@ -73,40 +100,65 @@ public final class SyncReaderHelper
     }
 
     /**
-     * Get the location to read from.
+     * Add the given {@link RecordType}s.
      *
-     * @return the SyncServer to use
+     * @param recordTypes to add
+     *
+     * @see #setRecordType(boolean, RecordType...)
      */
-    @NonNull
-    SyncServer getSyncServer() {
-        return syncServer;
-    }
-
-    @NonNull
-    Collection<SyncField> getSyncFields() {
-        return syncProcessorBuilder.getSyncFields();
+    @SuppressWarnings("WeakerAccess")
+    public void addRecordType(@NonNull final RecordType... recordTypes) {
+        if (recordTypes.length > 0) {
+            this.recordTypes.addAll(Arrays.asList(recordTypes));
+        }
     }
 
     /**
-     * Reset current usage back to defaults, and write to preferences.
+     * Add or remove the given {@link RecordType}.
+     *
+     * @param add         {@code true} to add, {@code false} to remove
+     * @param recordTypes to add/remove
      */
-    void resetSyncProcessor() {
-        syncProcessorBuilder.resetPreferences();
+    public void setRecordType(final boolean add,
+                              @NonNull final RecordType... recordTypes) {
+        if (recordTypes.length > 0) {
+            if (add) {
+                this.recordTypes.addAll(Arrays.asList(recordTypes));
+            } else {
+                Arrays.asList(recordTypes).forEach(this.recordTypes::remove);
+            }
+        }
     }
 
     /**
-     * Update the {@link SyncAction} for all keys.
+     * Get the Set of {@link RecordType}.
      *
-     * @param action to set
+     * @return a new Set
      */
-    @SuppressWarnings("SameParameterValue")
-    void setSyncAction(@NonNull final SyncAction action) {
-        syncProcessorBuilder.setSyncAction(action);
+    @NonNull
+    public Set<RecordType> getRecordTypes() {
+        // sanity check
+        recordTypes.remove(RecordType.MetaData);
+        return recordTypes;
     }
 
+    /**
+     * Get the {@link Updates} option.
+     *
+     * @return option
+     */
     @NonNull
-    Bundle getExtraArgs() {
-        return extraArgs;
+    public Updates getUpdateOption() {
+        return updateOption;
+    }
+
+    /**
+     * Set the {@link Updates} option.
+     *
+     * @param updateOption option
+     */
+    public void setUpdateOption(@NonNull final Updates updateOption) {
+        this.updateOption = updateOption;
     }
 
     /**
@@ -130,6 +182,29 @@ public final class SyncReaderHelper
         this.syncDate = syncDate;
     }
 
+    /**
+     * Get the location to read from.
+     *
+     * @return the SyncServer to use
+     */
+    @NonNull
+    SyncServer getSyncServer() {
+        return syncServer;
+    }
+
+    @NonNull
+    Bundle getExtraArgs() {
+        return extraArgs;
+    }
+
+
+    /**
+     * Check if we have sufficient data to start an import.
+     *
+     * @return {@code true} if the "Go" button should be made available
+     *
+     * @throws IllegalArgumentException (debug) for an unsupported syncServer
+     */
     boolean isReadyToGo() {
         switch (syncServer.getId()) {
             case Calibre: {
@@ -148,7 +223,7 @@ public final class SyncReaderHelper
     }
 
     @NonNull
-    protected DataReader<SyncReaderMetaData, ResultCounters> createReader(
+    private DataReader<SyncReaderMetaData, ResultCounters> createReader(
             @NonNull final Context context)
             throws DataReaderException,
                    CredentialsException,
@@ -164,11 +239,111 @@ public final class SyncReaderHelper
                                        extraArgs);
     }
 
+
+    /**
+     * Read the {@link SyncReaderMetaData} object from the backup.
+     *
+     * @param context Current context
+     *
+     * @return Optional with {@link SyncReaderMetaData}
+     *
+     * @throws DataReaderException  on failure to read the metadata
+     * @throws CredentialsException on authentication/login failures
+     * @throws CertificateException on failures related to certificates.
+     * @throws IOException          on generic/other IO failures
+     * @see DataReader
+     */
+    @NonNull
+    public Optional<SyncReaderMetaData> readMetaData(@NonNull final Context context)
+            throws DataReaderException,
+                   CredentialsException,
+                   CertificateException,
+                   IOException {
+
+        try {
+            dataReader = createReader(context);
+            final Optional<SyncReaderMetaData> metaData = dataReader.readMetaData(context);
+            metadata = metaData.orElse(null);
+            return metaData;
+        } finally {
+            synchronized (this) {
+                if (dataReader != null) {
+                    dataReader.close();
+                    dataReader = null;
+                }
+            }
+        }
+    }
+
+    @NonNull
+    public Optional<SyncReaderMetaData> getMetaData() {
+        return Optional.ofNullable(metadata);
+    }
+
+    /**
+     * Perform a full read.
+     *
+     * @param context          Current context
+     * @param progressListener Progress and cancellation interface
+     *
+     * @return results summary
+     *
+     * @throws DataReaderException      on failure to read the data
+     * @throws CredentialsException     on authentication/login failures
+     * @throws CertificateException     on failures related to certificates.
+     * @throws StorageException         on image storage failures
+     * @throws IOException              on generic/other IO failures
+     * @throws IllegalArgumentException if there are no record-types to read
+     * @see DataReader
+     */
+    @NonNull
+    @WorkerThread
+    public ResultCounters read(@NonNull final Context context,
+                               @NonNull final ProgressListener progressListener)
+            throws DataReaderException,
+                   CredentialsException,
+                   CertificateException,
+                   StorageException,
+                   IOException {
+
+        if (recordTypes.isEmpty()) {
+            throw new IllegalArgumentException("recordTypes.isEmpty()");
+        }
+
+        try {
+            dataReader = createReader(context);
+            return dataReader.read(context, progressListener);
+        } finally {
+            synchronized (this) {
+                if (dataReader != null) {
+                    dataReader.close();
+                    dataReader = null;
+                }
+            }
+        }
+    }
+
+    /**
+     * Request to cancel the operation.
+     */
+    @AnyThread
+    public void cancel() {
+        synchronized (this) {
+            if (dataReader != null) {
+                dataReader.cancel();
+            }
+        }
+    }
+
     @Override
     @NonNull
     public String toString() {
         return "SyncReaderHelper{"
-               + super.toString()
+               + "DataReaderHelperBase{"
+               + "recordTypes=" + recordTypes
+               + ", updateOption=" + getUpdateOption()
+               + ", metadata=" + metadata
+               + '}'
                + ", syncDate=" + syncDate
                + ", extraArgs=" + extraArgs
                + ", syncProcessorBuilder=" + syncProcessorBuilder
