@@ -24,17 +24,19 @@ import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RestrictTo;
+import androidx.annotation.UiThread;
 
 import java.io.FileNotFoundException;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.backup.csv.CsvFormat;
 import com.hardbacknutter.nevertoomanybooks.core.utils.UriInfo;
 import com.hardbacknutter.nevertoomanybooks.io.ArchiveMetaData;
 import com.hardbacknutter.nevertoomanybooks.io.BasicMetaData;
+import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderViewModel;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
@@ -70,9 +72,8 @@ public class ImportViewModel
      *
      * @return name
      */
-    @Override
     @NonNull
-    public String getSourceDisplayName(@NonNull final Context context) {
+    String getSourceDisplayName(@NonNull final Context context) {
         Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
         return new UriInfo(importHelper.getUri()).getDisplayName(context);
     }
@@ -111,14 +112,16 @@ public class ImportViewModel
         return Optional.empty();
     }
 
-    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
-    @Override
     @NonNull
-    protected ImportHelper getDataReaderHelper() {
+    private ImportHelper getDataReaderHelper() {
         return Objects.requireNonNull(importHelper, ERROR_IMPORT_HELPER);
     }
 
-    @Override
+    /**
+     * Check if we have sufficient data to start an import.
+     *
+     * @return {@code true} if the "Go" button should be made available
+     */
     public boolean isReadyToGo() {
         if (importHelper == null) {
             // duh...
@@ -168,5 +171,72 @@ public class ImportViewModel
                 .map(BasicMetaData::getData)
                 .map(data -> data.getBoolean(BasicMetaData.SUPPORTS_DATE_LAST_UPDATED, true))
                 .orElse(true);
+    }
+
+    /**
+     * Get the {@link DataReader.Updates} setting.
+     *
+     * @return setting
+     */
+    @NonNull
+    public DataReader.Updates getUpdateOption() {
+        return getDataReaderHelper().getUpdateOption();
+    }
+
+    /**
+     * Called <strong>after</strong> the radiobutton is changed either by the user or by code.
+     *
+     * @param updateOption to set
+     */
+    void setUpdateOption(@NonNull final DataReader.Updates updateOption) {
+        getDataReaderHelper().setUpdateOption(updateOption);
+    }
+
+    /**
+     * Add or remove the given {@link RecordType}.
+     *
+     * @param add         {@code true} to add, {@code false} to remove
+     * @param recordTypes to add/remove
+     */
+    void setRecordType(final boolean add,
+                              @NonNull final RecordType... recordTypes) {
+        getDataReaderHelper().setRecordType(add, recordTypes);
+    }
+
+    /**
+     * Get the Set of {@link RecordType}.
+     *
+     * @return a new Set
+     */
+    @NonNull
+    Set<RecordType> getRecordTypes() {
+        return getDataReaderHelper().getRecordTypes();
+    }
+
+
+    /**
+     * Start the metadata reader task.
+     */
+    @UiThread
+    public void readMetaData() {
+        readMetaData(getDataReaderHelper());
+    }
+
+    /**
+     * Get the previously read metadata.
+     *
+     * @return metadata; will be empty if {@link #readMetaData()} has not been called yet.
+     */
+    @NonNull
+    Optional<ArchiveMetaData> getMetaData() {
+        return getDataReaderHelper().getMetaData();
+    }
+
+    /**
+     * Start the data reader task.
+     */
+    @UiThread
+    void readData() {
+        readData(getDataReaderHelper());
     }
 }

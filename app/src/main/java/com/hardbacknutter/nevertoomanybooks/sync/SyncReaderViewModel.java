@@ -24,20 +24,20 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RestrictTo;
+import androidx.annotation.UiThread;
 
 import java.time.LocalDateTime;
-import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderViewModel;
 import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
+import com.hardbacknutter.nevertoomanybooks.io.RecordType;
 
 public class SyncReaderViewModel
         extends DataReaderViewModel<SyncReaderMetaData, ResultCounters> {
 
-    private static final String ERROR_SYNC_HELPER = "syncReaderHelper";
-    @Nullable
     private SyncReaderHelper syncReaderHelper;
 
     /**
@@ -53,22 +53,25 @@ public class SyncReaderViewModel
         }
     }
 
-    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
-    @Override
+    /**
+     * Get a user-displayable name for the source of the read operation.
+     *
+     * @param context Current context
+     *
+     * @return name
+     */
     @NonNull
-    protected SyncReaderHelper getDataReaderHelper() {
-        return Objects.requireNonNull(syncReaderHelper, ERROR_SYNC_HELPER);
+    String getSourceDisplayName(@NonNull final Context context) {
+        return syncReaderHelper.getSyncServer().getLabel(context);
     }
 
-    @NonNull
-    @Override
-    public String getSourceDisplayName(@NonNull final Context context) {
-        return getDataReaderHelper().getSyncServer().getLabel(context);
-    }
-
-    @Override
-    public boolean isReadyToGo() {
-        return getDataReaderHelper().isReadyToGo();
+    /**
+     * Check if we have sufficient data to start an import.
+     *
+     * @return {@code true} if the "Go" button should be made available
+     */
+    boolean isReadyToGo() {
+        return syncReaderHelper.isReadyToGo();
     }
 
     /**
@@ -78,7 +81,7 @@ public class SyncReaderViewModel
      */
     @NonNull
     SyncServer getSyncServer() {
-        return getDataReaderHelper().getSyncServer();
+        return syncReaderHelper.getSyncServer();
     }
 
     /**
@@ -88,7 +91,7 @@ public class SyncReaderViewModel
      */
     @Nullable
     LocalDateTime getSyncDate() {
-        return getDataReaderHelper().getSyncDate();
+        return syncReaderHelper.getSyncDate();
     }
 
     /**
@@ -99,11 +102,78 @@ public class SyncReaderViewModel
      * @param syncDate date
      */
     void setSyncDate(@Nullable final LocalDateTime syncDate) {
-        getDataReaderHelper().setSyncDate(syncDate);
+        syncReaderHelper.setSyncDate(syncDate);
     }
 
     @NonNull
     Bundle getExtraArgs() {
-        return getDataReaderHelper().getExtraArgs();
+        return syncReaderHelper.getExtraArgs();
+    }
+
+    /**
+     * Get the {@link DataReader.Updates} setting.
+     *
+     * @return setting
+     */
+    @NonNull
+    DataReader.Updates getUpdateOption() {
+        return syncReaderHelper.getUpdateOption();
+    }
+
+    /**
+     * Called <strong>after</strong> the radiobutton is changed either by the user or by code.
+     *
+     * @param updateOption to set
+     */
+    void setUpdateOption(@NonNull final DataReader.Updates updateOption) {
+        syncReaderHelper.setUpdateOption(updateOption);
+    }
+
+    /**
+     * Add or remove the given {@link RecordType}.
+     *
+     * @param add         {@code true} to add, {@code false} to remove
+     * @param recordTypes to add/remove
+     */
+    void setRecordType(final boolean add,
+                       @NonNull final RecordType... recordTypes) {
+        syncReaderHelper.setRecordType(add, recordTypes);
+    }
+
+    /**
+     * Get the Set of {@link RecordType}.
+     *
+     * @return a new Set
+     */
+    @NonNull
+    Set<RecordType> getRecordTypes() {
+        return syncReaderHelper.getRecordTypes();
+    }
+
+
+    /**
+     * Start the metadata reader task.
+     */
+    @UiThread
+    public void readMetaData() {
+        readMetaData(syncReaderHelper);
+    }
+
+    /**
+     * Get the previously read metadata.
+     *
+     * @return metadata; will be empty if {@link #readMetaData()} has not been called yet.
+     */
+    @NonNull
+    Optional<SyncReaderMetaData> getMetaData() {
+        return syncReaderHelper.getMetaData();
+    }
+
+    /**
+     * Start the data reader task.
+     */
+    @UiThread
+    void readData() {
+        readData(syncReaderHelper);
     }
 }

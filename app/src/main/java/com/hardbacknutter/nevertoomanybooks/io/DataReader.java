@@ -37,8 +37,8 @@ import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
  * The interface for classes that read from file-based archives and/or
  * download (sync) data from an external server.
  *
- * @param <METADATA> the result of the {@link #readMetaData} operation.
- * @param <RESULT>   the result of the {@link #read} operation.
+ * @param <METADATA> the result object from a {@link DataReader#readMetaData(Context)}
+ * @param <RESULT>   the result object from a {@link DataReader#read(Context, ProgressListener)}
  */
 @FunctionalInterface
 public interface DataReader<METADATA, RESULT>
@@ -108,7 +108,7 @@ public interface DataReader<METADATA, RESULT>
      */
     @AnyThread
     default void cancel() {
-
+        // do nothing
     }
 
     /**

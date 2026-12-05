@@ -25,7 +25,6 @@ import androidx.annotation.AnyThread;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.RestrictTo;
 import androidx.annotation.UiThread;
 import androidx.annotation.WorkerThread;
 import androidx.lifecycle.LiveData;
@@ -34,21 +33,28 @@ import androidx.lifecycle.ViewModel;
 import java.io.IOException;
 import java.security.cert.CertificateException;
 import java.util.Optional;
-import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
 import com.hardbacknutter.nevertoomanybooks.core.storage.StorageException;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.MTask;
+import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.TaskProgress;
 import com.hardbacknutter.util.livedataevent.LiveDataEvent;
 
-public abstract class DataReaderViewModel<METADATA, RESULTS>
+/**
+ * Encapsulates the tasks for reading metadata and data.
+ * Provide observers, start/cancel and status methods.
+ *
+ * @param <METADATA> the result object from a {@link DataReader#readMetaData(Context)}
+ * @param <RESULT>  the result object from a {@link DataReader#read(Context, ProgressListener)}
+ */
+public abstract class DataReaderViewModel<METADATA, RESULT>
         extends ViewModel {
 
     private final MetaDataReaderTask<METADATA> metaDataTask = new MetaDataReaderTask<>();
-    private final DataReaderTask<METADATA, RESULTS> readerTask = new DataReaderTask<>();
+    private final DataReaderTask<METADATA, RESULT> readerTask = new DataReaderTask<>();
 
     @Override
     protected void onCleared() {
@@ -112,7 +118,7 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
      * @return the result which may be partial
      */
     @NonNull
-    public LiveData<LiveDataEvent<RESULTS>> onReadDataCancelled() {
+    public LiveData<LiveDataEvent<RESULT>> onReadDataCancelled() {
         return readerTask.onCancelled();
     }
 
@@ -122,100 +128,28 @@ public abstract class DataReaderViewModel<METADATA, RESULTS>
      * @return the result
      */
     @NonNull
-    public LiveData<LiveDataEvent<RESULTS>> onReadDataFinished() {
+    public LiveData<LiveDataEvent<RESULT>> onReadDataFinished() {
         return readerTask.onFinished();
     }
 
     /**
-     * Get the underlying helper/worker.
-     *
-     * @return helper
-     */
-    @RestrictTo(RestrictTo.Scope.SUBCLASSES)
-    @NonNull
-    protected abstract DataReaderHelperBase<METADATA, RESULTS> getDataReaderHelper();
-
-    /**
-     * Get a user-displayable name for the source of the read operation.
-     *
-     * @param context Current context
-     *
-     * @return name
-     */
-    @NonNull
-    public abstract String getSourceDisplayName(@NonNull Context context);
-
-    /**
-     * Check if we have sufficient data to start an import.
-     *
-     * @return {@code true} if the "Go" button should be made available
-     */
-    public abstract boolean isReadyToGo();
-
-    /**
-     * Add or remove the given {@link RecordType}.
-     *
-     * @param add         {@code true} to add, {@code false} to remove
-     * @param recordTypes to add/remove
-     */
-    public void setRecordType(final boolean add,
-                              @NonNull final RecordType... recordTypes) {
-        getDataReaderHelper().setRecordType(add, recordTypes);
-    }
-
-    /**
-     * Get the Set of {@link RecordType}.
-     *
-     * @return a new Set
-     */
-    @NonNull
-    public Set<RecordType> getRecordTypes() {
-        return getDataReaderHelper().getRecordTypes();
-    }
-
-    /**
-     * Get the {@link DataReader.Updates} setting.
-     *
-     * @return setting
-     */
-    @NonNull
-    public DataReader.Updates getUpdateOption() {
-        return getDataReaderHelper().getUpdateOption();
-    }
-
-    /**
-     * Called <strong>after</strong> the radiobutton is changed either by the user or by code.
-     *
-     * @param updateOption to set
-     */
-    public void setUpdateOption(@NonNull final DataReader.Updates updateOption) {
-        getDataReaderHelper().setUpdateOption(updateOption);
-    }
-
-    /**
-     * Get the previously read metadata.
-     *
-     * @return metadata; will be empty if {@link #readMetaData()} has not been called yet.
-     */
-    @NonNull
-    public Optional<METADATA> getMetaData() {
-        return getDataReaderHelper().getMetaData();
-    }
-
-    /**
      * Start the metadata reader task.
+     *
+     * @param metaDataReader to use
      */
     @UiThread
-    public void readMetaData() {
-        metaDataTask.start(getDataReaderHelper());
+    protected void readMetaData(@NonNull final MetaDataReader<METADATA> metaDataReader) {
+        metaDataTask.start(metaDataReader);
     }
 
     /**
      * Start the data reader task.
+     *
+     * @param dataReader to use
      */
     @UiThread
-    public void readData() {
-        readerTask.start(getDataReaderHelper());
+    protected void readData(@NonNull final DataReader<METADATA, RESULT> dataReader) {
+        readerTask.start(dataReader);
     }
 
     /**
