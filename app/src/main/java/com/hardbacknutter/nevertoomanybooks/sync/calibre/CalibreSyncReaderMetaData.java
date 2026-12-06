@@ -36,27 +36,29 @@ public class CalibreSyncReaderMetaData
 
     @NonNull
     private final List<CalibreLibrary> allLibraries;
-    private final boolean pluginInstalled;
+    @NonNull
+    private final PluginInfo pluginInfo;
 
     /**
      * Constructor.
      *
      * @param library         the requested (or default) library
      * @param allLibraries    the full list from the server
-     * @param pluginInstalled flag
+     * @param pluginInfo      flag and info
      */
     CalibreSyncReaderMetaData(@NonNull final CalibreLibrary library,
                               @NonNull final List<CalibreLibrary> allLibraries,
-                              final boolean pluginInstalled) {
+                              @NonNull final PluginInfo pluginInfo) {
         super(new Bundle());
 
         this.library = library;
         this.allLibraries = allLibraries;
-        this.pluginInstalled = pluginInstalled;
+        this.pluginInfo = pluginInfo;
     }
 
-    public boolean isPluginInstalled() {
-        return pluginInstalled;
+    @NonNull
+    public PluginInfo getPluginInfo() {
+        return pluginInfo;
     }
 
     @NonNull

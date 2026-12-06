@@ -348,10 +348,7 @@ public final class CalibreContentServer
      * {@code null} initially. Set to a value after {@link #readMetaData()} is run.
      */
     @Nullable
-    private Boolean pluginInstalled;
-    /** Dotted version of the installed plugin; e.g. "1.0.0". */
-    @Nullable
-    private String pluginVersion;
+    private PluginInfo pluginInfo;
 
     @Nullable
     private HttpCall jsonFetchCall;
@@ -657,7 +654,7 @@ public final class CalibreContentServer
      * }
      * </pre>
      * Populates {@link #defaultLibrary}, {@link #libraries}
-     * and the {@link #pluginInstalled} flag.
+     * and the {@link #pluginInfo}.
      *
      * @throws IOException   on generic/other IO failures
      * @throws JSONException upon any parsing error
@@ -675,9 +672,6 @@ public final class CalibreContentServer
                                                     .getId();
 
         final JSONObject response = fetchLibraryInfo();
-        if (isPluginInstalled()) {
-            pluginVersion = response.getJSONObject("plugin").getString("version");
-        }
 
         if (BuildConfig.DEBUG /* always */) {
             LoggerFactory.getLogger().d(TAG, this.toString());
@@ -812,10 +806,10 @@ public final class CalibreContentServer
     }
 
     /**
-     * Check if the virtual-library support plugin has been installed
-     * on the Calibre Content Server.
+     * Check if our plugin has been installed on the Calibre Content Server.
+     * Any version will do.
      * <p>
-     * Only valid after an attempt to read the meta-data.
+     * Only valid after calling {@link #readMetaData()}.
      * Otherwise returns {@code false} by default.
      *
      * @return flag
@@ -824,7 +818,44 @@ public final class CalibreContentServer
      * @see #isMetaDataRead()
      */
     boolean isPluginInstalled() {
-        return pluginInstalled != null && pluginInstalled;
+        return isPluginInstalled(1, 0, 0);
+    }
+
+    /**
+     * Check if our plugin has been installed on the Calibre Content Server.
+     * The version must be equal or newer than the given one.
+     * <p>
+     * Only valid after calling {@link #readMetaData()}.
+     * Otherwise returns {@code false} by default.
+     *
+     * @param wantedMajor minimal
+     * @param wantedMinor minimal
+     * @param wantedPatch minimal
+     *
+     * @return flag
+     *
+     * @see #readMetaData()
+     * @see #isMetaDataRead()
+     */
+    @SuppressWarnings("SameParameterValue")
+    boolean isPluginInstalled(final int wantedMajor,
+                              final int wantedMinor,
+                              final int wantedPatch) {
+        return pluginInfo != null && pluginInfo.isInstalled(wantedMajor, wantedMinor, wantedPatch);
+    }
+
+    /**
+     * Get the plugin info.
+     * This method <strong>MAY</strong> only be called after calling {@link #readMetaData()}.
+     *
+     * @return info
+     *
+     * @see #readMetaData()
+     * @see #isMetaDataRead()
+     */
+    @NonNull
+    PluginInfo getPluginInfo() {
+        return Objects.requireNonNull(pluginInfo, "pluginInfo");
     }
 
     /**
@@ -1183,7 +1214,7 @@ public final class CalibreContentServer
      * @throws IOException           on generic/other IO failures
      * @throws JSONException         upon any parsing error
      * @throws IllegalStateException (debug) if the plugin is not installed
-     * @see #isPluginInstalled()
+     * @see PluginInfo
      */
     @NonNull
     private JSONObject getVirtualLibrariesForBookIds(@NonNull final String libraryStringId,
@@ -1191,10 +1222,10 @@ public final class CalibreContentServer
             throws IOException, JSONException {
 
         if (BuildConfig.DEBUG /* always */) {
-            if (pluginInstalled == null) {
+            if (pluginInfo == null) {
                 throw new IllegalStateException("pluginInstalled == null");
             }
-            if (!pluginInstalled) {
+            if (!pluginInfo.isInstalled()) {
                 throw new IllegalStateException("Plugin not installed");
             }
         }
@@ -1515,7 +1546,7 @@ public final class CalibreContentServer
      * First tries the endpoint for our plugin,
      * and if not found falls back to the default endpoint.
      * <p>
-     * Sets {@link #pluginInstalled} accordingly.
+     * Sets {@link #pluginInfo} accordingly.
      *
      * <pre>
      *   "library_map": {
@@ -1567,12 +1598,16 @@ public final class CalibreContentServer
         String response;
 
         // Either this is first connection, or we already know the plugin was installed
-        if (pluginInstalled == null || pluginInstalled) {
+        if (pluginInfo == null || pluginInfo.isInstalled()) {
             try {
                 response = fetch(String.format(Endpoints.NTMB_GET_LIBRARY_INFO, serverUri),
                                  BUFFER_SMALL);
-                pluginInstalled = true;
-                return new JSONObject(response);
+
+                final JSONObject pluginResponse = new JSONObject(response);
+                if (pluginInfo == null) {
+                    pluginInfo = PluginInfo.create(pluginResponse);
+                }
+                return pluginResponse;
 
             } catch (@NonNull final HttpNotFoundException e) {
                 // Either not installed, or the server was not accesible.
@@ -1587,7 +1622,7 @@ public final class CalibreContentServer
                          BUFFER_SMALL);
         // The server was available, but our plugin was not.
         // This will prevent a needless try on the next fetchLibraryInfo call.
-        pluginInstalled = false;
+        pluginInfo = PluginInfo.none();
 
         return new JSONObject(response);
     }
@@ -1781,8 +1816,7 @@ public final class CalibreContentServer
     public String toString() {
         return "CalibreContentServer{"
                + "serverUri=" + serverUri
-               + ", pluginInstalled=" + pluginInstalled
-               + ", pluginVersion='" + pluginVersion + '\''
+               + ", pluginInfo=" + pluginInfo
                + '}';
     }
 

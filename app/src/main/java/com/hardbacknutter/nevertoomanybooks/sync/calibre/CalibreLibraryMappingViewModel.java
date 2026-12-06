@@ -44,7 +44,8 @@ public class CalibreLibraryMappingViewModel
     private CalibreLibraryDao calibreLibraryDao;
 
     private CalibreLibrary currentLibrary;
-    private boolean pluginInstalled;
+    @NonNull
+    private PluginInfo pluginInfo;
 
     /**
      * Pseudo constructor.
@@ -78,11 +79,12 @@ public class CalibreLibraryMappingViewModel
         // and are mapped to a valid bookshelf
         libraries.addAll(metaData.getAllLibraries());
 
-        pluginInstalled = metaData.isPluginInstalled();
+        pluginInfo = metaData.getPluginInfo();
     }
 
-    boolean isPluginInstalled() {
-        return pluginInstalled;
+    @NonNull
+    public PluginInfo getPluginInfo() {
+        return pluginInfo;
     }
 
     @NonNull

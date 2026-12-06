@@ -203,7 +203,7 @@ public class CalibreLibraryMappingFragment
         onLibrarySelected(0);
         vb.getRoot().setVisibility(View.VISIBLE);
 
-        if (vm.isPluginInstalled()) {
+        if (vm.getPluginInfo().isInstalled()) {
             vb.infExtNotInstalled.setVisibility(View.GONE);
         } else {
             final String msg =

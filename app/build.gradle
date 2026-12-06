@@ -112,6 +112,8 @@ android {
 
         buildConfigField("String", "GIT_HASH", "\"${buildingFromCommitHash}\"")
 
+        buildConfigField("String", "CALIBRE_PLUGIN", "\"${getCalibrePluginVersion()}\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["runnerBuilder"] =
                 "de.mannodermaus.junit5.AndroidJUnit5Builder"

@@ -46,7 +46,7 @@ final class Endpoints {
      * <p>
      * Param 1: serverUri
      *
-     * @see CalibreContentServer#isPluginInstalled()
+     * @see PluginInfo
      * @see #GET_LIBRARY_INFO
      */
     static final String NTMB_GET_LIBRARY_INFO =
@@ -59,7 +59,7 @@ final class Endpoints {
      * Param 2: libraryStringId
      * Param 3: (ids) csv list of book ids
      *
-     * @see CalibreContentServer#isPluginInstalled()
+     * @see PluginInfo
      */
     static final String NTMB_VIRTUAL_LIBRARIES_FOR_BOOKS =
             "%1$s/nevertoomanybooks/virtual-libraries-for-books/%2$s?ids=%3$s";

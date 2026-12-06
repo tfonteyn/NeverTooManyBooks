@@ -210,7 +210,7 @@ public class CalibreContentServerReader
 
         //noinspection DataFlowIssue
         return Optional.of(new CalibreSyncReaderMetaData(library, server.getLibraries(),
-                                                         server.isPluginInstalled()));
+                                                         server.getPluginInfo()));
     }
 
     @Override
