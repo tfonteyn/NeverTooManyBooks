@@ -32,6 +32,7 @@ import androidx.lifecycle.ViewModel;
 
 import java.io.IOException;
 import java.security.cert.CertificateException;
+import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
@@ -46,15 +47,18 @@ import com.hardbacknutter.util.livedataevent.LiveDataEvent;
  * Encapsulates the tasks for reading metadata and data.
  * Provide observers, start/cancel and status methods.
  *
- * @param <RESULT>  the result object from a {@link DataWriter#write(Context, ProgressListener)}
+ * @param <METADATA> result object from a {@link MetaDataReader#readMetaData(Context)}
+ * @param <RESULT>   result object from a {@link DataWriter#write(Context, ProgressListener)}
  */
-public abstract class DataWriterViewModel<RESULT>
+public abstract class DataWriterViewModel<METADATA, RESULT>
         extends ViewModel {
 
+    private final MetaDataReaderTask<METADATA> metaDataTask = new MetaDataReaderTask<>();
     private final DataWriterTask<RESULT> writerTask = new DataWriterTask<>();
 
     @Override
     protected void onCleared() {
+        metaDataTask.cancel();
         writerTask.cancel();
     }
 
@@ -66,6 +70,36 @@ public abstract class DataWriterViewModel<RESULT>
     @NonNull
     public LiveData<LiveDataEvent<TaskProgress>> onProgress() {
         return writerTask.onProgress();
+    }
+
+    /**
+     * Observable to receive failure.
+     *
+     * @return the result is the Exception
+     */
+    @NonNull
+    public LiveData<LiveDataEvent<Throwable>> onReadMetaDataFailure() {
+        return metaDataTask.onFailure();
+    }
+
+    /**
+     * Observable to receive cancellations.
+     *
+     * @return the result which may be partial
+     */
+    @NonNull
+    public LiveData<LiveDataEvent<Optional<METADATA>>> onReadMetaDataCancelled() {
+        return metaDataTask.onCancelled();
+    }
+
+    /**
+     * Observable to receive success.
+     *
+     * @return the result
+     */
+    @NonNull
+    public LiveData<LiveDataEvent<Optional<METADATA>>> onReadMetaDataFinished() {
+        return metaDataTask.onFinished();
     }
 
     /**
@@ -99,6 +133,16 @@ public abstract class DataWriterViewModel<RESULT>
     }
 
     /**
+     * Start the metadata reader task.
+     *
+     * @param metaDataReader to use
+     */
+    @UiThread
+    protected void readMetaData(@NonNull final MetaDataReader<METADATA> metaDataReader) {
+        metaDataTask.start(metaDataReader);
+    }
+
+    /**
      * Start the data writer task.
      *
      * @param dataWriter to use
@@ -114,7 +158,7 @@ public abstract class DataWriterViewModel<RESULT>
      * @return flag
      */
     public boolean isRunning() {
-        return writerTask.isActive();
+        return metaDataTask.isActive() || writerTask.isActive();
     }
 
     /**
@@ -125,7 +169,9 @@ public abstract class DataWriterViewModel<RESULT>
      * @throws IllegalArgumentException (debug) if the taskId does not match
      */
     public void cancelTask(@IdRes final int taskId) {
-        if (taskId == writerTask.getTaskId()) {
+        if (taskId == metaDataTask.getTaskId()) {
+            metaDataTask.cancel();
+        } else if (taskId == writerTask.getTaskId()) {
             writerTask.cancel();
         } else {
             throw new IllegalArgumentException("taskId=" + taskId);

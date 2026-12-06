@@ -47,8 +47,8 @@ import com.hardbacknutter.util.livedataevent.LiveDataEvent;
  * Encapsulates the tasks for reading metadata and data.
  * Provide observers, start/cancel and status methods.
  *
- * @param <METADATA> the result object from a {@link DataReader#readMetaData(Context)}
- * @param <RESULT>  the result object from a {@link DataReader#read(Context, ProgressListener)}
+ * @param <METADATA> result object from a {@link MetaDataReader#readMetaData(Context)}
+ * @param <RESULT>   result object from a {@link DataReader#read(Context, ProgressListener)}
  */
 public abstract class DataReaderViewModel<METADATA, RESULT>
         extends ViewModel {
@@ -171,7 +171,6 @@ public abstract class DataReaderViewModel<METADATA, RESULT>
     public void cancelTask(@IdRes final int taskId) {
         if (taskId == metaDataTask.getTaskId()) {
             metaDataTask.cancel();
-
         } else if (taskId == readerTask.getTaskId()) {
             readerTask.cancel();
         } else {

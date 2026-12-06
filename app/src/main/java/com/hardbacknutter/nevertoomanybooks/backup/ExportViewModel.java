@@ -39,9 +39,11 @@ import com.hardbacknutter.util.logger.LoggerFactory;
 /**
  * Coordinate between the UI and the {@link ExportHelper}.
  * Handle the export related background tasks.
+ *
+ * DataWriterViewModel: {@code Void} parameter; we're not going to use the metadata reader
  */
 public class ExportViewModel
-        extends DataWriterViewModel<ExportResults> {
+        extends DataWriterViewModel<Void, ExportResults> {
 
     private static final String TAG = "ExportViewModel";
     private static final String ERROR_GITHUB_128 = "GitHub #128";

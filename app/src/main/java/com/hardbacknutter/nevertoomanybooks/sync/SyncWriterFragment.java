@@ -37,16 +37,22 @@ import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import com.hardbacknutter.nevertoomanybooks.BaseFragment;
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.TaskProgress;
+import com.hardbacknutter.nevertoomanybooks.core.widgets.adapters.ExtArrayAdapter;
 import com.hardbacknutter.nevertoomanybooks.databinding.FragmentSyncExportBinding;
 import com.hardbacknutter.nevertoomanybooks.dialogs.ErrorDialog;
 import com.hardbacknutter.nevertoomanybooks.dialogs.InfoPopup;
+import com.hardbacknutter.nevertoomanybooks.entities.EntityArrayAdapter;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncReaderMetaData;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncServer;
 import com.hardbacknutter.nevertoomanybooks.tasks.ProgressDelegate;
 import com.hardbacknutter.util.insets.InsetsListenerBuilder;
 import com.hardbacknutter.util.livedataevent.LiveDataEvent;
@@ -84,7 +90,8 @@ public class SyncWriterFragment
 
         //noinspection DataFlowIssue
         vm = new ViewModelProvider(getActivity()).get(SyncWriterViewModel.class);
-        vm.init(SyncServerInput.fromBundle(requireArguments()));
+        //noinspection DataFlowIssue
+        vm.init(getContext(), SyncServerInput.fromBundle(requireArguments()));
     }
 
     @Nullable
@@ -105,6 +112,13 @@ public class SyncWriterFragment
         final Toolbar toolbar = getToolbar();
         //noinspection DataFlowIssue
         toolbar.setTitle(vm.getDestinationDisplayName(getContext()));
+
+        vm.onReadMetaDataFinished()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataFinished);
+        vm.onReadMetaDataCancelled()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataCancelled);
+        vm.onReadMetaDataFailure()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataFailure);
 
         vm.onWriteDataFinished().observe(getViewLifecycleOwner(), this::onWriteDataFinished);
         vm.onWriteDataCancelled().observe(getViewLifecycleOwner(), this::onWriteDataCancelled);
@@ -147,6 +161,15 @@ public class SyncWriterFragment
      */
     private void showOptions() {
 
+        final Optional<SyncReaderMetaData> metaData = vm.getMetaData();
+        if (metaData.isPresent()) {
+            showMetaData(metaData.get());
+        } else {
+            readMetaData();
+            // Hide the section until we receive the data from the server
+            showMetaData(null);
+        }
+
         final Set<RecordType> recordTypes = vm.getRecordTypes();
         vb.cbxCovers.setChecked(recordTypes.contains(RecordType.Cover));
 
@@ -159,6 +182,106 @@ public class SyncWriterFragment
         fab.setEnabled(true);
         vb.getRoot().setVisibility(View.VISIBLE);
     }
+
+    private void readMetaData() {
+        // There will be no progress messages as reading the data itself is very fast, but
+        // connection can take a long time, so bring up the progress dialog now
+        if (progressDelegate == null) {
+            progressDelegate = new ProgressDelegate(getProgressFrame())
+                    .setTitle(R.string.progress_msg_connecting)
+                    .setPreventSleep(true)
+                    .setIndeterminate(true)
+                    .setOnCancelListener(v -> vm.cancelTask(R.id.TASK_ID_READ_META_DATA));
+        }
+        progressDelegate.show();
+        vm.readMetaData();
+    }
+
+    private void onReadMetaDataFinished(@NonNull final
+                                        LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+        closeProgressDialog();
+
+        message.process(optMetaData -> optMetaData.ifPresent(this::showMetaData));
+    }
+
+    @SuppressWarnings("WeakerAccess")
+    protected void onReadMetaDataCancelled(@NonNull final
+                                           LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+        closeProgressDialog();
+
+        message.process(ignored -> showMessageAndFinishActivity(getString(R.string.cancelled)));
+    }
+
+    private void onReadMetaDataFailure(@NonNull final LiveDataEvent<Throwable> message) {
+        closeProgressDialog();
+
+        message.process(e -> {
+            //noinspection DataFlowIssue
+            ErrorDialog.show(getContext(), TAG, e, getString(R.string.error_import_failed),
+                             (d, w) -> getActivity().finish());
+        });
+    }
+
+    /**
+     * Display the name of the server + any valid data we can get from it.
+     *
+     * @param metaData as read from the import source (sync server)
+     */
+    private void showMetaData(@Nullable final SyncReaderMetaData metaData) {
+        if (metaData == null) {
+            vb.lblCalibreLibrary.setVisibility(View.GONE);
+        } else {
+            switch (vm.getSyncServer().getId()) {
+                case Calibre: {
+                    vb.lblCalibreLibrary.setVisibility(View.VISIBLE);
+                    showCalibreMetaData((CalibreSyncReaderMetaData) metaData);
+                    break;
+                }
+                case StripInfo:
+                default: {
+                    vb.lblCalibreLibrary.setVisibility(View.GONE);
+                    break;
+                }
+            }
+        }
+    }
+
+    private void showCalibreMetaData(@NonNull final CalibreSyncReaderMetaData metaData) {
+
+        final List<CalibreLibrary> libraries = metaData.getAllLibraries();
+
+        if (libraries.size() == 1) {
+            // shortcut...
+            onCalibreLibrarySelected(libraries.get(0));
+
+        } else {
+            //noinspection DataFlowIssue
+            final ExtArrayAdapter<CalibreLibrary> adapter =
+                    new EntityArrayAdapter<>(getContext(), libraries);
+
+            vb.calibreLibrary.setAdapter(adapter);
+            vb.calibreLibrary.setOnItemClickListener(
+                    (av, v, position, id) -> onCalibreLibrarySelected(libraries.get(position)));
+
+            // First check for the one we WANT
+            @SuppressWarnings("deprecation")
+            CalibreLibrary library = vm.getExtraArgs()
+                                       .getParcelable(CalibreSyncServer.BKEY_LIBRARY);
+            // Fallback to the default from the server
+            if (library == null) {
+                library = metaData.getLibrary();
+            }
+            onCalibreLibrarySelected(library);
+        }
+    }
+
+    private void onCalibreLibrarySelected(@NonNull final CalibreLibrary library) {
+        vb.calibreLibrary.setText(library.getName(), false);
+
+        vm.getExtraArgs()
+          .putParcelable(CalibreSyncServer.BKEY_LIBRARY, library);
+    }
+
 
     private void writeData() {
         if (vm.isReadyToGo()) {

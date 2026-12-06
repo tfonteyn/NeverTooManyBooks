@@ -248,27 +248,6 @@ public class SyncReaderFragment
         vb.getRoot().setVisibility(View.VISIBLE);
     }
 
-    private void readData() {
-        if (vm.isReadyToGo()) {
-            // prevent impatient users too start us twice
-            getFab().setEnabled(false);
-
-            if (progressDelegate == null) {
-                progressDelegate = new ProgressDelegate(getProgressFrame())
-                        .setTitle(R.string.action_sync_pull)
-                        .setPreventSleep(true)
-                        .setOnCancelListener(v -> vm.cancelTask(R.id.TASK_ID_IMPORT));
-            }
-            progressDelegate.show();
-            vm.readData();
-        } else {
-            //noinspection DataFlowIssue
-            Snackbar.make(getView(), R.string.warning_nothing_selected, Snackbar.LENGTH_SHORT)
-                    .show();
-            getFab().setEnabled(true);
-        }
-    }
-
     private void readMetaData() {
         // There will be no progress messages as reading the data itself is very fast, but
         // connection can take a long time, so bring up the progress dialog now
@@ -415,6 +394,28 @@ public class SyncReaderFragment
         vm.setSyncDate(lastSyncDate);
         //noinspection DataFlowIssue
         vb.syncDate.setText(DateUtils.displayDate(getContext(), lastSyncDate));
+    }
+
+
+    private void readData() {
+        if (vm.isReadyToGo()) {
+            // prevent impatient users too start us twice
+            getFab().setEnabled(false);
+
+            if (progressDelegate == null) {
+                progressDelegate = new ProgressDelegate(getProgressFrame())
+                        .setTitle(R.string.action_sync_pull)
+                        .setPreventSleep(true)
+                        .setOnCancelListener(v -> vm.cancelTask(R.id.TASK_ID_IMPORT));
+            }
+            progressDelegate.show();
+            vm.readData();
+        } else {
+            //noinspection DataFlowIssue
+            Snackbar.make(getView(), R.string.warning_nothing_selected, Snackbar.LENGTH_SHORT)
+                    .show();
+            getFab().setEnabled(true);
+        }
     }
 
     /**
