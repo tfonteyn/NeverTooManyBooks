@@ -22,6 +22,7 @@ package com.hardbacknutter.nevertoomanybooks.dialogs;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.PopupWindow;
@@ -30,6 +31,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import com.hardbacknutter.nevertoomanybooks.R;
+import com.hardbacknutter.nevertoomanybooks.fields.formatters.HtmlFormatter;
 
 public final class InfoPopup {
 
@@ -38,32 +40,52 @@ public final class InfoPopup {
 
     /**
      * Show a popup info text.
+     * The message will be taken from the content-description attribute of the anchor.
      *
-     * @param infoView the View from which we'll take the content-description as text to display
-     *                 and anchor the popup to.
+     * @param anchor the view on which to pin the popup window
      */
-    public static void show(@NonNull final View infoView) {
-        show(infoView, 0, 0, infoView.getContentDescription());
+    public static void show(@NonNull final View anchor) {
+        show(anchor, 0, 0, anchor.getContentDescription(), false);
+    }
+
+    /**
+     * Show a popup info text.
+     *
+     * @param anchor  the view on which to pin the popup window
+     * @param message to show
+     * @param linkify flag: enable links in the message
+     */
+    public static void show(@NonNull final View anchor,
+                            @NonNull final CharSequence message,
+                            final boolean linkify) {
+        show(anchor, 0, 0, message, linkify);
     }
 
     /**
      * Show a popup info text. A tap outside the popup will make it go away again.
      *
-     * @param anchor the view on which to pin the popup window
-     * @param xoff   A horizontal offset from the anchor in pixels
-     * @param yoff   A vertical offset from the anchor in pixels
-     * @param text   to display
+     * @param anchor  the view on which to pin the popup window
+     * @param xoff    A horizontal offset from the anchor in pixels
+     * @param yoff    A vertical offset from the anchor in pixels
+     * @param text    to display
+     * @param linkify flag: enable links in the message
      */
     @SuppressLint("UseCompatLoadingForDrawables")
     public static void show(@NonNull final View anchor,
                             final int xoff,
                             final int yoff,
-                            @NonNull final CharSequence text) {
+                            @NonNull final CharSequence text,
+                            final boolean linkify) {
         final Context context = anchor.getContext();
         @SuppressLint("InflateParams")
         final View root = LayoutInflater.from(context).inflate(R.layout.popup_info, null, false);
         final TextView infoView = root.findViewById(R.id.info);
-        infoView.setText(text);
+        if (linkify) {
+            infoView.setText(HtmlFormatter.linkify(text.toString()));
+            infoView.setMovementMethod(LinkMovementMethod.getInstance());
+        } else {
+            infoView.setText(text);
+        }
 
         final PopupWindow popup = new PopupWindow(context);
         popup.setContentView(root);

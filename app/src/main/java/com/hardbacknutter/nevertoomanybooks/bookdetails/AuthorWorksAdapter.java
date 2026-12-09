@@ -295,13 +295,13 @@ public class AuthorWorksAdapter
                             .getString(R.string.info_story_in_multiple_books,
                                        work.getLabel(context, Details.AutoSelect, style),
                                        titles);
-                    InfoPopup.show(anchor, XOFF, YOFF, msg);
+                    InfoPopup.show(anchor, XOFF, YOFF, msg, false);
                 } else {
                     final String msg = context
                             .getString(R.string.info_story_in_single_book,
                                        work.getLabel(context, Details.AutoSelect, style),
                                        titles);
-                    InfoPopup.show(anchor, XOFF, YOFF, msg);
+                    InfoPopup.show(anchor, XOFF, YOFF, msg, false);
                 }
             });
         }
