@@ -40,21 +40,21 @@ import com.hardbacknutter.nevertoomanybooks.R;
  * <p>
  * Note that the image counters make no distinction between covers and any other images.
  */
-public class ReaderResults
+public class ResultCounters
         implements Parcelable {
 
     /** {@link Parcelable}. */
-    public static final Creator<ReaderResults> CREATOR = new Creator<>() {
+    public static final Creator<ResultCounters> CREATOR = new Creator<>() {
         @Override
         @NonNull
-        public ReaderResults createFromParcel(@NonNull final Parcel in) {
-            return new ReaderResults(in);
+        public ResultCounters createFromParcel(@NonNull final Parcel in) {
+            return new ResultCounters(in);
         }
 
         @Override
         @NonNull
-        public ReaderResults[] newArray(final int size) {
-            return new ReaderResults[size];
+        public ResultCounters[] newArray(final int size) {
+            return new ResultCounters[size];
         }
     };
 
@@ -87,7 +87,7 @@ public class ReaderResults
     /**
      * Constructor.
      */
-    public ReaderResults() {
+    public ResultCounters() {
     }
 
     /**
@@ -95,7 +95,7 @@ public class ReaderResults
      *
      * @param in Parcel to construct the object from
      */
-    public ReaderResults(@NonNull final Parcel in) {
+    public ResultCounters(@NonNull final Parcel in) {
         booksProcessed = in.readInt();
         booksCreated = in.readInt();
         booksUpdated = in.readInt();
@@ -116,7 +116,7 @@ public class ReaderResults
      *
      * @param results to add
      */
-    public void add(@NonNull final ReaderResults results) {
+    public void add(@NonNull final ResultCounters results) {
         booksProcessed += results.booksProcessed;
         booksCreated += results.booksCreated;
         booksUpdated += results.booksUpdated;

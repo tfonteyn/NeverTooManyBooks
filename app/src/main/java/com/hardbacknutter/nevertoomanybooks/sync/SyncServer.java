@@ -36,8 +36,8 @@ import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriter;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 
 /**
  * Note: {@link #hasLastUpdateDateField} / {@link #isSyncDateUserEditable}:
@@ -121,7 +121,7 @@ public interface SyncServer {
      */
     @NonNull
     @WorkerThread
-    DataReader<SyncReaderMetaData, ReaderResults> createReader(
+    DataReader<SyncReaderMetaData, ResultCounters> createReader(
             @NonNull Context context,
             @NonNull Set<RecordType> recordTypes,
             @Nullable SyncProcessor.Builder syncProcessorBuilder,

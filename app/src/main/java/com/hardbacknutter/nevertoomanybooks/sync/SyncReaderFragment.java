@@ -58,8 +58,8 @@ import com.hardbacknutter.nevertoomanybooks.dialogs.ErrorDialog;
 import com.hardbacknutter.nevertoomanybooks.dialogs.InfoPopup;
 import com.hardbacknutter.nevertoomanybooks.entities.EntityArrayAdapter;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncReaderMetaData;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncServer;
@@ -422,7 +422,7 @@ public class SyncReaderFragment
      *
      * @param message to process
      */
-    private void onReadDataFinished(@NonNull final LiveDataEvent<ReaderResults> message) {
+    private void onReadDataFinished(@NonNull final LiveDataEvent<ResultCounters> message) {
         closeProgressDialog();
 
         message.process(readerResults ->
@@ -436,7 +436,7 @@ public class SyncReaderFragment
      * @param result  of the import
      */
     private void onReadDataFinished(@StringRes final int titleId,
-                                    @NonNull final ReaderResults result) {
+                                    @NonNull final ResultCounters result) {
         final Context context = getContext();
         final String report;
         //noinspection DataFlowIssue
@@ -459,7 +459,7 @@ public class SyncReaderFragment
                 .show();
     }
 
-    private void onReadDataCancelled(@NonNull final LiveDataEvent<ReaderResults> message) {
+    private void onReadDataCancelled(@NonNull final LiveDataEvent<ResultCounters> message) {
         closeProgressDialog();
 
         message.process(optReaderResults -> {

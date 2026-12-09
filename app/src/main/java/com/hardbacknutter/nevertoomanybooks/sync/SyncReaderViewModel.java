@@ -31,10 +31,10 @@ import java.util.Objects;
 
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderViewModel;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 
 public class SyncReaderViewModel
-        extends DataReaderViewModel<SyncReaderMetaData, ReaderResults> {
+        extends DataReaderViewModel<SyncReaderMetaData, ResultCounters> {
 
     private static final String ERROR_SYNC_HELPER = "syncReaderHelper";
     @Nullable

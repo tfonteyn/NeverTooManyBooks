@@ -34,13 +34,13 @@ import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderHelperBase;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncServer;
 
 public final class SyncReaderHelper
-        extends DataReaderHelperBase<SyncReaderMetaData, ReaderResults> {
+        extends DataReaderHelperBase<SyncReaderMetaData, ResultCounters> {
 
     /** <strong>Where</strong> we read from. */
     @NonNull
@@ -148,7 +148,7 @@ public final class SyncReaderHelper
     }
 
     @NonNull
-    protected DataReader<SyncReaderMetaData, ReaderResults> createReader(
+    protected DataReader<SyncReaderMetaData, ResultCounters> createReader(
             @NonNull final Context context)
             throws DataReaderException,
                    CredentialsException,

@@ -39,8 +39,8 @@ import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.ContractOutput;
 import com.hardbacknutter.nevertoomanybooks.booklist.style.BuiltinStyle;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordReader;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.utils.exceptions.ExMsg;
 import com.hardbacknutter.util.logger.Logger;
 import com.hardbacknutter.util.logger.LoggerFactory;
@@ -51,7 +51,7 @@ import com.hardbacknutter.util.logger.LoggerFactory;
  * Used by {@link RecordReader} and accumulated in {@link DataReader}.
  */
 public class ImportResults
-        extends ReaderResults
+        extends ResultCounters
         implements ContractOutput {
 
     /** {@link Parcelable}. */

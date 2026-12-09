@@ -56,8 +56,8 @@ import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.network.HttpFutureFactory;
 import com.hardbacknutter.nevertoomanybooks.searchengines.BookSearchCriteria;
 import com.hardbacknutter.nevertoomanybooks.searchengines.CoverFileSpecArray;
@@ -86,7 +86,7 @@ import com.hardbacknutter.util.logger.LoggerFactory;
  * ENHANCE: add 1 or 2 more mapped shelves for the last two options above?
  */
 public class StripInfoReader
-        implements DataReader<SyncReaderMetaData, ReaderResults> {
+        implements DataReader<SyncReaderMetaData, ResultCounters> {
 
     private static final String TAG = "StripInfoReader";
     @NonNull
@@ -107,7 +107,7 @@ public class StripInfoReader
 
     private final IdentifierValueDao bookIdentifierDao;
 
-    private ReaderResults results;
+    private ResultCounters results;
 
     /**
      * Constructor.
@@ -141,8 +141,8 @@ public class StripInfoReader
     @Override
     @WorkerThread
     @NonNull
-    public ReaderResults read(@NonNull final Context context,
-                              @NonNull final ProgressListener progressListener)
+    public ResultCounters read(@NonNull final Context context,
+                               @NonNull final ProgressListener progressListener)
             throws DataReaderException,
                    CredentialsException,
                    IOException {
@@ -173,7 +173,7 @@ public class StripInfoReader
         final UserCollection uc = new UserCollection(context, httpCallFactory, userId,
                                                      new BookshelfMapper());
 
-        results = new ReaderResults();
+        results = new ResultCounters();
 
         int pageNr = 0;
         try {

@@ -52,8 +52,8 @@ import com.hardbacknutter.nevertoomanybooks.entities.Tag;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriter;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncField;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncFieldDef;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncProcessor;
@@ -112,7 +112,7 @@ public class CalibreSyncServer
 
     @NonNull
     @Override
-    public DataReader<SyncReaderMetaData, ReaderResults> createReader(
+    public DataReader<SyncReaderMetaData, ResultCounters> createReader(
             @NonNull final Context context,
             @NonNull final Set<RecordType> recordTypes,
             @Nullable final SyncProcessor.Builder syncProcessorBuilder,
@@ -130,7 +130,7 @@ public class CalibreSyncServer
         //noinspection deprecation
         final CalibreLibrary library = extraArgs.getParcelable(BKEY_LIBRARY);
 
-        final DataReader<SyncReaderMetaData, ReaderResults> reader =
+        final DataReader<SyncReaderMetaData, ResultCounters> reader =
                 new CalibreContentServerReader(context, library,
                                                recordTypes,
                                                syncProcessor, syncDate,

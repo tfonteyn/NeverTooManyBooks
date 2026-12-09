@@ -47,8 +47,8 @@ import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriter;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.searchengines.EngineId;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncField;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncFieldDef;
@@ -95,7 +95,7 @@ public class StripInfoSyncServer
 
     @NonNull
     @Override
-    public DataReader<SyncReaderMetaData, ReaderResults> createReader(
+    public DataReader<SyncReaderMetaData, ResultCounters> createReader(
             @NonNull final Context context,
             @NonNull final Set<RecordType> recordTypes,
             @Nullable final SyncProcessor.Builder syncProcessorBuilder,
@@ -111,7 +111,7 @@ public class StripInfoSyncServer
                                () -> createSyncProcessorBuilder(context))
                        .build(builder -> new StripInfoSyncProcessor(context, builder));
 
-        final DataReader<SyncReaderMetaData, ReaderResults> reader =
+        final DataReader<SyncReaderMetaData, ResultCounters> reader =
                 new StripInfoReader(context, recordTypes, syncProcessor, updateOption);
         reader.validate(context);
         return reader;

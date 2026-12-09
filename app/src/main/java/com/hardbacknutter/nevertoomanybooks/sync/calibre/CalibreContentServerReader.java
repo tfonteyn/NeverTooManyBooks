@@ -61,8 +61,8 @@ import com.hardbacknutter.nevertoomanybooks.database.dao.CalibreLibraryDao;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
-import com.hardbacknutter.nevertoomanybooks.io.ReaderResults;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncAction;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncField;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncProcessor;
@@ -94,7 +94,7 @@ import com.hardbacknutter.util.logger.LoggerFactory;
  * </ul>
  */
 public class CalibreContentServerReader
-        implements DataReader<SyncReaderMetaData, ReaderResults> {
+        implements DataReader<SyncReaderMetaData, ResultCounters> {
 
     /** Log tag. */
     private static final String TAG = "CalibreServerReader";
@@ -134,7 +134,7 @@ public class CalibreContentServerReader
     /** The physical library from which we'll be importing. */
     @Nullable
     private CalibreLibrary library;
-    private ReaderResults results;
+    private ResultCounters results;
 
     /**
      * Constructor.
@@ -216,11 +216,11 @@ public class CalibreContentServerReader
     @Override
     @WorkerThread
     @NonNull
-    public ReaderResults read(@NonNull final Context context,
-                              @NonNull final ProgressListener progressListener)
+    public ResultCounters read(@NonNull final Context context,
+                               @NonNull final ProgressListener progressListener)
             throws DataReaderException, IOException {
 
-        results = new ReaderResults();
+        results = new ResultCounters();
 
         progressListener.setIndeterminate(true);
         progressListener.publishProgress(0, context.getString(R.string.progress_msg_connecting));
