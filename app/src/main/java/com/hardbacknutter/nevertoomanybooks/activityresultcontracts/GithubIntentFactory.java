@@ -58,4 +58,17 @@ public final class GithubIntentFactory {
         return new Intent(Intent.ACTION_VIEW,
                           Uri.parse(context.getString(R.string.github_issues_url)));
     }
+
+    /**
+     * Create an Intent to take us to the project Calibre page on GitHub.
+     *
+     * @param context Current context
+     *
+     * @return intent
+     */
+    @NonNull
+    public static Intent calibre(@NonNull final Context context) {
+        return new Intent(Intent.ACTION_VIEW,
+                          Uri.parse(context.getString(R.string.github_help_calibre_url)));
+    }
 }
