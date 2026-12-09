@@ -190,8 +190,8 @@ class JsonArchiveWriterTest
         assertEquals(exportResults.getBookCount(), importResults.booksProcessed);
 
         // we re-created the deleted book
-        assertEquals(1, importResults.getBooksCreated());
-        assertEquals(0, importResults.getBooksUpdated());
+        assertEquals(1, importResults.booksCreated);
+        assertEquals(0, importResults.booksUpdated);
         // we skipped the updated book
         assertEquals(exportResults.getBookCount() - 1, importResults.booksSkipped);
         assertEquals(0, importResults.booksFailed);
@@ -203,9 +203,9 @@ class JsonArchiveWriterTest
         assertNotNull(importResults);
         assertEquals(exportResults.getBookCount(), importResults.booksProcessed);
 
-        assertEquals(0, importResults.getBooksCreated());
+        assertEquals(0, importResults.booksCreated);
         // we did an overwrite of ALL books, but only ONE book had actual changes
-        assertEquals(1, importResults.getBooksUpdated());
+        assertEquals(1, importResults.booksUpdated);
         // we skipped all the others
         assertEquals(43, importResults.booksSkipped);
         assertEquals(0, importResults.booksFailed);

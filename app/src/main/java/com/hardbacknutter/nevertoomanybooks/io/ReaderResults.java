@@ -132,14 +132,6 @@ public class ReaderResults
         imagesFailed += results.imagesFailed;
     }
 
-    public int getBooksCreated() {
-        return booksCreated;
-    }
-
-    public int getBooksUpdated() {
-        return booksUpdated;
-    }
-
     /**
      * Create a single String line with a report how many books were create/updated/...
      *

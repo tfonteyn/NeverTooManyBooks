@@ -135,8 +135,8 @@ class CalibreCsvImportTest
         importResults = importHelper.read(context, new TestProgressListener(TAG));
 
         assertEquals(18, importResults.booksProcessed);
-        assertEquals(18, importResults.getBooksCreated());
-        assertEquals(0, importResults.getBooksUpdated());
+        assertEquals(18, importResults.booksCreated);
+        assertEquals(0, importResults.booksUpdated);
         assertEquals(0, importResults.booksSkipped);
         assertEquals(0, importResults.booksFailed);
         assertEquals(booksPresent + 18, bookDao.count());

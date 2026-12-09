@@ -140,8 +140,8 @@ class ZipArchiveWriterTest
         assertEquals(expectedNrOfBooks, importResults.booksProcessed);
 
         // ImportHelper.Updates.OnlyNewer ... so we don't actually import anything
-        assertEquals(0, importResults.getBooksCreated());
-        assertEquals(0, importResults.getBooksUpdated());
+        assertEquals(0, importResults.booksCreated);
+        assertEquals(0, importResults.booksUpdated);
         // We skipped all of them
         assertEquals(expectedNrOfBooks, importResults.booksSkipped);
         assertEquals(0, importResults.booksFailed);
