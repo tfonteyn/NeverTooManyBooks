@@ -339,7 +339,7 @@
     <string name="lbl_bookshelf">Półka</string>
     <string name="lbl_bookshelves">Wybierz półki</string>
     <string name="lbl_calibre_content_server">Serwer zawartości Calibre</string>
-    <string name="info_calibre_content_server_plugin">Wtyczka serwera zawartości Calibre nie jest zainstalowana. Wirtualne biblioteki nie będą dostępne.</string>
+    <string name="warning_calibre_plugin_not_installed">Wtyczka serwera zawartości Calibre nie jest zainstalowana. Wirtualne biblioteki nie będą dostępne.</string>
     <string name="lbl_certificate_ca">Certyfikat urzędu certyfikacji</string>
     <string name="lbl_certificates">Certyfikaty</string>
     <string name="lbl_clone_style">Duplikat stylu</string>

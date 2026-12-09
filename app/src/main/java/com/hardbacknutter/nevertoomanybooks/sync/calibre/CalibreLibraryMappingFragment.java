@@ -208,7 +208,7 @@ public class CalibreLibraryMappingFragment
         } else {
             final String msg =
                     getString(R.string.a_space_b,
-                              getString(R.string.info_calibre_content_server_plugin),
+                              getString(R.string.warning_calibre_plugin_not_installed),
                               "<a href=\"" + getString(R.string.github_help_calibre_url) + "\">"
                               + getString(R.string.action_help)
                               + "</a>");

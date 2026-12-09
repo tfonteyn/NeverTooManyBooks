@@ -345,7 +345,7 @@
     <string name="lbl_bookshelf">Книжная полка</string>
     <string name="lbl_bookshelves">Книжные полки</string>
     <string name="lbl_calibre_content_server">Сервер содержимого Calibre</string>
-    <string name="info_calibre_content_server_plugin">Расширение сервера содержимого Caliber не установлено. Виртуальные библиотеки будут недоступны.</string>
+    <string name="warning_calibre_plugin_not_installed">Расширение сервера содержимого Caliber не установлено. Виртуальные библиотеки будут недоступны.</string>
     <string name="lbl_certificate_ca">Сертификат центра сертификации</string>
     <string name="lbl_certificates">Cертификаты</string>
     <string name="lbl_clone_style">Клонировать стиль</string>

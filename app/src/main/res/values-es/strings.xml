@@ -329,7 +329,7 @@
     <string name="lbl_bookshelf">Estantería</string>
     <string name="lbl_bookshelves">Estanterías</string>
     <string name="lbl_calibre_content_server">Servidor de contenido de Calibre</string>
-    <string name="info_calibre_content_server_plugin">El complemento del servidor de contenido de Calibre no está instalado. Las bibliotecas virtuales no estarán disponibles.</string>
+    <string name="warning_calibre_plugin_not_installed">El complemento del servidor de contenido de Calibre no está instalado. Las bibliotecas virtuales no estarán disponibles.</string>
     <string name="lbl_certificate_ca">Certificado de CA</string>
     <string name="lbl_certificates">Certificados</string>
     <string name="lbl_clone_style">Duplicar estilo</string>

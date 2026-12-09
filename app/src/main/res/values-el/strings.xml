@@ -325,7 +325,7 @@ A question mark is written as the character semicolon: ';'
     <string name="lbl_bookshelf">Βιβλιοθήκη</string>
     <string name="lbl_bookshelves">Βιβλιοθήκες</string>
     <string name="lbl_calibre_content_server">Διακομιστής περιεχομένου Calibre</string>
-    <string name="info_calibre_content_server_plugin">Το πρόσθετο του διακομιστή περιεχομένου Calibre δεν είναι εγκατεστημένο. Οι εικονικές βιβλιοθήκες δεν θα είναι διαθέσιμες.</string>
+    <string name="warning_calibre_plugin_not_installed">Το πρόσθετο του διακομιστή περιεχομένου Calibre δεν είναι εγκατεστημένο. Οι εικονικές βιβλιοθήκες δεν θα είναι διαθέσιμες.</string>
     <string name="lbl_certificate_ca">Πιστοποιητικό CA</string>
     <string name="lbl_certificates">Πιστοποιητικά</string>
     <string name="lbl_clone_style">Αντιγραφή στυλ</string>

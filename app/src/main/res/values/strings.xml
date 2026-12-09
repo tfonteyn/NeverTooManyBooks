@@ -419,6 +419,14 @@
     <string name="warning_requires_android_x">Requires Android %1$d or higher</string>
     <!-- Param 1: the website -->
     <string name="warning_credentials_missing">The username and/or password are missing for the site %1$s. Please update your settings.</string>
+
+    <!-- See GitHub docs... there is an optional plugin which can be added to Calibre.
+
+     The product name "Calibre Content Server" IS translated.
+      We follow the translation as used by the product itself.
+    -->
+    <string name="warning_calibre_plugin_not_installed">Calibre Content Server plugin is not installed. Virtual libraries will not be available.</string>
+
     <!-- endregion -->
     <!-- region ========== Permission related messages. -->
     <!-- [VERIFIED] - dialog title when asking for permissions. -->
@@ -545,12 +553,7 @@
     <string name="info_substitutions_one_per_line">Add one substitution per line or leave empty to delete the tag</string>
 
     <string name="info_download_successful">Download successful</string>
-    <!-- See GitHub docs... there is an optional plugin which can be added to Calibre.
 
-         The product name "Calibre Content Server" IS translated.
-          We follow the translation as used by the product itself.
-    -->
-    <string name="info_calibre_content_server_plugin">Calibre Content Server plugin is not installed. Virtual libraries will not be available.</string>
     <!-- ContentDescription text for the drag handle button in re-order-able lists -->
     <string name="cd_btn_drag_handle">Drag to reorder this list</string>
     <!-- [VERIFIED] ContentDescription text for the delete (cross) icon at the end of an input box. -->
