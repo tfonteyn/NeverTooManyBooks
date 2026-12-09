@@ -30,6 +30,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 
 import java.io.IOException;
+import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
 
@@ -40,6 +41,7 @@ import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.entities.Author;
 import com.hardbacknutter.nevertoomanybooks.entities.AuthorRole;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
+import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCode;
 import com.hardbacknutter.nevertoomanybooks.searchengines.AltEdition;
 import com.hardbacknutter.nevertoomanybooks.searchengines.AltEditionProductCode;
@@ -143,6 +145,23 @@ public class KbNlHtmlSearchEngine
     @NonNull
     public static EngineId.Builder init() {
         return KbNlSearchEngine.init();
+    }
+
+    /**
+     * Called at <strong>installation/upgrade</strong> time to create the initial set
+     * in the database.
+     * <p>
+     * Called by reflection; <strong>MUST</strong> be {@code public}
+     * and annotated with {@code @Keep}
+     *
+     * @param context Current context
+     *
+     * @return list
+     */
+    @Keep
+    @NonNull
+    public static Collection<Identifier> createIdentifiers(@NonNull final Context context) {
+        return KbNlSearchEngine.createIdentifiers(context);
     }
 
     @NonNull
