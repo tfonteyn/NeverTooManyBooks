@@ -64,7 +64,6 @@ import com.hardbacknutter.nevertoomanybooks.core.tasks.ASyncExecutor;
 import com.hardbacknutter.nevertoomanybooks.core.utils.ParcelUtils;
 import com.hardbacknutter.nevertoomanybooks.core.utils.PartialDate;
 import com.hardbacknutter.nevertoomanybooks.core.utils.StringCoder;
-import com.hardbacknutter.nevertoomanybooks.covers.ImageFileInfo;
 import com.hardbacknutter.nevertoomanybooks.covers.ImageOwner;
 import com.hardbacknutter.nevertoomanybooks.covers.ImageStorageException;
 import com.hardbacknutter.nevertoomanybooks.database.DBDefinitions;
@@ -1452,11 +1451,19 @@ public class Author
     /**
      * Enhanced {@link #equals(Object)}.
      *
+     * <ul>
+     *   <li>'complete' is included.</li>
+     *   <li>'role' is included.</li>
+     *   <li>'identifiers' is included.</li>
+     *   <li>'tmpPictureFileSpec' is IGNORED</li>
+     * </ul>
+     *
      * @param that to compare to
      *
      * @return {@code true} if equals
      */
     public boolean isIdentical(@Nullable final Author that) {
+
         return equals(that)
                && complete == that.complete
                && role == that.role
@@ -1468,9 +1475,10 @@ public class Author
      * realAuthorId, realAuthor(id,names)</strong>
      * (see code for details on the image).
      * <ul>
-     *   <li>'complete' is a user setting and is ignored here.</li>
-     *   <li>'role' is a book field and is ignored here.</li>
-     *   <li>'identifiers' is ignored here.</li>
+     *   <li>'complete' is a user setting and is ignored.</li>
+     *   <li>'role' is a book field and is ignored.</li>
+     *   <li>'identifiers' is ignored.</li>
+     *   <li>'tmpPictureFileSpec' is ignored</li>
      * </ul>
      *
      * <strong>Comparing is DIACRITIC and CASE SENSITIVE</strong>:
@@ -1536,12 +1544,6 @@ public class Author
             return false;
         }
         // The ids MAY be different, but at least one is != 0
-
-        // The file-spec has a timestamp element.
-        if (!ImageFileInfo.isTempFilenameEquals(tmpPictureFileSpec,
-                                                that.tmpPictureFileSpec)) {
-            return false;
-        }
 
         return Objects.equals(familyName, that.familyName)
                && Objects.equals(givenNames, that.givenNames)
