@@ -73,6 +73,9 @@ final class Triggers {
             "UPDATE " + TBL_BOOKS.getName()
             + " SET " + DBKey.DATE_LAST_UPDATED__UTC + "=current_timestamp";
 
+    // ENHANCE: if we ever want more precision, use: =strftime('%Y-%m-%d %H:%M:%f', 'now')
+    //  don't forget to use this in ALL code and not just here if we ever do.
+
     private Triggers() {
     }
 
