@@ -491,7 +491,7 @@ public class EditBookViewModel
      * @return Optional with the Field
      */
     @NonNull
-    private <T, V extends View> Optional<Field<T, V>> getField(@NonNull final String key) {
+    <T, V extends View> Optional<Field<T, V>> getField(@NonNull final String key) {
         //noinspection unchecked
         final Field<T, V> field = (Field<T, V>) fields.get(key);
         return Optional.ofNullable(field);
@@ -1572,7 +1572,8 @@ public class EditBookViewModel
         final IdentifierDao dao = ServiceLocator.getInstance().getIdentifierDao();
         for (final String key : EditBookViewModel.KEYS) {
             final Optional<Identifier> oIdentifier = dao.find(key, Identifier.EntityType.Book);
-            // Paranoia
+            // prevent crashing if a KNOWN identifier was somehow
+            // removed from the database by the user
             if (oIdentifier.isPresent()) {
                 final Identifier identifier = oIdentifier.get();
                 final EditTextField<String, EditText> field =

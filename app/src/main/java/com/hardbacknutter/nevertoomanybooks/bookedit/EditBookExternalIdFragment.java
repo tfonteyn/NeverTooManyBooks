@@ -36,6 +36,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
@@ -71,8 +72,15 @@ public class EditBookExternalIdFragment
         final int[] ids = new int[EditBookViewModel.KEYS.size()];
 
         for (int i = 0; i < EditBookViewModel.KEYS.size(); i++) {
-            final IdentifierField<EditText> field = (IdentifierField<EditText>)
-                    vm.<String, EditText>requireField(EditBookViewModel.KEYS.get(i));
+            // Just like in vm.initFieldsExternalId we should
+            // prevent crashing if a KNOWN identifier was somehow
+            // removed from the database by the user
+            final Optional<Field<String, EditText>> f = vm.getField(EditBookViewModel.KEYS.get(i));
+            if (f.isEmpty()) {
+                continue;
+            }
+
+            final IdentifierField<EditText> field = (IdentifierField<EditText>) f.get();
 
             final Identifier identifier = field.getIdentifier();
             @LayoutRes

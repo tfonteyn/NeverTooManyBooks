@@ -36,6 +36,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.regex.Pattern;
 
 import com.hardbacknutter.nevertoomanybooks.R;
@@ -43,11 +44,11 @@ import com.hardbacknutter.nevertoomanybooks.bookedit.EditBookOutput;
 import com.hardbacknutter.nevertoomanybooks.core.widgets.ConstraintRadioGroup;
 import com.hardbacknutter.nevertoomanybooks.databinding.FragmentBooksearchByExternalIdBinding;
 import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
-import com.hardbacknutter.nevertoomanybooks.widgets.endicon.ExtClearTextEndIconDelegate;
 import com.hardbacknutter.nevertoomanybooks.searchengines.BookSearchCriteria;
 import com.hardbacknutter.nevertoomanybooks.searchengines.BookSearchResult;
 import com.hardbacknutter.nevertoomanybooks.searchengines.EngineId;
 import com.hardbacknutter.nevertoomanybooks.widgets.TilUtil;
+import com.hardbacknutter.nevertoomanybooks.widgets.endicon.ExtClearTextEndIconDelegate;
 import com.hardbacknutter.util.insets.InsetsListenerBuilder;
 
 public class SearchBookByExternalIdFragment
@@ -176,8 +177,14 @@ public class SearchBookByExternalIdFragment
 
         final int keyboardIcon;
         final int inputType;
-        final Identifier identifier = vm.getIdentifier(engineId).orElseThrow(
-                () -> new IllegalStateException("No Identifier: " + engineId.name()));
+        // prevent crashing if a KNOWN identifier was somehow
+        // removed from the database by the user
+        final Optional<Identifier> oIdentifier = vm.getIdentifier(engineId);
+        if (oIdentifier.isEmpty()) {
+            vb.externalId.setEnabled(false);
+            return;
+        }
+        final Identifier identifier = oIdentifier.get();
         if (identifier.getType() == Identifier.Type.Text) {
             // display an alphanumeric keyboard icon
             keyboardIcon = R.drawable.keyboard_24px;
