@@ -146,6 +146,8 @@ public class CalibrePreferencesFragment
                     p.setSummary(R.string.lbl_limit_request_speed_info);
                 });
 
+        CommonSettingsFactory.troubleshoot(factory, pk);
+
         return factory;
     }
 
