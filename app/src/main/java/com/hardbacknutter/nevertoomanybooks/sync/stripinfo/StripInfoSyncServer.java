@@ -56,7 +56,6 @@ import com.hardbacknutter.nevertoomanybooks.sync.SyncProcessor;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncReaderMetaData;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncServer;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncServerId;
-import com.hardbacknutter.nevertoomanybooks.sync.SyncWriterResults;
 
 public class StripInfoSyncServer
         implements SyncServer {
@@ -85,7 +84,7 @@ public class StripInfoSyncServer
 
     @NonNull
     @Override
-    public DataWriter<SyncWriterResults> createWriter(@NonNull final Context context,
+    public DataWriter<ResultCounters> createWriter(@NonNull final Context context,
                                                       @NonNull final Set<RecordType> recordTypes,
                                                       final boolean incremental,
                                                       final boolean deleteLocalBook,

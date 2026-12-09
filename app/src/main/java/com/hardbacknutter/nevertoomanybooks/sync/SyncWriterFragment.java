@@ -50,6 +50,7 @@ import com.hardbacknutter.nevertoomanybooks.dialogs.ErrorDialog;
 import com.hardbacknutter.nevertoomanybooks.dialogs.InfoPopup;
 import com.hardbacknutter.nevertoomanybooks.entities.EntityArrayAdapter;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibrary;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncReaderMetaData;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncServer;
@@ -310,7 +311,7 @@ public class SyncWriterFragment
      *
      * @param message to process
      */
-    private void onWriteDataFinished(@NonNull final LiveDataEvent<SyncWriterResults> message) {
+    private void onWriteDataFinished(@NonNull final LiveDataEvent<ResultCounters> message) {
         closeProgressDialog();
 
         message.process(writerResults -> {
@@ -351,23 +352,23 @@ public class SyncWriterFragment
     }
 
     @NonNull
-    private List<String> extractExportedItems(@NonNull final SyncWriterResults result) {
+    private List<String> extractExportedItems(@NonNull final ResultCounters result) {
         final List<String> items = new ArrayList<>();
 
-        if (result.getBooksUpdated() > 0) {
+        if (result.booksUpdated > 0) {
             items.add(getString(R.string.name_colon_value,
                                 getString(R.string.lbl_books),
-                                String.valueOf(result.getBooksUpdated())));
+                                String.valueOf(result.booksUpdated)));
         }
-        if (result.getImagesUpdated() > 0) {
+        if (result.imagesUpdated > 0) {
             items.add(getString(R.string.name_colon_value,
                                 getString(R.string.lbl_covers),
-                                String.valueOf(result.getImagesUpdated())));
+                                String.valueOf(result.imagesUpdated)));
         }
         return items;
     }
 
-    private void onWriteDataCancelled(@NonNull final LiveDataEvent<SyncWriterResults> message) {
+    private void onWriteDataCancelled(@NonNull final LiveDataEvent<ResultCounters> message) {
         closeProgressDialog();
 
         message.process(ignored -> showMessageAndFinishActivity(getString(R.string.cancelled)));

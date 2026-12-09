@@ -32,10 +32,11 @@ import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.io.DataWriterViewModel;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 
 @SuppressWarnings("WeakerAccess")
 public class SyncWriterViewModel
-        extends DataWriterViewModel<SyncReaderMetaData, SyncWriterResults> {
+        extends DataWriterViewModel<SyncReaderMetaData, ResultCounters> {
 
     private static final String ERROR_SYNC_READER_HELPER = "syncReaderHelper";
     private static final String ERROR_SYNC_WRITER_HELPER = "syncWriterHelper";

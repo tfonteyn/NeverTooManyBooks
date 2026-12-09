@@ -40,9 +40,10 @@ import com.hardbacknutter.nevertoomanybooks.core.tasks.ProgressListener;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriter;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriterException;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 
 public class SyncWriterHelper
-        implements DataWriter<SyncWriterResults> {
+        implements DataWriter<ResultCounters> {
 
     private static final String ERROR_SYNC_SERVER_NULL = "syncServer";
 
@@ -53,7 +54,7 @@ public class SyncWriterHelper
     private final EnumSet<RecordType> recordTypes = EnumSet.noneOf(RecordType.class);
     @SuppressWarnings("FieldNotUsedInToString")
     @Nullable
-    private DataWriter<SyncWriterResults> dataWriter;
+    private DataWriter<ResultCounters> dataWriter;
     /** <strong>Where</strong> we write to. */
     @Nullable
     private final SyncServer syncServer;
@@ -162,8 +163,8 @@ public class SyncWriterHelper
 
     @NonNull
     @WorkerThread
-    public SyncWriterResults write(@NonNull final Context context,
-                                   @NonNull final ProgressListener progressListener)
+    public ResultCounters write(@NonNull final Context context,
+                                @NonNull final ProgressListener progressListener)
             throws DataWriterException,
                    CertificateException,
                    CredentialsException,

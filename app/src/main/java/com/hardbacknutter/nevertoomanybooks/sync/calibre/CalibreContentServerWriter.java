@@ -56,7 +56,7 @@ import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriter;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriterException;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
-import com.hardbacknutter.nevertoomanybooks.sync.SyncWriterResults;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.coders.BookCoder;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.coders.CalibreBookJsonKey;
 import com.hardbacknutter.org.json.JSONException;
@@ -76,8 +76,8 @@ import com.hardbacknutter.util.logger.LoggerFactory;
  * We only UPDATE books which exist on the server.
  * We're not pushing new books to the server !
  */
-public class CalibreContentServerWriter
-        implements DataWriter<SyncWriterResults> {
+class CalibreContentServerWriter
+        implements DataWriter<ResultCounters> {
 
     /** Log tag. */
     private static final String TAG = "CalibreServerWriter";
@@ -97,7 +97,7 @@ public class CalibreContentServerWriter
     private final CalibreDao calibreDao;
     private final CalibreLibraryDao calibreLibraryDao;
     private final BookCoder bookCoder;
-    private SyncWriterResults results;
+    private ResultCounters results;
 
     /**
      * Constructor.
@@ -144,12 +144,12 @@ public class CalibreContentServerWriter
     @WorkerThread
     @Override
     @NonNull
-    public SyncWriterResults write(@NonNull final Context context,
-                                   @NonNull final ProgressListener progressListener)
+    public ResultCounters write(@NonNull final Context context,
+                                @NonNull final ProgressListener progressListener)
             throws DataWriterException,
                    IOException {
 
-        results = new SyncWriterResults();
+        results = new ResultCounters();
 
         progressListener.setIndeterminate(true);
         progressListener.publishProgress(

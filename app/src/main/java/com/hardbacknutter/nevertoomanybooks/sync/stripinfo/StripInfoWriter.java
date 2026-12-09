@@ -46,12 +46,12 @@ import com.hardbacknutter.nevertoomanybooks.database.dao.StripInfoDao;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriter;
-import com.hardbacknutter.nevertoomanybooks.sync.SyncWriterResults;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.org.json.JSONException;
 import com.hardbacknutter.util.logger.LoggerFactory;
 
 public class StripInfoWriter
-        implements DataWriter<SyncWriterResults> {
+        implements DataWriter<ResultCounters> {
 
     /** Log tag. */
     private static final String TAG = "StripInfoWriter";
@@ -69,7 +69,7 @@ public class StripInfoWriter
     @NonNull
     private final StripInfoDao stripInfoDao;
     @SuppressWarnings("FieldCanBeLocal")
-    private SyncWriterResults results;
+    private ResultCounters results;
 
     /**
      * Constructor.
@@ -105,11 +105,11 @@ public class StripInfoWriter
     @WorkerThread
     @Override
     @NonNull
-    public SyncWriterResults write(@NonNull final Context context,
-                                   @NonNull final ProgressListener progressListener)
+    public ResultCounters write(@NonNull final Context context,
+                                @NonNull final ProgressListener progressListener)
             throws IOException {
 
-        results = new SyncWriterResults();
+        results = new ResultCounters();
 
         progressListener.setIndeterminate(true);
         progressListener.publishProgress(

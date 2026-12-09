@@ -94,7 +94,7 @@ public interface SyncServer {
      */
     @WorkerThread
     @NonNull
-    DataWriter<SyncWriterResults> createWriter(@NonNull Context context,
+    DataWriter<ResultCounters> createWriter(@NonNull Context context,
                                                @NonNull Set<RecordType> recordTypes,
                                                boolean incremental,
                                                boolean deleteLocalBook,
