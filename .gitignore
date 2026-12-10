@@ -23,3 +23,5 @@
 /.idea/other.xml
 /.idea/render.experimental.xml
 /.idea/workspace.xml
+
+/calibre-plugin/pyrightconfig.json
