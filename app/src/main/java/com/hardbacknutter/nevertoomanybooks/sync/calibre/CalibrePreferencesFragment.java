@@ -24,12 +24,17 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.LocaleList;
 import android.text.InputType;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.MenuProvider;
 import androidx.documentfile.provider.DocumentFile;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -51,6 +56,7 @@ import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.GetContentUriForReadingContract;
 import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.GetDirectoryUriContract;
+import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.GithubIntentFactory;
 import com.hardbacknutter.nevertoomanybooks.searchengines.CommonSettingsFactory;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SearchEngineConfig;
 import com.hardbacknutter.nevertoomanybooks.settings.BaseSettingsFragment;
@@ -96,6 +102,11 @@ public class CalibrePreferencesFragment
         super.onCreate(savedInstanceState);
 
         hostUrlValidator = HostUrlValidator.https();
+
+        //noinspection DataFlowIssue
+        vm = new ViewModelProvider(getActivity()).get(SettingsViewModel.class);
+        //noinspection DataFlowIssue
+        vm.init(getContext(), getArguments(), false);
     }
 
     @SuppressWarnings("CodeBlock2Expr")
@@ -168,10 +179,8 @@ public class CalibrePreferencesFragment
                               @Nullable final Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        //noinspection DataFlowIssue
-        vm = new ViewModelProvider(getActivity()).get(SettingsViewModel.class);
-        //noinspection DataFlowIssue
-        vm.init(getContext(), getArguments(), false);
+        final Toolbar toolbar = getToolbar();
+        toolbar.addMenuProvider(new ToolbarMenuProvider(), getViewLifecycleOwner());
 
         final SettingsManager settingsManager = getSettingsManager();
         pSyncEnabled = settingsManager.requireSetting(CalibreHandler.PK_ENABLED);
@@ -293,6 +302,27 @@ public class CalibrePreferencesFragment
 
         } catch (@NonNull final IOException e) {
             return context.getString(R.string.preference_not_set);
+        }
+    }
+
+    private final class ToolbarMenuProvider
+            implements MenuProvider {
+
+        @Override
+        public void onCreateMenu(@NonNull final Menu menu,
+                                 @NonNull final MenuInflater menuInflater) {
+            menu.add(Menu.NONE, R.id.MENU_HELP, Menu.NONE, R.string.action_help)
+                .setIcon(R.drawable.help_24px)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        }
+
+        @Override
+        public boolean onMenuItemSelected(@NonNull final MenuItem menuItem) {
+            if (menuItem.getItemId() == R.id.MENU_HELP) {
+                //noinspection DataFlowIssue
+                startActivity(GithubIntentFactory.calibre(getContext()));
+            }
+            return false;
         }
     }
 }
