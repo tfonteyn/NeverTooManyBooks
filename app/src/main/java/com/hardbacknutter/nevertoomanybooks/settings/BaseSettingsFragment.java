@@ -32,6 +32,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.appbar.AppBarLayout;
+
 import java.util.Objects;
 
 import com.hardbacknutter.nevertoomanybooks.BaseFragment;
@@ -75,12 +77,17 @@ public abstract class BaseSettingsFragment
                               @Nullable final Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        //noinspection DataFlowIssue
+        final AppBarLayout appBarLayout = getActivity().findViewById(R.id.app_bar_layout);
+        if (appBarLayout != null) {
+            appBarLayout.setExpanded(true, true);
+        }
+
         final RecyclerView recyclerView = Objects.requireNonNull(view.findViewById(R.id.settings));
 
         // Allow edge-to-edge for the root view, but apply margin insets to the list itself.
         InsetsListenerBuilder.apply(recyclerView);
 
-        //noinspection DataFlowIssue
         getActivity().getOnBackPressedDispatcher()
                      .addCallback(getViewLifecycleOwner(), backPressedCallback);
 
