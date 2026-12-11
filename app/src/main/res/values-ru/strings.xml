@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -18,9 +17,7 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  -->
-
-<!DOCTYPE resources [
+  --><!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes «…»  - Regex to find wrong ones: ('|„|“|”|‘|’) --><!--suppress LongLine --><resources>
@@ -344,8 +341,8 @@
     <string name="lbl_books">книги</string>
     <string name="lbl_bookshelf">Книжная полка</string>
     <string name="lbl_bookshelves">Книжные полки</string>
-    <string name="lbl_calibre_content_server">Сервер содержимого Calibre</string>
-    <string name="warning_calibre_plugin_not_installed">Расширение сервера содержимого Caliber не установлено. Виртуальные библиотеки будут недоступны.</string>
+    <string name="lbl_calibre_content_server">Контент-сервер Calibre</string>
+    <string name="warning_calibre_plugin_not_installed">Плагин контент-сервер Calibre не установлен. Виртуальные библиотеки будут недоступны.</string>
     <string name="lbl_certificate_ca">Сертификат центра сертификации</string>
     <string name="lbl_certificates">Cертификаты</string>
     <string name="lbl_clone_style">Клонировать стиль</string>
