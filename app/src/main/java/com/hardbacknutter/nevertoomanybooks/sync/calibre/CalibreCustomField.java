@@ -177,9 +177,14 @@ public class CalibreCustomField
                + '}';
     }
 
-    // NEWTHINGS: Calibre adding a custom field type
-    // Don't transform the types to enum;
-    // we may want to support custom/unknown types at a future time
+    /**
+     * Datatypes as defined in {@code calibre/library/custom_columns.py#CUSTOM_DATA_TYPES}.
+     * <p>
+     * Don't transform the types to enum;
+     * we may want to support custom/unknown types at a future time.
+     * <p>
+     * NEWTHINGS: Calibre adding a custom field type
+     */
     public static final class Type {
 
         /** Example: "#read". */
