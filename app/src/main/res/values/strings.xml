@@ -2603,6 +2603,9 @@
     <string name="lbl_library">Library</string>
     <!-- Calibre library/bookshelf -->
     <string name="lbl_virtual_libraries">Virtual libraries in this library</string>
+    <!-- Calibre error message when a library name/id is not found. -->
+    <string name="error_library_not_found">Library not found: %1$s</string>
+
     <!-- when syncing with a server/website -->
     <string name="option_delete_removed_books">Delete local books which are no longer present on the server</string>
     <!-- [VERIFIED] -->

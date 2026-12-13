@@ -159,6 +159,7 @@ class CalibreContentServerWriter
 
         try {
             server.readMetaData();
+            server.verifyLibraryExists(context, library);
 
             for (final CalibreLibrary library : server.getLibraries()) {
                 if (progressListener.isCancelled()) {

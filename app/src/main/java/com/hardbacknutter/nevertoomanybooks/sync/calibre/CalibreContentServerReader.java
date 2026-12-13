@@ -229,8 +229,10 @@ public class CalibreContentServerReader
 
         try {
             // Always (re)read the metadata here.
-            // Don't assume we still have the same instance as when readMetaData was called.
+            // Don't assume we still have the same instance as when #readMetaData was called.
             readLibraryMetaData();
+            //noinspection DataFlowIssue
+            server.verifyLibraryExists(context, library);
 
             if (progressListener.isCancelled()) {
                 return results;

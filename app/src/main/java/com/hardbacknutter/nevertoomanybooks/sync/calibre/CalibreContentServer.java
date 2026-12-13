@@ -900,6 +900,33 @@ public final class CalibreContentServer
     }
 
     /**
+     * Convenience method to check if the given library exists on the currently
+     * connected server.
+     *
+     * @param context Current context
+     * @param library to check
+     *
+     * @throws IOException if the library was not found
+     */
+    void verifyLibraryExists(@NonNull final Context context,
+                             @NonNull final CalibreLibrary library)
+            throws IOException {
+        // Paranoia: Verify that the server has our selected Library.
+        // This should succeed, as the user should not be able to
+        // select a non existing Library.
+        final String libraryStringId = library.getLibraryStringId();
+        final boolean found = libraries
+                .stream()
+                .map(CalibreLibrary::getLibraryStringId)
+                .anyMatch(sl -> sl.equals(libraryStringId));
+
+        if (!found) {
+            throw new IOException(context.getString(R.string.error_library_not_found,
+                                                    String.valueOf(library)));
+        }
+    }
+
+    /**
      * Get all book ids present in the given library.
      * The ids are fetched in 'pages' of {number of books} starting at {offset}.
      * <p>
@@ -1390,8 +1417,8 @@ public final class CalibreContentServer
                 .stream()
                 .filter(library -> library.getId() == libraryId)
                 .findFirst()
-                .orElseThrow(() -> new FileNotFoundException(
-                        context.getString(R.string.error_file_not_found,
+                .orElseThrow(() -> new IOException(
+                        context.getString(R.string.error_library_not_found,
                                           String.valueOf(libraryId))));
 
         final String url = String.format(Locale.ROOT, Endpoints.FETCH_FILE, serverUri,
