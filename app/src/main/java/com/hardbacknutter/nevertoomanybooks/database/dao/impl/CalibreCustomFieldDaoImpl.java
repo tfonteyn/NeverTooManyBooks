@@ -94,11 +94,6 @@ public class CalibreCustomFieldDaoImpl
                         DBKey.BOOK.READ_START__DATE},
                 {"#read_end", CalibreCustomField.Type.DATETIME,
                         DBKey.BOOK.READ_END__DATE},
-                {"#date_read", CalibreCustomField.Type.DATETIME,
-                        DBKey.BOOK.READ_END__DATE},
-                // Supporting two different datatypes for the notes field
-                {"#notes", CalibreCustomField.Type.TEXT,
-                        DBKey.BOOK.PERSONAL_NOTES},
                 {"#notes", CalibreCustomField.Type.COMMENTS,
                         DBKey.BOOK.PERSONAL_NOTES}
         };

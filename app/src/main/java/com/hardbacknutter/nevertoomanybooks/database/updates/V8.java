@@ -46,6 +46,7 @@ import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_AU
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_BOOKS;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_BOOK_IDENTIFIER;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_CALIBRE_BOOKS;
+import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_CALIBRE_CUSTOM_FIELDS;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_IDENTIFIERS;
 
 @SuppressWarnings({"CheckStyle", "MagicNumber"})
@@ -324,8 +325,12 @@ class V8 {
     }
 
     private void db55() {
-        Upgrade.runWithoutConstraints(db, () -> {
-            TBL_CALIBRE_BOOKS.recreate(db);
-        });
+        Upgrade.runWithoutConstraints(db, () -> TBL_CALIBRE_BOOKS.recreate(db));
+
+        db.delete(TBL_CALIBRE_CUSTOM_FIELDS.getName(),
+                  DBKey.CALIBRE.CUSTOM_FIELD.NAME + "='#notes'"
+                  + " AND " + DBKey.CALIBRE.CUSTOM_FIELD.TYPE + "='text'", null);
+        db.delete(TBL_CALIBRE_CUSTOM_FIELDS.getName(),
+                  DBKey.CALIBRE.CUSTOM_FIELD.NAME + "='#date_read'", null);
     }
 }
