@@ -997,4 +997,6 @@
     <string name="confirm_registration_required">%1$s-இல் பதிவு செய்வது கட்டாயமாகும்.\n\nஇந்தத் தளத்திற்கான அமைப்புகளில் "%2$s" என்ற பகுதியின் கீழ் பின்னர் எப்போது வேண்டுமானாலும் இந்தத் தகவலைப் பெறலாம்.</string>
     <string name="confirm_registration_optional">%1$s-இல் பதிவு செய்வது விருப்பத்திற்குரியது.\n\nஇந்தத் தளத்திற்கான அமைப்புகளில் "%2$s" என்ற பகுதியின் கீழ் பின்னர் எப்போது வேண்டுமானாலும் இந்தத் தகவலைப் பெறலாம்.</string>
     <string name="site_description_turkish">துருக்கியி</string>
+    <string name="warning_calibre_plugin_update_required">Calibre செருகுநிரல் புதுப்பிப்பு தேவை.</string>
+    <string name="info_select_help_for_more_info">மேலும் தகவலுக்கு உதவி விருப்பத்தைத் தேர்ந்தெடுக்கவும்.</string>
 </resources>

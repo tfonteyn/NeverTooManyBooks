@@ -258,4 +258,7 @@
     <string name="confirm_registration_required">Tilmelding hjá %1$s er kravd.\n\nTú kanst eisini finna hesar upplýsingar seinni undir “%2$s”-partinum í Stillingum fyri hesa síðuna.</string>
     <string name="confirm_registration_optional">Tilmelding hjá %1$s er valfrí.\n\nTú kanst eisini finna hesar upplýsingar seinni undir “%2$s”-partinum í Stillingum fyri hesa síðuna.</string>
     <string name="site_description_turkish">Turkiskt</string>
+    <string name="warning_calibre_plugin_update_required">Dagføring av Calibre-ískoiti kravd.</string>
+    <string name="info_select_help_for_more_info">Vel valmøguleikan Hjálp fyri at fáa meira kunning.</string>
+
 </resources>

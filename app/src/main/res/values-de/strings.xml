@@ -997,4 +997,6 @@
     <string name="confirm_registration_required">Eine Registrierung bei %1$s ist erforderlich.\n\nSie können diese Informationen auch zu einem späteren Zeitpunkt unter „%2$s“ in den Einstellungen für diese Website finden.</string>
     <string name="confirm_registration_optional">Eine Registrierung bei %1$s ist optional.\n\nSie können diese Informationen auch zu einem späteren Zeitpunkt unter „%2$s“ in den Einstellungen für diese Website finden.</string>
     <string name="site_description_turkish">Türkisch</string>
+    <string name="warning_calibre_plugin_update_required">Aktualisierung des Calibre-Plugins erforderlich.</string>
+    <string name="info_select_help_for_more_info">Wählen Sie die Option „Hilfe“, um weitere Informationen zu erhalten.</string>
 </resources>

@@ -980,4 +980,7 @@
     <string name="confirm_registration_required">Đăng ký với %1$s là bắt buộc.\n\nBạn cũng có thể tìm lại thông tin này sau trong mục “%2$s” tại phần cài đặt cho trang web này.</string>
     <string name="confirm_registration_optional">Đăng ký với %1$s là tùy chọn.\n\nBạn cũng có thể tìm lại thông tin này sau trong mục “%2$s” tại phần cài đặt cho trang web này.</string>
     <string name="site_description_turkish">Tiếng Thổ Nhĩ Kỳ</string>
+    <string name="warning_calibre_plugin_update_required">Cần cập nhật trình cắm Calibre.</string>
+    <string name="info_select_help_for_more_info">Chọn tùy chọn Trợ giúp để biết thêm thông tin.</string>
+
 </resources>
