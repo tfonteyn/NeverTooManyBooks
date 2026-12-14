@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -18,9 +17,7 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  -->
-
-<!DOCTYPE resources [
+  --><!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes „…“ - Regex to find wrong ones: ('|”|‘|’|«|») --><!--suppress LongLine --><resources xmlns:tools="http://schemas.android.com/tools">
@@ -880,7 +877,7 @@
     <string name="lbl_settings">Nastavenia</string>
     <string name="lbl_image">Obrázok</string>
     <string name="lbl_select_website">Vyberte webovú stránku:</string>
-    <string name="lbl_calibre_content_server">Server s obsahom Calibre</string>
+    <string name="lbl_calibre_content_server">Obsahový server Calibre</string>
     <string name="size_x_large">X-Veľké</string>
     <string name="pt_allow_editing_external_id">Povoliť úpravu ID knihy na webovej stránke</string>
     <string name="lbl_unread">Neprečítané</string>
@@ -923,7 +920,7 @@
     <string name="lbl_author_role_foreword">Predslov</string>
     <string name="lbl_image_2">Obrázok 3</string>
     <string name="lbl_fastscroller_draghandle">Veľkosť posuvníka</string>
-    <string name="lbl_permission_request">Žiadosť o povolenie</string>
+    <string name="lbl_permission_request">Žiadosť o povolenie</string>
     <string name="pt_barcode_zoom_control">Ovládanie priblíženia/oddialenia</string>
     <string name="pt_barcode_sounds">Zvuky</string>
     <string name="warning_delete_default_bookshelf">Toto je tvoja predvolená polica. Ak ju odstrániš, novou predvolenou bude: „%1$s“.\n\nPomocou „%2$s“ v hlavnom menu si môžeš vybrať inú predvolenú policu.</string>

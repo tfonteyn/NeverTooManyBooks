@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -18,9 +17,7 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  -->
-
-<!DOCTYPE resources [
+  --><!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes „…“ - Regex to find wrong ones: ('|”|‘|’|«|») --><!--suppress LongLine --><resources>
@@ -347,8 +344,8 @@
     <string name="lbl_books">Knihy</string>
     <string name="lbl_bookshelf">Police s knihami</string>
     <string name="lbl_bookshelves">Poličky s knihami</string>
-    <string name="lbl_calibre_content_server">Server obsahu Calibre</string>
-    <string name="warning_calibre_plugin_not_installed">Doplněk pro Obshaový server Calibre není nainstalován. Virtuální knihovny nebudou k dispozici.</string>
+    <string name="lbl_calibre_content_server">Server s obsahem Calibre</string>
+    <string name="warning_calibre_plugin_not_installed">Modul Server s obsahem Calibre není nainstalován. Virtuální knihovny nebudou k dispozici.</string>
     <string name="lbl_certificate_ca">Certifikát CA</string>
     <string name="lbl_certificates">Certifikáty</string>
     <string name="lbl_clone_style">Klonovat styl</string>
@@ -934,7 +931,7 @@
     <string name="lbl_author_role_foreword">Předmluva</string>
     <string name="lbl_image_2">Obrázek 3</string>
     <string name="lbl_fastscroller_draghandle">Velikost posuvníku</string>
-    <string name="lbl_permission_request">Žádost o oprávnění</string>
+    <string name="lbl_permission_request">Žádost o oprávnění</string>
     <string name="pt_barcode_zoom_control">Ovládání přiblížení/oddálení</string>
     <string name="pt_barcode_sounds">Zvuky</string>
     <string name="warning_delete_default_bookshelf">Tohle je tvoje výchozí police na knihy. Když ji smažeš, novou výchozí se stane: „%1$s“.\n\nPomocí „%2$s“ v hlavní nabídce můžeš vybrat jinou výchozí polici.</string>
