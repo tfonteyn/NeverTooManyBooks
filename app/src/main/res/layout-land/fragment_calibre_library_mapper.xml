@@ -55,7 +55,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="visible"
-            tools:text="@string/lbl_calibre_content_server"
+            tools:text="@string/warning_calibre_plugin_not_installed"
             tools:ignore="UseCompatTextViewDrawableXml" />
 
         <TextView
