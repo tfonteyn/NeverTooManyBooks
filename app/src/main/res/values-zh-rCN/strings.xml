@@ -980,4 +980,7 @@
     <string name="confirm_registration_optional">注册 %1$s 是可选的。\n\n你之后也可以在此站点设置中的 “%2$s” 部分找到该信息。</string>
     <string name="site_description_turkish">土耳其语</string>
     <string name="error_library_not_found">未找到图书馆：%1$s</string>
+    <string name="warning_calibre_plugin_update_required">需要更新 Calibre 插件。</string>
+    <string name="info_select_help_for_more_info">选择“帮助”选项获取更多信息。</string>
+    <string name="option_create_calibre_custom_fields">需要时在服务器上创建自定义字段。</string>
 </resources>
