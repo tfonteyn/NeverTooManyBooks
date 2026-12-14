@@ -301,10 +301,10 @@
     <!-- When the user selected to email a small backup file, but emailing failed. -->
     <string name="error_email_failed">Failed to send the email.</string>
     <!-- FileNotFoundException when opening the selected file.
-    Dev Note: sometimes happens when the device file manager WAS SHOWING the file,
-    and the user was able to select it... but in reality the file was NOT present.
-    This is either a bug in the Android systems we tested on, or some weird caching is going on.
-    Either way: not something we can fix.  -->
+         Dev Note: sometimes happens when the device file manager WAS SHOWING the file,
+         and the user was able to select it... but in reality the file was NOT present.
+         This is either a bug in the Android systems we tested on,
+         or some weird caching is going on. Either way: it's not something we can fix.  -->
     <string name="error_file_not_found">File not found: %1$s</string>
     <!-- The user selected a file to import that was not recognized as a valid archive. -->
     <string name="error_file_not_recognized">The selected file is not recognized.</string>
@@ -420,12 +420,10 @@
     <!-- Param 1: the website -->
     <string name="warning_credentials_missing">The username and/or password are missing for the site %1$s. Please update your settings.</string>
 
-    <!-- See GitHub docs... there is an optional plugin which can be added to Calibre.
-
-     The product name "Calibre Content Server" IS translated.
-      We follow the translation as used by the product itself.
-    -->
+    <!-- Calibre plugin: installation of the plugin is optional, but without it some functions will not be available.   -->
     <string name="warning_calibre_plugin_not_installed">Calibre Content Server plugin is not installed. Virtual libraries will not be available.</string>
+    <!-- Calibre plugin: functionality depends on the newest version of the plugin. -->
+    <string name="warning_calibre_plugin_update_required">Calibre plugin update required.</string>
 
     <!-- endregion -->
     <!-- region ========== Permission related messages. -->
@@ -529,6 +527,9 @@
     <string name="info_authorized">Authorized</string>
     <!-- Shown after a requested action when there was nothing to do. -->
     <string name="info_nothing_to_do">Nothing to do.</string>
+
+    <!-- Shown where an option might not be clear enough to the user and they should read the documentation. -->
+    <string name="info_select_help_for_more_info">Select the Help option for more information.</string>
 
     <!-- Param 1: story title -->
     <string name="info_story_in_multiple_books">“%1$s” is present in multiple books:\n\n%2$s</string>
@@ -2605,6 +2606,10 @@
     <string name="lbl_virtual_libraries">Virtual libraries in this library</string>
     <!-- Calibre error message when a library name/id is not found. -->
     <string name="error_library_not_found">Library not found: %1$s</string>
+    <!-- An option in the Calibre settings: we support a number of (hardcoded for now)
+         custom fields. This option is for the user to allow (or deny) creation of them
+         on the Calibre Content Server. -->
+    <string name="option_create_calibre_custom_fields">Create custom fields on the server when needed.</string>
 
     <!-- when syncing with a server/website -->
     <string name="option_delete_removed_books">Delete local books which are no longer present on the server</string>
