@@ -1014,4 +1014,5 @@
     <string name="info_select_help_for_more_info">Sélectionnez l’option « Aide » pour plus d’informations.</string>
     <string name="error_library_not_found">Bibliothèque introuvable : %1$s</string>
     <string name="option_create_calibre_custom_fields">Créer des champs personnalisés sur le serveur si nécessaire.</string>
+    <string name="lbl_archive_contains">Contient :</string>
 </resources>

@@ -1042,4 +1042,5 @@
     <string name="info_select_help_for_more_info">Wybierz opcję „Pomoc”, aby uzyskać więcej informacji.</string>
     <string name="error_library_not_found">Nie znaleziono biblioteki: %1$s</string>
     <string name="option_create_calibre_custom_fields">Utwórz pola niestandardowe na serwerze, gdy jest to wymagane.</string>
+    <string name="lbl_archive_contains">Zawiera:</string>
 </resources>

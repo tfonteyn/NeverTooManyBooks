@@ -984,5 +984,5 @@
     <string name="info_select_help_for_more_info">Chọn tùy chọn “Trợ giúp” để biết thêm thông tin.</string>
     <string name="error_library_not_found">Không tìm thấy thư viện: %1$s</string>
     <string name="option_create_calibre_custom_fields">Tạo các trường tùy chỉnh trên máy chủ khi cần.</string>
-
+    <string name="lbl_archive_contains">Chứa:</string>
 </resources>

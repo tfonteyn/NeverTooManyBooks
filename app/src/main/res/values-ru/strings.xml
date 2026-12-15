@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -1041,4 +1042,5 @@
             <p>Отобразится ключ (строка, начинающаяся с `AIza`). Скопируйте ключ и обязательно нажмите <b>Done</b>.</p>
             <p>Вставьте ключ ниже.</p>]]></string>
     <string name="site_description_turkish">Турецкий</string>
+    <string name="lbl_archive_contains">Содержит:</string>
 </resources>

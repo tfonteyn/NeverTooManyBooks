@@ -18,7 +18,9 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  --><!DOCTYPE resources [
+  -->
+
+<!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes «…»  - Regex to find wrong ones: ('|„|“|”|‘|’)
@@ -1018,4 +1020,5 @@
     <string name="info_select_help_for_more_info">Máis información en «Axuda».</string>
     <string name="error_library_not_found">Non se atopa a biblioteca: %1$s</string>
     <string name="option_create_calibre_custom_fields">Crear os campos personalizados no servidor.</string>
+    <string name="lbl_archive_contains">Contén:</string>
 </resources>

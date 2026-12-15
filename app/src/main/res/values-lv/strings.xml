@@ -1020,4 +1020,5 @@
     <string name="info_select_help_for_more_info">Lai iegūtu papildinformāciju, atlasiet opciju “Palīdzība”.</string>
     <string name="warning_calibre_plugin_update_required">Nepieciešams Calibre spraudņa atjauninājums.</string>
     <string name="option_create_calibre_custom_fields">Ja nepieciešams, izveidot serverī pielāgotus laukus.</string>
+    <string name="lbl_archive_contains">Satur:</string>
 </resources>

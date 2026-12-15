@@ -999,4 +999,5 @@ A question mark is written as the character semicolon: ';'
             <p>Θα εμφανιστεί το κλειδί (μια γραμμή που ξεκινά με `AIza`). Αντιγράψτε το κλειδί και πατήστε <b>Done</b></p>
             <p>Επικολλήστε το κλειδί παρακάτω.</p>]]></string>
     <string name="site_description_turkish">Τουρκικά</string>
+    <string name="lbl_archive_contains">Περιέχει:</string>
 </resources>

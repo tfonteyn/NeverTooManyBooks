@@ -1001,4 +1001,5 @@
     <string name="info_select_help_for_more_info">Selecteer “Help” voor meer informatie.</string>
     <string name="error_library_not_found">Bibliotheek niet gevonden: %1$s</string>
     <string name="option_create_calibre_custom_fields">Aangepaste velden op de server aanmaken indien nodig.</string>
+    <string name="lbl_archive_contains">Bevat:</string>
 </resources>

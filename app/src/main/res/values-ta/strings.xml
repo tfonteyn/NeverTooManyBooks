@@ -1000,5 +1000,6 @@
     <string name="warning_calibre_plugin_update_required">Calibre செருகுநிரல் புதுப்பிப்பு தேவை.</string>
     <string name="info_select_help_for_more_info">மேலும் தகவலுக்கு “உதவி” விருப்பத்தைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="error_library_not_found">நூலகம் கண்டறியப்படவில்லை: %1$s</string>
+    <string name="lbl_archive_contains">உள்ளடக்கியவை:</string>
     <string name="option_create_calibre_custom_fields">தேவைப்படும்போது சேவையகத்தில் தனிப்பயன் புலங்களை உருவாக்கவும்.</string>
 </resources>

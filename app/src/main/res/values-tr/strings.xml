@@ -1001,4 +1001,5 @@
         <p>Anahtarı aşağıya yapıştırın.</p>]]></string>
     <string name="confirm_registration_required">%1$s ile kaydolmak zorunludur.\n\nBu bilgiye daha sonraki bir tarihte bu sitenin ayarlarındaki “%2$s” bölümünden de ulaşabilirsiniz.</string>
     <string name="confirm_registration_optional">%1$s ile kaydolmak isteğe bağlıdır.\n\nBu bilgiye daha sonraki bir tarihte bu sitenin ayarlarındaki “%2$s” bölümünden de ulaşabilirsiniz.</string>
+    <string name="lbl_archive_contains">İçeriği:</string>
 </resources>
