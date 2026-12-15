@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -1045,4 +1044,8 @@
             <p>Vložte klíč níže.</p>]]></string>
     <string name="site_description_turkish">Turečtina</string>
     <string name="lbl_archive_contains">Obsahuje:</string>
+    <string name="warning_calibre_plugin_update_required">Je vyžadována aktualizace zásuvného modulu Calibre.</string>
+    <string name="info_select_help_for_more_info">Pro více informací vyberte možnost „Nápověda”.</string>
+    <string name="error_library_not_found">Knihovna nebyla nalezena: %1$s</string>
+    <string name="option_create_calibre_custom_fields">Vytvářet na serveru vlastní pole, když je to potřeba.</string>
 </resources>
