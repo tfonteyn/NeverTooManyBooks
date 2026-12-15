@@ -21,14 +21,17 @@ package com.hardbacknutter.nevertoomanybooks.sync.calibre;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AutoCompleteTextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
@@ -39,13 +42,13 @@ import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseFragment;
 import com.hardbacknutter.nevertoomanybooks.R;
+import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.GithubIntentFactory;
 import com.hardbacknutter.nevertoomanybooks.core.widgets.adapters.ExtArrayAdapter;
 import com.hardbacknutter.nevertoomanybooks.databinding.FragmentCalibreLibraryMapperBinding;
 import com.hardbacknutter.nevertoomanybooks.databinding.RowEditCalibreLibraryBinding;
 import com.hardbacknutter.nevertoomanybooks.dialogs.ErrorDialog;
 import com.hardbacknutter.nevertoomanybooks.entities.Bookshelf;
 import com.hardbacknutter.nevertoomanybooks.entities.EntityArrayAdapter;
-import com.hardbacknutter.nevertoomanybooks.fields.formatters.HtmlFormatter;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncReaderMetaData;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncServerId;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncServerInput;
@@ -108,6 +111,8 @@ public class CalibreLibraryMappingFragment
                               @Nullable final Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         InsetsListenerBuilder.fragmentRootView(view);
+
+        getToolbar().addMenuProvider(new ToolbarMenuProvider(), getViewLifecycleOwner());
 
         vm.onReadMetaDataFinished().observe(getViewLifecycleOwner(), this::onMetaDataRead);
         vm.onReadMetaDataCancelled().observe(getViewLifecycleOwner(), this::onMetaDataCancelled);
@@ -209,11 +214,8 @@ public class CalibreLibraryMappingFragment
             final String msg =
                     getString(R.string.a_space_b,
                               getString(R.string.warning_calibre_plugin_not_installed),
-                              "<a href=\"" + getString(R.string.github_help_calibre_url) + "\">"
-                              + getString(R.string.action_help)
-                              + "</a>");
-            vb.infExtNotInstalled.setText(HtmlFormatter.linkify(msg));
-            vb.infExtNotInstalled.setMovementMethod(LinkMovementMethod.getInstance());
+                              getString(R.string.info_select_help_for_more_info));
+            vb.infExtNotInstalled.setText(msg);
             vb.infExtNotInstalled.setVisibility(View.VISIBLE);
         }
     }
@@ -334,6 +336,28 @@ public class CalibreLibraryMappingFragment
         @Override
         public int getItemCount() {
             return vm.getCurrentLibrary().getVirtualLibraries().size();
+        }
+    }
+
+    private final class ToolbarMenuProvider
+            implements MenuProvider {
+
+        @Override
+        public void onCreateMenu(@NonNull final Menu menu,
+                                 @NonNull final MenuInflater menuInflater) {
+
+            menu.add(Menu.NONE, R.id.MENU_HELP, Menu.NONE, R.string.action_help)
+                .setIcon(R.drawable.help_24px)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        }
+
+        @Override
+        public boolean onMenuItemSelected(@NonNull final MenuItem menuItem) {
+            if (menuItem.getItemId() == R.id.MENU_HELP) {
+                //noinspection DataFlowIssue
+                startActivity(GithubIntentFactory.calibre(getContext()));
+            }
+            return false;
         }
     }
 }
