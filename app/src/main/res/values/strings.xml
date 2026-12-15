@@ -1736,6 +1736,10 @@
     <!-- region ========== Backup, Export and Import. -->
     <!-- Dialog /screen / Navigation panel menu option -->
     <string name="title_backup_and_export">Backup &amp; Export</string>
+    <!-- Used by import/sync screens.
+         Header above text which will show what an archive (or server) contains.
+         e.g. number of books,... -->
+    <string name="lbl_archive_contains">Contains:</string>
     <!-- Dialog export all options. -->
     <string name="lbl_export_options">Select what will be exported.</string>
     <!-- Menu option. Backup/export. -->
