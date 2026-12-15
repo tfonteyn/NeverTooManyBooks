@@ -998,4 +998,9 @@
     <string name="confirm_registration_optional">A regisztráció a(z) %1$s webhelyen opcionális.\n\nEzeket az információkat később is megtalálhatja az oldal beállításaiban a „%2$s” részben.</string>
     <string name="site_description_turkish">Török</string>
     <string name="lbl_archive_contains">Tartalom:</string>
+    <string name="info_select_help_for_more_info">További információkért válassza a Súgó lehetőséget.</string>
+    <string name="warning_calibre_plugin_update_required">A Calibre bővítmény frissítése szükséges.</string>
+    <string name="error_library_not_found">A könyvtár nem található: %1$s</string>
+    <string name="option_create_calibre_custom_fields">Egyéni mezők létrehozása a kiszolgálón, ha szükséges.</string>
+
 </resources>

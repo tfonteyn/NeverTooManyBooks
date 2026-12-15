@@ -18,7 +18,9 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  --><!DOCTYPE resources [
+  -->
+
+<!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes “...” - Regex to find wrong ones: ('|„|‘|’|«|») --><!--suppress LongLine --><resources xmlns:tools="http://schemas.android.com/tools">
@@ -388,4 +390,6 @@
     <string name="error_network_failed_try_again">Verifique a conexão e tente novamente.</string>
     <string name="error_http_401_authorization_failed">A autorização falhou</string>
     <string name="error_http_403_forbidden">O site bloqueou o acesso.</string>
+    <string name="warning_calibre_plugin_update_required">Atualização do plugin do Calibre necessária.</string>
+
 </resources>

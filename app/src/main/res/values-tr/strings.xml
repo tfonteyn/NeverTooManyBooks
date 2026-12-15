@@ -1002,4 +1002,9 @@
     <string name="confirm_registration_required">%1$s ile kaydolmak zorunludur.\n\nBu bilgiye daha sonraki bir tarihte bu sitenin ayarlarındaki “%2$s” bölümünden de ulaşabilirsiniz.</string>
     <string name="confirm_registration_optional">%1$s ile kaydolmak isteğe bağlıdır.\n\nBu bilgiye daha sonraki bir tarihte bu sitenin ayarlarındaki “%2$s” bölümünden de ulaşabilirsiniz.</string>
     <string name="lbl_archive_contains">İçeriği:</string>
+    <string name="info_select_help_for_more_info">Daha fazla bilgi için Yardım seçeneğini seçin.</string>
+    <string name="error_library_not_found">Kitaplık bulunamadı: %1$s</string>
+    <string name="warning_calibre_plugin_update_required">Calibre eklentisi güncellemesi gerekiyor.</string>
+    <string name="option_create_calibre_custom_fields">Gerektiğinde sunucuda özel alanlar oluştur.</string>
+
 </resources>

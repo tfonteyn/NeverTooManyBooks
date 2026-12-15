@@ -1010,4 +1010,9 @@
     <string name="confirm_registration_optional">O registo em %1$s é opcional.\n\nPoderá também encontrar esta informação mais tarde na secção “%2$s” nas definições deste site.</string>
     <string name="site_description_turkish">Turco</string>
     <string name="lbl_archive_contains">Contém:</string>
+    <string name="info_select_help_for_more_info">Selecione a opção Ajuda para obter mais informações.</string>
+    <string name="error_library_not_found">Biblioteca não encontrada: %1$s</string>
+    <string name="warning_calibre_plugin_update_required">É necessária uma atualização do suplemento do Calibre.</string>
+    <string name="option_create_calibre_custom_fields">Criar campos personalizados no servidor quando necessário.</string>
+
 </resources>
