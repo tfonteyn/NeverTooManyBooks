@@ -999,4 +999,6 @@
     <string name="site_description_turkish">Türkisch</string>
     <string name="warning_calibre_plugin_update_required">Aktualisierung des Calibre-Plugins erforderlich.</string>
     <string name="info_select_help_for_more_info">Wählen Sie die Option „Hilfe“, um weitere Informationen zu erhalten.</string>
+    <string name="error_library_not_found">Bibliothek nicht gefunden: %1$s</string>
+    <string name="option_create_calibre_custom_fields">Benutzerdefinierte Felder bei Bedarf auf dem Server erstellen.</string>
 </resources>

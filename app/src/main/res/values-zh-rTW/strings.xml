@@ -984,4 +984,6 @@
     <string name="site_description_turkish">土耳其語</string>
     <string name="warning_calibre_plugin_update_required">需要更新 Calibre 外掛程式。</string>
     <string name="info_select_help_for_more_info">選擇「說明」選項取得更多資訊。</string>
+    <string name="error_library_not_found">找不到圖書館：%1$s</string>
+    <string name="option_create_calibre_custom_fields">需要時在伺服器上建立自訂欄位。</string>
 </resources>

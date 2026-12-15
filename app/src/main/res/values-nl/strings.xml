@@ -998,6 +998,7 @@
     <string name="confirm_registration_optional">Registratie bij %1$s is optioneel.\n\nU kunt deze informatie op een later tijdstip ook terugvinden onder het gedeelte “%2$s” in de instellingen voor deze site.</string>
     <string name="site_description_turkish">Turks</string>
     <string name="warning_calibre_plugin_update_required">Update van de Calibre-plug-in vereist.</string>
-    <string name="info_select_help_for_more_info">Selecteer de optie Help voor meer informatie.</string>
-
+    <string name="info_select_help_for_more_info">Selecteer “Help” voor meer informatie.</string>
+    <string name="error_library_not_found">Bibliotheek niet gevonden: %1$s</string>
+    <string name="option_create_calibre_custom_fields">Aangepaste velden op de server aanmaken indien nodig.</string>
 </resources>

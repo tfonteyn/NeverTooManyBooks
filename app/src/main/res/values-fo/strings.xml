@@ -259,6 +259,7 @@
     <string name="confirm_registration_optional">Tilmelding hjá %1$s er valfrí.\n\nTú kanst eisini finna hesar upplýsingar seinni undir “%2$s”-partinum í Stillingum fyri hesa síðuna.</string>
     <string name="site_description_turkish">Turkiskt</string>
     <string name="warning_calibre_plugin_update_required">Dagføring av Calibre-ískoiti kravd.</string>
-    <string name="info_select_help_for_more_info">Vel valmøguleikan Hjálp fyri at fáa meira kunning.</string>
-
+    <string name="info_select_help_for_more_info">Vel valmøguleikan „Hjálp“ fyri at fáa meira kunning.</string>
+    <string name="error_library_not_found">Bókasavn ikki funnið: %1$s</string>
+    <string name="option_create_calibre_custom_fields">Stovna serstøk teigar á ambætaranum, tá ið tørvur er á tí.</string>
 </resources>

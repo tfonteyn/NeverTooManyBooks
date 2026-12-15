@@ -1016,4 +1016,8 @@
     <string name="confirm_registration_required">Reģistrācija vietnē %1$s ir obligāta.\n\nŠo informāciju varēsiet atrast arī vēlāk šīs vietnes iestatījumu sadaļā “%2$s”.</string>
     <string name="confirm_registration_optional">Reģistrācija vietnē %1$s nav obligāta.\n\nŠo informāciju varēsiet atrast arī vēlāk šīs vietnes iestatījumu sadaļā “%2$s”.</string>
     <string name="site_description_turkish">Turku</string>
+    <string name="error_library_not_found">Bibliotēka nav atrasta: %1$s</string>
+    <string name="info_select_help_for_more_info">Lai iegūtu papildinformāciju, atlasiet opciju “Palīdzība”.</string>
+    <string name="warning_calibre_plugin_update_required">Nepieciešams Calibre spraudņa atjauninājums.</string>
+    <string name="option_create_calibre_custom_fields">Ja nepieciešams, izveidot serverī pielāgotus laukus.</string>
 </resources>

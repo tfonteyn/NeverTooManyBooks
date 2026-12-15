@@ -1011,6 +1011,7 @@
     <string name="confirm_registration_optional">L’inscription sur %1$s est facultative.\n\nVous pourrez également retrouver ces informations ultérieurement dans la section « %2$s » des paramètres de ce site.</string>
     <string name="site_description_turkish">Turc</string>
     <string name="warning_calibre_plugin_update_required">Mise à jour du module d’extension Calibre requise.</string>
-    <string name="info_select_help_for_more_info">Sélectionnez l’option Aide pour plus d’informations.</string>
-
+    <string name="info_select_help_for_more_info">Sélectionnez l’option « Aide » pour plus d’informations.</string>
+    <string name="error_library_not_found">Bibliothèque introuvable : %1$s</string>
+    <string name="option_create_calibre_custom_fields">Créer des champs personnalisés sur le serveur si nécessaire.</string>
 </resources>

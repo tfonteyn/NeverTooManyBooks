@@ -529,7 +529,7 @@
     <string name="info_nothing_to_do">Nothing to do.</string>
 
     <!-- Shown where an option might not be clear enough to the user and they should read the documentation. -->
-    <string name="info_select_help_for_more_info">Select the Help option for more information.</string>
+    <string name="info_select_help_for_more_info">Select the “Help” option for more information.</string>
 
     <!-- Param 1: story title -->
     <string name="info_story_in_multiple_books">“%1$s” is present in multiple books:\n\n%2$s</string>
