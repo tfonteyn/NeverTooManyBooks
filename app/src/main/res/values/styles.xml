@@ -58,6 +58,11 @@
         <item name="android:textColor">?android:attr/textColorSecondary</item>
     </style>
 
+    <!-- A single-line text header; at the top of a screen, section, ... -->
+    <style name="Text.Header.Small">
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+    </style>
+
     <style name="Text.Body"
            parent="Base.Text">
     </style>
@@ -240,5 +245,23 @@
         <item name="android:layout_marginTop">@dimen/container_margin</item>
         <item name="android:layout_marginEnd">@dimen/container_margin</item>
         <item name="android:layout_marginBottom">@dimen/container_margin</item>
+    </style>
+
+    <style name="Calibre.Library.Selection"
+           parent="Button.DropdownMenu">
+        <item name="android:layout_marginStart">@dimen/field_margin_start</item>
+        <item name="android:layout_marginTop">@dimen/section_margin_top</item>
+        <item name="android:minWidth">@dimen/til_min_width_library_name</item>
+        <item name="android:hint">@string/lbl_library</item>
+    </style>
+
+    <style name="Calibre.Library.Bookshelf"
+           parent="Widget.MaterialComponents.TextView">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/field_margin_start</item>
+        <item name="android:layout_marginTop">@dimen/field_margin_top</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textIsSelectable">true</item>
     </style>
 </resources>

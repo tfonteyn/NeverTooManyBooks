@@ -33,6 +33,25 @@
         >
 
         <!--suppress LongLine -->
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/group_calibre"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            app:constraint_referenced_ids="lbl_calibre_library,calibre_mapped_bookshelf"
+            tools:visibility="visible"
+            />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/group_archive_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            app:constraint_referenced_ids="lbl_archive_content,archive_content"
+            tools:visibility="visible"
+            />
+
+        <!--suppress LongLine -->
         <com.hardbacknutter.nevertoomanybooks.core.widgets.ConstraintRadioGroup
             android:id="@+id/rbg_books"
             android:layout_width="0dp"
@@ -49,19 +68,11 @@
             app:layout_constraintTop_toTopOf="parent"
             />
 
-        <!-- only visible for Calibre. -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/lbl_calibre_library"
-            style="@style/Button.DropdownMenu"
-            android:layout_marginStart="@dimen/field_margin_start"
-            android:minWidth="@dimen/til_min_width_library_name"
-            android:layout_marginTop="@dimen/section_margin_top"
-            android:hint="@string/lbl_library"
-            android:visibility="gone"
+            style="@style/Calibre.Library.Selection"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/header"
-            tools:visibility="visible"
-            >
+            app:layout_constraintTop_toBottomOf="@id/header">
 
             <com.google.android.material.textfield.MaterialAutoCompleteTextView
                 android:id="@+id/calibre_library"
@@ -74,7 +85,23 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- will be invisible if there is no meta-data. -->
+        <TextView
+            android:id="@+id/calibre_mapped_bookshelf"
+            style="@style/Calibre.Library.Bookshelf"
+            app:layout_constraintStart_toStartOf="@id/lbl_calibre_library"
+            app:layout_constraintTop_toBottomOf="@id/lbl_calibre_library"
+            tools:text="Bookshelf: My Books"
+            />
+
+        <TextView
+            android:id="@+id/lbl_archive_content"
+            style="@style/Text.Header.Small"
+            android:layout_marginTop="16dp"
+            android:text="@string/lbl_archive_contains"
+            app:layout_constraintStart_toStartOf="@id/lbl_calibre_library"
+            app:layout_constraintTop_toBottomOf="@id/calibre_mapped_bookshelf"
+            />
+
         <TextView
             android:id="@+id/archive_content"
             style="@style/Text.Body"
@@ -83,9 +110,38 @@
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textIsSelectable="true"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lbl_calibre_library"
+            app:layout_constraintTop_toBottomOf="@id/lbl_archive_content"
             tools:text="Books: 123\nCovers: 456"
             />
+
+        <TextView
+            android:id="@+id/inf_sync_date"
+            style="@style/Text.Header"
+            android:text="@string/option_header_import_books_option_new_and_updated_cutoff_date"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/archive_content"
+            tools:visibility="visible"
+            />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/lbl_sync_date"
+            style="@style/TIL.ReadOnly.SyncDate"
+            android:layout_margin="@dimen/til_margin"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/inf_sync_date"
+            tools:visibility="visible"
+            >
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/sync_date"
+                style="@style/TIE.ReadOnly"
+                android:layout_marginStart="@dimen/field_margin_start"
+                tools:text="@sample/data.json/date/long"
+                />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/middle"
@@ -154,14 +210,6 @@
             app:layout_constraintTop_toBottomOf="@id/rb_import_new_and_updated"
             />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/inf_import_all"
-            style="@style/Button.InfoPopup"
-            android:contentDescription="@string/option_info_import_books_option_all"
-            app:layout_constraintStart_toEndOf="@id/rb_import_all"
-            app:layout_constraintTop_toTopOf="@id/rb_import_all"
-            />
-
         <CheckBox
             android:id="@+id/cbx_covers"
             android:layout_width="wrap_content"
@@ -171,36 +219,6 @@
             app:layout_constraintStart_toStartOf="@id/cbx_books"
             app:layout_constraintTop_toBottomOf="@id/rb_import_all"
             />
-
-
-        <TextView
-            android:id="@+id/inf_sync_date"
-            style="@style/Text.Header"
-            android:text="@string/option_header_import_books_option_new_and_updated_cutoff_date"
-            android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@id/lbl_sync_date"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:visibility="visible"
-            />
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/lbl_sync_date"
-            style="@style/TIL.ReadOnly.SyncDate"
-            android:layout_margin="@dimen/til_margin"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="@id/cbx_covers"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:visibility="visible"
-            >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/sync_date"
-                style="@style/TIE.ReadOnly"
-                android:layout_marginStart="@dimen/field_margin_start"
-                tools:text="@sample/data.json/date/long"
-                />
-
-        </com.google.android.material.textfield.TextInputLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

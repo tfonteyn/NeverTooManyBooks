@@ -22,6 +22,9 @@ package com.hardbacknutter.nevertoomanybooks.sync;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -30,6 +33,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -48,14 +52,17 @@ import java.util.Set;
 import com.hardbacknutter.nevertoomanybooks.BaseFragment;
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
+import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.GithubIntentFactory;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.ISODateParser;
 import com.hardbacknutter.nevertoomanybooks.core.tasks.TaskProgress;
 import com.hardbacknutter.nevertoomanybooks.core.widgets.adapters.ExtArrayAdapter;
 import com.hardbacknutter.nevertoomanybooks.core.widgets.datepicker.DatePickerListener;
 import com.hardbacknutter.nevertoomanybooks.core.widgets.datepicker.SingleDatePicker;
+import com.hardbacknutter.nevertoomanybooks.database.dao.BookshelfDao;
 import com.hardbacknutter.nevertoomanybooks.databinding.FragmentSyncImportBinding;
 import com.hardbacknutter.nevertoomanybooks.dialogs.ErrorDialog;
 import com.hardbacknutter.nevertoomanybooks.dialogs.InfoPopup;
+import com.hardbacknutter.nevertoomanybooks.entities.Bookshelf;
 import com.hardbacknutter.nevertoomanybooks.entities.EntityArrayAdapter;
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
@@ -147,6 +154,8 @@ public class SyncReaderFragment
         //noinspection DataFlowIssue
         toolbar.setTitle(vm.getSourceDisplayName(getContext()));
 
+        toolbar.addMenuProvider(new ToolbarMenuProvider(), getViewLifecycleOwner());
+
         vm.onReadMetaDataFinished()
           .observe(getViewLifecycleOwner(), this::onReadMetaDataFinished);
         vm.onReadMetaDataCancelled()
@@ -171,7 +180,6 @@ public class SyncReaderFragment
 
         vb.infImportNewOnly.setOnClickListener(InfoPopup::show);
         vb.infImportNewAndUpdated.setOnClickListener(InfoPopup::show);
-        vb.infImportAll.setOnClickListener(InfoPopup::show);
 
         vb.rbgBooks.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == vb.rbImportNewOnly.getId()) {
@@ -294,20 +302,20 @@ public class SyncReaderFragment
      */
     private void showMetaData(@Nullable final SyncReaderMetaData metaData) {
         if (metaData == null) {
-            vb.archiveContent.setVisibility(View.INVISIBLE);
-            vb.lblCalibreLibrary.setVisibility(View.GONE);
+            vb.groupArchiveContent.setVisibility(View.INVISIBLE);
+            vb.groupCalibre.setVisibility(View.GONE);
         } else {
             switch (vm.getSyncServer().getId()) {
                 case Calibre: {
-                    vb.archiveContent.setVisibility(View.VISIBLE);
-                    vb.lblCalibreLibrary.setVisibility(View.VISIBLE);
+                    vb.groupArchiveContent.setVisibility(View.VISIBLE);
+                    vb.groupCalibre.setVisibility(View.VISIBLE);
                     showCalibreMetaData((CalibreSyncReaderMetaData) metaData);
                     break;
                 }
                 case StripInfo:
                 default: {
-                    vb.archiveContent.setVisibility(View.INVISIBLE);
-                    vb.lblCalibreLibrary.setVisibility(View.GONE);
+                    vb.groupArchiveContent.setVisibility(View.INVISIBLE);
+                    vb.groupCalibre.setVisibility(View.GONE);
                     break;
                 }
             }
@@ -332,19 +340,24 @@ public class SyncReaderFragment
                     (av, v, position, id) -> onCalibreLibrarySelected(libraries.get(position)));
 
             // First check for the one we WANT
-            @SuppressWarnings("deprecation")
-            CalibreLibrary library = vm.getExtraArgs()
-                                       .getParcelable(CalibreSyncServer.BKEY_LIBRARY);
-            // Fallback to the default from the server
-            if (library == null) {
-                library = metaData.getLibrary();
-            }
-            onCalibreLibrarySelected(library);
+            onCalibreLibrarySelected(getSelectedLibrary(metaData));
         }
     }
 
     private void onCalibreLibrarySelected(@NonNull final CalibreLibrary library) {
         vb.calibreLibrary.setText(library.getName(), false);
+
+        final BookshelfDao bookshelfDao = ServiceLocator.getInstance().getBookshelfDao();
+        @SuppressWarnings("DataFlowIssue")
+        final Bookshelf bookshelf = bookshelfDao
+                .findBookshelf(getContext(), library.getMappedBookshelfId())
+                .orElse(bookshelfDao.getDefault());
+        vb.calibreMappedBookshelf.setText(getString(R.string.name_colon_value,
+                                                    getString(R.string.lbl_bookshelf),
+                                                    bookshelf.getName()));
+
+        setSelectedLibrary(library);
+
 
         final Locale systemLocale = ServiceLocator.getInstance().getSystemLocaleList().get(0);
         final LocalDateTime date = new ISODateParser(systemLocale)
@@ -354,9 +367,6 @@ public class SyncReaderFragment
         vb.archiveContent.setText(getString(R.string.name_colon_value,
                                             getString(R.string.lbl_books),
                                             String.valueOf(library.getTotalBooks())));
-
-        vm.getExtraArgs()
-          .putParcelable(CalibreSyncServer.BKEY_LIBRARY, library);
     }
 
     private void onSyncDateSet(@NonNull final String[] fieldKeys,
@@ -396,6 +406,20 @@ public class SyncReaderFragment
         vb.syncDate.setText(DateUtils.displayDate(getContext(), lastSyncDate));
     }
 
+    @NonNull
+    private CalibreLibrary getSelectedLibrary(final CalibreSyncReaderMetaData metaData) {
+        // Get a previous selection (e.g. after screen rotation)
+        //noinspection deprecation
+        final CalibreLibrary library = vm.getExtraArgs()
+                                         .getParcelable(CalibreSyncServer.BKEY_LIBRARY);
+        // If nothing selected previously, fallback to the default from the server
+        return library != null ? library : metaData.getLibrary();
+    }
+
+    private void setSelectedLibrary(@NonNull final CalibreLibrary library) {
+        vm.getExtraArgs()
+          .putParcelable(CalibreSyncServer.BKEY_LIBRARY, library);
+    }
 
     private void readData() {
         if (vm.isReadyToGo()) {
@@ -499,6 +523,36 @@ public class SyncReaderFragment
         if (progressDelegate != null) {
             progressDelegate.dismiss();
             progressDelegate = null;
+        }
+    }
+
+    private final class ToolbarMenuProvider
+            implements MenuProvider {
+
+        @Override
+        public void onCreateMenu(@NonNull final Menu menu,
+                                 @NonNull final MenuInflater menuInflater) {
+
+            menu.add(Menu.NONE, R.id.MENU_HELP, Menu.NONE, R.string.action_help)
+                .setIcon(R.drawable.help_24px)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        }
+
+        @Override
+        public boolean onMenuItemSelected(@NonNull final MenuItem menuItem) {
+            if (menuItem.getItemId() == R.id.MENU_HELP) {
+                switch (vm.getSyncServer().getId()) {
+                    case Calibre:
+                        //noinspection DataFlowIssue
+                        startActivity(GithubIntentFactory.calibre(getContext()));
+                        break;
+                    case StripInfo:
+                        //noinspection DataFlowIssue
+                        startActivity(GithubIntentFactory.help(getContext()));
+                        break;
+                }
+            }
+            return false;
         }
     }
 }
