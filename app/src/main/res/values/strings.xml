@@ -1742,7 +1742,8 @@
     <string name="lbl_export_books_option_all">All books</string>
     <!-- Menu option. Backup/export. -->
     <string name="lbl_export_books_option_since_last_full_backup">New and updated books</string>
-    <!-- Explanatory note 'lbl_export_books_option_since_last_full_backup' -->
+    <!-- Explanatory note 'lbl_export_books_option_since_last_full_backup'
+         ONLY used for file-export screens. -->
     <string name="info_export_books_option_since_last_full_backup">Books added or updated since last full backup.</string>
     <!-- Label for the dropdown menu where the user selects the format of the export file/archive. -->
     <string name="lbl_archive_format">Format</string>
@@ -1776,11 +1777,13 @@
     <string name="lbl_import_options">Select what will be imported.</string>
     <!-- Radio button text -->
     <string name="option_import_books_option_new_only">New books only</string>
-    <!-- Info text for "option_import_books_option_new_only" -->
+    <!-- Info text for "option_import_books_option_new_only"
+         Used on BOTH file-import AND server-sync-import screens. -->
     <string name="option_info_import_books_option_new_only">Import only new books. Any updates to existing books will be ignored.</string>
     <!-- Radio button text -->
     <string name="option_import_books_option_new_and_updated">New and updated books</string>
-    <!-- Info text for "option_import_books_option_new_and_updated" -->
+    <!-- Info text for "option_import_books_option_new_and_updated"
+         Used on BOTH file-import AND server-sync-import screens. -->
     <string name="option_info_import_books_option_new_and_updated">Import new books and synchronize existing books based on their last modification date.</string>
     <!-- Text above an EditText which has a label of "Since" and contains a date.
          Hence, this string can/should be read as "Only import books modified since this date"
@@ -1791,7 +1794,8 @@
     <string name="lbl_sync_date">Since</string>
     <!-- Radio button text -->
     <string name="option_import_books_option_all">All books</string>
-    <!-- Info text for "option_import_books_option_all" -->
+    <!-- Info text for "option_import_books_option_all"
+         ONLY used for file-import screens. -->
     <string name="option_info_import_books_option_all">Import new books and overwrite existing books. Use this for restoring a backup.</string>
 
     <!-- Option on the import screen to synchronize/mirror imported 'deleted-books' records by deleting the actual books.
