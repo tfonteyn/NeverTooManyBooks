@@ -2283,7 +2283,7 @@
          on the Calibre Content Server. -->
     <string name="option_create_calibre_custom_fields">Create custom fields on the server when needed.</string>
 
-    <!-- Option on the Calibre sync menu where users can map calibre libraries to local bookshelves. -->
+    <!-- Option on the Calibre sync menu where users can map (link) calibre libraries to local bookshelves. -->
     <string name="lbl_calibre_map_bookshelves">Map bookshelves</string>
 
     <!-- An option in the Calibre settings during a synchronisation push to the server.
