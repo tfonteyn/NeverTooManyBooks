@@ -338,12 +338,6 @@
     <!-- region ========== Warning messages. -->
     <!-- Importing a CSV book list; Warning shown BEFORE the import is started. -->
     <string name="warning_import_csv_bc">WARNING: Importing data may update existing book records with new information if the UUID column is not present and the ID in the import file is the same as an existing ID. This is usually fine if you changed a field in an exported file. If you created a new book record, or are importing someone else’s books, ensure the UUID field is present or the ID field is blank.</string>
-    <!-- Importing a CSV book list; Warning shown BEFORE the import is started.
-         The Calibre "comments" column MAY have CR/LF which break the CSV format.
-
-         Translators: the "comments" string is always in English in the CSV file.
-                      Leave it untranslated. -->
-    <string name="warning_import_csv_calibre">The “comments” column from older versions of Calibre can cause invalid CSV files. If you run into an error, updating Calibre to 9.10 or later before exporting usually fixes it. Alternatively, you can remove the “comments” column from your file and try importing again.</string>
     <!-- Importing a CSV book list; an individual line failed: report the exact position. -->
     <string name="warning_import_csv_unescaped_quote">Unescaped quote at row %1$d, position %2$d</string>
     <!-- Importing a CSV book list; Partially failure.
@@ -419,12 +413,6 @@
     <string name="warning_requires_android_x">Requires Android %1$d or higher</string>
     <!-- Param 1: the website -->
     <string name="warning_credentials_missing">The username and/or password are missing for the site %1$s. Please update your settings.</string>
-
-    <!-- Calibre plugin: installation of the plugin is optional, but without it some functions will not be available.   -->
-    <string name="warning_calibre_plugin_not_installed">Calibre Content Server plugin is not installed. Virtual libraries will not be available.</string>
-    <!-- Calibre plugin: functionality depends on the newest version of the plugin. -->
-    <string name="warning_calibre_plugin_update_required">Calibre plugin update required.</string>
-
     <!-- endregion -->
     <!-- region ========== Permission related messages. -->
     <!-- [VERIFIED] - dialog title when asking for permissions. -->
@@ -1321,7 +1309,7 @@
     <string name="action_import">Import</string>
     <!-- [VERIFIED] -->
     <string name="action_export">Export</string>
-    <!-- Calibre usage. Menu option. Starts a synchronization with a Calibre database. -->
+    <!-- Menu option. Starts a synchronization with a sync server. -->
     <string name="action_synchronize">Synchronize</string>
     <!-- Button: Ideally 3-5 characters long. -->
     <string name="action_show_toc"
@@ -1375,10 +1363,7 @@
     <string name="lbl_storage_settings">Storage</string>
     <!-- [VERIFIED] - Dialog title when moving data to external storage [CHAR LIMIT=32] -->
     <string name="lbl_moving_data">Moving data</string>
-    <!-- [VERIFIED] Dialog title - Calibre specific. https://manual.calibre-ebook.com/server.html
-         The product name IS translated. We follow the translation as used by the product itself.
-    -->
-    <string name="lbl_calibre_content_server">Calibre Content Server</string>
+
     <!-- [VERIFIED] Title of intent resolver dialog when selecting a viewer application to run. -->
     <string name="whichViewApplication">Open with</string>
     <!-- [VERIFIED] Title of intent resolver dialog when selecting an editor application to run. -->
@@ -2171,7 +2156,16 @@
     <string name="lbl_tag_mapper_apply_purge_unused">Delete unused tags</string>
 
     <!-- endregion -->
-    <!-- region ========== Website settings. -->
+    <!-- region ========== Website settings and terminology. -->
+    <!-- menu/screen title. List of websites (site settings). -->
+    <string name="lbl_websites">Websites</string>
+    <!-- hint text for an input field -->
+    <string name="lbl_site_book_id">Website book ID</string>
+    <!-- prompt above a list of websites. -->
+    <string name="lbl_select_website">Select a website:</string>
+    <!-- when syncing with a server/website -->
+    <string name="option_delete_removed_books">Delete local books which are no longer present on the server</string>
+
     <!-- Website connection setting -->
     <string name="lbl_connection_timeout">Connection timeout (seconds)</string>
     <!-- Website connection setting -->
@@ -2182,7 +2176,7 @@
          or if a throttler should be used to restrict the amount of connections
          over a set timespan.
 
-         Currently on the Calibre server can be operated without a throttler.
+         Currently only the Calibre server can be operated without a throttler.
          External websites ALWAYS get throttled to comply to their rate limits,
          or just general fair use.
          -->
@@ -2271,6 +2265,50 @@
             <p>Tap the button <b>Create Credentials</b>, select the <i>Books API</i>, select <i>Public data</i>, then tap <b>Next</b></p>
             <p>The key will be displayed (a string starting with `AIza`). Copy the key, and make sure to tap <b>Done</b></p>
             <p>Paste the key below.</p>]]></string>
+
+    <!-- endregion -->
+    <!-- region ========== Calibre specifics. -->
+    <!-- [VERIFIED] Dialog title - Calibre specific. https://manual.calibre-ebook.com/server.html
+     The product name IS translated. We follow the translation as used by the product itself.
+-->
+    <string name="lbl_calibre_content_server">Calibre Content Server</string>
+    <!-- Calibre library -->
+    <string name="lbl_library">Library</string>
+    <!-- Calibre library -->
+    <string name="lbl_virtual_libraries">Virtual libraries in this library</string>
+    <!-- Calibre error message when a library name/id is not found. -->
+    <string name="error_library_not_found">Library not found: %1$s</string>
+    <!-- Calibre settings: we support a number of (hardcoded for now) custom fields.
+         This option is for the user to allow (or deny) creation of them
+         on the Calibre Content Server. -->
+    <string name="option_create_calibre_custom_fields">Create custom fields on the server when needed.</string>
+
+    <!-- Option on the Calibre sync menu where users can map calibre libraries to local bookshelves. -->
+    <string name="lbl_calibre_map_bookshelves">Map bookshelves</string>
+
+    <!-- An option in the Calibre settings during a synchronisation push to the server.
+         See also: option_calibre_push_all_known_calibre_books + option_calibre_push_library_bookshelf_only -->
+    <string name="lbl_calibre_push_mapped_bookshelf">Mapped bookshelf only</string>
+    <!-- summary/help for lbl_calibre_push_mapped_bookshelf. Shown when that option is disabled. -->
+    <string name="option_calibre_push_all_known_calibre_books">Previously synced books on all bookshelves.</string>
+    <!-- summary/help for lbl_calibre_push_mapped_bookshelf. Shown when that option is enabled. -->
+    <string name="option_calibre_push_library_bookshelf_only">Books on the mapped bookshelf only.</string>
+
+    <!-- An option in the Calibre settings during a synchronisation push to the server.
+         Related to lbl_calibre_push_mapped_bookshelf -->
+    <string name="lbl_calibre_add_new_books">Also add new books on the mapped bookshelf</string>
+
+    <!-- Calibre plugin: installation of the plugin is optional, but without it some functions will not be available.   -->
+    <string name="warning_calibre_plugin_not_installed">Calibre Content Server plugin is not installed. Virtual libraries will not be available.</string>
+    <!-- Calibre plugin: functionality depends on the newest version of the plugin. -->
+    <string name="warning_calibre_plugin_update_required">Calibre plugin update required.</string>
+
+    <!-- Importing a CSV book list; Warning shown BEFORE the import is started.
+     The Calibre "comments" column MAY have CR/LF which break the CSV format.
+
+     Translators: the "comments" string is always in English in the CSV file.
+                  Leave it untranslated. -->
+    <string name="warning_import_csv_calibre">The “comments” column from older versions of Calibre can cause invalid CSV files. If you run into an error, updating Calibre to 9.10 or later before exporting usually fixes it. Alternatively, you can remove the “comments” column from your file and try importing again.</string>
 
     <!-- endregion -->
     <!-- region ========== Style settings. -->
@@ -2602,25 +2640,7 @@
     <string name="lbl_table_of_content_short">Content</string>
     <!-- An entry in the table-of-content; i.e. a title, chapter, ... -->
     <string name="lbl_table_of_content_entry">Table of contents entry</string>
-    <!-- menu/screen title. List of websites (site settings). -->
-    <string name="lbl_websites">Websites</string>
-    <!-- hint text for an input field -->
-    <string name="lbl_site_book_id">Website book ID</string>
-    <!-- prompt above a list of websites. -->
-    <string name="lbl_select_website">Select a website:</string>
-    <!-- Calibre library/bookshelf -->
-    <string name="lbl_library">Library</string>
-    <!-- Calibre library/bookshelf -->
-    <string name="lbl_virtual_libraries">Virtual libraries in this library</string>
-    <!-- Calibre error message when a library name/id is not found. -->
-    <string name="error_library_not_found">Library not found: %1$s</string>
-    <!-- An option in the Calibre settings: we support a number of (hardcoded for now)
-         custom fields. This option is for the user to allow (or deny) creation of them
-         on the Calibre Content Server. -->
-    <string name="option_create_calibre_custom_fields">Create custom fields on the server when needed.</string>
 
-    <!-- when syncing with a server/website -->
-    <string name="option_delete_removed_books">Delete local books which are no longer present on the server</string>
     <!-- [VERIFIED] -->
     <string name="lbl_system_default">(System default)</string>
 

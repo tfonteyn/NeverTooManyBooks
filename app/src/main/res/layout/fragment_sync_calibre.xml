@@ -40,7 +40,7 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_lib_map"
         style="@style/Button.Menu"
-        android:text="@string/lbl_bookshelves"
+        android:text="@string/lbl_calibre_map_bookshelves"
         app:icon="@drawable/sync_alt_24px"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
