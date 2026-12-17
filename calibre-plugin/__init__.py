@@ -19,7 +19,7 @@
 from calibre.customize import ContentServerPlugin
 
 # Used by the version-endpoint and by the gradle build
-PLUGIN_VERSION = (1, 0, 0)
+PLUGIN_VERSION = (1, 1, 0)
 
 class NeverTooManyBooksPlugin(ContentServerPlugin):
     name = 'NeverTooManyBooks'
@@ -36,7 +36,14 @@ class NeverTooManyBooksPlugin(ContentServerPlugin):
         """
 
         # lazy import to prevent circular initialisation issues.
-        from .routes import library_info, virtual_libraries_for_books, prep_for_pushing
+        from .routes import (library_info,
+                             virtual_libraries_for_books,
+                             ensure_custom_columns,
+                             prep_for_pushing,
+                             add_book)
 
-        return [library_info, virtual_libraries_for_books,
-                prep_for_pushing]
+        return [library_info,
+                virtual_libraries_for_books,
+                ensure_custom_columns,
+                prep_for_pushing,
+                add_book]

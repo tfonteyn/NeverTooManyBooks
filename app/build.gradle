@@ -366,7 +366,7 @@ dependencies {
     }
 }
 
-def calibrePluginFiles = ['__init__.py', 'routes.py']
+def calibrePluginFiles = ['__init__.py', 'routes.py', 'payload_parser.py']
 
 def getCalibrePluginVersion() {
     def pluginFile = file("${project.rootDir}/calibre-plugin/__init__.py")
