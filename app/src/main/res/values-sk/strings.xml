@@ -848,7 +848,7 @@
     <string name="lbl_track_progress">Pokrok</string>
     <string name="pt_bob_list_state_expansion_level">Predvolená úroveň rozbalenia</string>
     <string name="pt_bob_books_under_multiple_authors">Zobraziť knihy s viacerými autormi</string>
-    <string name="info_bulk_set_bookshelves">Vyberte knižnice, ktoré chcete priradiť všetkým knihám uvedeným pod vybratým uzlom.</string>
+    <string name="info_bulk_set_bookshelves">Vyberte police, ktoré chcete priradiť ku všetkým knihám uvedeným pod vybraným uzlom.</string>
     <string name="lbl_filters">Filtre</string>
     <string name="option_bob_filter_lent_out_no">Dostupné knihy</string>
     <string name="option_bob_filter_isbn_no">Bez ISBN</string>
@@ -1037,4 +1037,9 @@
     <string name="info_select_help_for_more_info">Vyberte voľbu „Pomoc” pre viac informácií.</string>
     <string name="error_library_not_found">Knižnica nebola nájdená: %1$s</string>
     <string name="option_create_calibre_custom_fields">Vytvoriť na serveri vlastné polia, keď je to potrebné.</string>
+    <string name="lbl_calibre_map_bookshelves">Mapovať police</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Iba namapovaná polica</string>
+    <string name="option_calibre_push_all_known_calibre_books">Predtým synchronizované knihy na všetkých policiach.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Knihy len na namapovanej polici.</string>
+    <string name="lbl_calibre_add_new_books">Pridať aj nové knihy z namapovanej police</string>
 </resources>
