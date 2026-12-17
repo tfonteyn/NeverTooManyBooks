@@ -987,4 +987,9 @@
     <string name="error_library_not_found">找不到圖書館：%1$s</string>
     <string name="option_create_calibre_custom_fields">需要時在伺服器上建立自訂欄位。</string>
     <string name="lbl_archive_contains">包含：</string>
+    <string name="lbl_calibre_map_bookshelves">對應書架</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">僅已對應的書架</string>
+    <string name="option_calibre_push_all_known_calibre_books">所有書架上之前已同步的書籍。</string>
+    <string name="option_calibre_push_library_bookshelf_only">僅已對應書架上的書籍。</string>
+    <string name="lbl_calibre_add_new_books">同樣新增已對應書架上的新書籍</string>
 </resources>

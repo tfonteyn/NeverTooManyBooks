@@ -1043,4 +1043,9 @@
     <string name="error_library_not_found">Nie znaleziono biblioteki: %1$s</string>
     <string name="option_create_calibre_custom_fields">Utwórz pola niestandardowe na serwerze, gdy jest to wymagane.</string>
     <string name="lbl_archive_contains">Zawiera:</string>
+    <string name="lbl_calibre_map_bookshelves">Mapuj półki</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Tylko zmapowana półka</string>
+    <string name="option_calibre_push_all_known_calibre_books">Wcześniej zsynchronizowane książki na wszystkich półkach.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Tylko książki na zmapowanej półce.</string>
+    <string name="lbl_calibre_add_new_books">Dodaj również nowe książki ze zmapowanej półki</string>
 </resources>

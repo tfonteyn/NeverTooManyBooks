@@ -985,4 +985,9 @@
     <string name="error_library_not_found">Không tìm thấy thư viện: %1$s</string>
     <string name="option_create_calibre_custom_fields">Tạo các trường tùy chỉnh trên máy chủ khi cần.</string>
     <string name="lbl_archive_contains">Chứa:</string>
+    <string name="lbl_calibre_map_bookshelves">Ánh xạ kệ sách</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Chỉ kệ sách đã ánh xạ</string>
+    <string name="option_calibre_push_all_known_calibre_books">Các sách đã đồng bộ hóa trước đó trên tất cả các kệ sách.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Chỉ các sách trên kệ sách đã ánh xạ.</string>
+    <string name="lbl_calibre_add_new_books">Đồng thời thêm các sách mới trên kệ sách đã ánh xạ</string>
 </resources>

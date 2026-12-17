@@ -1002,5 +1002,9 @@
     <string name="warning_calibre_plugin_update_required">A Calibre bővítmény frissítése szükséges.</string>
     <string name="error_library_not_found">A könyvtár nem található: %1$s</string>
     <string name="option_create_calibre_custom_fields">Egyéni mezők létrehozása a kiszolgálón, ha szükséges.</string>
-
+    <string name="lbl_calibre_map_bookshelves">Könyvespolcok hozzárendelése</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Csak a hozzárendelt könyvespolc</string>
+    <string name="option_calibre_push_all_known_calibre_books">Korábban szinkronizált könyvek az összes könyvespolcon.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Csak a hozzárendelt könyvespolcon lévő könyvek.</string>
+    <string name="lbl_calibre_add_new_books">A hozzárendelt könyvespolc új könyveinek hozzáadása is</string>
 </resources>

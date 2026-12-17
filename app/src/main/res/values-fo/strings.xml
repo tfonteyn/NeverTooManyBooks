@@ -263,4 +263,9 @@
     <string name="error_library_not_found">Bókasavn ikki funnið: %1$s</string>
     <string name="option_create_calibre_custom_fields">Stovna serstøk teigar á ambætaranum, tá ið tørvur er á tí.</string>
     <string name="lbl_archive_contains">Inniheldur:</string>
+    <string name="lbl_calibre_map_bookshelves">Binda bókahillar</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Bara bundin bókahill</string>
+    <string name="option_calibre_push_all_known_calibre_books">Áður samstillaðar bøkur á øllum bókahillum.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Bara bøkur á bundnu bókahillini.</string>
+    <string name="lbl_calibre_add_new_books">Legg eisini nýggjar bøkur á bundnu bókahillini afturat</string>
 </resources>

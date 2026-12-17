@@ -1016,4 +1016,9 @@
     <string name="info_select_help_for_more_info">Seleziona l’opzione Guida per ulteriori informazioni.</string>
     <string name="option_create_calibre_custom_fields">Crea campi personalizzati sul server quando necessario.</string>
     <string name="lbl_archive_contains">Contiene:</string>
-</resources>
+    <string name="lbl_calibre_map_bookshelves">Mappa gli scaffali</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Solo lo scaffale mappato</string>
+    <string name="option_calibre_push_all_known_calibre_books">Libri sincronizzati in precedenza su tutti gli scaffali.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Solo i libri nello scaffale mappato.</string>
+    <string name="lbl_calibre_add_new_books">Aggiungi anche i nuovi libri nello scaffale mappato</string>
+ </resources>

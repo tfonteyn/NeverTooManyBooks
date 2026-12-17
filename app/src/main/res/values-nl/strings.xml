@@ -1002,4 +1002,9 @@
     <string name="error_library_not_found">Bibliotheek niet gevonden: %1$s</string>
     <string name="option_create_calibre_custom_fields">Aangepaste velden op de server aanmaken indien nodig.</string>
     <string name="lbl_archive_contains">Bevat:</string>
+    <string name="lbl_calibre_map_bookshelves">Boekenplanken koppelen</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Alleen gekoppelde boekenplank</string>
+    <string name="option_calibre_push_all_known_calibre_books">Eerder gesynchroniseerde boeken op alle boekenplanken.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Alleen boeken op de gekoppelde boekenplank.</string>
+    <string name="lbl_calibre_add_new_books">Ook nieuwe boeken op de gekoppelde boekenplank toevoegen</string>
 </resources>

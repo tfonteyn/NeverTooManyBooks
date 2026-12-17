@@ -1015,4 +1015,9 @@
     <string name="error_library_not_found">Bibliothèque introuvable : %1$s</string>
     <string name="option_create_calibre_custom_fields">Créer des champs personnalisés sur le serveur si nécessaire.</string>
     <string name="lbl_archive_contains">Contient :</string>
+    <string name="lbl_calibre_map_bookshelves">Associer les étagères</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Étagère associée uniquement</string>
+    <string name="option_calibre_push_all_known_calibre_books">Livres précédemment synchronisés sur toutes les étagères.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Livres sur l\'étagère associée uniquement.</string>
+    <string name="lbl_calibre_add_new_books">Ajouter également les nouveaux livres de l\'étagère associée</string>
 </resources>

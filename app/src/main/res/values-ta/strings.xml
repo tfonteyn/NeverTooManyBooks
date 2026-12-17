@@ -1002,4 +1002,9 @@
     <string name="error_library_not_found">நூலகம் கண்டறியப்படவில்லை: %1$s</string>
     <string name="lbl_archive_contains">உள்ளடக்கியவை:</string>
     <string name="option_create_calibre_custom_fields">தேவைப்படும்போது சேவையகத்தில் தனிப்பயன் புலங்களை உருவாக்கவும்.</string>
+    <string name="lbl_calibre_map_bookshelves">புத்தக அடுக்குகளை இணைக்கவும்</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">இணைக்கப்பட்ட புத்தக அடுக்கு மட்டும்</string>
+    <string name="option_calibre_push_all_known_calibre_books">அனைத்து புத்தக அடுக்குகளிலும் முன்பு ஒத்திசைக்கப்பட்ட புத்தகங்கள்.</string>
+    <string name="option_calibre_push_library_bookshelf_only">இணைக்கப்பட்ட புத்தக அடுக்கில் உள்ள புத்தகங்கள் மட்டும்.</string>
+    <string name="lbl_calibre_add_new_books">இணைக்கப்பட்ட புத்தக அடுக்கில் உள்ள புதிய புத்தகங்களையும் சேர்க்கவும்</string>
 </resources>

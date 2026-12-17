@@ -1002,4 +1002,9 @@
     <string name="error_library_not_found">Bibliothek nicht gefunden: %1$s</string>
     <string name="option_create_calibre_custom_fields">Benutzerdefinierte Felder bei Bedarf auf dem Server erstellen.</string>
     <string name="lbl_archive_contains">Enthält:</string>
+    <string name="lbl_calibre_map_bookshelves">Bücherregale zuordnen</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Nur zugeordnetes Bücherregal</string>
+    <string name="option_calibre_push_all_known_calibre_books">Zuvor synchronisierte Bücher in allen Bücherregalen.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Nur Bücher im zugeordneten Bücherregal.</string>
+    <string name="lbl_calibre_add_new_books">Auch neue Bücher aus dem zugeordneten Bücherregal hinzufügen</string>
 </resources>

@@ -1023,4 +1023,9 @@
     <string name="error_library_not_found">Biblioteca no encontrada: %1$s</string>
     <string name="warning_calibre_plugin_update_required">Se requiere actualizar el complemento de Calibre.</string>
     <string name="option_create_calibre_custom_fields">Crear campos personalizados en el servidor cuando sea necesario.</string>
+    <string name="lbl_calibre_map_bookshelves">Asignar estanterías</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Solo la estantería asignada</string>
+    <string name="option_calibre_push_all_known_calibre_books">Libros sincronizados anteriormente en todas las estanterías.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Solo los libros de la estantería asignada.</string>
+    <string name="lbl_calibre_add_new_books">Añadir también los libros nuevos de la estantería asignada</string>
 </resources>

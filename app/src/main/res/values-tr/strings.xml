@@ -1006,5 +1006,9 @@
     <string name="error_library_not_found">Kitaplık bulunamadı: %1$s</string>
     <string name="warning_calibre_plugin_update_required">Calibre eklentisi güncellemesi gerekiyor.</string>
     <string name="option_create_calibre_custom_fields">Gerektiğinde sunucuda özel alanlar oluştur.</string>
-
+    <string name="lbl_calibre_map_bookshelves">Kitaplıkları eşleştir</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Yalnızca eşleştirilen kitaplık</string>
+    <string name="option_calibre_push_all_known_calibre_books">Tüm kitaplıklarda önceden senkronize edilmiş kitaplar.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Yalnızca eşleştirilen kitaplıktaki kitaplar.</string>
+    <string name="lbl_calibre_add_new_books">Eşleştirilen kitaplıktaki yeni kitapları da ekle</string>
 </resources>
