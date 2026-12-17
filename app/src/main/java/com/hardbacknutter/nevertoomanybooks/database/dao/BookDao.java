@@ -284,31 +284,33 @@ public interface BookDao {
 
     /**
      * Same as {@link #fetchBooksForExport(LocalDateTime)} but for a specific Calibre library.
-     * <p>
-     * Calling this method with the {@code libraryId} set to {@code 0} is
-     * identical to calling {@link #fetchBooksForExport(LocalDateTime)}.
      *
-     * @param libraryId     row id for the physical library to limit the books selected.
-     *                      Can be {@code 0} for *all* books.
+     * @param bookshelfId   Set the bookshelf from which the books will be collected.
+     *                      Set to {@code 0} to fetch all books regardless of shelf.
      * @param sinceDateTime (optional) select all books modified or added since that
-     *                      date/time (UTC based). Set to {@code null} for *all* books.
+     *                      date/time (UTC based).
+     *                      Set to {@code null} for <strong>all</strong> books.
      *
      * @return A Book Cursor with 0..n rows; ordered by book id
      */
     @NonNull
-    TypedCursor fetchBooksForExportToCalibre(@IntRange(from = 1) long libraryId,
+    TypedCursor fetchBooksForExportToCalibre(@IntRange(from = 0) long bookshelfId,
                                              @Nullable LocalDateTime sinceDateTime);
 
     /**
      * Same as {@link #fetchBooksForExport(LocalDateTime)} but specific to the stripinfo.be website.
      *
+     * @param bookshelfId   Set the bookshelf from which the books will be collected.
+     *                      Set to {@code 0} to fetch all books regardless of shelf.
      * @param sinceDateTime (optional) select all books modified or added since that
-     *                      date/time (UTC based). Set to {@code null} for *all* books.
+     *                      date/time (UTC based).
+     *                      Set to {@code null} for <strong>all</strong> books.
      *
      * @return A Book Cursor with 0..n rows; ordered by book id
      */
     @NonNull
-    TypedCursor fetchBooksForExportToStripInfo(@Nullable LocalDateTime sinceDateTime);
+    TypedCursor fetchBooksForExportToStripInfo(@IntRange(from = 0) long bookshelfId,
+                                               @Nullable LocalDateTime sinceDateTime);
 
     /**
      * Fetch all book UUID, and return them as a List.

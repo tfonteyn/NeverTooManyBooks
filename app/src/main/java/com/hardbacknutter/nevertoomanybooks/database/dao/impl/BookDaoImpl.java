@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
+import java.util.StringJoiner;
 import java.util.stream.Collectors;
 
 import com.hardbacknutter.nevertoomanybooks.BuildConfig;
@@ -61,12 +62,15 @@ import com.hardbacknutter.nevertoomanybooks.entities.Author;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.entities.BookLite;
 import com.hardbacknutter.nevertoomanybooks.entities.Bookshelf;
+import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCode;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCodeType;
 import com.hardbacknutter.nevertoomanybooks.utils.AppLocale;
 import com.hardbacknutter.nevertoomanybooks.utils.ReorderHelper;
 
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_BOOKS;
+import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_BOOK_BOOKSHELF;
+import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_BOOK_IDENTIFIER;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_BOOK_LOANEE;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_CALIBRE_BOOKS;
 import static com.hardbacknutter.nevertoomanybooks.database.DBDefinitions.TBL_STRIPINFO_COLLECTION;
@@ -617,73 +621,68 @@ public class BookDaoImpl
 
     @Override
     @NonNull
-    public TypedCursor fetchBooksForExportToCalibre(@IntRange(from = 0) final long libraryId,
+    public TypedCursor fetchBooksForExportToCalibre(@IntRange(from = 0) final long bookshelfId,
                                                     @Nullable final LocalDateTime sinceDateTime) {
+        final StringJoiner whereClause = new StringJoiner(_AND_);
+        final List<String> whereParams = new ArrayList<>();
 
-        if (libraryId == 0) {
-            return fetchBooksForExport(sinceDateTime);
-
-        } else {
-            final String whereClause;
-            final String[] selectionArgs;
-
-            // We have a Library passed in, so we're only going to push
-            // books which were previously pulled down from Calibre,
-            // i.e. the ones which have a CalibreBookData row.
-            if (sinceDateTime == null) {
-                // All those.
-                whereClause = TBL_CALIBRE_BOOKS.dot(DBKey.FK_CALIBRE_LIBRARY) + "=?";
-                selectionArgs = new String[]{String.valueOf(libraryId)};
-            } else {
-                // Limited by sinceDateTime / last-modification-date
-                whereClause = TBL_CALIBRE_BOOKS.dot(DBKey.FK_CALIBRE_LIBRARY) + "=?"
-                              + _AND_
-                              + TBL_BOOKS.dot(DBKey.DATE_LAST_UPDATED__UTC) + ">=?";
-                selectionArgs = new String[]{
-                        String.valueOf(libraryId),
-                        SqlEncode.dateTime(sinceDateTime)};
-            }
-
-            final String sql = SELECT_ + Sql.BOOK_COLUMNS + _FROM_ + TBL_BOOKS.as()
-                  + TBL_BOOKS.leftOuterJoin(TBL_CALIBRE_BOOKS)
-                  + _WHERE_ + whereClause
-                  + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID);
-
-            return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
+        // optionally limit by shelf
+        if (bookshelfId > 0) {
+            whereClause.add(TBL_BOOK_BOOKSHELF.dot(DBKey.FK_BOOKSHELF) + "=?");
+            whereParams.add(String.valueOf(bookshelfId));
         }
+
+        // Optionally limited by sinceDateTime / last-modification-date
+        if (sinceDateTime != null) {
+            whereClause.add(TBL_BOOKS.dot(DBKey.DATE_LAST_UPDATED__UTC) + ">=?");
+            whereParams.add(SqlEncode.dateTime(sinceDateTime));
+        }
+
+        final String sql = SELECT_ + Sql.BOOK_COLUMNS + _FROM_ + TBL_BOOKS.as()
+                           + ((bookshelfId > 0) ? TBL_BOOKS.join(TBL_BOOK_BOOKSHELF) : "")
+                           + TBL_BOOKS.leftOuterJoin(TBL_CALIBRE_BOOKS)
+                           + (whereClause.length() != 0 ? _WHERE_ + whereClause : "")
+                           + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID);
+
+        final String[] selectionArgs = whereParams.isEmpty()
+                                       ? null : whereParams.toArray(new String[0]);
+        return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
     }
 
     @Override
     @NonNull
-    public TypedCursor fetchBooksForExportToStripInfo(@Nullable final LocalDateTime sinceDateTime) {
-        final String whereClause;
-        @Nullable
-        final String[] selectionArgs;
+    public TypedCursor fetchBooksForExportToStripInfo(@IntRange(from = 0) final long bookshelfId,
+                                                      @Nullable final LocalDateTime sinceDateTime) {
+        final StringJoiner whereClause = new StringJoiner(_AND_);
+        final List<String> whereParams = new ArrayList<>();
 
-        // The StripInfo sync support is currently limited to ONLY the
-        // books which were previously pulled down from StripInfo,
-        // i.e. the ones which have a StripInfoCollectionData row.
-        if (sinceDateTime == null) {
-            whereClause =
-                    TBL_STRIPINFO_COLLECTION.dot(
-                            DBKey.STRIP_INFO.COLLECTION_ID) + _IS_NOT_NULL;
-            selectionArgs = null;
-        } else {
-            whereClause =
-                    TBL_STRIPINFO_COLLECTION.dot(
-                            DBKey.STRIP_INFO.COLLECTION_ID) + _IS_NOT_NULL
-                    + _AND_
-                    + TBL_STRIPINFO_COLLECTION.dot(
-                            DBKey.STRIP_INFO.LAST_SYNC_DATE__UTC) + ">=?";
-            selectionArgs = new String[]{SqlEncode.dateTime(sinceDateTime)};
+        // optionally limit by shelf
+        if (bookshelfId > 0) {
+            whereClause.add(TBL_BOOK_BOOKSHELF.dot(DBKey.FK_BOOKSHELF) + "=?");
+            whereParams.add(String.valueOf(bookshelfId));
         }
 
-        final String sql = SELECT_ + Sql.BOOK_COLUMNS
-                           + _FROM_ + TBL_BOOKS.as()
+        // Optionally limited by sinceDateTime.
+        // The last-modification-date is the STRIP_INFO sync date,
+        // and not the book itself. We can only push collection data, not book data.
+        if (sinceDateTime != null) {
+            whereClause.add(TBL_STRIPINFO_COLLECTION.dot(DBKey.STRIP_INFO.LAST_SYNC_DATE__UTC)
+                            + ">=?");
+            whereParams.add(SqlEncode.dateTime(sinceDateTime));
+        }
+
+        // We can only sync books where the SID is present.
+        whereParams.add(TBL_BOOK_IDENTIFIER.dot(Identifier.SID_STRIP_INFO) + _IS_NOT_NULL);
+
+        final String sql = SELECT_ + Sql.BOOK_COLUMNS + _FROM_ + TBL_BOOKS.as()
+                           + ((bookshelfId > 0) ? TBL_BOOKS.join(TBL_BOOK_BOOKSHELF) : "")
+                           + TBL_BOOKS.leftOuterJoin(TBL_BOOK_IDENTIFIER)
                            + TBL_BOOKS.leftOuterJoin(TBL_STRIPINFO_COLLECTION)
-                           + _WHERE_ + whereClause
+                           + (whereClause.length() != 0 ? _WHERE_ + whereClause : "")
                            + _ORDER_BY_ + TBL_BOOKS.dot(DBKey.PK_ID);
 
+        final String[] selectionArgs = whereParams.isEmpty()
+                                       ? null : whereParams.toArray(new String[0]);
         return db.rawQueryWithTypedCursor(sql, selectionArgs, TBL_BOOKS);
     }
 
