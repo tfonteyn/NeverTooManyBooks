@@ -343,7 +343,7 @@
     <string name="lbl_book_type">Typ knihy</string>
     <string name="lbl_books">Knihy</string>
     <string name="lbl_bookshelf">Police s knihami</string>
-    <string name="lbl_bookshelves">Poličky s knihami</string>
+    <string name="lbl_bookshelves">Police s knihami</string>
     <string name="lbl_calibre_content_server">Server s obsahem Calibre</string>
     <string name="warning_calibre_plugin_not_installed">Modul Server s obsahem Calibre není nainstalován. Virtuální knihovny nebudou k dispozici.</string>
     <string name="lbl_certificate_ca">Certifikát CA</string>
@@ -800,7 +800,7 @@
     <string name="pt_bedetheque_search_resolve_formats">Zachovat pojmenování ve formátu Bedetheque (francouzský)</string>
     <string name="confirm_toc_list_update_with_books_main_author">Nahradit autora u všech záznamů hlavním autorem knihy „%1$s“ ?</string>
     <string name="confirm_no_missing_covers_search_from_top">Všechny knihy pod tímto řádkem mají obálky. Hledat znovu shora?</string>
-    <string name="info_all_books_have_covers">Všechny knihy na této poličce mají obálky</string>
+    <string name="info_all_books_have_covers">Všechny knihy na této polici mají obálky</string>
     <string name="book_format_hardcover_oblong">Pevná vazba - podlouhlá</string>
     <string name="book_format_softcover_oblong">Měkká vazba - podlouhlá</string>
     <string name="lbl_purge_blns">Vymazat stav uzlu</string>
@@ -902,7 +902,7 @@
     <string name="pt_search_result_order">Vyhledávání vrací nejnovější knihu nebo první nalezenou knihu.</string>
     <string name="pe_search_result_order_most_recent">Nejnovější nalezená kniha</string>
     <string name="pe_search_result_order_first_found">První nalezená kniha</string>
-    <string name="info_bulk_set_bookshelves">Vyberte poličky, které chcete přiřadit všem knihám uvedeným pod vybraným uzlem.</string>
+    <string name="info_bulk_set_bookshelves">Vyberte police, které chcete přiřadit ke všem knihám uvedeným pod vybraným uzlem.</string>
     <string name="ok">OK</string>
     <string name="dialog_alert_title">Pozor</string>
     <string name="pt_capitalize_title">Psaní velkých písmen v názvu</string>
@@ -1048,4 +1048,9 @@
     <string name="info_select_help_for_more_info">Pro více informací vyberte možnost „Nápověda”.</string>
     <string name="error_library_not_found">Knihovna nebyla nalezena: %1$s</string>
     <string name="option_create_calibre_custom_fields">Vytvářet na serveru vlastní pole, když je to potřeba.</string>
+    <string name="lbl_calibre_map_bookshelves">Mapovat police</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Pouze namapovaná police</string>
+    <string name="option_calibre_push_all_known_calibre_books">Dříve synchronizované knihy na všech policích.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Knihy pouze na namapované polici.</string>
+    <string name="lbl_calibre_add_new_books">Přidat taky nové knihy z namapované police</string>
 </resources>
