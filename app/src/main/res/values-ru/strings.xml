@@ -1046,4 +1046,9 @@
     <string name="info_select_help_for_more_info">Для получения дополнительной информации выберите пункт «Справка».</string>
     <string name="error_library_not_found">Библиотека не найдена: %1$s</string>
     <string name="option_create_calibre_custom_fields">Создавать пользовательские поля на сервере при необходимости.</string>
+    <string name="lbl_calibre_map_bookshelves">Связать полки</string>
+    <string name="lbl_calibre_push_mapped_bookshelf">Только связанная полка</string>
+    <string name="option_calibre_push_all_known_calibre_books">Ранее синхронизированные книги на всех полках.</string>
+    <string name="option_calibre_push_library_bookshelf_only">Только книги на связанной полке.</string>
+    <string name="lbl_calibre_add_new_books">Также добавлять новые книги со связанной полки</string>
 </resources>
