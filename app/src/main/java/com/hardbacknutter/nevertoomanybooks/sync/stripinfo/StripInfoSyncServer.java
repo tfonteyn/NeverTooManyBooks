@@ -89,7 +89,10 @@ public class StripInfoSyncServer
                                                       final boolean incremental,
                                                       final boolean deleteLocalBook,
                                                       @NonNull final Bundle extraArgs) {
-        return new StripInfoWriter(context, incremental, deleteLocalBook);
+
+        final long bookshelfId = extraArgs.getLong(DBKey.FK_BOOKSHELF, 0);
+
+        return new StripInfoWriter(context, bookshelfId, incremental, deleteLocalBook);
     }
 
     @NonNull

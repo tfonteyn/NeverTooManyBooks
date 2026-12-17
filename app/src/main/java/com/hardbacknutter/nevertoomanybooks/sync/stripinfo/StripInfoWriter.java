@@ -24,6 +24,7 @@ import android.content.SharedPreferences;
 import android.database.Cursor;
 
 import androidx.annotation.AnyThread;
+import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
@@ -60,6 +61,8 @@ public class StripInfoWriter
     /** Export configuration. */
     private final boolean incremental;
 
+    private final long mappedBookshelfId;
+
     @NonNull
     private final CollectionFormUploader collectionForm;
     @NonNull
@@ -75,15 +78,20 @@ public class StripInfoWriter
      * Constructor.
      *
      * @param context         Current context
+     * @param bookshelfId   Set the bookshelf from which the books will be collected.
+     *                      Set to {@code 0} to fetch all books regardless of shelf.
      * @param incremental     flag: if the last-sync-date setting should
      *                        be used to do an incremental write
      * @param deleteLocalBook flag: delete the local book if it no longer exists on the remote
      */
-    public StripInfoWriter(@NonNull final Context context,
-                           final boolean incremental,
-                           final boolean deleteLocalBook) {
+    StripInfoWriter(@NonNull final Context context,
+                    @IntRange(from = 0) final long bookshelfId,
+                    final boolean incremental,
+                    final boolean deleteLocalBook) {
         this.deleteLocalBook = deleteLocalBook;
         this.incremental = incremental;
+
+        this.mappedBookshelfId = bookshelfId;
 
         final ServiceLocator serviceLocator = ServiceLocator.getInstance();
         bookDao = serviceLocator.getBookDao();
@@ -117,31 +125,26 @@ public class StripInfoWriter
         // reset; won't take effect until the next publish call.
         progressListener.setIndeterminate(null);
 
-        final SharedPreferences prefs = ServiceLocator.getInstance().getSharedPreferences();
-        @Nullable
-        final LocalDateTime dateSince;
-        if (incremental) {
-            dateSince = dateParser.parse(prefs.getString(StripInfoHandler.PK_LAST_SYNC, null))
-                                  .orElse(null);
-        } else {
-            dateSince = null;
-        }
+        final LocalDateTime dateSince = getDateSince();
 
-        try (Cursor cursor = bookDao.fetchBooksForExportToStripInfo(dateSince)) {
+        try (Cursor cursor = bookDao.fetchBooksForExportToStripInfo(mappedBookshelfId, dateSince)) {
             int delta = 0;
             long lastUpdate = 0;
             progressListener.setMaxPos(cursor.getCount());
 
             while (cursor.moveToNext() && !progressListener.isCancelled()) {
                 final Book book = Book.from(cursor);
-
-                final StripInfoCollectionData collectionData =
-                        new StripInfoCollectionData(new CursorRow(cursor));
-                book.setStripInfoCollectionData(collectionData);
-
-                if (pushChanges(book)) {
-                    results.booksUpdated++;
+                // We linked with the StripInfo data, which might be null
+                if (book.getIdentifierValue(Identifier.SID_STRIP_INFO).isPresent()) {
+                    // if it isn't then we have all fields available in the cursor.
+                    // Construct the data object here instead of doing a second trip
+                    // to the database.
+                    final StripInfoCollectionData collectionData =
+                            new StripInfoCollectionData(new CursorRow(cursor));
+                    book.setStripInfoCollectionData(collectionData);
                 }
+                
+                pushChanges(book);
 
                 delta++;
                 final long now = System.currentTimeMillis();
@@ -154,11 +157,22 @@ public class StripInfoWriter
         }
 
         // always set the sync date!
-        prefs.edit()
+        ServiceLocator.getInstance().getSharedPreferences()
+                      .edit()
              .putString(StripInfoHandler.PK_LAST_SYNC, LocalDateTime.now(ZoneOffset.UTC).format(
                      DateTimeFormatter.ISO_LOCAL_DATE_TIME))
              .apply();
         return results;
+    }
+
+    @Nullable
+    private LocalDateTime getDateSince() {
+        final SharedPreferences prefs = ServiceLocator.getInstance().getSharedPreferences();
+        if (incremental) {
+            return dateParser.parse(prefs.getString(StripInfoHandler.PK_LAST_SYNC, null))
+                                  .orElse(null);
+        }
+        return null;
     }
 
     /**
@@ -166,31 +180,29 @@ public class StripInfoWriter
      *
      * @param book to send
      *
-     * @return {@code true} if successful
-     *
      * @throws IOException on generic/other IO failures
      */
-    private boolean pushChanges(final Book book)
+    private void pushChanges(final Book book)
             throws IOException {
         try {
             collectionForm.send(book);
-            return true;
+            results.booksUpdated++;
+            return;
 
         } catch (@NonNull final HttpNotFoundException e404) {
             // The book no longer exists on the server.
             if (deleteLocalBook) {
                 bookDao.delete(book);
+                results.booksDeleted++;
             } else {
                 // keep the local book, but remove the stripInfo data for it.
                 stripInfoDao.delete(book);
                 book.remove(Identifier.SID_STRIP_INFO);
                 book.remove(StripInfoCollectionData.BKEY);
+                results.booksUpdated++;
             }
-            return true;
-
         } catch (@NonNull final JSONException e) {
             LoggerFactory.getLogger().e(TAG, e, "bookId=" + book.getId());
-            return false;
         }
     }
 
