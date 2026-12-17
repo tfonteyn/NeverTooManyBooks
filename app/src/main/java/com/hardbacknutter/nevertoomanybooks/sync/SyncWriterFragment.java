@@ -300,7 +300,7 @@ public class SyncWriterFragment
                 progressDelegate = new ProgressDelegate(getProgressFrame())
                         .setTitle(R.string.action_sync_push)
                         .setPreventSleep(true)
-                        .setOnCancelListener(v -> vm.cancelTask(R.id.TASK_ID_IMPORT));
+                        .setOnCancelListener(v -> vm.cancelTask(R.id.TASK_ID_EXPORT));
             }
             progressDelegate.show();
             vm.writeData();
