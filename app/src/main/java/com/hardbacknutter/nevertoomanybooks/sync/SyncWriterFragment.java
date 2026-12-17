@@ -35,7 +35,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
-import java.util.ArrayList;
+import java.net.ConnectException;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -217,9 +217,16 @@ public class SyncWriterFragment
         closeProgressDialog();
 
         message.process(e -> {
+            final String msg;
+            if (e instanceof ConnectException) {
+                // The server is not running or otherwise not available.
+                // For simplicity, we just say there was a timeout..
+                msg = getString(R.string.httpErrorTimeout);
+            } else {
+                msg = getString(R.string.unknown);
+            }
             //noinspection DataFlowIssue
-            ErrorDialog.show(getContext(), TAG, e, getString(R.string.error_import_failed),
-                             (d, w) -> getActivity().finish());
+            ErrorDialog.show(getContext(), TAG, e, msg, (d, w) -> getActivity().finish());
         });
     }
 
