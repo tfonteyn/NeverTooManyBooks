@@ -79,11 +79,25 @@ public class DismissibleBanner
                     textView.setText(typedArray.getString(
                             R.styleable.DismissibleBanner_android_text));
                 }
+
+                // text color, size, style, hint color, and highlight color
                 final int textAppearanceResId = typedArray.getResourceId(
                         R.styleable.DismissibleBanner_android_textAppearance, 0);
                 if (textAppearanceResId != 0) {
                     textView.setTextAppearance(textAppearanceResId);
                 }
+
+                // color overrides textAppearance
+                final int textColorResId = typedArray.getResourceId(
+                        R.styleable.DismissibleBanner_android_textColor, 0);
+                if (textColorResId != 0) {
+                    final int color = getResources()
+                            .getColor(textColorResId, getContext().getTheme());
+                    textView.setTextColor(color);
+                }
+
+
+
             } finally {
                 typedArray.recycle();
             }
@@ -107,6 +121,13 @@ public class DismissibleBanner
         }
     }
 
+    /**
+     * Shor or hide the 'close' button.
+     * <p>
+     * The button is visible by default.
+     *
+     * @param visible flag
+     */
     public void showCloseButton(final boolean visible) {
         btnClose.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
@@ -123,6 +144,17 @@ public class DismissibleBanner
     }
 
     /**
+     * Set the text style for the TextView.
+     *
+     * @param resId the resource identifier of the style to apply
+     *
+     * @see TextView#setTextAppearance(int)
+     */
+    public void setTextAppearance(@StyleRes final int resId) {
+        textView.setTextAppearance(resId);
+    }
+
+    /**
      * Set the colour for the text in the TextView.
      *
      * @param color A color value in the form 0xAARRGGBB.
@@ -136,18 +168,9 @@ public class DismissibleBanner
     }
 
     /**
-     * Set the text style for the TextView.
-     *
-     * @param resId the resource identifier of the style to apply
-     *
-     * @see TextView#setTextAppearance(int)
-     */
-    public void setTextAppearance(@StyleRes final int resId) {
-        textView.setTextAppearance(resId);
-    }
-
-    /**
      * Set a listener to be notified when the user taps the close-button.
+     * <p>
+     * The default listener closes the banner.
      *
      * @param listener to use
      */

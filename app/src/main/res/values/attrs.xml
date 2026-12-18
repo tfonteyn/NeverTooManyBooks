@@ -44,6 +44,7 @@
     <declare-styleable name="DismissibleBanner">
         <attr name="android:text" />
         <attr name="android:textAppearance" />
+        <attr name="android:textColor" />
     </declare-styleable>
 
 </resources>
