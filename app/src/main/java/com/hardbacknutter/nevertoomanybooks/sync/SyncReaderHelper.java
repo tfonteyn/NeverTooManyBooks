@@ -233,6 +233,10 @@ final class SyncReaderHelper
         if (getRecordTypes().isEmpty()) {
             throw new IllegalArgumentException("no recordTypes set");
         }
+
+        // URGENT: the intention is to allow the user to configure
+        //  the fields in the syncProcessorBuilder!
+
         return syncServer.createReader(context,
                                        getRecordTypes(), syncProcessorBuilder, syncDate,
                                        getUpdateOption(),

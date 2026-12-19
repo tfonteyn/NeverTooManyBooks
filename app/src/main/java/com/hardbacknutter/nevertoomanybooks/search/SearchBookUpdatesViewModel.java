@@ -212,7 +212,8 @@ public class SearchBookUpdatesViewModel
         final String[] coverDesc = context.getResources()
                                           .getStringArray(R.array.lbl_cover_description);
         for (int cIdx = 0; cIdx < DBKey.NR_OF_BOOK_COVERS; cIdx++) {
-            builder.add(coverDesc[cIdx], SyncField.Type.OTHER, DBKey.COVER[cIdx]);
+            builder.add(coverDesc[cIdx],
+                        new SyncFieldDef(SyncField.Type.OTHER, DBKey.COVER[cIdx]));
         }
 
         // These fields will be Locale-aware sorted and come next on the list
@@ -274,8 +275,7 @@ public class SearchBookUpdatesViewModel
                                  DBKey.BOOK.CONTENT_TYPE));
 
 
-        map.forEach((label, def) -> builder.add(
-                label, def.type, def.fieldKey, def.enabledKey));
+        map.forEach(builder::add);
 
         for (int cIdx = 0; cIdx < DBKey.NR_OF_BOOK_COVERS; cIdx++) {
             builder.addRelatedField(DBKey.COVER[cIdx], Book.BKEY_TMP_FILE_SPEC[cIdx]);

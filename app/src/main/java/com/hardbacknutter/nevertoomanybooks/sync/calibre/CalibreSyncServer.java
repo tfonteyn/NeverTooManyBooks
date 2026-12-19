@@ -53,6 +53,7 @@ import com.hardbacknutter.nevertoomanybooks.io.DataReaderException;
 import com.hardbacknutter.nevertoomanybooks.io.DataWriter;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
 import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
+import com.hardbacknutter.nevertoomanybooks.sync.SyncAction;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncField;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncFieldDef;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncProcessor;
@@ -143,8 +144,8 @@ public class CalibreSyncServer
         return CalibreContentServer.PREFERENCE_KEY + SyncServerId.FIELDS_UPDATE;
     }
 
-    @NonNull
     @Override
+    @NonNull
     public SyncProcessor.Builder createSyncProcessorBuilder(@NonNull final Context context) {
         final LocaleList userLocales = context.getResources().getConfiguration().getLocales();
         final List<Locale> allLocales = LocaleListUtils.asList(userLocales);
@@ -156,7 +157,7 @@ public class CalibreSyncServer
         // Cover fields will be at the top of the list.
         // There is only 1 image supported by Calibre
         builder.add(context.getString(R.string.lbl_cover_front),
-                    SyncField.Type.OTHER, DBKey.COVER[0]);
+                    new SyncFieldDef(SyncField.Type.OTHER, DBKey.COVER[0]));
 
         // These fields will be locally sorted and come next on the list
         final SortedMap<String, SyncFieldDef> map = new TreeMap<>();
@@ -214,10 +215,27 @@ public class CalibreSyncServer
                           }
                       });
 
-        map.forEach((label, def) -> builder.add(
-                label, def.type, def.fieldKey, def.enabledKey));
+        map.forEach(builder::add);
 
         builder.addRelatedField(DBKey.COVER[0], Book.BKEY_TMP_FILE_SPEC[0]);
+
+        // Set the defaults best suited for Calibre.
+
+        builder.setSyncAction(DBKey.BOOK.DESCRIPTION,
+                              SyncAction.Overwrite);
+
+        builder.setSyncAction(DBKey.BOOK.FORMAT,
+                              SyncAction.Overwrite);
+        builder.setSyncAction(DBKey.BOOK.LANGUAGE,
+                              SyncAction.Overwrite);
+        builder.setSyncAction(DBKey.BOOK.PAGES,
+                              SyncAction.Overwrite);
+        builder.setSyncAction(DBKey.BOOK.PUBLICATION_DATE,
+                              SyncAction.Overwrite);
+        builder.setSyncAction(DBKey.TITLE,
+                              SyncAction.Overwrite);
+
+        // list fields use the default SyncAction.Append
 
         return builder;
     }

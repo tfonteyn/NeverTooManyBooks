@@ -27,11 +27,11 @@ import androidx.annotation.NonNull;
  */
 public class SyncFieldDef {
     @NonNull
-    public final SyncField.Type type;
+    final SyncField.Type type;
     @NonNull
-    public final String fieldKey;
+    final String fieldKey;
     @NonNull
-    public final String enabledKey;
+    final String enabledKey;
 
     /**
      * Constructor.

@@ -85,10 +85,10 @@ public class StripInfoSyncServer
     @NonNull
     @Override
     public DataWriter<ResultCounters> createWriter(@NonNull final Context context,
-                                                      @NonNull final Set<RecordType> recordTypes,
-                                                      final boolean incremental,
-                                                      final boolean deleteLocalBook,
-                                                      @NonNull final Bundle extraArgs) {
+                                                   @NonNull final Set<RecordType> recordTypes,
+                                                   final boolean incremental,
+                                                   final boolean deleteLocalBook,
+                                                   @NonNull final Bundle extraArgs) {
 
         final long bookshelfId = extraArgs.getLong(DBKey.FK_BOOKSHELF, 0);
 
@@ -123,8 +123,8 @@ public class StripInfoSyncServer
         return EngineId.StripInfoBe.getPreferenceKey() + SyncServerId.FIELDS_UPDATE;
     }
 
-    @NonNull
     @Override
+    @NonNull
     public SyncProcessor.Builder createSyncProcessorBuilder(@NonNull final Context context) {
         final Locale siteLocale = EngineId.StripInfoBe.getDefaultLocale();
         final LocaleList userLocales = context.getResources().getConfiguration().getLocales();
@@ -135,9 +135,9 @@ public class StripInfoSyncServer
         // Cover fields will be at the top of the list.
         // There are only 2 images supported by this site.
         builder.add(context.getString(R.string.lbl_cover_front),
-                    SyncField.Type.OTHER, DBKey.COVER[0]);
+                    new SyncFieldDef(SyncField.Type.OTHER, DBKey.COVER[0]));
         builder.add(context.getString(R.string.lbl_cover_back),
-                    SyncField.Type.OTHER, DBKey.COVER[1]);
+                    new SyncFieldDef(SyncField.Type.OTHER, DBKey.COVER[1]));
 
         // These fields will be locally sorted and come next on the list
         final SortedMap<String, SyncFieldDef> map = new TreeMap<>();
@@ -162,8 +162,7 @@ public class StripInfoSyncServer
                 new SyncFieldDef(SyncField.Type.OTHER, StripInfoCollectionData.BKEY));
 
         // add the sorted fields
-        map.forEach((label, def) -> builder.add(
-                label, def.type, def.fieldKey, def.enabledKey));
+        map.forEach(builder::add);
 
         builder.addRelatedField(DBKey.COVER[0], Book.BKEY_TMP_FILE_SPEC[0])
                .addRelatedField(DBKey.COVER[1], Book.BKEY_TMP_FILE_SPEC[1])

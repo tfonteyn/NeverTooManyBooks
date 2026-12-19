@@ -650,46 +650,34 @@ public class SyncProcessor {
         /**
          * Add a {@link SyncField} using the default {@link SyncAction} for the type.
          *
-         * @param label    Field label
-         * @param type     of field
-         * @param fieldKey to add
-         *                 also used as preference key to check user-enabled state
+         * @param label        Field label
+         * @param syncFieldDef definition of field
          */
         public void add(@NonNull final String label,
-                        @NonNull final SyncField.Type type,
-                        @NonNull final String fieldKey) {
-            add(label, type, fieldKey, fieldKey);
-        }
+                        @NonNull final SyncFieldDef syncFieldDef) {
 
-        /**
-         * Add a {@link SyncField} using the default {@link SyncAction} for the type.
-         *
-         * @param label      Field label
-         * @param type       of field
-         * @param fieldKey   to add
-         * @param enabledKey preference key to check user-enabled state
-         */
-        public void add(@NonNull final String label,
-                        @NonNull final SyncField.Type type,
-                        @NonNull final String fieldKey,
-                        @NonNull final String enabledKey) {
             final SyncAction action = SyncAction.byId(
-                    prefs.getInt(preferencePrefix + fieldKey,
-                                 type.getDefaultAction().getId()));
-            final SyncField syncField = new SyncField(fieldKey, label, type, action);
-            add(syncField, enabledKey);
+                    prefs.getInt(preferencePrefix + syncFieldDef.fieldKey,
+                                 syncFieldDef.type.getDefaultAction().getId()));
+            add(label, syncFieldDef, action);
         }
 
         /**
-         * Add a {@link SyncField}.
+         * Add a {@link SyncField} with the specified {@link SyncAction}..
          *
-         * @param syncField  to add
-         * @param enabledKey preference key to check user-enabled state
+         * @param label        Field label
+         * @param syncFieldDef definition of field
+         * @param action       to use
          */
-        public void add(@NonNull final SyncField syncField,
-                        @NonNull final String enabledKey) {
-            if (ServiceLocator.getInstance().isFieldEnabled(enabledKey)) {
-                fields.put(syncField.getKey(), syncField);
+        public void add(@NonNull final String label,
+                        @NonNull final SyncFieldDef syncFieldDef,
+                        @NonNull final SyncAction action) {
+            if (ServiceLocator.getInstance().isFieldEnabled(syncFieldDef.enabledKey)) {
+                fields.put(syncFieldDef.fieldKey,
+                           new SyncField(syncFieldDef.fieldKey,
+                                         label,
+                                         syncFieldDef.type,
+                                         action));
             }
         }
 
