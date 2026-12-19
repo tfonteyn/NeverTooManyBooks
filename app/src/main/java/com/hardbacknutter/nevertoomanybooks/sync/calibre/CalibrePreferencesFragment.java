@@ -124,13 +124,6 @@ public class CalibrePreferencesFragment
                      R.string.disabled, R.string.enabled,
                      this::onChangeEnableSync, null);
 
-        factory.action(PKA_PICK_FOLDER,
-                       R.string.option_download_folder,
-                       this::onPickFolder, p -> {
-                    p.setIcon(R.drawable.folder_24px);
-                    p.setSummaryProvider(this::getDownloadFolderSummary);
-                });
-
         factory.text(PK_HOST_URL,
                      R.string.lbl_website_address, null, p -> {
                     p.setIcon(R.drawable.link_24px);
@@ -149,6 +142,16 @@ public class CalibrePreferencesFragment
 
         final String pk = CalibreContentServer.PREFERENCE_KEY;
         CommonSettingsFactory.credentials(factory, pk);
+
+        factory.header(R.string.action_show_options);
+
+        factory.action(PKA_PICK_FOLDER,
+                       R.string.option_download_folder,
+                       this::onPickFolder, p -> {
+                    p.setIcon(R.drawable.folder_24px);
+                    p.setSummaryProvider(this::getDownloadFolderSummary);
+                });
+
         CommonSettingsFactory.timeouts(factory, pk);
 
         factory.bool(CalibreNetworkConfig.PK_USE_THROTTLER,
