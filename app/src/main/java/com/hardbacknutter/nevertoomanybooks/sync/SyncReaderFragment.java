@@ -315,7 +315,7 @@ public class SyncReaderFragment
      */
     private void showMetaData(@Nullable final SyncReaderMetaData metaData) {
         if (metaData == null) {
-            vb.groupArchiveContent.setVisibility(View.INVISIBLE);
+            vb.groupArchiveContent.setVisibility(View.GONE);
             vb.groupCalibre.setVisibility(View.GONE);
         } else {
             switch (vm.getSyncServer().getId()) {
@@ -327,7 +327,7 @@ public class SyncReaderFragment
                 }
                 case StripInfo:
                 default: {
-                    vb.groupArchiveContent.setVisibility(View.INVISIBLE);
+                    vb.groupArchiveContent.setVisibility(View.GONE);
                     vb.groupCalibre.setVisibility(View.GONE);
                     break;
                 }
@@ -433,7 +433,7 @@ public class SyncReaderFragment
     @NonNull
     private CalibreLibrary getSelectedLibrary(final CalibreSyncReaderMetaData metaData) {
         // Get a previous selection (e.g. after screen rotation)
-        //noinspection deprecation
+        @SuppressWarnings("deprecation")
         final CalibreLibrary library = vm.getExtraArgs()
                                          .getParcelable(CalibreSyncServer.BKEY_LIBRARY);
         // If nothing selected previously, fallback to the default from the server
