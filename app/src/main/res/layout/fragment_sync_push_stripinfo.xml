@@ -18,6 +18,7 @@
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
   -->
+
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -40,58 +41,12 @@
             tools:ignore="MissingConstraints"
             />
 
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/middle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.5"
-            />
-
         <TextView
             android:id="@+id/header"
             style="@style/Text.Header"
             android:text="@string/lbl_export_options"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            />
-
-        <!-- only visible for Calibre. -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/lbl_calibre_library"
-            style="@style/Button.DropdownMenu"
-            android:layout_marginStart="@dimen/field_margin_start"
-            android:layout_marginTop="@dimen/section_margin_top"
-            android:minWidth="@dimen/til_min_width_library_name"
-            android:hint="@string/lbl_library"
-            android:visibility="gone"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/header"
-            tools:visibility="visible"
-            >
-
-            <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                android:id="@+id/calibre_library"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="none"
-                tools:ignore="LabelFor"
-                tools:text="@sample/data.json/library/name"
-                />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <CheckBox
-            android:id="@+id/cbx_delete_removed_books"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/field_margin_start"
-            android:checked="true"
-            android:maxWidth="320dp"
-            android:text="@string/option_delete_removed_books"
-            app:layout_constraintEnd_toStartOf="@id/middle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/lbl_calibre_library"
             />
 
         <CheckBox
@@ -101,7 +56,7 @@
             android:layout_marginStart="@dimen/field_margin_start"
             android:checked="true"
             android:text="@string/lbl_books"
-            app:layout_constraintStart_toEndOf="@id/middle"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/header"
             />
 
@@ -110,7 +65,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/field_margin_start"
-            android:checked="true"
             android:text="@string/lbl_export_books_option_all"
             app:layout_constraintStart_toStartOf="@id/cbx_books"
             app:layout_constraintTop_toBottomOf="@id/cbx_books"
@@ -120,18 +74,11 @@
             android:id="@+id/rb_export_new_and_updated"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:checked="true"
             android:layout_marginStart="@dimen/field_margin_start"
             android:text="@string/lbl_export_books_option_since_last_full_backup"
             app:layout_constraintStart_toStartOf="@id/cbx_books"
             app:layout_constraintTop_toBottomOf="@id/rb_export_all"
-            />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/inf_export_new_and_updated"
-            style="@style/Button.InfoPopup"
-            android:contentDescription="@string/info_export_books_option_since_last_full_backup"
-            app:layout_constraintStart_toEndOf="@id/rb_export_new_and_updated"
-            app:layout_constraintTop_toTopOf="@id/rb_export_new_and_updated"
             />
 
         <CheckBox
@@ -144,7 +91,16 @@
             app:layout_constraintTop_toBottomOf="@id/rb_export_new_and_updated"
             />
 
-
+        <CheckBox
+            android:id="@+id/cbx_delete_removed_books"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:maxWidth="320dp"
+            android:text="@string/option_delete_removed_books"
+            app:layout_constraintStart_toStartOf="@id/cbx_books"
+            app:layout_constraintTop_toBottomOf="@id/cbx_covers"
+            />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

@@ -42,7 +42,6 @@ import com.hardbacknutter.nevertoomanybooks.searchengines.stripinfo.StripInfoAut
 import com.hardbacknutter.nevertoomanybooks.searchengines.stripinfo.StripInfoBePreferencesFragment;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncReaderFragment;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncServerId;
-import com.hardbacknutter.nevertoomanybooks.sync.SyncWriterFragment;
 import com.hardbacknutter.util.insets.InsetsListenerBuilder;
 
 /**
@@ -95,8 +94,8 @@ public class StripInfoSyncFragment
         });
         vb.btnExport.setOnClickListener(v -> {
             if (StripInfoAuth.getUsername().isPresent()) {
-                replaceFragment(SyncWriterFragment.create(SyncServerId.StripInfo),
-                                SyncWriterFragment.TAG);
+                replaceFragment(StripInfoSyncWriterFragment.create(),
+                                StripInfoSyncWriterFragment.TAG);
             } else {
                 openSettings();
             }
