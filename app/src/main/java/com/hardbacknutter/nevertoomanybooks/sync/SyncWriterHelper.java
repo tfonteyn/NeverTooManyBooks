@@ -31,7 +31,6 @@ import java.io.IOException;
 import java.security.cert.CertificateException;
 import java.util.Arrays;
 import java.util.EnumSet;
-import java.util.Objects;
 import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
