@@ -50,7 +50,7 @@ import com.hardbacknutter.util.livedataevent.LiveDataEvent;
  * @param <METADATA> result object from a {@link MetaDataReader#readMetaData(Context)}
  * @param <RESULT>   result object from a {@link DataWriter#write(Context, ProgressListener)}
  */
-public abstract class DataWriterViewModel<METADATA, RESULT>
+public class DataWriterViewModel<METADATA, RESULT>
         extends ViewModel {
 
     private final MetaDataReaderTask<METADATA> metaDataTask = new MetaDataReaderTask<>();
@@ -148,7 +148,7 @@ public abstract class DataWriterViewModel<METADATA, RESULT>
      * @param dataWriter to use
      */
     @UiThread
-    public void writeData(@NonNull final DataWriter<RESULT> dataWriter) {
+    protected void writeData(@NonNull final DataWriter<RESULT> dataWriter) {
         writerTask.start(dataWriter);
     }
 
