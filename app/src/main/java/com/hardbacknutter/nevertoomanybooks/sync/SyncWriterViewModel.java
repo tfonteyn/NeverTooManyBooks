@@ -23,10 +23,8 @@ import android.content.Context;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.annotation.UiThread;
 
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -57,27 +55,16 @@ public class SyncWriterViewModel
         }
     }
 
-    /**
-     * Get a user-displayable name for the destination of the write operation.
-     *
-     * @param context Current context
-     *
-     * @return name
-     */
-    @NonNull
-    public String getDestinationDisplayName(@NonNull final Context context) {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
-        return syncWriterHelper.getSyncServer().getLabel(context);
+    public boolean isDeleteLocalBooks() {
+        return syncWriterHelper.isDeleteLocalBooks();
     }
 
-    void setDeleteLocalBooks(final boolean deleteLocalBooks) {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
+    public void setDeleteLocalBooks(final boolean deleteLocalBooks) {
         syncWriterHelper.setDeleteLocalBooks(deleteLocalBooks);
     }
 
     @NonNull
-    Bundle getExtraArgs() {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
+    public Bundle getExtraArgs() {
         return syncWriterHelper.getExtraArgs();
     }
 

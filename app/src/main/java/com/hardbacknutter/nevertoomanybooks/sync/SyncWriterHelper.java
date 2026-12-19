@@ -139,6 +139,10 @@ class SyncWriterHelper
         this.incremental = incremental;
     }
 
+    public boolean isDeleteLocalBooks() {
+        return deleteLocalBooks;
+    }
+
     /**
      * Set the flag to delete locale books or not.
      *
