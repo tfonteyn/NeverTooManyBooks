@@ -59,13 +59,15 @@ class SyncWriterHelper
     /** If a book no longer exists on the server, should we delete the local book. */
     private boolean deleteLocalBooks;
     /**
-     * Do an incremental export. Definition of incremental depends on the writer.
+     * Do an incremental export.
      * <ul>
      *     <li>{@code false}: all books</li>
-     *     <li>{@code true}: books added/updated</li>
+     *     <li>{@code true}: books added
+     *                     + books updated (i.e. based on the last-update-date)
+     *     </li>
      * </ul>
      */
-    private boolean incremental;
+    private boolean incremental = true;
 
     /**
      * Constructor.
