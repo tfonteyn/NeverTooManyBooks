@@ -271,16 +271,18 @@ public class SyncReaderFragment
         vm.readMetaData();
     }
 
-    private void onReadMetaDataFinished(@NonNull final
-                                        LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+    private void onReadMetaDataFinished(
+            @NonNull final LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+
         closeProgressDialog();
 
         message.process(optMetaData -> optMetaData.ifPresent(this::showMetaData));
     }
 
     @SuppressWarnings("WeakerAccess")
-    protected void onReadMetaDataCancelled(@NonNull final
-                                           LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+    protected void onReadMetaDataCancelled(
+            @NonNull final LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+
         closeProgressDialog();
 
         message.process(ignored -> showMessageAndFinishActivity(getString(R.string.cancelled)));
@@ -298,8 +300,11 @@ public class SyncReaderFragment
             } else {
                 msg = getString(R.string.unknown);
             }
+            final Context context = getContext();
             //noinspection DataFlowIssue
-            ErrorDialog.show(getContext(), TAG, e, msg, (d, w) -> getActivity().finish());
+            ErrorDialog.show(context, TAG, e,
+                             vm.getSyncServer().getLabel(context), msg,
+                             (d, w) -> getActivity().finish());
         });
     }
 
@@ -520,7 +525,9 @@ public class SyncReaderFragment
 
         message.process(e -> {
             //noinspection DataFlowIssue
-            ErrorDialog.show(getContext(), TAG, e, getString(R.string.error_import_failed),
+            ErrorDialog.show(getContext(), TAG, e,
+                             vm.getSyncServer().getLabel(getContext()),
+                             getString(R.string.error_import_failed),
                              (d, w) -> getActivity().finish());
         });
     }
