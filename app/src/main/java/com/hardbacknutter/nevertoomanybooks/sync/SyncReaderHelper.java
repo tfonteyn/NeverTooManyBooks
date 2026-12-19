@@ -83,12 +83,12 @@ final class SyncReaderHelper
     /**
      * Constructor.
      *
-     * @param context      Current Context
-     * @param syncServerId to use
+     * @param context    Current Context
+     * @param syncServer to read from
      */
     SyncReaderHelper(@NonNull final Context context,
-                     @NonNull final SyncServerId syncServerId) {
-        this.syncServer = syncServerId.create();
+                     @NonNull final SyncServer syncServer) {
+        this.syncServer = syncServer;
         this.syncProcessorBuilder = syncServer.createSyncProcessorBuilder(context);
 
         // set the defaults
@@ -180,16 +180,6 @@ final class SyncReaderHelper
      */
     void setSyncDate(@Nullable final LocalDateTime syncDate) {
         this.syncDate = syncDate;
-    }
-
-    /**
-     * Get the location to read from.
-     *
-     * @return the SyncServer to use
-     */
-    @NonNull
-    SyncServer getSyncServer() {
-        return syncServer;
     }
 
     @NonNull

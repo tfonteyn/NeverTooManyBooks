@@ -32,13 +32,14 @@ import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.io.DataReader;
 import com.hardbacknutter.nevertoomanybooks.io.DataReaderViewModel;
-import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
+import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 
 public class SyncReaderViewModel
         extends DataReaderViewModel<SyncReaderMetaData, ResultCounters> {
 
     private SyncReaderHelper syncReaderHelper;
+    private SyncServer syncServer;
 
     /**
      * Pseudo constructor.
@@ -48,8 +49,9 @@ public class SyncReaderViewModel
      */
     public void init(@NonNull final Context context,
                      @NonNull final SyncServerInput args) {
-        if (syncReaderHelper == null) {
-            syncReaderHelper = new SyncReaderHelper(context, args.getSyncServerId());
+        if (syncServer == null) {
+            syncServer = args.getSyncServerId().create();
+            syncReaderHelper = new SyncReaderHelper(context, syncServer);
         }
     }
 
@@ -69,7 +71,7 @@ public class SyncReaderViewModel
      */
     @NonNull
     SyncServer getSyncServer() {
-        return syncReaderHelper.getSyncServer();
+        return syncServer;
     }
 
     /**

@@ -38,24 +38,22 @@ import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 public class SyncWriterViewModel
         extends DataWriterViewModel<SyncReaderMetaData, ResultCounters> {
 
-    private static final String ERROR_SYNC_READER_HELPER = "syncReaderHelper";
-    private static final String ERROR_SYNC_WRITER_HELPER = "syncWriterHelper";
-
-    @Nullable
+    /** Only used to read the metadata. */
     private SyncReaderHelper syncReaderHelper;
-    @Nullable
     private SyncWriterHelper syncWriterHelper;
+
     /**
      * Pseudo constructor.
      *
      * @param context Current Context
-     * @param args all arguments
+     * @param args    all arguments
      */
     public void init(@NonNull final Context context,
                      @NonNull final SyncServerInput args) {
         if (syncWriterHelper == null) {
-            syncReaderHelper = new SyncReaderHelper(context, args.getSyncServerId());
-            syncWriterHelper = new SyncWriterHelper(args.getSyncServerId());
+            final SyncServer syncServer = args.getSyncServerId().create();
+            syncReaderHelper = new SyncReaderHelper(context, syncServer);
+            syncWriterHelper = new SyncWriterHelper(syncServer);
         }
     }
 
@@ -91,7 +89,6 @@ public class SyncWriterViewModel
      */
     public void setRecordType(final boolean add,
                               @NonNull final RecordType recordType) {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
         syncWriterHelper.setRecordType(add, recordType);
     }
 
@@ -102,7 +99,6 @@ public class SyncWriterViewModel
      */
     @NonNull
     public Set<RecordType> getRecordTypes() {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
         return syncWriterHelper.getRecordTypes();
     }
 
@@ -112,7 +108,6 @@ public class SyncWriterViewModel
      * @return {@code true} for incremental, {@code false} for full.
      */
     public boolean isIncremental() {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
         return syncWriterHelper.isIncremental();
     }
 
@@ -122,7 +117,6 @@ public class SyncWriterViewModel
      * @param incremental {@code true} for incremental, {@code false} for full.
      */
     public void setIncremental(final boolean incremental) {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
         syncWriterHelper.setIncremental(incremental);
     }
 
@@ -132,19 +126,7 @@ public class SyncWriterViewModel
      * @return {@code true} if the "Go" button should be made available
      */
     public boolean isReadyToGo() {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
         return !syncWriterHelper.getRecordTypes().isEmpty();
-    }
-
-    /**
-     * Get the location to read from.
-     *
-     * @return the sync-server to use
-     */
-    @NonNull
-    SyncServer getSyncServer() {
-        Objects.requireNonNull(syncReaderHelper, ERROR_SYNC_READER_HELPER);
-        return syncReaderHelper.getSyncServer();
     }
 
     /**
@@ -152,7 +134,6 @@ public class SyncWriterViewModel
      */
     @UiThread
     public void readMetaData() {
-        Objects.requireNonNull(syncReaderHelper, ERROR_SYNC_READER_HELPER);
         readMetaData(syncReaderHelper);
     }
 
@@ -162,8 +143,7 @@ public class SyncWriterViewModel
      * @return metadata; will be empty if {@link #readMetaData()} has not been called yet.
      */
     @NonNull
-    Optional<SyncReaderMetaData> getMetaData() {
-        Objects.requireNonNull(syncReaderHelper, ERROR_SYNC_READER_HELPER);
+    public Optional<SyncReaderMetaData> getMetaData() {
         return syncReaderHelper.getMetaData();
     }
 
@@ -173,7 +153,6 @@ public class SyncWriterViewModel
      */
     @UiThread
     public void writeData() {
-        Objects.requireNonNull(syncWriterHelper, ERROR_SYNC_WRITER_HELPER);
         writeData(syncWriterHelper);
     }
 }

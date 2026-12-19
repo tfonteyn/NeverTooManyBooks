@@ -42,22 +42,20 @@ import com.hardbacknutter.nevertoomanybooks.io.DataWriterException;
 import com.hardbacknutter.nevertoomanybooks.io.RecordType;
 import com.hardbacknutter.nevertoomanybooks.io.ResultCounters;
 
-public class SyncWriterHelper
+class SyncWriterHelper
         implements DataWriter<ResultCounters> {
-
-    private static final String ERROR_SYNC_SERVER_NULL = "syncServer";
 
     /** Extra arguments for specific writers. The writer must define them. */
     private final Bundle extraArgs = new Bundle();
     /** <strong>What</strong> is going to be exported. */
     @NonNull
     private final EnumSet<RecordType> recordTypes = EnumSet.noneOf(RecordType.class);
+    /** <strong>Where</strong> we write to. */
+    @NonNull
+    private final SyncServer syncServer;
     @SuppressWarnings("FieldNotUsedInToString")
     @Nullable
     private DataWriter<ResultCounters> dataWriter;
-    /** <strong>Where</strong> we write to. */
-    @Nullable
-    private final SyncServer syncServer;
     /** If a book no longer exists on the server, should we delete the local book. */
     private boolean deleteLocalBooks;
     /**
@@ -72,18 +70,13 @@ public class SyncWriterHelper
     /**
      * Constructor.
      *
-     * @param syncServerId to write to
+     * @param syncServer to write to
      */
-    SyncWriterHelper(@NonNull final SyncServerId syncServerId) {
-        this.syncServer = syncServerId.create();
+    SyncWriterHelper(@NonNull final SyncServer syncServer) {
+        this.syncServer = syncServer;
 
         // set the default
         addRecordType(RecordType.Books, RecordType.Cover);
-    }
-
-    @NonNull
-    SyncServer getSyncServer() {
-        return Objects.requireNonNull(syncServer, ERROR_SYNC_SERVER_NULL);
     }
 
     /**
@@ -169,7 +162,6 @@ public class SyncWriterHelper
                    StorageException,
                    IOException {
 
-        Objects.requireNonNull(syncServer, ERROR_SYNC_SERVER_NULL);
         if (getRecordTypes().isEmpty()) {
             throw new IllegalArgumentException("helper.getRecordTypes().isEmpty()");
         }
