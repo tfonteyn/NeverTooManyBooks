@@ -147,8 +147,6 @@ public class SyncWriterHelper
 
     /**
      * Set the flag to delete locale books or not.
-     * <p>
-     * Dev. note: There is no 'get' as we ALWAYS want the default to be 'false'
      *
      * @param deleteLocalBooks flag
      */
@@ -179,7 +177,7 @@ public class SyncWriterHelper
         try {
             dataWriter = syncServer.createWriter(context,
                                                  getRecordTypes(),
-                                                 isIncremental(),
+                                                 incremental,
                                                  deleteLocalBooks,
                                                  extraArgs);
             return dataWriter.write(context, progressListener);
@@ -216,13 +214,11 @@ public class SyncWriterHelper
     @NonNull
     public String toString() {
         return "SyncWriterHelper{"
-               + "DataWriterHelperBase{"
                + "recordTypes=" + recordTypes
-               + ", incremental=" + isIncremental()
-               + '}'
-               + ", syncServer=" + syncServer
+               + ", incremental=" + incremental
                + ", deleteLocalBooks=" + deleteLocalBooks
                + ", extraArgs=" + extraArgs
+               + ", syncServer=" + syncServer
                + '}';
     }
 }

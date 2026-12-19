@@ -56,7 +56,7 @@ final class SyncReaderHelper
     @NonNull
     private final SyncServer syncServer;
 
-    /** <strong>How</strong> to handle individual fields. Can be {@code null} when unused. */
+    /** <strong>How</strong> to handle individual fields. */
     @NonNull
     private final SyncProcessor.Builder syncProcessorBuilder;
 
@@ -106,8 +106,8 @@ final class SyncReaderHelper
      *
      * @see #setRecordType(boolean, RecordType...)
      */
-    @SuppressWarnings("WeakerAccess")
-    public void addRecordType(@NonNull final RecordType... recordTypes) {
+    @SuppressWarnings({"WeakerAccess", "SameParameterValue"})
+    void addRecordType(@NonNull final RecordType... recordTypes) {
         if (recordTypes.length > 0) {
             this.recordTypes.addAll(Arrays.asList(recordTypes));
         }
@@ -119,8 +119,8 @@ final class SyncReaderHelper
      * @param add         {@code true} to add, {@code false} to remove
      * @param recordTypes to add/remove
      */
-    public void setRecordType(final boolean add,
-                              @NonNull final RecordType... recordTypes) {
+    void setRecordType(final boolean add,
+                       @NonNull final RecordType... recordTypes) {
         if (recordTypes.length > 0) {
             if (add) {
                 this.recordTypes.addAll(Arrays.asList(recordTypes));
@@ -136,7 +136,7 @@ final class SyncReaderHelper
      * @return a new Set
      */
     @NonNull
-    public Set<RecordType> getRecordTypes() {
+    Set<RecordType> getRecordTypes() {
         // sanity check
         recordTypes.remove(RecordType.MetaData);
         return recordTypes;
@@ -148,7 +148,7 @@ final class SyncReaderHelper
      * @return option
      */
     @NonNull
-    public Updates getUpdateOption() {
+    Updates getUpdateOption() {
         return updateOption;
     }
 
@@ -157,7 +157,7 @@ final class SyncReaderHelper
      *
      * @param updateOption option
      */
-    public void setUpdateOption(@NonNull final Updates updateOption) {
+    void setUpdateOption(@NonNull final Updates updateOption) {
         this.updateOption = updateOption;
     }
 
@@ -238,11 +238,11 @@ final class SyncReaderHelper
         //  the fields in the syncProcessorBuilder!
 
         return syncServer.createReader(context,
-                                       getRecordTypes(), syncProcessorBuilder, syncDate,
-                                       getUpdateOption(),
+                                       getRecordTypes(),
+                                       syncProcessorBuilder, syncDate,
+                                       updateOption,
                                        extraArgs);
     }
-
 
     /**
      * Read the {@link SyncReaderMetaData} object from the backup.
@@ -257,6 +257,7 @@ final class SyncReaderHelper
      * @throws IOException          on generic/other IO failures
      * @see DataReader
      */
+    @Override
     @NonNull
     public Optional<SyncReaderMetaData> readMetaData(@NonNull final Context context)
             throws DataReaderException,
@@ -300,8 +301,9 @@ final class SyncReaderHelper
      * @throws IllegalArgumentException if there are no record-types to read
      * @see DataReader
      */
-    @NonNull
+    @Override
     @WorkerThread
+    @NonNull
     public ResultCounters read(@NonNull final Context context,
                                @NonNull final ProgressListener progressListener)
             throws DataReaderException,
@@ -327,9 +329,7 @@ final class SyncReaderHelper
         }
     }
 
-    /**
-     * Request to cancel the operation.
-     */
+    @Override
     @AnyThread
     public void cancel() {
         synchronized (this) {
@@ -343,11 +343,9 @@ final class SyncReaderHelper
     @NonNull
     public String toString() {
         return "SyncReaderHelper{"
-               + "DataReaderHelperBase{"
                + "recordTypes=" + recordTypes
-               + ", updateOption=" + getUpdateOption()
+               + ", updateOption=" + updateOption
                + ", metadata=" + metadata
-               + '}'
                + ", syncDate=" + syncDate
                + ", extraArgs=" + extraArgs
                + ", syncProcessorBuilder=" + syncProcessorBuilder
