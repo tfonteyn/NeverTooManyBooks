@@ -33,15 +33,9 @@
         style="@style/FragmentRoot.ConstraintLayout"
         >
 
-        <!-- actual text will have a 'help' url embedded -->
-        <TextView
-            android:id="@+id/inf_ext_not_installed"
-            style="@style/Text.Error"
-            android:layout_marginStart="@dimen/field_margin_start"
-            android:layout_marginTop="@dimen/section_margin_top"
-            android:layout_marginEnd="@dimen/field_margin_end"
-            android:drawableStart="@drawable/warning_24px"
-            android:drawablePadding="@dimen/field_margin_inline"
+        <com.hardbacknutter.nevertoomanybooks.widgets.DismissibleBanner
+            android:id="@+id/err_calibre_plugin_not_installed"
+            style="@style/Calibre.PluginMessage"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -57,7 +51,7 @@
             android:layout_height="wrap_content"
             android:text="@string/lbl_library"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/inf_ext_not_installed"
+            app:layout_constraintTop_toBottomOf="@id/err_calibre_plugin_not_installed"
             tools:ignore="UseCompatTextViewDrawableXml"
             />
 
@@ -137,9 +131,9 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_margin="@dimen/container_margin"
+            android:clipToPadding="false"
             android:nestedScrollingEnabled="true"
             android:visibility="gone"
-            android:clipToPadding="false"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             app:layout_constraintBottom_toBottomOf="parent"

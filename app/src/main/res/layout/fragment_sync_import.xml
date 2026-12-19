@@ -61,12 +61,24 @@
             tools:ignore="MissingConstraints"
             />
 
+        <!-- Not part of 'group_calibre'. Visibility is always set from code. -->
+        <com.hardbacknutter.nevertoomanybooks.widgets.DismissibleBanner
+            android:id="@+id/err_calibre_plugin_not_installed"
+            style="@style/Calibre.PluginMessage"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="UseCompatTextViewDrawableXml"
+            tools:text="@string/warning_calibre_plugin_not_installed"
+            tools:visibility="visible" />
+
         <TextView
             android:id="@+id/header"
             style="@style/Text.Header"
             android:text="@string/lbl_import_options"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/err_calibre_plugin_not_installed"
             />
 
         <com.google.android.material.textfield.TextInputLayout

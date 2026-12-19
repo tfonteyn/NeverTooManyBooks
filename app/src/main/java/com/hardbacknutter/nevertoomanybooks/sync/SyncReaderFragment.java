@@ -332,6 +332,17 @@ public class SyncReaderFragment
 
     private void showCalibreMetaData(@NonNull final CalibreSyncReaderMetaData metaData) {
 
+        if (metaData.getPluginInfo().isInstalled()) {
+            vb.errCalibrePluginNotInstalled.setVisibility(View.GONE);
+        } else {
+            final String msg =
+                    getString(R.string.a_space_b,
+                              getString(R.string.warning_calibre_plugin_not_installed),
+                              getString(R.string.info_select_help_for_more_info));
+            vb.errCalibrePluginNotInstalled.setText(msg);
+            vb.errCalibrePluginNotInstalled.setVisibility(View.VISIBLE);
+        }
+
         final List<CalibreLibrary> libraries = metaData.getAllLibraries();
 
         if (libraries.size() == 1) {

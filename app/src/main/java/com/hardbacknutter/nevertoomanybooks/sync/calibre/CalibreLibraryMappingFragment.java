@@ -209,14 +209,14 @@ public class CalibreLibraryMappingFragment
         vb.getRoot().setVisibility(View.VISIBLE);
 
         if (vm.getPluginInfo().isInstalled()) {
-            vb.infExtNotInstalled.setVisibility(View.GONE);
+            vb.errCalibrePluginNotInstalled.setVisibility(View.GONE);
         } else {
             final String msg =
                     getString(R.string.a_space_b,
                               getString(R.string.warning_calibre_plugin_not_installed),
                               getString(R.string.info_select_help_for_more_info));
-            vb.infExtNotInstalled.setText(msg);
-            vb.infExtNotInstalled.setVisibility(View.VISIBLE);
+            vb.errCalibrePluginNotInstalled.setText(msg);
+            vb.errCalibrePluginNotInstalled.setVisibility(View.VISIBLE);
         }
     }
 
