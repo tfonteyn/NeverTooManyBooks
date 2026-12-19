@@ -73,7 +73,7 @@ public class CalibreLibraryMappingViewModel
         return libraries;
     }
 
-    void extractLibraryData(@NonNull final CalibreSyncReaderMetaData metaData) {
+    void processMetaData(@NonNull final CalibreSyncReaderMetaData metaData) {
 
         // at this moment, all server libs have been synced with our database
         // and are mapped to a valid bookshelf

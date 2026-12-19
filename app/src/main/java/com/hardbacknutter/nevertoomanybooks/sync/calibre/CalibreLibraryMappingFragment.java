@@ -36,6 +36,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.net.ConnectException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -114,9 +115,12 @@ public class CalibreLibraryMappingFragment
 
         getToolbar().addMenuProvider(new ToolbarMenuProvider(), getViewLifecycleOwner());
 
-        vm.onReadMetaDataFinished().observe(getViewLifecycleOwner(), this::onMetaDataRead);
-        vm.onReadMetaDataCancelled().observe(getViewLifecycleOwner(), this::onMetaDataCancelled);
-        vm.onReadMetaDataFailure().observe(getViewLifecycleOwner(), this::onMetaDataFailure);
+        vm.onReadMetaDataFinished()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataFinished);
+        vm.onReadMetaDataCancelled()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataCancelled);
+        vm.onReadMetaDataFailure()
+          .observe(getViewLifecycleOwner(), this::onReadMetaDataFailure);
 
         //noinspection DataFlowIssue
         libraryAdapter = new EntityArrayAdapter<>(getContext(), vm.getLibraries());
@@ -163,36 +167,44 @@ public class CalibreLibraryMappingFragment
         vm.readMetaData();
     }
 
-    private void onMetaDataRead(@NonNull final LiveDataEvent<Optional<SyncReaderMetaData>>
-                                        message) {
+    private void onReadMetaDataFinished(
+            @NonNull final LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+
         closeProgressDialog();
 
         message.process(optMetaData -> optMetaData.ifPresent(metaData -> {
             Objects.requireNonNull(metaData);
-            vm.extractLibraryData((CalibreSyncReaderMetaData) metaData);
+            vm.processMetaData((CalibreSyncReaderMetaData) metaData);
             libraryAdapter.notifyDataSetChanged();
 
             showOptions();
         }));
     }
 
-    private void onMetaDataCancelled(@NonNull final LiveDataEvent<Optional<SyncReaderMetaData>>
-                                             message) {
+    private void onReadMetaDataCancelled(
+            @NonNull final LiveDataEvent<Optional<SyncReaderMetaData>> message) {
+
         closeProgressDialog();
 
         message.process(ignored -> showMessageAndFinishActivity(getString(R.string.cancelled)));
     }
 
-    private void onMetaDataFailure(@NonNull final LiveDataEvent<Throwable> message) {
+    private void onReadMetaDataFailure(@NonNull final LiveDataEvent<Throwable> message) {
         closeProgressDialog();
 
         message.process(e -> {
-            final Context context = getContext();
+            final String msg;
+            if (e instanceof ConnectException) {
+                // The server is not running or otherwise not available.
+                // For simplicity, we just say there was a timeout..
+                msg = getString(R.string.httpErrorTimeout);
+            } else {
+                msg = getString(R.string.unknown);
+            }
+
             //noinspection DataFlowIssue
-            ErrorDialog.show(context, TAG, e,
-                             getString(R.string.lbl_calibre_content_server),
-                             getString(R.string.error_network_site_access_failed,
-                                       CalibreContentServer.getHostUrl()),
+            ErrorDialog.show(getContext(), TAG, e,
+                             getString(R.string.lbl_calibre_content_server), msg,
                              (d, w) -> {
                                  d.dismiss();
                                  // just pop, we're always called from a fragment
