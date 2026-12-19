@@ -95,10 +95,10 @@ public interface SyncServer {
     @WorkerThread
     @NonNull
     DataWriter<ResultCounters> createWriter(@NonNull Context context,
-                                               @NonNull Set<RecordType> recordTypes,
-                                               boolean incremental,
-                                               boolean deleteLocalBook,
-                                               @NonNull Bundle extraArgs)
+                                            @NonNull Set<RecordType> recordTypes,
+                                            boolean incremental,
+                                            boolean deleteLocalBook,
+                                            @NonNull Bundle extraArgs)
             throws CertificateException;
 
     /**
@@ -119,8 +119,8 @@ public interface SyncServer {
      * @throws IOException          on generic/other IO failures
      * @see DataReader
      */
-    @NonNull
     @WorkerThread
+    @NonNull
     DataReader<SyncReaderMetaData, ResultCounters> createReader(
             @NonNull Context context,
             @NonNull Set<RecordType> recordTypes,
