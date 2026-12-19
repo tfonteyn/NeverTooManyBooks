@@ -54,18 +54,6 @@ public class SyncReaderViewModel
     }
 
     /**
-     * Get a user-displayable name for the source of the read operation.
-     *
-     * @param context Current context
-     *
-     * @return name
-     */
-    @NonNull
-    String getSourceDisplayName(@NonNull final Context context) {
-        return syncReaderHelper.getSyncServer().getLabel(context);
-    }
-
-    /**
      * Check if we have sufficient data to start an import.
      *
      * @return {@code true} if the "Go" button should be made available

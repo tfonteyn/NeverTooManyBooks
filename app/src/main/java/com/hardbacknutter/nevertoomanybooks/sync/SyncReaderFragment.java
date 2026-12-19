@@ -153,7 +153,7 @@ public class SyncReaderFragment
 
         final Toolbar toolbar = getToolbar();
         //noinspection DataFlowIssue
-        toolbar.setTitle(vm.getSourceDisplayName(getContext()));
+        toolbar.setTitle(vm.getSyncServer().getLabel(getContext()));
 
         toolbar.addMenuProvider(new ToolbarMenuProvider(), getViewLifecycleOwner());
 
