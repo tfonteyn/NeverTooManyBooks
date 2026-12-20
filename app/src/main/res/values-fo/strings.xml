@@ -194,7 +194,8 @@
     <string name="option_code_validity_strict_isbn">Fast ISBN</string>
     <string name="option_code_validity_valid_codes">ISBN og onnur</string>
     <string name="option_code_validity_no_checks">Einki eftirlit</string>
-    <string name="warning_calibre_plugin_not_installed">Ískoytið til Calibre-Innihaldstjænastuna er ikki innsett. Sýndarbrævasøvn verða ikki tæk.</string>
+    <string name="warning_calibre_plugin_not_installed">Ískoytið til Calibre er ikki innsett.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Sýndarbrævasøvn verða ikki tæk.</string>
     <string name="freq_unknown">Ókent</string>
     <plurals name="freq_interval_days">
         <item quantity="one">Dagliga</item>
@@ -264,8 +265,11 @@
     <string name="option_create_calibre_custom_fields">Stovna serstøk teigar á ambætaranum, tá ið tørvur er á tí.</string>
     <string name="lbl_archive_contains">Inniheldur:</string>
     <string name="lbl_calibre_map_bookshelves">Binda bókahillar</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Bara bundin bókahill</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Bara bundin bókahill</string>
+    <string name="X_lbl_calibre_add_new_books">Legg eisini nýggjar bøkur á bundnu bókahillini afturat</string>
     <string name="option_calibre_push_all_known_calibre_books">Áður samstillaðar bøkur á øllum bókahillum.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Bara bøkur á bundnu bókahillini.</string>
-    <string name="lbl_calibre_add_new_books">Legg eisini nýggjar bøkur á bundnu bókahillini afturat</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Bara bøkur á bundnu bókahillini.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Bara bøkur á bundnu bókahillini, nýggjar bøkur íroknaðar.</string>
+    <string name="option_calibre_push_new_or_modified_books">Send bert nýggjar ella broyttar bøkur</string>
+    <string name="lbl_scope">Umfang</string>
 </resources>

@@ -330,7 +330,8 @@
     <string name="lbl_bookshelf">Libreria</string>
     <string name="lbl_bookshelves">Librerie</string>
     <string name="lbl_calibre_content_server">Server di contenuti Calibre</string>
-    <string name="warning_calibre_plugin_not_installed">Il plugin del server di contenuti Calibre non è installato. Le biblioteche virtuali non saranno disponibili.</string>
+    <string name="warning_calibre_plugin_not_installed">Il plugin di Calibre non è installato.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Le biblioteche virtuali non saranno disponibili.</string>
     <string name="lbl_certificate_ca">Certificato CA</string>
     <string name="lbl_certificates">Certificati</string>
     <string name="lbl_clone_style">Duplica stile</string>
@@ -1017,8 +1018,11 @@
     <string name="option_create_calibre_custom_fields">Crea campi personalizzati sul server quando necessario.</string>
     <string name="lbl_archive_contains">Contiene:</string>
     <string name="lbl_calibre_map_bookshelves">Mappa gli scaffali</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Solo lo scaffale mappato</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Solo lo scaffale mappato</string>
+    <string name="X_lbl_calibre_add_new_books">Aggiungi anche i nuovi libri nello scaffale mappato</string>
     <string name="option_calibre_push_all_known_calibre_books">Libri sincronizzati in precedenza su tutti gli scaffali.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Solo i libri nello scaffale mappato.</string>
-    <string name="lbl_calibre_add_new_books">Aggiungi anche i nuovi libri nello scaffale mappato</string>
- </resources>
+    <string name="option_calibre_push_mapped_bookshelf_only">Solo i libri nello scaffale mappato.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Solo i libri nello scaffale mappato, inclusi i nuovi libri.</string>
+    <string name="option_calibre_push_new_or_modified_books">Invia solo libri nuovi o modificati</string>
+    <string name="lbl_scope">Ambito</string>
+</resources>

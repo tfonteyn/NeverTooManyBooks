@@ -329,7 +329,8 @@
     <string name="lbl_bookshelf">Étagère</string>
     <string name="lbl_bookshelves">Étagères</string>
     <string name="lbl_calibre_content_server">Serveur de contenu Calibre</string>
-    <string name="warning_calibre_plugin_not_installed">Le module d’extension du serveur de contenu Calibre n’est pas installé. Les bibliothèques virtuelles ne seront pas disponibles.</string>
+    <string name="warning_calibre_plugin_not_installed">Le module d’extension Calibre n’est pas installé.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Les bibliothèques virtuelles ne seront pas disponibles.</string>
     <string name="lbl_certificate_ca">Certificat CA</string>
     <string name="lbl_certificates">Certificats</string>
     <string name="lbl_clone_style">Cloner le style</string>
@@ -1016,8 +1017,11 @@
     <string name="option_create_calibre_custom_fields">Créer des champs personnalisés sur le serveur si nécessaire.</string>
     <string name="lbl_archive_contains">Contient :</string>
     <string name="lbl_calibre_map_bookshelves">Associer les étagères</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Étagère associée uniquement</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Étagère associée uniquement</string>
+    <string name="X_lbl_calibre_add_new_books">Ajouter également les nouveaux livres de l’étagère associée</string>
     <string name="option_calibre_push_all_known_calibre_books">Livres précédemment synchronisés sur toutes les étagères.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Livres sur l\'étagère associée uniquement.</string>
-    <string name="lbl_calibre_add_new_books">Ajouter également les nouveaux livres de l\'étagère associée</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Livres sur l’étagère associée uniquement.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Livres sur l’étagère associée uniquement, y compris les nouveaux livres.</string>
+    <string name="option_calibre_push_new_or_modified_books">Envoyer uniquement les livres nouveaux ou modifiés</string>
+    <string name="lbl_scope">Périmètre</string>
 </resources>

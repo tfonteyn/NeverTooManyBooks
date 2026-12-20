@@ -67,9 +67,12 @@ public final class PluginInfo {
 
     @NonNull
     static PluginInfo create(@NonNull final JSONObject pluginResponse) {
-        final JSONObject plugin = pluginResponse.getJSONObject("plugin");
+        final JSONObject plugin = pluginResponse.getJSONObject(
+                Endpoints.NtmbGetLibraryInfo.Response.PLUGIN);
 
-        final String[] version = VERSION_PATTERN.split(plugin.getString("version"));
+        final String[] version = VERSION_PATTERN.split(plugin.getString(
+                Endpoints.NtmbGetLibraryInfo.Response.PLUGIN_VERSION
+        ));
         // Dont bother with NumberFormatException. If we throw one its a bug.
         final int major = Integer.parseInt(version[0]);
         final int minor = Integer.parseInt(version[1]);

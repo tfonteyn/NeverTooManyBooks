@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -17,7 +18,9 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  --><!DOCTYPE resources [
+  -->
+
+<!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes „…“ - Regex to find wrong ones: ('|”|‘|’|«|») --><!--suppress LongLine --><resources>
@@ -345,7 +348,8 @@
     <string name="lbl_bookshelf">Police s knihami</string>
     <string name="lbl_bookshelves">Police s knihami</string>
     <string name="lbl_calibre_content_server">Server s obsahem Calibre</string>
-    <string name="warning_calibre_plugin_not_installed">Modul Server s obsahem Calibre není nainstalován. Virtuální knihovny nebudou k dispozici.</string>
+    <string name="warning_calibre_plugin_not_installed">Modul Calibre není nainstalován.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Virtuální knihovny nebudou k dispozici.</string>
     <string name="lbl_certificate_ca">Certifikát CA</string>
     <string name="lbl_certificates">Certifikáty</string>
     <string name="lbl_clone_style">Klonovat styl</string>
@@ -1049,8 +1053,11 @@
     <string name="error_library_not_found">Knihovna nebyla nalezena: %1$s</string>
     <string name="option_create_calibre_custom_fields">Vytvářet na serveru vlastní pole, když je to potřeba.</string>
     <string name="lbl_calibre_map_bookshelves">Mapovat police</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Pouze namapovaná police</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Pouze namapovaná police</string>
+    <string name="X_lbl_calibre_add_new_books">Přidat taky nové knihy z namapované police</string>
     <string name="option_calibre_push_all_known_calibre_books">Dříve synchronizované knihy na všech policích.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Knihy pouze na namapované polici.</string>
-    <string name="lbl_calibre_add_new_books">Přidat taky nové knihy z namapované police</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Knihy pouze na namapované polici.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Knihy pouze na namapované polici, včetně nových knih.</string>
+    <string name="option_calibre_push_new_or_modified_books">Odeslat pouze nové nebo upravené knihy</string>
+    <string name="lbl_scope">Rozsah</string>
 </resources>

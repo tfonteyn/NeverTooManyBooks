@@ -205,6 +205,18 @@
         <item name="android:layout_height">wrap_content</item>
     </style>
 
+    <!-- A TextView just below/overlapping a button.
+         Serves as a summary/info/error field.
+     -->
+    <style name="ButtonSubtext"
+           parent="Widget.MaterialComponents.TextView">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">32dp</item>
+        <item name="android:layout_marginTop">-8dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodySmall</item>
+    </style>
+
     <style name="ReadProgressBar"
            parent="Widget.App.LinearProgressIndicator">
         <item name="android:layout_width">0dp</item>
@@ -263,5 +275,16 @@
         <item name="android:layout_marginTop">@dimen/field_margin_top</item>
         <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
         <item name="android:textIsSelectable">true</item>
+    </style>
+
+    <style name="Calibre.PluginMessage"
+        parent="Banner">
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="contentPaddingTop">0dp</item>
+        <item name="contentPaddingBottom">0dp</item>
+        <item name="android:layout_marginStart">@dimen/field_margin_start</item>
+        <item name="android:layout_marginEnd">@dimen/field_margin_end</item>
+        <item name="android:layout_marginTop">@dimen/section_margin_top</item>
+        <item name="android:drawablePadding">@dimen/field_margin_inline</item>
     </style>
 </resources>

@@ -43,7 +43,6 @@ import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.PermissionRe
 import com.hardbacknutter.nevertoomanybooks.databinding.FragmentSyncCalibreBinding;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncReaderFragment;
 import com.hardbacknutter.nevertoomanybooks.sync.SyncServerId;
-import com.hardbacknutter.nevertoomanybooks.sync.SyncWriterFragment;
 import com.hardbacknutter.util.insets.InsetsListenerBuilder;
 
 /**
@@ -121,8 +120,8 @@ public class CalibreSyncFragment
             if (CalibreContentServer.getHostUrl().isEmpty()) {
                 openSettings();
             } else {
-                onClick(() -> replaceFragment(SyncWriterFragment.create(SyncServerId.Calibre),
-                                              SyncWriterFragment.TAG));
+                onClick(() -> replaceFragment(CalibreSyncWriterFragment.create(),
+                                              CalibreSyncWriterFragment.TAG));
             }
         });
     }

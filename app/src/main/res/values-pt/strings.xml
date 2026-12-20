@@ -489,7 +489,8 @@
     <string name="pe_bob_cover_long_click_popupmenu">Com um clique longo na imagem da capa.</string>
     <string name="pt_bob_cover_scale">Tamanho da imagem de capa</string>
     <string name="error_import_csv_column_count_mismatch">Incompatibilidade de contagem de colunas na linha %1$d</string>
-    <string name="warning_calibre_plugin_not_installed">O plugin do servidor de conteúdos do Calibre não está instalado. As bibliotecas virtuais não estarão disponíveis.</string>
+    <string name="warning_calibre_plugin_not_installed">O plugin do Calibre não está instalado.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">As bibliotecas virtuais não estarão disponíveis.</string>
     <string name="tip_booklist_style_properties">Utilize este ecrã para definir as características de um estilo específico. Pode alterar o nome, editar os agrupamentos para alterar a hierarquia e ajustar uma variedade de outras preferências para criar um estilo que considere útil.</string>
     <string name="tip_series_book_may_appear_more_than_once">Se os livros forem apresentados em todas as séries a que pertencem, podem aparecer várias vezes na lista. A eliminação de um desses livros tem o efeito de remover todos os exemplares da lista.</string>
     <string name="size_x_small">Muito Pequeno</string>
@@ -1015,8 +1016,11 @@
     <string name="warning_calibre_plugin_update_required">É necessária uma atualização do suplemento do Calibre.</string>
     <string name="option_create_calibre_custom_fields">Criar campos personalizados no servidor quando necessário.</string>
     <string name="lbl_calibre_map_bookshelves">Mapear estantes</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Apenas a estante mapeada</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Apenas a estante mapeada</string>
+    <string name="X_lbl_calibre_add_new_books">Adicionar também novos livros na estante mapeada</string>
     <string name="option_calibre_push_all_known_calibre_books">Livros previamente sincronizados em todas as estantes.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Apenas livros na estante mapeada.</string>
-    <string name="lbl_calibre_add_new_books">Adicionar também novos livros na estante mapeada</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Apenas livros na estante mapeada.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Apenas livros na estante mapeada, incluindo livros novos.</string>
+    <string name="option_calibre_push_new_or_modified_books">Enviar apenas livros novos ou modificados</string>
+    <string name="lbl_scope">Escopo</string>
 </resources>

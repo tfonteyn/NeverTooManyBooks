@@ -20,6 +20,8 @@
 
 package com.hardbacknutter.nevertoomanybooks.sync;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -31,17 +33,17 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 
-import com.hardbacknutter.nevertoomanybooks.activityresultcontracts.ContractOutput;
-
 /**
  * Bundle encoding is always an {@link EnumSet}.
  */
 public enum SyncContractOutput
-        implements Parcelable, ContractOutput {
+        implements Parcelable {
     /** Data was imported; i.e. local changes were made. */
     Read,
     /** Data was exported/written; no local changes done. */
-    Write;
+    Write,
+    /** Data was deleted; i.e. local changes were made. */
+    Delete;
 
     /** {@link Parcelable}. */
     public static final Creator<SyncContractOutput> CREATOR = new Creator<>() {
@@ -75,14 +77,25 @@ public enum SyncContractOutput
         return EnumSet.noneOf(SyncContractOutput.class);
     }
 
-    @Override
     @NonNull
-    public Bundle toBundle() {
+    static Bundle toBundle(@NonNull final EnumSet<SyncContractOutput> set) {
         final Bundle args = new Bundle(1);
-        // We can put a set, transform it to a list
-        final ArrayList<SyncContractOutput> list = new ArrayList<>(EnumSet.of(this));
+        // We cannot 'put' a Set, transform it to a list
+        final ArrayList<SyncContractOutput> list = new ArrayList<>(set);
         args.putParcelableArrayList(BKEY_RESULT, list);
         return args;
+    }
+
+    /**
+     * Send the output/results and finish the given Activity.
+     *
+     * @param activity to finish
+     * @param set      to send
+     */
+    public static void finishActivityAndSend(@NonNull final Activity activity,
+                                             @NonNull final EnumSet<SyncContractOutput> set) {
+        activity.setResult(Activity.RESULT_OK, new Intent().putExtras(toBundle(set)));
+        activity.finish();
     }
 
     @Override

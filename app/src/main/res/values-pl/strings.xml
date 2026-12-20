@@ -339,7 +339,8 @@
     <string name="lbl_bookshelf">Półka</string>
     <string name="lbl_bookshelves">Wybierz półki</string>
     <string name="lbl_calibre_content_server">Serwer zawartości Calibre</string>
-    <string name="warning_calibre_plugin_not_installed">Wtyczka serwera zawartości Calibre nie jest zainstalowana. Wirtualne biblioteki nie będą dostępne.</string>
+    <string name="warning_calibre_plugin_not_installed">Wtyczka Calibre nie jest zainstalowana.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Wirtualne biblioteki nie będą dostępne.</string>
     <string name="lbl_certificate_ca">Certyfikat urzędu certyfikacji</string>
     <string name="lbl_certificates">Certyfikaty</string>
     <string name="lbl_clone_style">Duplikat stylu</string>
@@ -1044,8 +1045,11 @@
     <string name="option_create_calibre_custom_fields">Utwórz pola niestandardowe na serwerze, gdy jest to wymagane.</string>
     <string name="lbl_archive_contains">Zawiera:</string>
     <string name="lbl_calibre_map_bookshelves">Mapuj półki</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Tylko zmapowana półka</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Tylko zmapowana półka</string>
+    <string name="X_lbl_calibre_add_new_books">Dodaj również nowe książki ze zmapowanej półki</string>
     <string name="option_calibre_push_all_known_calibre_books">Wcześniej zsynchronizowane książki na wszystkich półkach.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Tylko książki na zmapowanej półce.</string>
-    <string name="lbl_calibre_add_new_books">Dodaj również nowe książki ze zmapowanej półki</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Tylko książki na zmapowanej półce.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Tylko książki na zmapowanej półce, w tym nowe książki.</string>
+    <string name="option_calibre_push_new_or_modified_books">Wyślij tylko nowe lub zmodyfikowane książki</string>
+    <string name="lbl_scope">Zakres</string>
 </resources>

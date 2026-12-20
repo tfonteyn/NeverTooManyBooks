@@ -45,6 +45,7 @@ import java.net.ConnectException;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -474,26 +475,32 @@ public class SyncReaderFragment
     private void onReadDataFinished(@NonNull final LiveDataEvent<ResultCounters> message) {
         closeProgressDialog();
 
-        message.process(readerResults ->
-                                onReadDataFinished(R.string.info_import_complete, readerResults));
+        message.process(resultCounters ->
+                                onReadDataFinished(R.string.info_import_complete, resultCounters));
     }
 
     /**
      * Import finished/cancelled: Step 2: Inform the user.
      *
      * @param titleId for the dialog title; reports success or cancelled.
-     * @param result  of the import
+     * @param resultCounters  of the import
      */
     private void onReadDataFinished(@StringRes final int titleId,
-                                    @NonNull final ResultCounters result) {
+                                    @NonNull final ResultCounters resultCounters) {
         final Context context = getContext();
         final String report;
         //noinspection DataFlowIssue
-        final List<String> bulletPoints = result.createReport(context);
+        final List<String> bulletPoints = resultCounters.createReport(context);
         if (bulletPoints.isEmpty()) {
             report = context.getString(R.string.info_nothing_to_do);
         } else {
             report = String.join("\n", bulletPoints);
+        }
+
+        // Always report back we have done a 'Read' (as opposed to a 'Write')
+        final EnumSet<SyncContractOutput> result = EnumSet.of(SyncContractOutput.Read);
+        if (resultCounters.booksDeleted > 0) {
+            result.add(SyncContractOutput.Delete);
         }
 
         new MaterialAlertDialogBuilder(context)
@@ -502,7 +509,7 @@ public class SyncReaderFragment
                 .setMessage(report)
                 .setPositiveButton(R.string.action_done, (d, w) -> {
                     //noinspection DataFlowIssue
-                    SyncContractOutput.Read.finishActivityAndSend(getActivity());
+                    SyncContractOutput.finishActivityAndSend(getActivity(), result);
                 })
                 .create()
                 .show();
@@ -511,9 +518,9 @@ public class SyncReaderFragment
     private void onReadDataCancelled(@NonNull final LiveDataEvent<ResultCounters> message) {
         closeProgressDialog();
 
-        message.process(optReaderResults -> {
-            if (optReaderResults != null) {
-                onReadDataFinished(R.string.info_import_partially_complete, optReaderResults);
+        message.process(resultCounters -> {
+            if (resultCounters != null) {
+                onReadDataFinished(R.string.info_import_partially_complete, resultCounters);
             } else {
                 showMessageAndFinishActivity(getString(R.string.cancelled));
             }

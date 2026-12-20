@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -17,7 +18,9 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  --><!DOCTYPE resources [
+  -->
+
+<!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes ”…”  - Regex to find wrong ones: ('|„|“|‘|’|«|») --><!--suppress LongLine --><resources xmlns:tools="http://schemas.android.com/tools">
@@ -272,7 +275,8 @@
     <string name="info_builtin_style_asterix">(* standardstilar)</string>
     <string name="info_bulk_set_bookshelves">Välj bokhyllorna du vill tilldela alla böcker som listas under den valda noden.</string>
     <string name="info_bulk_set_location">Välj platsen du vill tilldela alla böcker som listas under den valda noden.</string>
-    <string name="warning_calibre_plugin_not_installed">Tillägget för calibres innehållsserver är inte installerat. Virtuella bibliotek kommer inte att vara tillgängliga.</string>
+    <string name="warning_calibre_plugin_not_installed">Tillägget för Calibre är inte installerat.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Virtuella bibliotek kommer inte att vara tillgängliga.</string>
     <string name="info_cleanup_files">Rensningsbara filer använder för närvarande %1$s på SD-kortet. Loggfiler och annan data sparas på SD-kortet vid varje uppgradering, när du säkerhetskopierar databasen eller om appen kraschar. Tryck på knappen nedan för att rensa dessa filer från ditt SD-kort. Om du har problem med krascher eller andra fel, överväg att använda ”%2$s”-knappen först.</string>
     <string name="info_displaying_n_books_in_m_entries">%1$d böcker, i %2$d poster</string>
     <string name="info_download_successful">Nedladdningen lyckades</string>
@@ -1004,8 +1008,11 @@
     <string name="option_create_calibre_custom_fields">Skapa anpassade fält på servern när det behövs.</string>
     <string name="lbl_archive_contains">Innehåller:</string>
     <string name="lbl_calibre_map_bookshelves">Karta över bokhyllor</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Endast kartlagd bokhylla</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Endast kartlagd bokhylla</string>
+    <string name="X_lbl_calibre_add_new_books">Lägg även till nya böcker i den kartlagda bokhyllan</string>
     <string name="option_calibre_push_all_known_calibre_books">Tidigare synkroniserade böcker i alla bokhyllor.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Endast böcker på den kartlagda bokhyllan.</string>
-    <string name="lbl_calibre_add_new_books">Lägg även till nya böcker i den kartlagda bokhyllan</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Endast böcker på den kartlagda bokhyllan.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Endast böcker på den kartlagda bokhyllan, inklusive nya böcker.</string>
+    <string name="option_calibre_push_new_or_modified_books">Skicka bara nya eller ändrade böcker</string>
+    <string name="lbl_scope">Omfattning</string>
 </resources>

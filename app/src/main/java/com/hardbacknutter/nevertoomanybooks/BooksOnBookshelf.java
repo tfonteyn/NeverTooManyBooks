@@ -631,8 +631,9 @@ public class BooksOnBookshelf
             if (calibreSyncLauncher == null) {
                 calibreSyncLauncher = registerForActivityResult(
                         new CalibreSyncContract(), result -> {
-                            // If we imported anything at all... rebuild
-                            if (result.contains(SyncContractOutput.Read)) {
+                            // If we changed anything locally... rebuild
+                            if (result.contains(SyncContractOutput.Read)
+                            || result.contains(SyncContractOutput.Delete)) {
                                 vm.setForceRebuildInOnResume();
                             }
                         });
@@ -643,8 +644,9 @@ public class BooksOnBookshelf
             if (stripInfoSyncLauncher == null) {
                 stripInfoSyncLauncher = registerForActivityResult(
                         new StripInfoSyncContract(), result -> {
-                            // If we imported anything at all... rebuild
-                            if (result.contains(SyncContractOutput.Read)) {
+                            // If we changed anything locally... rebuild
+                            if (result.contains(SyncContractOutput.Read)
+                                || result.contains(SyncContractOutput.Delete)) {
                                 vm.setForceRebuildInOnResume();
                             }
                         });

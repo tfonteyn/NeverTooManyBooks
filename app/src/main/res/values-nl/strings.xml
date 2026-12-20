@@ -253,7 +253,8 @@
     <string name="info_all_books_have_covers">Alle boeken op deze boekenplank hebben omslagen</string>
     <string name="info_authorized">Geautoriseerd</string>
     <string name="info_backup_successful">Back-up succesvol</string>
-    <string name="warning_calibre_plugin_not_installed">De Calibre content-server plugin is niet geïnstalleerd. Virtuele bibliotheken zullen niet beschikbaar zijn.</string>
+    <string name="warning_calibre_plugin_not_installed">De Calibre plugin is niet geïnstalleerd.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Virtuele bibliotheken zullen niet beschikbaar zijn.</string>
     <string name="info_cleanup_files">Permanent te verwijderen bestanden nemen %1$s van uw SD-kaart in beslag. Log-bestanden en andere gegevens worden opgeslagen op uw SD-kaart bij iedere upgrade, na elke back-up van de database of wanneer de toepassing crasht. Tik op de knop hieronder om deze bestanden permanent te verwijderen van uw SD-kaart. Als je crashes ondervindt of andere fouten, overweeg dan eerst de „%2$s” optie te gebruiken.</string>
     <string name="info_displaying_n_books_in_m_entries">%1$d boeken, in %2$d slots</string>
     <string name="info_tap_to_move_tag">Tik op een tag om deze te verplaatsen van/naar het boek.</string>
@@ -1003,8 +1004,11 @@
     <string name="option_create_calibre_custom_fields">Aangepaste velden op de server aanmaken indien nodig.</string>
     <string name="lbl_archive_contains">Bevat:</string>
     <string name="lbl_calibre_map_bookshelves">Boekenplanken koppelen</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Alleen gekoppelde boekenplank</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Alleen gekoppelde boekenplank</string>
+    <string name="X_lbl_calibre_add_new_books">Ook nieuwe boeken op de gekoppelde boekenplank toevoegen</string>
     <string name="option_calibre_push_all_known_calibre_books">Eerder gesynchroniseerde boeken op alle boekenplanken.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Alleen boeken op de gekoppelde boekenplank.</string>
-    <string name="lbl_calibre_add_new_books">Ook nieuwe boeken op de gekoppelde boekenplank toevoegen</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Alleen boeken op de gekoppelde boekenplank.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Alleen boeken op de gekoppelde boekenplank, inclusief nieuwe boeken.</string>
+    <string name="option_calibre_push_new_or_modified_books">Alleen nieuwe of gewijzigde boeken pushen</string>
+    <string name="lbl_scope">Bereik</string>
 </resources>

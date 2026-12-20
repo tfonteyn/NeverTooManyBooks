@@ -238,11 +238,10 @@ public class CalibreContentServerReader
                 return results;
             }
 
-            @SuppressWarnings("DataFlowIssue")
             final String libraryStringId = library.getLibraryStringId();
 
             final JSONObject response = fetchBookIds(libraryStringId);
-            if (response.getInt(CalibreContentServer.RESPONSE_TAG_TOTAL_NUM) == 0) {
+            if (response.getInt(Endpoints.RESPONSE_TOTAL_NUM) == 0) {
                 // abort; this should never happen... flw
                 return results;
             }
@@ -252,7 +251,7 @@ public class CalibreContentServerReader
             }
 
             final List<Integer> bookIds =
-                    parseBookIds(response, CalibreContentServer.RESPONSE_TAG_BOOK_IDS);
+                    parseBookIds(response, Endpoints.RESPONSE_BOOK_IDS);
             // Paranoia...
             if (bookIds.isEmpty()) {
                 // abort; this should never happen... flw

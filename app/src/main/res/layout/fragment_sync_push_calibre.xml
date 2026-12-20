@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ @Copyright 2018-2026 HardBackNutter
+  ~ @License GNU General Public License
+  ~
+  ~ This file is part of NeverTooManyBooks.
+  ~
+  ~ NeverTooManyBooks is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ NeverTooManyBooks is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+  ~ See the GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
+  -->
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/FragmentRoot.NestedScroller"
+    tools:context=".FragmentHostActivity"
+    >
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/FragmentRoot.ConstraintLayout"
+        >
+
+        <!--suppress LongLine -->
+        <com.hardbacknutter.nevertoomanybooks.core.widgets.ConstraintRadioGroup
+            android:id="@+id/rbg_books"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:constraint_referenced_ids="rb_push_previously_synced_all_bookshelves,rb_push_mapped_bookshelf_only,rb_push_mapped_bookshelf_including_new_books"
+            tools:ignore="MissingConstraints"
+            />
+
+        <com.hardbacknutter.nevertoomanybooks.widgets.DismissibleBanner
+            android:id="@+id/err_calibre_plugin_not_installed"
+            style="@style/Calibre.PluginMessage"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="UseCompatTextViewDrawableXml"
+            tools:text="@string/warning_calibre_plugin_not_installed"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/header"
+            style="@style/Text.Header"
+            android:text="@string/lbl_export_options"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/err_calibre_plugin_not_installed"
+            />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/lbl_calibre_library"
+            style="@style/Calibre.Library.Selection"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header"
+            >
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/calibre_library"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                tools:ignore="LabelFor"
+                tools:text="@sample/data.json/library/name"
+                />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/calibre_mapped_bookshelf"
+            style="@style/Calibre.Library.Bookshelf"
+            android:layout_width="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/lbl_calibre_library"
+            app:layout_constraintTop_toBottomOf="@id/lbl_calibre_library"
+            tools:text="Bookshelf: My Books"
+            />
+
+        <TextView
+            android:id="@+id/scope_header"
+            style="@style/Text.Header.Small"
+            app:layout_constraintStart_toStartOf="@id/lbl_calibre_library"
+            app:layout_constraintTop_toBottomOf="@id/calibre_mapped_bookshelf"
+            android:text="@string/lbl_scope"
+            />
+
+        <RadioButton
+            android:id="@+id/rb_push_previously_synced_all_bookshelves"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/field_margin_start"
+            android:checked="true"
+            android:text="@string/option_calibre_push_all_known_calibre_books"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
+            app:layout_constraintTop_toBottomOf="@id/scope_header"
+            app:layout_constraintWidth_default="wrap"
+            />
+
+        <RadioButton
+            android:id="@+id/rb_push_mapped_bookshelf_only"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/field_margin_start"
+            android:text="@string/option_calibre_push_mapped_bookshelf_only"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
+            app:layout_constraintTop_toBottomOf="@id/rb_push_previously_synced_all_bookshelves"
+            app:layout_constraintWidth_default="wrap"
+            />
+
+        <RadioButton
+            android:id="@+id/rb_push_mapped_bookshelf_including_new_books"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/field_margin_start"
+            android:text="@string/option_calibre_push_mapped_bookshelf_including_new_books"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
+            app:layout_constraintTop_toBottomOf="@id/rb_push_mapped_bookshelf_only"
+            app:layout_constraintWidth_default="wrap"
+            />
+
+        <TextView
+            android:id="@+id/calibre_mapped_bookshelf_add_new_books_warning"
+            style="@style/ButtonSubtext"
+            android:text="@string/warning_calibre_plugin_update_required"
+            android:textColor="?attr/colorError"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/rb_push_mapped_bookshelf_including_new_books"
+            app:layout_constraintTop_toBottomOf="@id/rb_push_mapped_bookshelf_including_new_books"
+            tools:visibility="visible" />
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/options_divider"
+            style="@style/Widget.Material3.MaterialDivider"
+            android:layout_marginTop="@dimen/section_margin_top"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/calibre_mapped_bookshelf_add_new_books_warning"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+
+        <CheckBox
+            android:id="@+id/cbx_covers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/field_margin_start"
+            android:checked="true"
+            android:text="@string/lbl_images"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/options_divider"
+            />
+
+        <CheckBox
+            android:id="@+id/cbx_incremental"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/field_margin_start"
+            android:checked="true"
+            android:text="@string/option_calibre_push_new_or_modified_books"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cbx_covers"
+            />
+
+        <CheckBox
+            android:id="@+id/cbx_delete_removed_books"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:layout_marginStart="@dimen/field_margin_start"
+            android:text="@string/option_delete_removed_books"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cbx_incremental"
+            app:layout_constraintWidth_default="wrap"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

@@ -329,7 +329,8 @@
     <string name="lbl_bookshelf">Estantería</string>
     <string name="lbl_bookshelves">Estanterías</string>
     <string name="lbl_calibre_content_server">Servidor de contenido de Calibre</string>
-    <string name="warning_calibre_plugin_not_installed">El complemento del servidor de contenido de Calibre no está instalado. Las bibliotecas virtuales no estarán disponibles.</string>
+    <string name="warning_calibre_plugin_not_installed">El complemento de Calibre no está instalado.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Las bibliotecas virtuales no estarán disponibles.</string>
     <string name="lbl_certificate_ca">Certificado de CA</string>
     <string name="lbl_certificates">Certificados</string>
     <string name="lbl_clone_style">Duplicar estilo</string>
@@ -1024,8 +1025,11 @@
     <string name="warning_calibre_plugin_update_required">Se requiere actualizar el complemento de Calibre.</string>
     <string name="option_create_calibre_custom_fields">Crear campos personalizados en el servidor cuando sea necesario.</string>
     <string name="lbl_calibre_map_bookshelves">Asignar estanterías</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Solo la estantería asignada</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Solo la estantería asignada</string>
+    <string name="X_lbl_calibre_add_new_books">Añadir también los libros nuevos de la estantería asignada</string>
     <string name="option_calibre_push_all_known_calibre_books">Libros sincronizados anteriormente en todas las estanterías.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Solo los libros de la estantería asignada.</string>
-    <string name="lbl_calibre_add_new_books">Añadir también los libros nuevos de la estantería asignada</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Solo los libros de la estantería asignada.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Solo los libros de la estantería asignada, incluidos los libros nuevos.</string>
+    <string name="option_calibre_push_new_or_modified_books">Enviar solo libros nuevos o modificados</string>
+    <string name="lbl_scope">Ámbito</string>
 </resources>

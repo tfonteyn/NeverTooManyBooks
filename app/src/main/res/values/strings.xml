@@ -1086,13 +1086,6 @@
     <string name="option_import">Import</string>
     <string name="option_backup_and_export"
             translatable="false">@string/title_backup_and_export</string>
-    <!-- Calibre usage: where to download ebooks. -->
-    <string name="option_download_set_folder">Set the download folder</string>
-    <!-- Calibre usage: where to download ebooks. -->
-    <string name="option_download_folder">Local download folder</string>
-    <!-- Calibre usage: menu option.
-         Param 1: the format of the ebook (epub, amz, pdf,..) -->
-    <string name="option_download_ebook_format">Download eBook (%1$s)</string>
     <!-- Whether the menu/options for a particular 'Sync' site are enabled or hidden. -->
     <string name="option_enable_sync_options">Enable sync options</string>
     <!-- endregion -->
@@ -2278,6 +2271,15 @@
     <string name="lbl_virtual_libraries">Virtual libraries in this library</string>
     <!-- Calibre error message when a library name/id is not found. -->
     <string name="error_library_not_found">Library not found: %1$s</string>
+
+    <!-- Calibre usage: where to download ebooks. -->
+    <string name="option_download_set_folder">Set the download folder</string>
+    <!-- Calibre usage: where to download ebooks. -->
+    <string name="option_download_folder">Local download folder</string>
+    <!-- Calibre usage: menu option.
+         Param 1: the format of the ebook (epub, amz, pdf,..) -->
+    <string name="option_download_ebook_format">Download eBook (%1$s)</string>
+
     <!-- Calibre settings: we support a number of (hardcoded for now) custom fields.
          This option is for the user to allow (or deny) creation of them
          on the Calibre Content Server. -->
@@ -2286,20 +2288,21 @@
     <!-- Option on the Calibre sync menu where users can map (link) calibre libraries to local bookshelves. -->
     <string name="lbl_calibre_map_bookshelves">Map bookshelves</string>
 
-    <!-- An option in the Calibre settings during a synchronisation push to the server.
-         See also: option_calibre_push_all_known_calibre_books + option_calibre_push_library_bookshelf_only -->
-    <string name="lbl_calibre_push_mapped_bookshelf">Mapped bookshelf only</string>
-    <!-- summary/help for lbl_calibre_push_mapped_bookshelf. Shown when that option is disabled. -->
+    <!-- An option in the Calibre settings during a synchronisation push to the server. -->
     <string name="option_calibre_push_all_known_calibre_books">Previously synced books on all bookshelves.</string>
-    <!-- summary/help for lbl_calibre_push_mapped_bookshelf. Shown when that option is enabled. -->
-    <string name="option_calibre_push_library_bookshelf_only">Books on the mapped bookshelf only.</string>
+    <!-- An option in the Calibre settings during a synchronisation push to the server. -->
+    <string name="option_calibre_push_mapped_bookshelf_only">Books on the mapped bookshelf only.</string>
+    <!-- An option in the Calibre settings during a synchronisation push to the server. -->
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Books on the mapped bookshelf, including new books.</string>
+    <!-- An option in the Calibre settings during a synchronisation push to the server. -->
+    <string name="option_calibre_push_new_or_modified_books">Only push new or modified books</string>
 
-    <!-- An option in the Calibre settings during a synchronisation push to the server.
-         Related to lbl_calibre_push_mapped_bookshelf -->
-    <string name="lbl_calibre_add_new_books">Also add new books on the mapped bookshelf</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Mapped bookshelf only</string>
+    <string name="X_lbl_calibre_add_new_books">Also add new books on the mapped bookshelf</string>
 
-    <!-- Calibre plugin: installation of the plugin is optional, but without it some functions will not be available.   -->
-    <string name="warning_calibre_plugin_not_installed">Calibre Content Server plugin is not installed. Virtual libraries will not be available.</string>
+    <!-- Calibre plugin: installation of the plugin is optional, but without it some features will not be available.   -->
+    <string name="warning_calibre_plugin_not_installed">The Calibre plugin is not installed.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Virtual libraries will not be available.</string>
     <!-- Calibre plugin: functionality depends on the newest version of the plugin. -->
     <string name="warning_calibre_plugin_update_required">Calibre plugin update required.</string>
 
@@ -2615,6 +2618,9 @@
     <string name="lbl_database">Database</string>
     <string name="lbl_about">About</string>
     <string name="lbl_about_contact">Contact:</string>
+
+    <string name="lbl_scope">Scope</string>
+
     <string name="btn_this_book">This book only</string>
     <string name="btn_all_books">All books</string>
     <!-- Specifically used for an unknown book title (mostly in import/export logic).
@@ -2699,4 +2705,5 @@
     <!-- NOT FINAL, DO NOT TRANSLATE YET -->
     <string name="confirm_strip_info_import_collection"
             translatable="false">Do you want to import all your owned comics from the StripInfo.be website? This could take some time. We strongly advise to take a backup before proceeding!</string>
+
 </resources>

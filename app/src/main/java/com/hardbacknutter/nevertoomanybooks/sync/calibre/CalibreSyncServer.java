@@ -73,6 +73,8 @@ public class CalibreSyncServer
      * a new {@link CalibreContentServerReader} / {@link CalibreContentServerWriter}.
      */
     public static final String BKEY_LIBRARY = TAG + ":lib";
+    /** {@link WhichBooks}. */
+    static final String BKEY_WHICH_BOOKS = TAG + ":wb";
 
     @NonNull
     @Override
@@ -99,14 +101,25 @@ public class CalibreSyncServer
     @NonNull
     @Override
     public DataWriter<ResultCounters> createWriter(@NonNull final Context context,
-                                                      @NonNull final Set<RecordType> recordTypes,
-                                                      final boolean incremental,
-                                                      final boolean deleteLocalBook,
-                                                      @NonNull final Bundle extraArgs)
+                                                   @NonNull final Set<RecordType> recordTypes,
+                                                   final boolean incremental,
+                                                   final boolean deleteLocalBook,
+                                                   @NonNull final Bundle extraArgs)
             throws CertificateException {
 
-        return new CalibreContentServerWriter(context, recordTypes,
-                                              incremental,
+        @SuppressWarnings("deprecation")
+        final CalibreLibrary library = Objects.requireNonNull(
+                extraArgs.getParcelable(BKEY_LIBRARY), BKEY_LIBRARY);
+
+        @SuppressWarnings("deprecation")
+        WhichBooks whichBooks = extraArgs.getParcelable(BKEY_WHICH_BOOKS);
+        if (whichBooks == null) {
+            whichBooks = WhichBooks.DEFAULT;
+        }
+
+        return new CalibreContentServerWriter(context, library,
+                                              whichBooks,
+                                              recordTypes, incremental,
                                               deleteLocalBook);
     }
 
@@ -128,7 +141,11 @@ public class CalibreSyncServer
                                () -> createSyncProcessorBuilder(context))
                        .build(builder -> new CalibreSyncProcessor(context, builder));
 
-        //noinspection deprecation
+        // A null value for the library is allowed.
+        // It will in fact always be null when we have not read the metadata yet.
+        // In contrast, it will never be null afterwards.
+        @SuppressWarnings("deprecation")
+        @Nullable
         final CalibreLibrary library = extraArgs.getParcelable(BKEY_LIBRARY);
 
         final DataReader<SyncReaderMetaData, ResultCounters> reader =
@@ -175,12 +192,13 @@ public class CalibreSyncServer
         map.put(context.getString(R.string.lbl_title),
                 new SyncFieldDef(SyncField.Type.OTHER, DBKey.TITLE));
 
-        map.put(context.getString(R.string.lbl_authors),
-                new SyncFieldDef(SyncField.Type.LIST, Author.BKEY_LIST,
-                                 DBKey.FK_AUTHOR));
+        // Reminder: the isbn is taken from the list of Identifiers
         map.put(context.getString(R.string.lbl_identifiers),
                 new SyncFieldDef(SyncField.Type.LIST, Identifier.Value.BKEY_LIST,
                                  DBKey.FK_IDENTIFIER));
+        map.put(context.getString(R.string.lbl_authors),
+                new SyncFieldDef(SyncField.Type.LIST, Author.BKEY_LIST,
+                                 DBKey.FK_AUTHOR));
         map.put(context.getString(R.string.lbl_publishers),
                 new SyncFieldDef(SyncField.Type.LIST, Publisher.BKEY_LIST,
                                  DBKey.FK_PUBLISHER));

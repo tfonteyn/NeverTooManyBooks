@@ -40,6 +40,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
@@ -194,10 +195,10 @@ public class StripInfoSyncWriterFragment
     private void onWriteDataFinished(@NonNull final LiveDataEvent<ResultCounters> message) {
         closeProgressDialog();
 
-        message.process(writerResults -> {
+        message.process(resultCounters -> {
 
             //noinspection DataFlowIssue
-            final List<String> items = writerResults.createReport(getContext());
+            final List<String> items = resultCounters.createReport(getContext());
             if (items.isEmpty()) {
                 new MaterialAlertDialogBuilder(getContext())
                         .setIcon(R.drawable.info_24px)
@@ -214,13 +215,19 @@ public class StripInfoSyncWriterFragment
             } else {
                 final String itemList = String.join("\n", items);
 
+                // Always report back we have done a 'Write' (as opposed to a 'Read')
+                final EnumSet<SyncContractOutput> result = EnumSet.of(SyncContractOutput.Write);
+                if (resultCounters.booksDeleted > 0) {
+                    result.add(SyncContractOutput.Delete);
+                }
+
                 new MaterialAlertDialogBuilder(getContext())
                         .setIcon(R.drawable.info_24px)
                         .setTitle(R.string.info_export_successful)
                         .setMessage(itemList)
                         .setPositiveButton(R.string.action_done, (d, w) -> {
                             //noinspection DataFlowIssue
-                            SyncContractOutput.Write.finishActivityAndSend(getActivity());
+                            SyncContractOutput.finishActivityAndSend(getActivity(), result);
                         })
                         .create()
                         .show();

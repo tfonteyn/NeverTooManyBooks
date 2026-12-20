@@ -718,7 +718,8 @@
     <string name="lbl_add_or_edit_substitution">Pievienot/rediģēt aizstāšanas nosacījumu</string>
     <string name="info_substitutions_one_per_line">Pievieno vienu aizstājēju katrā rindā vai atstāj tukšu, lai dzēstu tagu</string>
     <string name="info_download_successful">Lejupielāde veiksmīga</string>
-    <string name="warning_calibre_plugin_not_installed">Calibre satura servera spraudnis nav instalēts. Virtuālās bibliotēkas nebūs pieejamas.</string>
+    <string name="warning_calibre_plugin_not_installed">Calibre spraudnis nav instalēts.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Virtuālās bibliotēkas nebūs pieejamas.</string>
     <string name="cd_btn_drag_handle">Velciet, lai pārkārtotu šo sarakstu</string>
     <string name="cd_clear_text_end_icon">Notīrīt tekstu</string>
     <string name="info_partial_date_picker">Pieskarieties iepriekš atlasītajam mēnesim vai dienai, lai atceltu atlasi.</string>
@@ -1022,8 +1023,11 @@
     <string name="option_create_calibre_custom_fields">Ja nepieciešams, izveidot serverī pielāgotus laukus.</string>
     <string name="lbl_archive_contains">Satur:</string>
     <string name="lbl_calibre_map_bookshelves">Sasaistīt grāmatplauktus</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Tikai sasaistītais grāmatplaukts</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Tikai sasaistītais grāmatplaukts</string>
+    <string name="X_lbl_calibre_add_new_books">Pievienot arī jaunās grāmatas no sasaistītā grāmatplaukta</string>
     <string name="option_calibre_push_all_known_calibre_books">Iepriekš sinhronizētās grāmatas visos grāmatplauktos.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Tikai sasaistītā grāmatplaukta grāmatas.</string>
-    <string name="lbl_calibre_add_new_books">Pievienot arī jaunās grāmatas no sasaistītā grāmatplaukta</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Tikai sasaistītā grāmatplaukta grāmatas.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Tikai sasaistītā grāmatplaukta grāmatas, ieskaitot jaunās grāmatas.</string>
+    <string name="option_calibre_push_new_or_modified_books">Sūtīt tikai jaunas vai mainītas grāmatas</string>
+    <string name="lbl_scope">Tvērums</string>
 </resources>

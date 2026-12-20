@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -20,32 +20,33 @@
 
 /**
  * <h2>Calibre</h2>
- * <h3>0. {@link com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncFragment}</h3>
+ * <h3>0. {@link CalibreSyncFragment}</h3>
  * allows the user to start one of:
  * <ol>
- *     <li>{@link com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibraryMappingFragment}</li>
- *     <li>{@link com.hardbacknutter.nevertoomanybooks.sync.SyncReaderFragment}</li>
- *     <li>{@link com.hardbacknutter.nevertoomanybooks.sync.SyncWriterFragment}</li>
+ *     <li>{@link CalibreLibraryMappingFragment}</li>
+ *     <li>{@link SyncReaderFragment}</li>
+ *     <li>{@link CalibreSyncWriterFragment}</li>
  * </ol>
- * <h3>1. {@link com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibraryMappingFragment}</h3>
- * when done, the user is returned to step {@code 0}.
- * <h3>2. {@link com.hardbacknutter.nevertoomanybooks.sync.SyncReaderFragment}</h3>
- * uses {@link com.hardbacknutter.nevertoomanybooks.sync.SyncReaderViewModel}
- * which in turn uses {@link com.hardbacknutter.nevertoomanybooks.sync.SyncReaderHelper}.
- * <p>
- * {@link com.hardbacknutter.nevertoomanybooks.sync.SyncReaderHelper#getSyncServer()}
- * passed through {@link com.hardbacknutter.nevertoomanybooks.sync.SyncReaderViewModel#getSyncServer()}:
+ * <h3>1. {@link CalibreLibraryMappingFragment}</h3>
+ *        When done, the user is returned to step {@code 0}.
+ * <h3>2. {@link SyncReaderFragment}</h3>
+ *        uses {@link SyncReaderViewModel}
+ *        which in turn uses {@link SyncReaderHelper}.
  * <ol>
- * <li>used to adapt the UI as needed</li>
- * <li>makes the
- *  {@link com.hardbacknutter.nevertoomanybooks.io.DataReader} available with the implementation
- *  {@link com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreContentServerReader}</li>
+ *     <li>makes the {@link DataReader} available with the implementation
+ *         {@link CalibreContentServerReader}</li>
  * </ol>
  * This uses the standard reader/writer approach.
  *
  *
- * <h3>3. {@link com.hardbacknutter.nevertoomanybooks.sync.SyncWriterFragment}</h3>
- * uses {@link com.hardbacknutter.nevertoomanybooks.sync.SyncWriterViewModel}
- * which in turn uses {@link com.hardbacknutter.nevertoomanybooks.sync.SyncWriterHelper}.
+ * <h3>3. {@link CalibreSyncWriterFragment}</h3>
+ *        uses {@link SyncWriterViewModel}
+ *        which in turn uses {@link SyncWriterHelper}.
  */
 package com.hardbacknutter.nevertoomanybooks.sync;
+
+import com.hardbacknutter.nevertoomanybooks.io.DataReader;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreContentServerReader;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreLibraryMappingFragment;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncFragment;
+import com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreSyncWriterFragment;

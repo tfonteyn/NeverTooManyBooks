@@ -42,6 +42,7 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.CookieStore;
 import java.nio.charset.StandardCharsets;
@@ -57,7 +58,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -105,8 +105,8 @@ import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.network.NetworkConfig;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SearchEngineConfig;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SiteAuthModule;
-import com.hardbacknutter.nevertoomanybooks.sync.calibre.coders.BookCoder;
 import com.hardbacknutter.nevertoomanybooks.sync.calibre.coders.CalibreBookJsonKey;
+import com.hardbacknutter.nevertoomanybooks.utils.MapDBKey;
 import com.hardbacknutter.nevertoomanybooks.utils.OkHttpLoggerFactory;
 import com.hardbacknutter.org.json.JSONArray;
 import com.hardbacknutter.org.json.JSONException;
@@ -162,27 +162,29 @@ import okhttp3.RequestBody;
 public final class CalibreContentServer
         implements ConnectionValidator {
 
-    /** CA certificate identifier. */
+    /** CA certificate identifier / file-name. */
     public static final String SERVER_CA = "CalibreContentServer.ca";
 
     /** Preferences prefix. */
     public static final String PREFERENCE_KEY = "calibre";
 
-    /** Response root tag: Total number of items found in a query. */
-    static final String RESPONSE_TAG_TOTAL_NUM = "total_num";
-    /** Response root tag: The array of book ids returned in 'this' call. */
-    static final String RESPONSE_TAG_BOOK_IDS = "book_ids";
-
     /** Log tag. */
     static final String TAG = "CalibreContentServer";
-
+    /**
+     * Preference key: whether our plugin is allowed to automatically add custom-fields
+     * to the calibre server database or not.
+     * <p>
+     * {@code boolean}
+     */
+    static final String PK_CREATE_CUSTOM_FIELDS = PREFERENCE_KEY + ".custom_fields.create";
+    private static final String ERROR_JSON_BODY_INVALID = "jsonBody invalid?";
+    private static final String ERROR_PLUGIN_NOT_INSTALLED = "Plugin not installed";
     private static final String PK_HOST_URL =
             PREFERENCE_KEY + '.' + SearchEngineConfig.PK_HOST_URL;
     private static final String PK_HOST_USER =
             PREFERENCE_KEY + '.' + SiteAuthModule.PK_HOST_USER;
     private static final String PK_HOST_PASS =
             PREFERENCE_KEY + '.' + SiteAuthModule.PK_HOST_PASSWORD;
-
     /**
      * Default for the number of books we pull from the server per request.
      * On a RaspberryPi 1b+ (2012) we used 10, although 25..50 should be ok.
@@ -251,64 +253,6 @@ public final class CalibreContentServer
 
     /** Error/bug msg if the default library is null. */
     private static final String ERROR_NULL_DEFAULT_LIBRARY = "defaultLibrary";
-
-    /**
-     * Present in the response from {@link Endpoints#GET_LIBRARY_INFO}
-     * and {@link Endpoints#NTMB_GET_LIBRARY_INFO}.
-     * <p>
-     * Contains a list of {@code libraryStringId=name} pairs for all libraries.
-     */
-    private static final String RESPONSE_AJAX_LIBRARY_MAP = "library_map";
-
-    /**
-     * Present in the response from {@link Endpoints#GET_LIBRARY_INFO}
-     * and {@link Endpoints#NTMB_GET_LIBRARY_INFO}.
-     * <p>
-     * Contains the name of the default library.
-     */
-    private static final String RESPONSE_AJAX_DEFAULT_LIBRARY = "default_library";
-
-    /**
-     * Present in the response from {@link Endpoints#NTMB_GET_LIBRARY_INFO}
-     * when our calibre plugin is installed on the server.
-     * <p>
-     * Contain extra information:
-     * <ul>
-     *     <li>library uuid</li>
-     *     <li>library name</li>
-     *     <li>virtual libraries</li>
-     *     <li>custom field definitions</li>
-     * </ul>
-     */
-    private static final String RESPONSE_NTMB_LIBRARY_DATA = "library_data";
-
-    /**
-     * Present in the response from {@link Endpoints#NTMB_GET_LIBRARY_INFO}
-     * when our calibre plugin is installed on the server.
-     * <p>
-     * Contains the Library UUID
-     */
-    private static final String RESPONSE_NTMB_UUID = "uuid";
-
-    /**
-     * Present in the response from {@link Endpoints#NTMB_GET_LIBRARY_INFO}
-     * when our calibre plugin is installed on the server.
-     * <p>
-     * Contains the virtual libraries (if any)
-     *
-     * @see #RESPONSE_NTMB_LIBRARY_DATA
-     */
-    private static final String RESPONSE_NTMB_VIRTUAL_LIBRARIES = "virtual_libraries";
-
-    /**
-     * Present in the response from {@link Endpoints#NTMB_GET_LIBRARY_INFO}
-     * when our calibre ajax plugin is installed on the server.
-     * <p>
-     * Contains the custom field definitions (if any)
-     *
-     * @see #RESPONSE_NTMB_LIBRARY_DATA
-     */
-    private static final String RESPONSE_NTMB_CUSTOM_FIELDS = "custom_fields";
 
     /** Ignored by the server, but we still need to set one. */
     private static final String ACCEPT_LANGUAGE_HEADER = "en";
@@ -616,13 +560,28 @@ public final class CalibreContentServer
         }
     }
 
+    @NonNull
+    private static JSONObject readJsonFromResponse(@NonNull final InputStream is)
+            throws IOException {
+
+        final InputStreamReader reader = new InputStreamReader(is, StandardCharsets.UTF_8);
+
+        final char[] buffer = new char[BUFFER_SMALL];
+        final StringBuilder sb = new StringBuilder();
+        int n;
+        //noinspection NestedAssignment
+        while ((n = reader.read(buffer)) != -1) {
+            sb.append(buffer, 0, n);
+        }
+        return new JSONObject(sb.toString());
+    }
+
     @WorkerThread
     @Override
     public boolean validateConnection(@NonNull final Context context)
             throws IOException {
         // Use the default GET_LIBRARY_INFO for validation. It's short and fast.
-        final String url = String.format(Endpoints.GET_LIBRARY_INFO, serverUri);
-        return !fetch(url, BUFFER_SMALL).isEmpty();
+        return !fetch(Endpoints.GetLibraryInfo.url(serverUri), BUFFER_SMALL).isEmpty();
     }
 
     /**
@@ -676,12 +635,15 @@ public final class CalibreContentServer
             LoggerFactory.getLogger().d(TAG, this.toString());
         }
 
-        final JSONObject libraryMap = response.getJSONObject(RESPONSE_AJAX_LIBRARY_MAP);
-        final String defaultLibraryId = response.getString(RESPONSE_AJAX_DEFAULT_LIBRARY);
+        final JSONObject libraryMap = response.getJSONObject(
+                Endpoints.GetLibraryInfo.Response.LIBRARY_MAP);
+        final String defaultLibraryId = response.getString(
+                Endpoints.GetLibraryInfo.Response.DEFAULT_LIBRARY);
 
-        // This data is only present if our plugin is installed
+        // This field is only present if our plugin is installed
         @Nullable
-        final JSONObject libraryData = response.optJSONObject(RESPONSE_NTMB_LIBRARY_DATA);
+        final JSONObject libraryData = response.optJSONObject(
+                Endpoints.NtmbGetLibraryInfo.Response.LIBRARY_DATA);
 
         final SynchronizedDb db = ServiceLocator.getInstance().getDb();
 
@@ -711,14 +673,18 @@ public final class CalibreContentServer
 
                         final JSONObject details = libraryData.getJSONObject(libraryId);
 
-                        uuid = details.getString(RESPONSE_NTMB_UUID);
-                        totalBooks = details.optInt(RESPONSE_TAG_TOTAL_NUM);
+                        uuid = details.getString(Endpoints.UUID);
+                        totalBooks = details.optInt(Endpoints.RESPONSE_TOTAL_NUM);
 
-                        if (!details.isNull(RESPONSE_NTMB_VIRTUAL_LIBRARIES)) {
-                            vlibs = details.getJSONObject(RESPONSE_NTMB_VIRTUAL_LIBRARIES);
+                        if (!details.isNull(
+                                Endpoints.NtmbGetLibraryInfo.Response.VIRTUAL_LIBRARIES)) {
+                            vlibs = details.getJSONObject(
+                                    Endpoints.NtmbGetLibraryInfo.Response.VIRTUAL_LIBRARIES);
                         }
-                        if (!details.isNull(RESPONSE_NTMB_CUSTOM_FIELDS)) {
-                            customFields = details.getJSONObject(RESPONSE_NTMB_CUSTOM_FIELDS);
+                        if (!details.isNull(
+                                Endpoints.NtmbGetLibraryInfo.Response.CUSTOM_FIELDS)) {
+                            customFields = details.getJSONObject(
+                                    Endpoints.NtmbGetLibraryInfo.Response.CUSTOM_FIELDS);
                         }
                     }
                 }
@@ -767,10 +733,11 @@ public final class CalibreContentServer
                     // Read the first book available to get the customs fields (if any)
                     final JSONObject bookIds = getBookIds(library.getLibraryStringId(), 1, 0);
                     // grab the initial/current total number of books
-                    library.setTotalBooks(bookIds.optInt(RESPONSE_TAG_TOTAL_NUM));
+                    library.setTotalBooks(bookIds.optInt(Endpoints.RESPONSE_TOTAL_NUM));
 
                     // The Calibre numeric book ids returned by the server
-                    final JSONArray calibreIds = bookIds.optJSONArray(RESPONSE_TAG_BOOK_IDS);
+                    final JSONArray calibreIds = bookIds.optJSONArray(
+                            Endpoints.RESPONSE_BOOK_IDS);
                     // There will either be none in which case we CANNOT get the custom fields,
                     // or a single id and after getting the full book,
                     // we can extract the  custom field definitions
@@ -928,86 +895,36 @@ public final class CalibreContentServer
 
     /**
      * Get all book ids present in the given library.
-     * The ids are fetched in 'pages' of {number of books} starting at {offset}.
-     * <p>
-     * Return a dictionary describing the category specified by name.
-     * <pre>
-     * {@code
-     *      endpoint('/ajax/category/{encoded_name}/{library_id=None}', postprocess=json)
-     * }
-     * </pre>
-     * Optional: ?num=100&offset=0&sort=name&sort_order=asc
-     * <p>
-     * We're always using the "616c6c626f6f6b73" == "All books" category
-     * <p>
-     * Example response:
-     * <pre>
-     *     {
-     *     "total_num": 255,
-     *     "sort_order": "desc",
-     *     "offset": 200,
-     *     "num": 10,
-     *     "sort": "timestamp",
-     *     "base_url": "/ajax/books_in/616c6c626f6f6b73/30/Calibre_Library",
-     *     "book_ids": [73, 72, 71, 70, 69, 68, 67, 66, 65, 64]
-     *     }
-     * </pre>
      *
      * @param libraryStringId the Calibre native {@code stringId} for the library to read from
-     * @param num             number of books to fetch
-     * @param offset          to start fetching from
+     * @param numberOfBooks   number of books to fetch
+     * @param offset          the offset for the next set to return
      *
-     * @return see above
+     * @return see {@link Endpoints.GetBookIds}
      *
      * @throws IOException   on generic/other IO failures
      * @throws JSONException upon any parsing error
+     * @see Endpoints.GetBookIds
      */
     @WorkerThread
     @NonNull
     public JSONObject getBookIds(@NonNull final String libraryStringId,
-                                 @SuppressWarnings("SameParameterValue") final int num,
+                                 @SuppressWarnings("SameParameterValue") final int numberOfBooks,
                                  final int offset)
             throws IOException, JSONException {
 
-        final String url = String.format(Locale.ROOT, Endpoints.GET_BOOK_IDS, serverUri,
-                                         libraryStringId, num, offset);
+        final String url = Endpoints.GetBookIds.url(serverUri, libraryStringId,
+                                                    numberOfBooks, offset);
         return new JSONObject(fetch(url, BUFFER_SMALL));
     }
 
     /**
      * Return the books matching the specified search query.
-     * <pre>
-     * {@code
-     *      endpoint('/ajax/search/{library_id=None}', postprocess=json)
-     * }
-     * </pre>
-     * Optional: ?num=100&offset=0&sort=title&sort_order=asc&query=&vl=
-     * <p>
-     * Example query:  query=last_modified:">2021-1-10"
-     * {@code
-     * http://192.168.0.202:8080/ajax/search?num=10&query=last_modified:%22%3E2021-1-10%22
-     * }
-     * <p>
-     * Example response:
-     * <pre>
-     * {
-     *      "total_num": 9,
-     *      "sort_order": "asc",
-     *      "num_books_without_search": 265,
-     *      "offset": 0,
-     *      "num": 10,
-     *      "sort": "title",
-     *      "base_url": "/ajax/search/Calibre_Library",
-     *      "query": "last_modified:\">2021-1-10\"",
-     *      "library_id": "Calibre_Library",
-     *      "book_ids": [6, 294, 219, 300, 34, 299, 298, 302, 301],
-     *      "vl": ""}
-     * </pre>
      *
      * @param libraryStringId the Calibre native {@code stringId} for the library to read from
-     * @param num             the maximum number of entries to return
+     * @param numberOfBooks   the number of books to fetch
      * @param offset          the offset for the next set to return
-     * @param query           the search query, see above
+     * @param query           the search query
      *
      * @return books matching the specified search query.
      *
@@ -1017,14 +934,14 @@ public final class CalibreContentServer
     @WorkerThread
     @NonNull
     public JSONObject search(@NonNull final String libraryStringId,
-                             @SuppressWarnings("SameParameterValue") final int num,
+                             @SuppressWarnings("SameParameterValue") final int numberOfBooks,
                              final int offset,
                              @NonNull final String query)
             throws IOException,
                    JSONException {
 
-        final String url = String.format(Locale.ROOT, Endpoints.SEARCH, serverUri,
-                                         libraryStringId, num, offset, query);
+        final String url = Endpoints.Search.url(serverUri, libraryStringId,
+                                                numberOfBooks, offset, query);
         return new JSONObject(fetch(url, BUFFER_BOOK_LIST));
     }
 
@@ -1033,18 +950,6 @@ public final class CalibreContentServer
      * Search for it by numeric id.
      * <p>
      * By preference, use {@link #getBookByUuid(String, String)} if possible.
-     * <pre>
-     * {@code
-     *      endpoint('/ajax/book/{book_id}/{library_id=None}', postprocess=json)
-     * }
-     * </pre>
-     * Query parameters: ?category_urls=true&id_is_uuid=false&device_for_template=None
-     * <p>
-     * If category_urls is true the returned dictionary also contains a
-     * mapping of category (field) names to URLs that return the list of books in the
-     * given category.
-     * <p>
-     * If id_is_uuid is true then the book_id is assumed to be a book uuid instead.
      *
      * @param libraryStringId the Calibre native {@code stringId} for the library to read from
      * @param calibreBookId   numeric book id
@@ -1060,8 +965,7 @@ public final class CalibreContentServer
                                    final int calibreBookId)
             throws IOException, JSONException {
 
-        final String url = String.format(Endpoints.GET_BOOK_BY_ID, serverUri,
-                                         calibreBookId, libraryStringId);
+        final String url = Endpoints.GetBook.byId(serverUri, libraryStringId, calibreBookId);
         return new JSONObject(fetch(url, BUFFER_BOOK));
     }
 
@@ -1084,29 +988,13 @@ public final class CalibreContentServer
                              @NonNull final String calibreBookUuid)
             throws IOException, JSONException {
 
-        final String url = String.format(Endpoints.GET_BOOK_BY_UUID, serverUri,
-                                         calibreBookUuid, libraryStringId);
+        final String url = Endpoints.GetBook.byUuid(serverUri, libraryStringId, calibreBookUuid);
         return new JSONObject(fetch(url, BUFFER_BOOK));
     }
 
     /**
      * Return the metadata of the books in the given library as a JSON dictionary.
      * Search for them by numeric ids.
-     * If our plugin is installed, the virtual-libraries for each will be fetched and added.
-     * <pre>
-     * {@code
-     *      endpoint('/ajax/books/{library_id=None}', postprocess=json)
-     * }
-     * </pre>
-     * Query parameters: ?ids=all&category_urls=true&id_is_uuid=false&device_for_template=None
-     * <p>
-     * If category_urls is true the returned dictionary also contains a
-     * mapping of category (field) names to URLs that return the list of books in the
-     * given category.
-     * <p>
-     * If id_is_uuid is true then the book_id is assumed to be a book uuid instead.
-     * <p>
-     * Example response see {@link BookCoder}.
      *
      * @param libraryStringId the Calibre native {@code stringId} for the library to read from
      * @param calibreBookIds  a list of Calibre numeric book ids
@@ -1126,8 +1014,7 @@ public final class CalibreContentServer
                                          .map(String::valueOf)
                                          .collect(Collectors.joining(","));
 
-        final String url = String.format(Endpoints.GET_BOOKS_BY_ID, serverUri,
-                                         libraryStringId, csv);
+        final String url = Endpoints.GetBooks.byId(serverUri, libraryStringId, csv);
         final JSONObject bookList = new JSONObject(fetch(url, BUFFER_BOOK_LIST));
 
         // if possible, fetch the virtual library data for those same book-ids
@@ -1141,9 +1028,6 @@ public final class CalibreContentServer
     /**
      * Return the metadata of the books in the given library as a JSON dictionary.
      * Search for them by numeric ids.
-     * If our plugin is installed, the virtual-libraries for each will be fetched and added.
-     * <p>
-     * See {@link #getBooksById(String, List)} for endpoint docs.
      *
      * @param libraryStringId  the Calibre native {@code stringId} for the library to read from
      * @param calibreBookUuids a list of Calibre book UUIDs
@@ -1161,8 +1045,7 @@ public final class CalibreContentServer
 
         final String csv = String.join(",", calibreBookUuids);
 
-        final String url = String.format(Endpoints.GET_BOOKS_BY_UUID, serverUri,
-                                         libraryStringId, csv);
+        final String url = Endpoints.GetBooks.byUuid(serverUri, libraryStringId, csv);
         final JSONObject bookList = new JSONObject(fetch(url, BUFFER_BOOK_LIST));
 
         // if possible, fetch the matching virtual library data
@@ -1212,24 +1095,7 @@ public final class CalibreContentServer
 
     /**
      * Return the book ids with their virtual libraries.
-     * <pre>
-     * {@code
-     *      endpoint('/nevertoomanybooks/virtual-libraries-for-books/{library_id=None}',
-     *               postprocess=json)
-     * }
-     * </pre>
-     * Query parameters: 'ids' with a simple csv list; example: 271,7,200
-     * <p>
      * This method uses a plugin which needs to be installed on the Calibre Content Server.
-     * <p>
-     * Example response:
-     * <pre>
-     *      {
-     *          "271": ["Fiction"],
-     *          "7": ["Fiction"],
-     *          "200": ["Fiction", "Non-Fiction"]
-     *      }
-     * </pre>
      *
      * @param libraryStringId the Calibre native {@code stringId} for the library to read from
      * @param csv             a CSV list of Calibre numeric book ids
@@ -1252,28 +1118,17 @@ public final class CalibreContentServer
                 throw new IllegalStateException("pluginInstalled == null");
             }
             if (!pluginInfo.isInstalled()) {
-                throw new IllegalStateException("Plugin not installed");
+                throw new IllegalStateException(ERROR_PLUGIN_NOT_INSTALLED);
             }
         }
 
-        final String url = String.format(Endpoints.NTMB_VIRTUAL_LIBRARIES_FOR_BOOKS, serverUri,
-                                         libraryStringId, csv);
+        final String url = Endpoints.NtmbGetVirtualLibrariesForBooks
+                .url(serverUri, libraryStringId, csv);
         return new JSONObject(fetch(url, BUFFER_SMALL));
     }
 
     /**
-     * Similar to {@link #getBooksById(String, List)} but
-     * instead of full book objects the result contains only the fields
-     * {@link CalibreBookJsonKey#LAST_MODIFIED},
-     * {@link CalibreBookJsonKey#IDENTIFIERS}.
-     * <pre>
-     * {@code
-     *      endpoint('/nevertoomanybooks/prep-for-pushing/{library_id=None}',
-     *               postprocess=json)
-     * }
-     * </pre>
-     * Query parameters: 'ids' with a simple csv list; example: 271,7,200
-     * <p>
+     * A slimmed down version of {@link #getBooksById(String, List)}.
      * This method uses a plugin which needs to be installed on the Calibre Content Server.
      *
      * @param libraryStringId the Calibre native {@code stringId} for the library to read from
@@ -1284,6 +1139,7 @@ public final class CalibreContentServer
      * @throws IOException           on generic/other IO failures
      * @throws JSONException         upon any parsing error
      * @throws IllegalStateException (debug) if the plugin is not installed
+     * @see Endpoints.NtmbPrepForPushing
      */
     @NonNull
     JSONObject prepForPushing(@NonNull final String libraryStringId,
@@ -1292,7 +1148,7 @@ public final class CalibreContentServer
 
         if (BuildConfig.DEBUG /* always */) {
             if (!isPluginInstalled()) {
-                throw new IllegalStateException("Plugin not installed");
+                throw new IllegalStateException(ERROR_PLUGIN_NOT_INSTALLED);
             }
         }
 
@@ -1301,23 +1157,12 @@ public final class CalibreContentServer
                                          .collect(Collectors.joining(","));
 
         // minimal set of "last_modified" and "identifiers"
-        final String url = String.format(Endpoints.NTMB_PREP_FOR_PUSHING, serverUri,
-                                         libraryStringId, csv);
+        final String url = Endpoints.NtmbPrepForPushing.url(serverUri, libraryStringId, csv);
         return new JSONObject(fetch(url, BUFFER_BOOK_LIST));
     }
 
     /**
-     * Send updates to the server.
-     * <pre>
-     * {@code
-     *     endpoint('/cdb/set-fields/{book_id}/{library_id=None}',
-     *              types={'book_id': int},
-     *              needs_db_write=True,
-     *              postprocess=msgpack_or_json,
-     *              methods=receive_data_methods,
-     *              cache_control='no-cache')
-     * }
-     * </pre>
+     * Push changes for a single book to the server.
      *
      * @param libraryStringId the Calibre native {@code stringId} for the library to write to
      * @param calibreBookId   numeric book id
@@ -1326,6 +1171,7 @@ public final class CalibreContentServer
      * @throws IOException           on generic/other IO failures
      * @throws CancellationException if the user cancelled us
      * @throws JSONException         upon any parsing error
+     * @see Endpoints.PushChanges
      */
     @WorkerThread
     void pushChanges(@NonNull final String libraryStringId,
@@ -1333,21 +1179,133 @@ public final class CalibreContentServer
                      @NonNull final JSONObject changes)
             throws IOException, CancellationException, JSONException {
 
-        final JSONArray loadedBookIds = new JSONArray()
-                .put(calibreBookId);
+        final String url = Endpoints.PushChanges.url(serverUri, libraryStringId,
+                                                     calibreBookId);
 
-        final String url = String.format(Locale.ROOT, Endpoints.PUSH_CHANGES, serverUri,
-                                         calibreBookId, libraryStringId);
+        final JSONArray loadedBookIds = new JSONArray().put(calibreBookId);
+        final JSONObject json = new JSONObject()
+                .put(Endpoints.PushChanges.Request.CHANGES, changes)
+                .put(Endpoints.PushChanges.Request.LOADED_BOOK_IDS, loadedBookIds);
 
-        final String jsonBody = new JSONObject()
-                .put("changes", changes)
-                .put("loaded_book_ids", loadedBookIds)
-                .toString();
+        postJson(url, json, null);
+    }
+
+    /**
+     * Push a single new book without a file/format.
+     *
+     * @param libraryStringId the Calibre native {@code stringId} for the library to read from
+     * @param calibreData     fields to update on the server
+     * @param localBookId     the matching local book id
+     *
+     * @return {@link Endpoints.NtmbAddBook.Response}
+     *
+     * @throws IOException           on generic/other IO failures
+     * @throws CancellationException if the user cancelled us
+     * @throws JSONException         upon any parsing error
+     * @throws IllegalStateException (debug)
+     *
+     * @since plugin 1.1.0
+     */
+    @WorkerThread
+    @NonNull
+    JSONObject pushNewBook(@NonNull final String libraryStringId,
+                           @NonNull final JSONObject calibreData,
+                           final long localBookId)
+            throws IOException, CancellationException, JSONException {
+        if (BuildConfig.DEBUG /* always */) {
+            //noinspection DataFlowIssue
+            if (!pluginInfo.isInstalled(1, 1, 0)) {
+                throw new IllegalStateException("Plugin 1.1.0");
+            }
+        }
+
+        final String url = Endpoints.NtmbAddBook.url(serverUri, libraryStringId);
+
+        // Pass in our book (row) id. It will be returned in results/errors.
+        calibreData.put(Endpoints.NTMB_BOOK_ID, localBookId);
+
+        // Hardcoded for now to never create duplicates.
+        calibreData.put(Endpoints.NtmbAddBook.Request.ADD_DUPLICATES, false);
+
+        //noinspection DataFlowIssue
+        return postJson(url, calibreData, (response, is)
+                -> readJsonFromResponse(is));
+    }
+
+
+    @WorkerThread
+    boolean createCustomColumns(@NonNull final Context context,
+                                @NonNull final CalibreLibrary library)
+            throws IOException {
+
+        // Plugin is needed + the user must allow it.
+        //noinspection DataFlowIssue
+        if (!pluginInfo.isInstalled(1, 1, 0)
+            && !isCreateCustomColumns()) {
+            return false;
+        }
+
+        final String url = Endpoints.NtmbEnsureCustomColumns
+                .url(serverUri, library.getLibraryStringId());
+
+        final JSONArray columns = new JSONArray();
+
+        // FIXME: we need to add flags to the custom field definition
+        //  so we can be selective about which ones to send.
+        final Set<String> mapped1to1 = Set.of("#read", "#read_start", "#read_end", "#notes");
+
+        for (final CalibreCustomField cf : this.calibreCustomFields) {
+            final String name = cf.getCalibreKey();
+            if (mapped1to1.contains(name)) {
+                final JSONObject c = new JSONObject();
+                c.put(Endpoints.NtmbEnsureCustomColumns.Request.C_NAME, name);
+                c.put(Endpoints.NtmbEnsureCustomColumns.Request.C_DATATYPE, cf.getType());
+                c.put(Endpoints.NtmbEnsureCustomColumns.Request.C_DISPLAY_NAME,
+                      MapDBKey.getLabel(context, cf.getDbKey()));
+                c.put(Endpoints.NtmbEnsureCustomColumns.Request.C_CREATE_IF_MISSING, true);
+
+                columns.put(c);
+            }
+        }
+
+        final JSONObject json = new JSONObject();
+        json.put(Endpoints.NtmbEnsureCustomColumns.Request.COLUMNS, columns);
+
+        final JSONObject r = postJson(url, json, (response, is) -> readJsonFromResponse(is));
+        @SuppressWarnings("DataFlowIssue")
+        final JSONArray created = r.optJSONArray(
+                Endpoints.NtmbEnsureCustomColumns.Response.CREATED);
+        return created != null && !created.isEmpty();
+    }
+
+    /**
+     * Send a {@code POST} with the {@code json} as body.
+     *
+     * @param url               to call
+     * @param json              to post
+     * @param responseProcessor (optional) handle the result
+     * @param <RP>              type of the result
+     *
+     * @return result fromt the responseProcessor, or {@code null} if there was no processor
+     *
+     * @throws IOException   on generic/other IO failures
+     * @throws JSONException upon any parsing error
+     */
+    @Nullable
+    private <RP> RP postJson(@NonNull final String url,
+                             @NonNull final JSONObject json,
+                             @Nullable final HttpCall.ResponseProcessor<RP> responseProcessor)
+            throws IOException {
+
+        final String jsonBody = json.toString();
+
+        // Paranoia
         if (jsonBody == null || jsonBody.isEmpty()) {
-            throw new JSONException("jsonBody invalid?");
+            throw new JSONException(ERROR_JSON_BODY_INVALID);
         }
 
         final RequestBody body = RequestBody.create(jsonBody, MEDIA_TYPE_JSON);
+        final Request request = createPostRequest(url, body);
 
         postCall = new HttpCall(httpClient,
                                 USER_AGENT,
@@ -1356,7 +1314,12 @@ public final class CalibreContentServer
                                 networkConfig.isHttpLoggingEnabled(),
                                 cookieStore);
 
-        postCall.post(createPostRequest(url, body), null);
+        return postCall.post(request, responseProcessor);
+    }
+
+    private boolean isCreateCustomColumns() {
+        return ServiceLocator.getInstance().getSharedPreferences()
+                             .getBoolean(PK_CREATE_CUSTOM_FIELDS, false);
     }
 
     /**
@@ -1409,7 +1372,7 @@ public final class CalibreContentServer
         final DocumentFile destFile = getDocumentFile(context, book, folder, true);
 
         final CalibreBookData calibreBookData = book.getCalibreBookData().orElseThrow();
-        final int id = calibreBookData.getCalibreBookId();
+        final int calibreBookId = calibreBookData.getCalibreBookId();
         final String fileFormat = calibreBookData.getFileFormat();
         final long libraryId = calibreBookData.getLibraryId();
 
@@ -1421,9 +1384,8 @@ public final class CalibreContentServer
                         context.getString(R.string.error_library_not_found,
                                           String.valueOf(libraryId))));
 
-        final String url = String.format(Locale.ROOT, Endpoints.FETCH_FILE, serverUri,
-                                         fileFormat, id,
-                                         calibreLibrary.getLibraryStringId());
+        final String url = Endpoints.FetchFile
+                .url(serverUri, calibreLibrary.getLibraryStringId(), fileFormat, calibreBookId);
 
         final Uri destUri = destFile.getUri();
 
@@ -1575,43 +1537,6 @@ public final class CalibreContentServer
      * <p>
      * Sets {@link #pluginInfo} accordingly.
      *
-     * <pre>
-     *   "library_map": {
-     *     "Main_Library": "Main Library",
-     *     "SciFi": "Sci-Fi Books"
-     *   },
-     *   "default_library": "Main_Library",
-     *
-     *   Plugin info:
-     *
-     *   "library_details": {
-     *     "Main_Library": {
-     *       "uuid": "a1b2c3d4-...",
-     *       "name": "Main Library",
-     *       "total_num": 1420,
-     *       "custom_fields": {
-     *         "#read": {
-     *           "datatype": "bool",
-     *           "name": "Read",
-     *           "colnum": 1,
-     *           "is_custom": true
-     *         }
-     *       },
-     *       "virtual_libraries": {
-     *         "Favorites": "rating:>=4"
-     *       }
-     *     },
-     *     "SciFi": {
-     *       "uuid": "e5f67890-...",
-     *       "name": "Sci-Fi Books",
-     *       "total_num": 350,
-     *       "custom_fields": {},
-     *       "virtual_libraries": {}
-     *     }
-     *   }
-     * }
-     * </pre>
-     *
      * @return the library information as a json object
      *
      * @throws IOException   on generic/other IO failures
@@ -1627,8 +1552,7 @@ public final class CalibreContentServer
         // Either this is first connection, or we already know the plugin was installed
         if (pluginInfo == null || pluginInfo.isInstalled()) {
             try {
-                response = fetch(String.format(Endpoints.NTMB_GET_LIBRARY_INFO, serverUri),
-                                 BUFFER_SMALL);
+                response = fetch(Endpoints.NtmbGetLibraryInfo.url(serverUri), BUFFER_SMALL);
 
                 final JSONObject pluginResponse = new JSONObject(response);
                 if (pluginInfo == null) {
@@ -1645,8 +1569,7 @@ public final class CalibreContentServer
         }
 
         // use the standard Calibre endpoint; will throw if not available
-        response = fetch(String.format(Endpoints.GET_LIBRARY_INFO, serverUri),
-                         BUFFER_SMALL);
+        response = fetch(Endpoints.GetLibraryInfo.url(serverUri), BUFFER_SMALL);
         // The server was available, but our plugin was not.
         // This will prevent a needless try on the next fetchLibraryInfo call.
         pluginInfo = PluginInfo.none();

@@ -317,7 +317,8 @@
     <string name="lbl_add_or_edit_substitution">Helyettesítési szabály hozzáadása/szerkesztése</string>
     <string name="info_substitutions_one_per_line">Adj meg egy helyettesítést soronként, vagy hagyd üresen a címke törléséhez</string>
     <string name="info_download_successful">Sikeres letöltés</string>
-    <string name="warning_calibre_plugin_not_installed">A Calibre tartalomszerver bővítmény nincs telepítve. A virtuális könyvtárak nem lesznek elérhetők.</string>
+    <string name="warning_calibre_plugin_not_installed">A Calibre bővítmény nincs telepítve.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">A virtuális könyvtárak nem lesznek elérhetők.</string>
     <string name="cd_btn_drag_handle">Húzza a lista átrendezéséhez</string>
     <string name="cd_clear_text_end_icon">Szöveg törlése</string>
     <string name="info_partial_date_picker">Érintsen meg egy korábban kiválasztott hónapot vagy napot a kijelölés megszüntetéséhez.</string>
@@ -1003,8 +1004,11 @@
     <string name="error_library_not_found">A könyvtár nem található: %1$s</string>
     <string name="option_create_calibre_custom_fields">Egyéni mezők létrehozása a kiszolgálón, ha szükséges.</string>
     <string name="lbl_calibre_map_bookshelves">Könyvespolcok hozzárendelése</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Csak a hozzárendelt könyvespolc</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Csak a hozzárendelt könyvespolc</string>
+    <string name="X_lbl_calibre_add_new_books">A hozzárendelt könyvespolc új könyveinek hozzáadása is</string>
     <string name="option_calibre_push_all_known_calibre_books">Korábban szinkronizált könyvek az összes könyvespolcon.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Csak a hozzárendelt könyvespolcon lévő könyvek.</string>
-    <string name="lbl_calibre_add_new_books">A hozzárendelt könyvespolc új könyveinek hozzáadása is</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Csak a hozzárendelt könyvespolcon lévő könyvek.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Csak a hozzárendelt könyvespolcon lévő könyvek, az új könyvekkel együtt.</string>
+    <string name="option_calibre_push_new_or_modified_books">Csak új vagy módosított könyvek küldése</string>
+    <string name="lbl_scope">Hatókör</string>
 </resources>

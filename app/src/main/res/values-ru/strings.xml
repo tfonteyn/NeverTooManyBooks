@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -17,7 +18,9 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  --><!DOCTYPE resources [
+  -->
+
+<!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes «…»  - Regex to find wrong ones: ('|„|“|”|‘|’) --><!--suppress LongLine --><resources>
@@ -342,7 +345,8 @@
     <string name="lbl_bookshelf">Книжная полка</string>
     <string name="lbl_bookshelves">Книжные полки</string>
     <string name="lbl_calibre_content_server">Контент-сервер Calibre</string>
-    <string name="warning_calibre_plugin_not_installed">Плагин контент-сервер Calibre не установлен. Виртуальные библиотеки будут недоступны.</string>
+    <string name="warning_calibre_plugin_not_installed">Плагин Calibre не установлен.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Виртуальные библиотеки будут недоступны.</string>
     <string name="lbl_certificate_ca">Сертификат центра сертификации</string>
     <string name="lbl_certificates">Cертификаты</string>
     <string name="lbl_clone_style">Клонировать стиль</string>
@@ -1047,8 +1051,11 @@
     <string name="error_library_not_found">Библиотека не найдена: %1$s</string>
     <string name="option_create_calibre_custom_fields">Создавать пользовательские поля на сервере при необходимости.</string>
     <string name="lbl_calibre_map_bookshelves">Связать полки</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Только связанная полка</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Только связанная полка</string>
+    <string name="X_lbl_calibre_add_new_books">Также добавлять новые книги со связанной полки</string>
     <string name="option_calibre_push_all_known_calibre_books">Ранее синхронизированные книги на всех полках.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Только книги на связанной полке.</string>
-    <string name="lbl_calibre_add_new_books">Также добавлять новые книги со связанной полки</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Только книги на связанной полке.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Только книги на связанной полке, включая новые книги.</string>
+    <string name="option_calibre_push_new_or_modified_books">Отправлять только новые или изменённые книги</string>
+    <string name="lbl_scope">Область</string>
 </resources>

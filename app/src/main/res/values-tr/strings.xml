@@ -317,7 +317,8 @@
     <string name="lbl_bookshelf">Kitaplık</string>
     <string name="lbl_bookshelves">Kitap rafları</string>
     <string name="lbl_calibre_content_server">Calibre İçerik Sunucusu</string>
-    <string name="warning_calibre_plugin_not_installed">Calibre İçerik sunucusu eklentisi yüklü değil. Sanal kütüphaneler kullanılamayacak.</string>
+    <string name="warning_calibre_plugin_not_installed">Calibre eklentisi yüklü değil.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Sanal kütüphaneler kullanılamayacak.</string>
     <string name="lbl_certificate_ca">CA sertifikası</string>
     <string name="lbl_certificates">Sertifikalar</string>
     <string name="lbl_clone_style">Biçemi çoğalt</string>
@@ -1007,8 +1008,11 @@
     <string name="warning_calibre_plugin_update_required">Calibre eklentisi güncellemesi gerekiyor.</string>
     <string name="option_create_calibre_custom_fields">Gerektiğinde sunucuda özel alanlar oluştur.</string>
     <string name="lbl_calibre_map_bookshelves">Kitaplıkları eşleştir</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Yalnızca eşleştirilen kitaplık</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Yalnızca eşleştirilen kitaplık</string>
+    <string name="X_lbl_calibre_add_new_books">Eşleştirilen kitaplıktaki yeni kitapları da ekle</string>
     <string name="option_calibre_push_all_known_calibre_books">Tüm kitaplıklarda önceden senkronize edilmiş kitaplar.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Yalnızca eşleştirilen kitaplıktaki kitaplar.</string>
-    <string name="lbl_calibre_add_new_books">Eşleştirilen kitaplıktaki yeni kitapları da ekle</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Yalnızca eşleştirilen kitaplıktaki kitaplar.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Yalnızca eşleştirilen kitaplıktaki kitaplar, yeni kitaplar dahil.</string>
+    <string name="option_calibre_push_new_or_modified_books">Yalnızca yeni veya değiştirilmiş kitapları gönder</string>
+    <string name="lbl_scope">Kapsam</string>
 </resources>

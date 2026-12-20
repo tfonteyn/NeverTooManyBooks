@@ -316,7 +316,8 @@
     <string name="lbl_bookshelf">Bücherregal</string>
     <string name="lbl_bookshelves">Bücherregale</string>
     <string name="lbl_calibre_content_server">Calibre Inhalteserver</string>
-    <string name="warning_calibre_plugin_not_installed">Das Plugin für den Calibre-Inhalteserver ist nicht installiert. Virtuelle Bibliotheken werden nicht verfügbar sein.</string>
+    <string name="warning_calibre_plugin_not_installed">Das Calibre-Plugin ist nicht installiert.</string>
+    <string name="warning_calibre_plugin_not_installed_virt_lib">Virtuelle Bibliotheken werden nicht verfügbar sein.</string>
     <string name="lbl_certificate_ca">CA-Zertifikat</string>
     <string name="lbl_certificates">Zertifikate</string>
     <string name="lbl_clone_style">Stil klonen</string>
@@ -1003,8 +1004,11 @@
     <string name="option_create_calibre_custom_fields">Benutzerdefinierte Felder bei Bedarf auf dem Server erstellen.</string>
     <string name="lbl_archive_contains">Enthält:</string>
     <string name="lbl_calibre_map_bookshelves">Bücherregale zuordnen</string>
-    <string name="lbl_calibre_push_mapped_bookshelf">Nur zugeordnetes Bücherregal</string>
+    <string name="X_lbl_calibre_push_mapped_bookshelf">Nur zugeordnetes Bücherregal</string>
+    <string name="X_lbl_calibre_add_new_books">Auch neue Bücher aus dem zugeordneten Bücherregal hinzufügen</string>
     <string name="option_calibre_push_all_known_calibre_books">Zuvor synchronisierte Bücher in allen Bücherregalen.</string>
-    <string name="option_calibre_push_library_bookshelf_only">Nur Bücher im zugeordneten Bücherregal.</string>
-    <string name="lbl_calibre_add_new_books">Auch neue Bücher aus dem zugeordneten Bücherregal hinzufügen</string>
+    <string name="option_calibre_push_mapped_bookshelf_only">Nur Bücher im zugeordneten Bücherregal.</string>
+    <string name="option_calibre_push_mapped_bookshelf_including_new_books">Nur Bücher im zugeordneten Bücherregal, einschließlich neuer Bücher.</string>
+    <string name="option_calibre_push_new_or_modified_books">Nur neue oder geänderte Bücher übertragen</string>
+    <string name="lbl_scope">Bereich</string>
 </resources>
