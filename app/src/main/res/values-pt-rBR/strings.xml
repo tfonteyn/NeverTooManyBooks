@@ -396,5 +396,5 @@
     <string name="option_calibre_push_all_known_calibre_books">Livros sincronizados anteriormente em todas as estantes.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Apenas livros na estante mapeada, incluindo livros novos.</string>
     <string name="option_calibre_push_new_or_modified_books">Enviar apenas livros novos ou modificados</string>
-    <string name="lbl_scope">Escopo:</string>
-</resources>
+    <string name="lbl_scope_of_change">Escopo da mudança</string>
+    <string name="lbl_scope">Escopo:</string></resources>

@@ -450,7 +450,7 @@
     <string name="lbl_read_start">Data inizio lettura</string>
     <string name="lbl_read_timeout">Timeout lettura (secondi)</string>
     <string name="lbl_date_read_year">Leggi Anno</string>
-    <string name="lbl_scope_of_change">Intervallo modifica</string>
+    <string name="lbl_scope_of_change">Ambito della modifica</string>
     <string name="lbl_search_filtered_by_x">Filtrata per: %1$s</string>
     <string name="lbl_search_for_books">Cerca per libro</string>
     <string name="lbl_search_isbn">Cerca ISBN</string>

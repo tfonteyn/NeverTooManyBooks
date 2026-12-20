@@ -1029,5 +1029,5 @@
     <string name="option_calibre_push_mapped_bookshelf_only">Tikai sasaistītā grāmatplaukta grāmatas.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Tikai sasaistītā grāmatplaukta grāmatas, ieskaitot jaunās grāmatas.</string>
     <string name="option_calibre_push_new_or_modified_books">Sūtīt tikai jaunas vai mainītas grāmatas</string>
-    <string name="lbl_scope">Tvērums:</string>
+    <string name="lbl_scope">Apjoms:</string>
 </resources>
