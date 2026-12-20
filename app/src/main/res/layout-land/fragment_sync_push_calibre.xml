@@ -82,7 +82,6 @@
             style="@style/Calibre.Library.Bookshelf"
             android:layout_width="0dp"
             app:layout_constraintEnd_toStartOf="@id/middle"
-            app:layout_constraintHorizontal_bias="0"
             app:layout_constraintStart_toStartOf="@id/lbl_calibre_library"
             app:layout_constraintTop_toBottomOf="@id/lbl_calibre_library"
             tools:text="Bookshelf: My Books"
