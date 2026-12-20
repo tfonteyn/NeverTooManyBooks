@@ -1057,5 +1057,5 @@
     <string name="option_calibre_push_mapped_bookshelf_only">Только книги на связанной полке.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Только книги на связанной полке, включая новые книги.</string>
     <string name="option_calibre_push_new_or_modified_books">Отправлять только новые или изменённые книги</string>
-    <string name="lbl_scope">Область</string>
+    <string name="lbl_scope">Область:</string>
 </resources>

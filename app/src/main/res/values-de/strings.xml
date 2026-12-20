@@ -1010,5 +1010,5 @@
     <string name="option_calibre_push_mapped_bookshelf_only">Nur Bücher im zugeordneten Bücherregal.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Nur Bücher im zugeordneten Bücherregal, einschließlich neuer Bücher.</string>
     <string name="option_calibre_push_new_or_modified_books">Nur neue oder geänderte Bücher übertragen</string>
-    <string name="lbl_scope">Bereich</string>
+    <string name="lbl_scope">Bereich:</string>
 </resources>

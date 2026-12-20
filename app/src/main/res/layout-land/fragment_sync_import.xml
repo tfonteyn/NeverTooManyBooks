@@ -130,7 +130,7 @@
 
         <TextView
             android:id="@+id/inf_sync_date"
-            style="@style/Text.Header"
+            style="@style/Text.Header.Small"
             android:text="@string/option_header_import_books_option_new_and_updated_cutoff_date"
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
@@ -143,7 +143,7 @@
             style="@style/TIL.ReadOnly.SyncDate"
             android:layout_margin="@dimen/til_margin"
             android:visibility="gone"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toStartOf="@id/inf_sync_date"
             app:layout_constraintTop_toBottomOf="@id/inf_sync_date"
             tools:visibility="visible"
             >
@@ -165,16 +165,13 @@
             app:layout_constraintGuide_percent="0.50"
             />
 
-        <CheckBox
-            android:id="@+id/cbx_books"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/field_margin_start"
-            android:layout_marginTop="@dimen/section_margin_top"
-            android:checked="true"
-            android:text="@string/lbl_books"
+        <TextView
+            android:id="@+id/scope_header"
+            style="@style/Text.Header.Small"
+            android:layout_marginTop="16dp"
             app:layout_constraintStart_toEndOf="@id/middle"
             app:layout_constraintTop_toBottomOf="@id/header"
+            android:text="@string/lbl_scope"
             />
 
         <RadioButton
@@ -183,8 +180,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/field_margin_start"
             android:text="@string/option_import_books_option_new_only"
-            app:layout_constraintStart_toStartOf="@id/cbx_books"
-            app:layout_constraintTop_toBottomOf="@id/cbx_books"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
+            app:layout_constraintTop_toBottomOf="@id/scope_header"
             />
 
         <com.google.android.material.button.MaterialButton
@@ -202,7 +199,7 @@
             android:layout_marginStart="@dimen/field_margin_start"
             android:checked="true"
             android:text="@string/option_import_books_option_new_and_updated"
-            app:layout_constraintStart_toStartOf="@id/cbx_books"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
             app:layout_constraintTop_toBottomOf="@id/rb_import_new_only"
             />
 
@@ -220,7 +217,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/field_margin_start"
             android:text="@string/option_import_books_option_all"
-            app:layout_constraintStart_toStartOf="@id/cbx_books"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
             app:layout_constraintTop_toBottomOf="@id/rb_import_new_and_updated"
             />
 
@@ -230,7 +227,7 @@
             android:layout_height="wrap_content"
             android:checked="true"
             android:text="@string/lbl_images"
-            app:layout_constraintStart_toStartOf="@id/cbx_books"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
             app:layout_constraintTop_toBottomOf="@id/rb_import_all"
             />
 

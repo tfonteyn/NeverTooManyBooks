@@ -1023,5 +1023,5 @@
     <string name="option_calibre_push_mapped_bookshelf_only">Livres sur l’étagère associée uniquement.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Livres sur l’étagère associée uniquement, y compris les nouveaux livres.</string>
     <string name="option_calibre_push_new_or_modified_books">Envoyer uniquement les livres nouveaux ou modifiés</string>
-    <string name="lbl_scope">Périmètre</string>
+    <string name="lbl_scope">Périmètre:</string>
 </resources>

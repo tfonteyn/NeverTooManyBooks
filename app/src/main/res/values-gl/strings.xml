@@ -1029,4 +1029,4 @@
     <string name="option_calibre_push_mapped_bookshelf_only">Só libros no andel asignado.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Só libros no andel asignado, incluídos os libros novos.</string>
     <string name="option_calibre_push_new_or_modified_books">Enviar só libros novos ou modificados</string>
-    <string name="lbl_scope">Ámbito</string></resources>
+    <string name="lbl_scope">Ámbito:</string></resources>

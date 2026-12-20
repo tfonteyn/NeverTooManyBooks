@@ -995,4 +995,4 @@
     <string name="option_calibre_push_mapped_bookshelf_only">仅已映射书架上的书籍。</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">仅已映射书架上的书籍，包括新书。</string>
     <string name="option_calibre_push_new_or_modified_books">仅推送新增或已修改的书籍</string>
-    <string name="lbl_scope">范围</string></resources>
+    <string name="lbl_scope">范围：</string></resources>

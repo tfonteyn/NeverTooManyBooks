@@ -171,12 +171,6 @@ public class SyncReaderFragment
 
         vm.onProgress().observe(getViewLifecycleOwner(), this::onProgress);
 
-        vb.cbxBooks.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            vm.setRecordType(isChecked, RecordType.Books);
-            vb.rbImportNewOnly.setEnabled(isChecked);
-            vb.rbImportAll.setEnabled(isChecked);
-            vb.rbImportNewAndUpdated.setEnabled(isChecked);
-        });
         vb.cbxCovers.setOnCheckedChangeListener((buttonView, isChecked) -> vm
                 .setRecordType(isChecked, RecordType.Cover));
 
@@ -237,8 +231,6 @@ public class SyncReaderFragment
         }
 
         final Set<RecordType> recordTypes = vm.getRecordTypes();
-        vb.cbxBooks.setEnabled(false);
-        vb.cbxBooks.setChecked(recordTypes.contains(RecordType.Books));
         vb.cbxCovers.setChecked(recordTypes.contains(RecordType.Cover));
 
         final DataReader.Updates updateOption = vm.getUpdateOption();

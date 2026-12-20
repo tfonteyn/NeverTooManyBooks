@@ -1048,5 +1048,5 @@
     <string name="option_calibre_push_mapped_bookshelf_only">Knihy len na namapovanej polici.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Knihy len na namapovanej polici, vrátane nových kníh.</string>
     <string name="option_calibre_push_new_or_modified_books">Odoslať len nové alebo upravené knihy</string>
-    <string name="lbl_scope">Rozsah</string>
+    <string name="lbl_scope">Rozsah:</string>
 </resources>

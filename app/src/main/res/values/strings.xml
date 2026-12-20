@@ -2619,7 +2619,7 @@
     <string name="lbl_about">About</string>
     <string name="lbl_about_contact">Contact:</string>
 
-    <string name="lbl_scope">Scope</string>
+    <string name="lbl_scope">Scope:</string>
 
     <string name="btn_this_book">This book only</string>
     <string name="btn_all_books">All books</string>

@@ -1010,5 +1010,5 @@
     <string name="option_calibre_push_mapped_bookshelf_only">Alleen boeken op de gekoppelde boekenplank.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Alleen boeken op de gekoppelde boekenplank, inclusief nieuwe boeken.</string>
     <string name="option_calibre_push_new_or_modified_books">Alleen nieuwe of gewijzigde boeken pushen</string>
-    <string name="lbl_scope">Bereik</string>
+    <string name="lbl_scope">Bereik:</string>
 </resources>

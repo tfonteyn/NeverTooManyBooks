@@ -1051,5 +1051,5 @@
     <string name="option_calibre_push_mapped_bookshelf_only">Tylko książki na zmapowanej półce.</string>
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Tylko książki na zmapowanej półce, w tym nowe książki.</string>
     <string name="option_calibre_push_new_or_modified_books">Wyślij tylko nowe lub zmodyfikowane książki</string>
-    <string name="lbl_scope">Zakres</string>
+    <string name="lbl_scope">Zakres:</string>
 </resources>
