@@ -39,7 +39,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
-import com.hardbacknutter.nevertoomanybooks.backup.csv.calibre.CalibreBookCoder;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.DateParser;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.RatingParser;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.RealNumberParser;
@@ -585,7 +584,7 @@ public final class BookCoder {
     }
 
     /**
-     * See {@link CalibreBookCoder}#convertIdentifiers.
+     * See {@link CalibreIdentifiers#convertWhenDecoding} for how the ISBN is handled.
      *
      * @param calibreBook to parse
      * @param book        to update
@@ -1037,6 +1036,14 @@ public final class BookCoder {
         return languages;
     }
 
+    /**
+     * See {@link CalibreIdentifiers#convertWhenEncoding} for how the ISBN is handled.
+     *
+     * @param calibreBookIdentifiers to combine with the ones from the localBook
+     * @param localBook              to encode
+     *
+     * @return combined list of Identifiers.
+     */
     @Nullable
     private JSONObject encodeIdentifiers(@Nullable final JSONObject calibreBookIdentifiers,
                                          @NonNull final Book localBook) {
