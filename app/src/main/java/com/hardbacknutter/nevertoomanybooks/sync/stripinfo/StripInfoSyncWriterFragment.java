@@ -120,16 +120,11 @@ public class StripInfoSyncWriterFragment
 
         vm.onProgress().observe(getViewLifecycleOwner(), this::onProgress);
 
-        // This is for visualising only, books are always sync'd... there would be no point
-        vb.cbxBooks.setChecked(true);
-        vb.cbxBooks.setEnabled(false);
-
-        // Covers are optional.
-        vb.cbxCovers.setOnCheckedChangeListener((buttonView, isChecked) -> vm
-                .setRecordType(isChecked, RecordType.Cover));
-
         vb.rbgBooks.setOnCheckedChangeListener((group, checkedId) -> vm
                 .setIncremental(checkedId == vb.rbExportNewAndUpdated.getId()));
+
+        vb.cbxCovers.setOnCheckedChangeListener((buttonView, isChecked) -> vm
+                .setRecordType(isChecked, RecordType.Cover));
 
         vb.cbxDeleteRemovedBooks.setOnCheckedChangeListener((v, isChecked) -> vm
                 .setDeleteLocalBooks(isChecked));

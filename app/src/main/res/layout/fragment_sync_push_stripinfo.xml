@@ -49,15 +49,13 @@
             app:layout_constraintTop_toTopOf="parent"
             />
 
-        <CheckBox
-            android:id="@+id/cbx_books"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <TextView
+            android:id="@+id/scope_header"
+            style="@style/Text.Header.Small"
             android:layout_marginStart="@dimen/field_margin_start"
-            android:checked="true"
-            android:text="@string/lbl_books"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/header"
+            android:text="@string/lbl_scope"
             />
 
         <RadioButton
@@ -66,8 +64,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/field_margin_start"
             android:text="@string/lbl_export_books_option_all"
-            app:layout_constraintStart_toStartOf="@id/cbx_books"
-            app:layout_constraintTop_toBottomOf="@id/cbx_books"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
+            app:layout_constraintTop_toBottomOf="@id/scope_header"
             />
 
         <RadioButton
@@ -77,8 +75,19 @@
             android:checked="true"
             android:layout_marginStart="@dimen/field_margin_start"
             android:text="@string/lbl_export_books_option_since_last_full_backup"
-            app:layout_constraintStart_toStartOf="@id/cbx_books"
+            app:layout_constraintStart_toStartOf="@id/scope_header"
             app:layout_constraintTop_toBottomOf="@id/rb_export_all"
+            />
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/options_divider"
+            style="@style/Widget.Material3.MaterialDivider"
+            android:layout_marginTop="@dimen/section_margin_top"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/rb_export_new_and_updated"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             />
 
         <CheckBox
@@ -88,7 +97,7 @@
             android:checked="true"
             android:text="@string/lbl_images"
             app:layout_constraintStart_toStartOf="@id/cbx_books"
-            app:layout_constraintTop_toBottomOf="@id/rb_export_new_and_updated"
+            app:layout_constraintTop_toBottomOf="@id/options_divider"
             />
 
         <CheckBox
