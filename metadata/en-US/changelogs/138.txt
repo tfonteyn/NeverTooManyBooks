@@ -1,0 +1,11 @@
+NEW:
+
+- GitHub #264:  a rewrite of the push-sync to Calibre.
+                Offering more control on what is pushed.
+                Option to push new books (without ebook file).
+- Performance increase during Calibre sync.
+
+  IMPORTANT: the Calibre plugin should be updated as well.
+             https://github.com/tfonteyn/NeverTooManyBooks/wiki/Calibre
+
+- stripinfo.de has been re-implemented to work with the new website.
