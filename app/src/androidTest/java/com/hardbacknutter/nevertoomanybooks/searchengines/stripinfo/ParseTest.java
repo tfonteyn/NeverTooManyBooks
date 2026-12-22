@@ -86,13 +86,18 @@ class ParseTest
             throws SearchException, IOException, CredentialsException, StorageException {
         final Context context = createContext();
 
-        final String locationHeader = "https://www.stripinfo.be/reeks/strip/336348_Hauteville_House_14_De_37ste_parallel";
+        final String locationHeader =
+                //"https://www.stripinfo.be/reeks/strip/336348_Hauteville_House_14_De_37ste_parallel";
+                "https://stripinfo.be/nl/strips/2994/204035";
         final int resId = com.hardbacknutter.nevertoomanybooks.test
                 .R.raw.stripinfo_336348_hauteville_house_14_de_37ste_parallel;
 
+        final ProductCode productCode = ISBN.parse("9789463064385");
         final Document document = loadHtml(resId, UTF_8, locationHeader);
         final Book book = new Book();
-        searchEngine.parse(context, document, new boolean[]{true, true, false, false}, book);
+        searchEngine.parse(context, productCode, null, document,
+                           new boolean[]{false, false, false, false},
+                           book);
         Log.d(TAG, book.toString());
 
         assertEquals("De 37ste parallel", book.getString(DBKey.TITLE, null));
@@ -101,9 +106,13 @@ class ParseTest
 
         assertEquals("2018", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
-        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("hardcover", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
-        assertEquals("Kleur", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("gekleurd", book.getString(DBKey.BOOK.COLOR, null));
+
+        assertTrue(book.getString(DBKey.BOOK.DESCRIPTION).startsWith(
+                "Met gratis Kunstdruk voor de snelle beslissers Op zoek naar de trapper Davy Crockett"));
+
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -117,6 +126,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Hauteville House", series.getTitle());
         assertEquals("14", series.getNumber());
+        assertEquals("2994", series.requireIdentifierValue(Identifier.SID_STRIP_INFO));
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -127,25 +137,19 @@ class ParseTest
         assertEquals("Duval", author.getFamilyName());
         assertEquals("Fred", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_STRIP_INFO);
-        assertTrue(oIv.isPresent());
-        assertEquals("473", oIv.get());
+        assertEquals("473", author.requireIdentifierValue(Identifier.SID_STRIP_INFO));
 
         author = authors.get(1);
         assertEquals("Gioux", author.getFamilyName());
         assertEquals("Thierry", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_STRIP_INFO);
-        assertTrue(oIv.isPresent());
-        assertEquals("157", oIv.get());
+        assertEquals("157", author.requireIdentifierValue(Identifier.SID_STRIP_INFO));
 
         author = authors.get(2);
         assertEquals("Sayago", author.getFamilyName());
         assertEquals("Nuria", author.getGivenNames());
         assertEquals(AuthorRole.COLORIST, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_STRIP_INFO);
-        assertTrue(oIv.isPresent());
-        assertEquals("23596", oIv.get());
+        assertEquals("23596", author.requireIdentifierValue(Identifier.SID_STRIP_INFO));
 
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
@@ -166,13 +170,18 @@ class ParseTest
             throws SearchException, IOException, CredentialsException, StorageException {
         final Context context = createContext();
 
-        final String locationHeader = "https://www.stripinfo.be/reeks/strip/2060_De_boom_van_de_twee_lentes_1_De_boom_van_de_twee_lentes";
+        final String locationHeader =
+                // "https://www.stripinfo.be/reeks/strip/2060_De_boom_van_de_twee_lentes_1_De_boom_van_de_twee_lentes";
+                "https://stripinfo.be/nl/strips/641/2068";
         final int resId = com.hardbacknutter.nevertoomanybooks.test
                 .R.raw.stripinfo_2060_de_boom_van_de_twee_lentes_1_de_boom_van_de_twee_lentes;
 
+        final ProductCode productCode = ISBN.parse("905581315X");
         final Document document = loadHtml(resId, UTF_8, locationHeader);
         final Book book = new Book();
-        searchEngine.parse(context, document, new boolean[]{true, true, false, false}, book);
+        searchEngine.parse(context, productCode, null, document,
+                           new boolean[]{true, true, false, false},
+                           book);
         Log.d(TAG, book.toString());
 
         assertEquals("De boom van de twee lentes", book.getString(DBKey.TITLE, null));
@@ -181,9 +190,9 @@ class ParseTest
 
         assertEquals("2000", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("64", book.getString(DBKey.BOOK.PAGES, null));
-        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("softcover", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
-        assertEquals("Kleur", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("gekleurd", book.getString(DBKey.BOOK.COLOR, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -197,10 +206,12 @@ class ParseTest
         Series series = allSeries.get(0);
         assertEquals("De boom van de twee lentes", series.getTitle());
         assertEquals("1", series.getNumber());
+        assertEquals("641", series.requireIdentifierValue(Identifier.SID_STRIP_INFO));
 
         series = allSeries.get(1);
         assertEquals("Getekend", series.getTitle());
         assertEquals("", series.getNumber());
+        assertEquals("42", series.requireIdentifierValue(Identifier.SID_STRIP_INFO_COLLECTION));
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -211,7 +222,14 @@ class ParseTest
         assertEquals("Miel", author.getFamilyName());
         assertEquals("Rudi", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-
+        author = authors.get(a++);
+        assertEquals("Plessix", author.getFamilyName());
+        assertEquals("Michel", author.getGivenNames());
+        assertEquals(AuthorRole.ARTIST, author.getRole());
+        author = authors.get(a++);
+        assertEquals("Will", author.getFamilyName());
+        assertEquals("", author.getGivenNames());
+        assertEquals(AuthorRole.ARTIST, author.getRole());
         author = authors.get(a++);
         assertEquals("Batem", author.getFamilyName());
         assertEquals("", author.getGivenNames());
@@ -273,10 +291,6 @@ class ParseTest
         assertEquals("Jean-Claude", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
         author = authors.get(a++);
-        assertEquals("Plessix", author.getFamilyName());
-        assertEquals("Michel", author.getGivenNames());
-        assertEquals(AuthorRole.ARTIST, author.getRole());
-        author = authors.get(a++);
         assertEquals("Roba", author.getFamilyName());
         assertEquals("Jean", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
@@ -287,10 +301,6 @@ class ParseTest
         author = authors.get(a++);
         assertEquals("Wasterlain", author.getFamilyName());
         assertEquals("Marc", author.getGivenNames());
-        assertEquals(AuthorRole.ARTIST, author.getRole());
-        author = authors.get(a++);
-        assertEquals("Will", author.getFamilyName());
-        assertEquals("", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
@@ -311,13 +321,18 @@ class ParseTest
             throws SearchException, IOException, CredentialsException, StorageException {
         final Context context = createContext();
 
-        final String locationHeader = "https://www.stripinfo.be/reeks/strip/181604_Okiya_het_huis_van_verboden_geneugten_1_Het_huis_van_verboden_geneugten";
+        final String locationHeader =
+                // "https://www.stripinfo.be/reeks/strip/181604_Okiya_het_huis_van_verboden_geneugten_1_Het_huis_van_verboden_geneugten";
+                "https://stripinfo.be/nl/strips/16031/114222?alletalen=1#uitgave-181604";
         final int resId = com.hardbacknutter.nevertoomanybooks.test
                 .R.raw.stripinfo_181604_mat_cover;
 
+        final ProductCode productCode = ISBN.parse("9789085522072");
         final Document document = loadHtml(resId, UTF_8, locationHeader);
         final Book book = new Book();
-        searchEngine.parse(context, document, new boolean[]{true, true, false, false}, book);
+        searchEngine.parse(context, productCode, null, document,
+                           new boolean[]{true, true, false, false},
+                           book);
         Log.d(TAG, book.toString());
 
         assertEquals("Het huis van verboden geneugten",
@@ -327,9 +342,9 @@ class ParseTest
 
         assertEquals("2012", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("64", book.getString(DBKey.BOOK.PAGES, null));
-        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("hardcover", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
-        assertEquals("Kleur", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("gekleurd", book.getString(DBKey.BOOK.COLOR, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -377,13 +392,18 @@ class ParseTest
             throws SearchException, IOException, CredentialsException, StorageException {
         final Context context = createContext();
 
-        final String locationHeader = "https://www.stripinfo.be/reeks/strip/316016_Johan_en_Pirrewiet_INT_5_De_integrale_5";
+        final String locationHeader =
+                // "https://www.stripinfo.be/reeks/strip/316016_Johan_en_Pirrewiet_INT_5_De_integrale_5";
+                "https://stripinfo.be/nl/strips/2608/111983";
         final int resId = com.hardbacknutter.nevertoomanybooks.test
                 .R.raw.stripinfo_316016_johan_en_pirrewiet_int_5_de_integrale_5;
 
+        final ProductCode productCode = ISBN.parse("9789055819485");
         final Document document = loadHtml(resId, UTF_8, locationHeader);
         final Book book = new Book();
-        searchEngine.parse(context, document, new boolean[]{false, false, false, false}, book);
+        searchEngine.parse(context, productCode, null, document,
+                           new boolean[]{false, false, false, false},
+                           book);
         Log.d(TAG, book.toString());
 
         assertEquals("De integrale 5", book.getString(DBKey.TITLE, null));
@@ -392,9 +412,9 @@ class ParseTest
 
         assertEquals("2017", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("224", book.getString(DBKey.BOOK.PAGES, null));
-        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("hardcover", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
-        assertEquals("Kleur", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("gekleurd", book.getString(DBKey.BOOK.COLOR, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -437,17 +457,21 @@ class ParseTest
     }
 
     @Test
-    void parseIntegrale2()
+    void parseNoIsbn()
             throws SearchException, IOException, CredentialsException, StorageException {
         final Context context = createContext();
 
-        final String locationHeader = "https://www.stripinfo.be/reeks/strip/17030_Comanche_1_Red_Dust";
+        final String locationHeader =
+                // "https://www.stripinfo.be/reeks/strip/17030_Comanche_1_Red_Dust";
+               "https://stripinfo.be/nl/strips/1295/3867";
         final int resId = com.hardbacknutter.nevertoomanybooks.test
                 .R.raw.stripinfo_17030_comanche_1_red_dust;
 
         final Document document = loadHtml(resId, UTF_8, locationHeader);
         final Book book = new Book();
-        searchEngine.parse(context, document, new boolean[]{false, false, false, false}, book);
+        searchEngine.parse(context, null, "17030", document,
+                           new boolean[]{false, false, false, false},
+                           book);
         Log.d(TAG, book.toString());
 
         assertEquals("Red Dust", book.getString(DBKey.TITLE, null));
@@ -456,9 +480,9 @@ class ParseTest
 
         assertEquals("1972", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
-        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("softcover", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
-        assertEquals("Kleur", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("gekleurd", book.getString(DBKey.BOOK.COLOR, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -503,13 +527,17 @@ class ParseTest
             throws SearchException, IOException, CredentialsException, StorageException {
         final Context context = createContext();
 
-        final String locationHeader = "https://www.stripinfo.be/reeks/strip/8155_De_avonturen_van_de_3L_7_Spoken_in_de_grot";
+        final String locationHeader =
+                // "https://www.stripinfo.be/reeks/strip/8155_De_avonturen_van_de_3L_7_Spoken_in_de_grot";
+                "https://stripinfo.be/nl/strips/1859/7984";
         final int resId = com.hardbacknutter.nevertoomanybooks.test
                 .R.raw.stripinfo_8155_de_avonturen_van_de_3l_7_spoken_in_de_grot;
 
         final Document document = loadHtml(resId, UTF_8, locationHeader);
         final Book book = new Book();
-        searchEngine.parse(context, document, new boolean[]{false, false, false, false}, book);
+        searchEngine.parse(context, null, "8155", document,
+                           new boolean[]{false, false, false, false},
+                           book);
         Log.d(TAG, book.toString());
 
         assertEquals("Spoken in de grot", book.getString(DBKey.TITLE, null));
@@ -517,9 +545,9 @@ class ParseTest
         assertEquals("8155", book.requireIdentifierValue(Identifier.SID_STRIP_INFO));
 
         assertEquals("1977", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
-        assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("softcover", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("Nederlands", book.getString(DBKey.BOOK.LANGUAGE, null));
-        assertEquals("Kleur", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("gekleurd", book.getString(DBKey.BOOK.COLOR, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -535,7 +563,7 @@ class ParseTest
         assertEquals(2, allSeries.size());
 
         Series series = allSeries.get(0);
-        assertEquals("De avonturen van de 3L", series.getTitle());
+        assertEquals("3L, De avonturen van de", series.getTitle());
         assertEquals("7", series.getNumber());
         series = allSeries.get(1);
         assertEquals("Favorietenreeks", series.getTitle());
@@ -560,12 +588,12 @@ class ParseTest
     void parseMultiResult()
             throws IOException {
 
-        final String locationHeader = "https://stripinfo.be/zoek/zoek?zoekstring=chant+du+pluvier";
+        final String locationHeader = "https://stripinfo.be/nl/zoeken?q=chant+du+pluvier";
         final int resId = com.hardbacknutter.nevertoomanybooks.test
                 .R.raw.stripinfo_multi_result_le_chant_du_pluvier;
 
         final Document document = loadHtml(resId, UTF_8, locationHeader);
-        assertEquals("https://stripinfo.be/reeks/strip/84392_Le_chant_du_pluvier_1_Le_chant_du_pluvier",
+        assertEquals("https://stripinfo.be/nl/strips/8960/60845",
                      searchEngine.parseMultiResult(document));
     }
 
@@ -575,7 +603,7 @@ class ParseTest
             throws SearchException, CredentialsException, StorageException, IOException {
         final Context context = createContext();
 
-        final String locationHeader = "https://stripinfo.be/zoek/zoek?zoekstring=chant+du+pluvier";
+        final String locationHeader = "https://stripinfo.be/nl/zoeken?q=chant+du+pluvier";
         final int resId = com.hardbacknutter.nevertoomanybooks.test
                 .R.raw.stripinfo_multi_result_le_chant_du_pluvier;
 
@@ -592,9 +620,9 @@ class ParseTest
 
         assertEquals("2009", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("172", book.getString(DBKey.BOOK.PAGES, null));
-        assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
+        assertEquals("hardcover", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("Frans", book.getString(DBKey.BOOK.LANGUAGE, null));
-        assertEquals("Kleur", book.getString(DBKey.BOOK.COLOR, null));
+        assertEquals("gekleurd", book.getString(DBKey.BOOK.COLOR, null));
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -656,5 +684,65 @@ class ParseTest
 
         assertEquals(correctBarcode, book.getString(DBKey.BOOK.ISBN, null));
         assertFalse(book.contains(StripInfoSearchEngine.SiteField.BARCODE));
+    }
+
+    @SuppressWarnings("OptionalGetWithoutIsPresent")
+    @Test
+    void parseTitleVariations00() {
+        final Book book = new Book();
+        final Series series = new Series("series");
+        book.add(series);
+
+        searchEngine.parseTitleAndNumber("text", book, series);
+        assertEquals("text", book.getTitle());
+        assertEquals("", book.getPrimarySeries().get().getNumber());
+    }
+
+    @SuppressWarnings("OptionalGetWithoutIsPresent")
+    @Test
+    void parseTitleVariations01() {
+        final Book book = new Book();
+        final Series series = new Series("series");
+        book.add(series);
+
+        searchEngine.parseTitleAndNumber("1 text", book, series);
+        assertEquals("text", book.getTitle());
+        assertEquals("1", book.getPrimarySeries().get().getNumber());
+    }
+
+    @SuppressWarnings("OptionalGetWithoutIsPresent")
+    @Test
+    void parseTitleVariations02() {
+        final Book book = new Book();
+        final Series series = new Series("series");
+        book.add(series);
+
+        searchEngine.parseTitleAndNumber("G1 text", book, series);
+        assertEquals("text", book.getTitle());
+        assertEquals("G1", book.getPrimarySeries().get().getNumber());
+    }
+
+    @SuppressWarnings("OptionalGetWithoutIsPresent")
+    @Test
+    void parseTitleVariations03() {
+        final Book book = new Book();
+        final Series series = new Series("series");
+        book.add(series);
+
+        searchEngine.parseTitleAndNumber("INT 1 text", book, series);
+        assertEquals("text", book.getTitle());
+        assertEquals("INT 1", book.getPrimarySeries().get().getNumber());
+    }
+
+    @SuppressWarnings("OptionalGetWithoutIsPresent")
+    @Test
+    void parseTitleVariations08() {
+        final Book book = new Book();
+        final Series series = new Series("series");
+        book.add(series);
+
+        searchEngine.parseTitleAndNumber("INT G1 text", book, series);
+        assertEquals("text", book.getTitle());
+        assertEquals("INT G1", book.getPrimarySeries().get().getNumber());
     }
 }

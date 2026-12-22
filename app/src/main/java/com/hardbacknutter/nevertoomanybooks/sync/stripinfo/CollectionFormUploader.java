@@ -58,9 +58,10 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 
 /**
+ * URGENT: 2026-12-22:  SYNC IS BROKEN WITH THE NEW WEBSITE. NEEDS A FULL REWRITE.
  * <strong>Used by the synchronisation logic, i.e. the {@link StripInfoWriter}.</strong>
  * <p>
- * Handles the userdata FORM from the individual book side ajax panel.
+ * Handles the userdata FORM from the <strong>individual book</strong>.
  */
 class CollectionFormUploader {
 
@@ -72,14 +73,6 @@ class CollectionFormUploader {
 
     private static final String FORM_MODE = "mode";
     private static final String FORM_NAME = "frmName";
-
-    private static final String FF_LOCATIE = "locatie";
-    private static final String FF_OPMERKING = "opmerking";
-    private static final String FF_AANKOOP_DATUM = "aankoopDatum";
-    private static final String FF_SCORE = "score";
-    private static final String FF_DRUK = "druk";
-    private static final String FF_AANKOOP_PRIJS = "aankoopPrijs";
-    private static final String FF_AANTAL = "aantal";
 
     private static final String FF_STRIP_ID = "stripId";
     private static final String FF_STRIP_COLLECTIE_ID = "stripCollectieId";
@@ -111,7 +104,7 @@ class CollectionFormUploader {
         final StripInfoSearchEngine searchEngine = EngineId.StripInfoBe.createSearchEngine(context);
         httpCallFactory = searchEngine.getHttpCallFactory();
 
-        postUrl = StripInfoSearchEngine.COLLECTION_FORM_URL;
+        postUrl = "https://stripinfo.be/ajax_collectie.php";
 
         final Locale siteLocale = EngineId.StripInfoBe.getDefaultLocale();
         final LocaleList userLocales = context.getResources().getConfiguration().getLocales();
@@ -220,7 +213,7 @@ class CollectionFormUploader {
         }
 
         final RequestBody postBody = new FormBody.Builder()
-                .add(FF_SCORE, ratingToSite(book))
+                .add(CollectionForm.CF_SCORE, ratingToSite(book))
                 .add(FF_STRIP_ID, externalId)
                 .add(FF_STRIP_COLLECTIE_ID, String.valueOf(collectionId))
                 .add(FORM_MODE, MODE_SEND_FORM)
@@ -271,7 +264,7 @@ class CollectionFormUploader {
 
         final Uri.Builder builder = new Uri.Builder();
 
-        builder.appendQueryParameter(FF_SCORE, ratingToSite(book));
+        builder.appendQueryParameter(CollectionForm.CF_SCORE, ratingToSite(book));
 
         String dateAcquired = book.getString(DBKey.BOOK.DATE_ACQUIRED);
         if (dateAcquired.length() == 10) {
@@ -280,7 +273,7 @@ class CollectionFormUploader {
                            + '/' + dateAcquired.substring(5, 7)
                            + '/' + dateAcquired.substring(0, 4);
         }
-        builder.appendQueryParameter(FF_AANKOOP_DATUM, dateAcquired);
+        builder.appendQueryParameter(CollectionForm.CF_AANKOOPDATUM, dateAcquired);
 
 
         if (book.contains(DBKey.BOOK.PRICE_PAID)) {
@@ -291,10 +284,10 @@ class CollectionFormUploader {
                     // But the user could have entered historical data with pre-euro currencies,
                     // so we must convert to EURO before sending.
                     final Money value = ((Money) v).toEuro();
-                    builder.appendQueryParameter(FF_AANKOOP_PRIJS, String.valueOf(value));
+                    builder.appendQueryParameter(CollectionForm.CF_AANKOOPPRIJS, String.valueOf(value));
                 } else {
                     // Money parsing failed. Send the value string as-is.
-                    builder.appendQueryParameter(FF_AANKOOP_PRIJS, String.valueOf(v));
+                    builder.appendQueryParameter(CollectionForm.CF_AANKOOPPRIJS, String.valueOf(v));
                 }
             }
         }
@@ -302,12 +295,12 @@ class CollectionFormUploader {
         // The site only supports numbers 1..x (and changes an empty string into a "1")
         // so we either put "1" for first-edition, or "2" for anything else.
         final boolean isFirst = book.isEdition(Book.Edition.FIRST);
-        builder.appendQueryParameter(FF_DRUK, isFirst ? "1" : "2");
+        builder.appendQueryParameter(CollectionForm.CF_DRUK, isFirst ? "1" : "2");
 
-        builder.appendQueryParameter(FF_AANTAL, String.valueOf(collectionData.getAmount()));
+        builder.appendQueryParameter(CollectionForm.CF_AANTAL, String.valueOf(collectionData.getAmount()));
 
-        builder.appendQueryParameter(FF_LOCATIE, book.getLocation());
-        builder.appendQueryParameter(FF_OPMERKING, book.getNotes());
+        builder.appendQueryParameter(CollectionForm.CF_LOCATIE, book.getLocation());
+        builder.appendQueryParameter(CollectionForm.CF_OPMERKING, book.getNotes());
 
         final RequestBody postBody = new FormBody.Builder()
                 .add(FF_STRIP_ID, externalId)

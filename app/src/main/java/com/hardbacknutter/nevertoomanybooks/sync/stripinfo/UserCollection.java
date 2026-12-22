@@ -30,7 +30,6 @@ import androidx.annotation.WorkerThread;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import com.hardbacknutter.nevertoomanybooks.BuildConfig;
 import com.hardbacknutter.nevertoomanybooks.R;
@@ -47,6 +46,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 
 /**
+ * URGENT: 2026-12-22:  SYNC IS BROKEN WITH THE NEW WEBSITE. NEEDS A FULL REWRITE.
  * <strong>Used by the synchronisation logic, i.e. the {@link StripInfoReader}.</strong>
  * <p>
  * Fetches and parses the <strong>user collection list page</strong> from the site.
@@ -73,7 +73,7 @@ import org.jsoup.nodes.Element;
  *     }
  * </pre>
  */
-class UserCollection {
+public class UserCollection {
 
     private static final String TAG = "UserCollection";
 
@@ -90,40 +90,7 @@ class UserCollection {
     private static final String ROW_ID_ATTR = "showIfInCollection-";
     private static final int ROW_ID_ATTR_LEN = ROW_ID_ATTR.length();
 
-    /**
-     * param 1: userId
-     * param 2: page number
-     * param 3: binary flags; see {@link #FLAGS}.
-     * <p>
-     * suffix: "_search_%4s" : with a search-filter... not fully sure what fields are searched.
-     * => not supported for now.
-     * <p>
-     * The suffix "_search-" is always added by the site form; so we add it as well.
-     */
-    private static final String URL_MY_BOOKS = "/userCollection/index/%1$s/0/%2$d/%3$s_search-";
-
-    /**
-     * Filters.
-     * <p>
-     * Each flag can be:
-     * <ul>
-     *      <li>0: don't care</li>
-     *      <li>1: Yes</li>
-     *      <li>2: No</li>
-     * </ul>
-     * <ul>
-     *      <li>1000: books I own ("in bezit")</li>
-     *      <li>0100: in wishlist ("verlanglijst")</li>
-     *      <li>0010: read ("gelezen")</li>
-     *      <li>0001: which I rated ("met score")</li>
-     * </ul>
-     * <p>
-     * Examples: 1020: all books I own but have not yet read. Don't care about wishlist/rating.
-     * <p>
-     * For now hardcoded to getting all books in the collection.
-     * So we get the "owned" books; but we also get the "wanted" books.
-     */
-    private static final String FLAGS = "0000";
+    private static final String URL_MY_BOOKS = "/nl/mijn-collectie";
 
     /** A "collectionContent" section consists of up to 25 book rows. */
     private static final int COLLECTION_CONTENT_ROWS = 25;
@@ -192,8 +159,7 @@ class UserCollection {
         progressListener.publishProgress(1, context.getString(
                 R.string.progress_msg_loading_page, pageNr));
 
-        final String url = hostUrl + String.format(Locale.ROOT, URL_MY_BOOKS,
-                                                   userId, pageNr, FLAGS);
+        final String url = hostUrl + URL_MY_BOOKS;
         final Document document = httpCallFactory.loadHtml(context, url, null);
 
         return parseDocument(document, pageNr, progressListener);
@@ -307,16 +273,17 @@ class UserCollection {
                     formParser.parseNotes(row, "opmerking-" + collectionId, siBook);
                     formParser.parsePricePaid(row, "prijs-" + collectionId, siBook);
                     formParser.parseRating(row, "score-" + collectionId, siBook);
-                    formParser.parseReadFlag(row, "gelezen-" + collectionId, siBook);
+
+                    //formParser.parseReadFlag(row, "gelezen-" + collectionId, siBook);
 
                     formParser.parseAmount(row, "aantal-" + collectionId,
                                            collectionData);
                     formParser.parseDigitalFlag(row, "digitaal-" + collectionId, siBook,
                                                 collectionData);
-                    formParser.parseOwnedFlag(row, "bezit-" + collectionId, siBook,
-                                              collectionData);
-                    formParser.parseWishListFlag(row, "wishlist-" + collectionId, siBook,
-                                                 collectionData);
+//                    formParser.parseOwnedFlag(row, "bezit-" + collectionId, siBook,
+//                                              collectionData);
+//                    formParser.parseWishListFlag(row, "wishlist-" + collectionId, siBook,
+//                                                 collectionData);
 
                     siBook.setStripInfoCollectionData(collectionData);
 

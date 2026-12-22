@@ -28,7 +28,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
 
 import java.io.IOException;
+import java.util.Locale;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 import com.hardbacknutter.nevertoomanybooks.core.network.HttpCall;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
@@ -38,53 +40,22 @@ import com.hardbacknutter.nevertoomanybooks.searchengines.stripinfo.StripInfoSea
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 
-import okhttp3.FormBody;
 import okhttp3.Request;
-import okhttp3.RequestBody;
 
 /**
  * <strong>Used by the {@link StripInfoSearchEngine} </strong>
  * <p>
- * Handles the userdata FORM from the individual <strong>book side ajax panel</strong>.
+ * Handles the userdata FORM from the <strong>individual book</strong>.
  */
 public class CollectionFormParser {
 
-    /** Main page form checkbox name-attr. Suffixed with the collection-id. */
-    private static final String ROW_FF_OWNED = "stripCollectieInBezit-";
-    /** Main page form checkbox name-attr. Suffixed with the collection-id. */
-    private static final String ROW_FF_READ = "stripCollectieGelezen-";
-    /** Main page form checkbox name-attr. Suffixed with the collection-id. */
-    private static final String ROW_FF_WISHLIST = "stripCollectieInWishlist-";
-
-    /** Side panel form name-attr. */
-    private static final String SIDE_FF_AMOUNT = "aantal";
-    /** Side panel form name-attr. */
-    private static final String SIDE_FF_DATE_ACQUIRED = "aankoopDatum";
-    /** Side panel form name-attr. */
-    private static final String SIDE_FF_DIGITAL = "digitaal";
-    /** Side panel form name-attr. */
-    private static final String SIDE_FF_EDITION = "druk";
-    /** Side panel form name-attr. */
-    private static final String SIDE_FF_LOCATION = "locatie";
-    /** Side panel form name-attr. */
-    private static final String SIDE_FF_PERSONAL_NOTES = "opmerking";
-    /** Side panel form name-attr. */
-    private static final String SIDE_FF_PRICE_PAID = "aankoopPrijs";
-    /** Side panel form name-attr. */
-    private static final String SIDE_FF_RATING = "score";
-
-    /** Hidden field on the side panel form name-attr. */
-    private static final String SIDE_FF_FORM_MODE = "mode";
-    /** Hidden field with the book id (the site/external id). */
-    private static final String SIDE_FF_STRIP_ID = "stripId";
-    /** Hidden field with the id linking your collection data with the actual book. */
-    private static final String SIDE_FF_STRIP_COLLECTIE_ID = "stripCollectieId";
+    private static final Pattern STYLE_DISPLAY_NONE_PATTERN =
+            Pattern.compile(".*\\bdisplay\\s*:\\s*none\\b.*");
 
     @NonNull
     private final HttpCallFactory httpCallFactory;
-    @NonNull
-    private final String postUrl;
 
     @NonNull
     private final CollectionParser formParser;
@@ -105,68 +76,125 @@ public class CollectionFormParser {
 
         this.httpCallFactory = httpCallFactory;
 
-        postUrl = StripInfoSearchEngine.COLLECTION_FORM_URL;
-
         formParser = new CollectionParser(context, bookshelfMapper);
     }
 
     /**
      * Parse the form ('root') and put the results into the Book.
      *
-     * @param root         Element to parse
-     * @param externalId   website book id
-     * @param collectionId website book collection-id
-     * @param book         to store the results in
+     * @param optionFrame Element to parse
+     * @param externalId  website book id
+     * @param book        to store the results in
      *
      * @throws IOException on generic/other IO failures
      */
     @WorkerThread
-    public void parse(@NonNull final Element root,
+    public void parse(@NonNull final Element optionFrame,
                       @IntRange(from = 1) final long externalId,
-                      @IntRange(from = 1) final long collectionId,
                       @NonNull final Book book)
             throws IOException {
 
-        final RequestBody postBody = new FormBody.Builder()
-                .add(SIDE_FF_STRIP_ID, String.valueOf(externalId))
-                .add(SIDE_FF_STRIP_COLLECTIE_ID, String.valueOf(collectionId))
-                .add(SIDE_FF_FORM_MODE, "detail")
-                // no "frmName" used here
-                .build();
+        final Element editCollectionFormLink = optionFrame
+                .selectFirst(" p#cf_bewerk_" + externalId);
+        if (editCollectionFormLink == null) {
+            return;
+        }
 
-        httpCall = httpCallFactory.createCall();
-        // Host, Connection, Accept-Encoding are added by OkHttp
-        final Request request = new Request.Builder()
-                .url(postUrl)
-                .post(postBody)
-                .build();
+        final String style = editCollectionFormLink.attr("style").toLowerCase(Locale.ROOT);
+        if (STYLE_DISPLAY_NONE_PATTERN.matcher(style).matches()) {
+            // there is no userdata
+            return;
+        }
 
-        final Document document = Objects.requireNonNull(
-                httpCall.post(request, (response, bis) -> Jsoup.parse(bis, null, postUrl)));
-        httpCall = null;
+        final Element a = editCollectionFormLink.selectFirst("a");
+        if (a == null) {
+            return;
+        }
+        final String editCollectionUrl = a.attr("href");
+        if (editCollectionUrl.isEmpty()) {
+            return;
+        }
 
         final StripInfoCollectionData collectionData =
                 book.getStripInfoCollectionData().orElseGet(StripInfoCollectionData::new);
         collectionData.setSid(externalId);
-        collectionData.setCollectionId(collectionId);
+        // No longer used
+        collectionData.setCollectionId(0);
 
         // These come from the main page
-        formParser.parseOwnedFlag(root, ROW_FF_OWNED + externalId, book, collectionData);
-        formParser.parseWishListFlag(root, ROW_FF_WISHLIST + externalId, book, collectionData);
-        formParser.parseReadFlag(root, ROW_FF_READ + externalId, book);
+        final Elements fields = optionFrame.select("input.formfields");
+        for (final Element checkbox : fields) {
+            final String s = checkbox.attr("onchange");
+            if (s.contains(CollectionForm.FLAG_BEZIT)) {
+                formParser.parseOwnedFlag(checkbox, book, collectionData);
+            } else if (s.contains(CollectionForm.FLAG_GELEZEN)) {
+                formParser.parseReadFlag(checkbox, book);
+            } else if (s.contains(CollectionForm.FLAG_WISHLIST)) {
+                formParser.parseWishListFlag(checkbox, book, collectionData);
+            }
+        }
 
-        // The other fields come from an ajax fetched side-panel
-        formParser.parseDigitalFlag(document, SIDE_FF_DIGITAL, book, collectionData);
-        formParser.parseAmount(document, SIDE_FF_AMOUNT, collectionData);
+        // depending on the 3 flags, one or more links are made visible.
+        // "bezit" - I own the book
+        // -> a link to load the full collection form, all fields.
+        // "gelezen" - I've read it
+        // -> an in-place mini form to add the users rating.
+        // "wishlist" - add to wishlist
+        // -> a link to set a comment; NOT shown if "bezit" is true.
+        // The last two are combined if both are set, and "bezit" is not set.
 
-        formParser.parseDateAcquired(document, SIDE_FF_DATE_ACQUIRED, book);
-        formParser.parseEdition(document, SIDE_FF_EDITION, book);
-        formParser.parseLocation(document, SIDE_FF_LOCATION, book);
-        formParser.parseNotes(document, SIDE_FF_PERSONAL_NOTES, book);
-        formParser.parsePricePaid(document, SIDE_FF_PRICE_PAID, book);
-        formParser.parseRating(document, SIDE_FF_RATING, book);
+        // We're taking a gamble here... we're always going to call the
+        // the full collection form even if "bezit" is not set.
+        // This could lead to the site noticing this...
+
+        // Run a fake request to mimic call flow...
+        callMarketplace(externalId);
+
+        httpCall = httpCallFactory.createCall();
+        // Host, Connection, Accept-Encoding are added by OkHttp
+        final Request request = new Request.Builder()
+                .get()
+                .url(editCollectionUrl)
+                .build();
+
+        final Document document = Objects.requireNonNull(
+                httpCall.get(request, (response, bis)
+                        -> Jsoup.parse(bis, null, editCollectionUrl)));
+        httpCall = null;
+
+        final Element form = document.selectFirst(CollectionForm.FORM_COLLECTIE + externalId);
+        if (form == null) {
+            return;
+        }
+
+        formParser.parseRating(form, CollectionForm.CF_SCORE, book);
+        formParser.parseDateAcquired(form, CollectionForm.CF_AANKOOPDATUM, book);
+        formParser.parsePricePaid(form, CollectionForm.CF_AANKOOPPRIJS, book);
+        formParser.parseEdition(form, CollectionForm.CF_DRUK, book);
+        formParser.parseAmount(form, CollectionForm.CF_AANTAL, collectionData);
+        formParser.parseLocation(form, CollectionForm.CF_LOCATIE, book);
+
+        formParser.parseDigitalFlag(form, CollectionForm.CF_DIGITAAL, book, collectionData);
+
+        formParser.parseNotes(form, CollectionForm.CF_OPMERKING, book);
 
         book.setStripInfoCollectionData(collectionData);
+    }
+
+    private void callMarketplace(final long externalId)
+            throws IOException {
+
+        // https://stripinfo.be/marktplaats/te-koop/186609
+        httpCall = httpCallFactory.createCall();
+        // Host, Connection, Accept-Encoding are added by OkHttp
+        final Request request = new Request.Builder()
+                .get()
+                .url("https://stripinfo.be/marktplaats/te-koop/" + externalId)
+                .build();
+        // run and ignore the response
+        //noinspection ReturnOfNull
+        httpCall.get(request, (response, bis) -> null);
+        httpCall = null;
     }
 
     /**

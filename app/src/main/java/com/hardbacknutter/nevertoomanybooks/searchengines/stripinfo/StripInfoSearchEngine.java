@@ -66,6 +66,7 @@ import com.hardbacknutter.nevertoomanybooks.entities.Series;
 import com.hardbacknutter.nevertoomanybooks.entities.TocEntry;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ISBN;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCode;
+import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCodeType;
 import com.hardbacknutter.nevertoomanybooks.searchengines.AuthorResolverHelper;
 import com.hardbacknutter.nevertoomanybooks.searchengines.BookSearchCriteria;
 import com.hardbacknutter.nevertoomanybooks.searchengines.CoverFileSpecArray;
@@ -78,12 +79,10 @@ import com.hardbacknutter.nevertoomanybooks.searchengines.SearchException;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SiteAuthModule;
 import com.hardbacknutter.nevertoomanybooks.sync.stripinfo.BookshelfMapper;
 import com.hardbacknutter.nevertoomanybooks.sync.stripinfo.CollectionFormParser;
-import com.hardbacknutter.nevertoomanybooks.utils.JSoupParserHelper;
 import com.hardbacknutter.util.logger.LoggerFactory;
 
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
-import org.jsoup.nodes.Node;
 import org.jsoup.select.Elements;
 
 /**
@@ -91,17 +90,17 @@ import org.jsoup.select.Elements;
  * <p>
  * Dutch language (and to an extent French and a minimal amount of other languages) comics website.
  * <p>
- * Implementing {@link SearchEngine.ByText} is problematic due to the site search-field
+ * Implementing {@link ByText} is problematic due to the site search-field
  * not being a true "search-terms" field. Instead, it expects a single search-term
  * which it will then use to search in distinct columns and list the results in a table
  * with the results in different areas.
  * (try the site to see what the above means...)
  * <p>
- * {@link SearchEngine.ByBarcode}: for barcodes (explicitly supported by the site
+ * {@link ByBarcode}: for barcodes (explicitly supported by the site
  * and invalid ISBNs (which the site stores as-is on purpose)
  * <p>
- * ENHANCE: check if we can implement {@link SearchEngine.AlternativeEditions}
- * and consequently {@link SearchEngine.CoverByEdition}
+ * ENHANCE: check if we can implement {@link AlternativeEditions}
+ * and consequently {@link CoverByEdition}
  * Comics re-published by a different publisher do have different ISBN's.
  * We need to check if there is a way of finding those alternative ISBN numbers.
  * Same remark for LastDodo
@@ -114,9 +113,11 @@ public class StripInfoSearchEngine
 
     /** {@link SearchEngineConfig#getHostUrl()}. */
     private static final String HOST_URL = "https://stripinfo.be";
+
     /** {@link EngineId#getDefaultLocale()}. */
     @SuppressWarnings("deprecation")
     private static final Locale HOST_LOCALE = new Locale("nl", "BE");
+
     /** {@link EngineId#getPreferenceKey()}. */
     private static final String HOST_PREF_KEY = "stripinfo";
 
@@ -127,31 +128,45 @@ public class StripInfoSearchEngine
     /** Log tag. */
     private static final String TAG = "StripInfoSearchEngine";
 
-    /** Colour string values as used on the site. Complete 2019-10-29. */
-    private static final String COLOR_STRINGS = "Kleur|Zwart/wit|Zwart/wit met steunkleur";
-
     /** Param 1: external book ID; really a 'long'. */
     private static final String BY_SID = HOST_URL + "/reeks/strip/%1$s";
     /** Param 1: ISBN. */
-    private static final String BY_ISBN = HOST_URL + "/zoek/zoek?zoekstring=%1$s";
+    private static final String BY_ISBN = HOST_URL + "/nl/zoeken?q=%1$s";
 
-    public static final String COLLECTION_FORM_URL = HOST_URL + "/ajax_collectie.php";
+    private static final Pattern BOOK_NR_AND_TITLE_PATTERN =
+            Pattern.compile("^((?:INT\\s+)?(?:[A-Z]+\\d+|\\d+))\\s+(.*\\S.*)$");
+    private static final Pattern SID_PATTERN =
+            Pattern.compile("uitgave-(\\d+)");
+    private static final Pattern TOC_ENTRY_PATTERN =
+            Pattern.compile("^([^–]*?)(?:\\s+–\\s+(.*?))?(?:\\s*\\((\\d+)\\))?$");
+    private static final Pattern TOC_ENTRY_SERIES_NUM_PATTERN =
+            Pattern.compile("^(.*?)\\s+(\\d+)$");
 
-    /** The description contains h4 tags which we remove to make the text shorter. */
-    private static final Pattern H4_OPEN_PATTERN = Pattern.compile("<h4>\\s*");
-    private static final Pattern H4_CLOSE_PATTERN = Pattern.compile("\\s*</h4>");
+    private static final Pattern AUTHOR_ID = Pattern.compile(".*/auteurs/(\\d+)");
+    private static final Pattern SERIES_ID = Pattern.compile(".*/strips/(\\d+)");
+    private static final Pattern COLLECTION_ID = Pattern.compile(".*/collecties/(\\d+)");
 
-    private static final Pattern AUTHOR_ID = Pattern.compile(".*/auteur/index/(\\d+)_.*");
-    private static final Pattern SERIES_ID = Pattern.compile(".*/reeks/index/(\\d+)_.*");
-    private static final Pattern COLLECTION_ID = Pattern.compile(".*/lijst.php\\?collectie=(\\d+)");
+    private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
     /**
      * When a multi-result page is returned, its title will start with this text.
-     * (Dutch for: Searching for...)
+     * (Dutch for: Searching - ...)
      */
-    private static final String MULTI_RESULT_PAGE_TITLE = "Zoeken naar";
+    private static final String MULTI_RESULT_PAGE_TITLE = "Zoeken - Stripinfo";
 
-    /** The site specific 'no cover' image. Correct 2019-12-19. */
+    /** Fixed field text when there is no ISBN or barcode.. */
+    private static final String NONE = "geen";
+
+    private static final String ATTR_HREF = "href";
+
+    /** Concatenate multiple sections into the description. */
+    private static final String DESC_SEPARATOR = "\n<br>\n<br>";
+
+    /**
+     * The site specific 'no cover' image. Correct 2019-12-19.
+     * This might no longer be needed on the new site 2026-12-24.
+     * Keep it for now in case they bring it back.
+     */
     private static final int NO_COVER_FILE_LEN = 15779;
     /** The site specific 'no cover' image. Correct 2019-12-19. */
     private static final byte[] NO_COVER_MD5 = {
@@ -168,12 +183,6 @@ public class StripInfoSearchEngine
             (byte) 0x8b, (byte) 0xba, (byte) 0x3e, (byte) 0xee,
             (byte) 0x4a, (byte) 0x65, (byte) 0x68, (byte) 0xc9,
             (byte) 0x46, (byte) 0x54, (byte) 0x59, (byte) 0x4b};
-
-    /** JSoup selector to get book url tags. */
-    private static final String A_HREF_STRIP = "a[href*=/strip/]";
-
-    /** Delegate common Element handling. */
-    private final JSoupParserHelper jSoupParserHelper = new JSoupParserHelper();
 
     private final DateParser<PartialDate> dateParser = new PartialDateParser();
 
@@ -255,25 +264,27 @@ public class StripInfoSearchEngine
                                Identifier.Type.Number,
                                Identifier.SID_STRIP_INFO,
                                name, site,
+                               // URGENT: this is from the old website.
+                               //  It still works, but should be replaced.
                                "https://stripinfo.be/reeks/strip/%s",
                                null),
                 new Identifier(Identifier.EntityType.Author,
                                Identifier.Type.Number,
                                Identifier.SID_STRIP_INFO,
                                name, site,
-                               "https://stripinfo.be/auteur/index/%s",
+                               "https://stripinfo.be/nl/auteurs/%s",
                                null),
                 new Identifier(Identifier.EntityType.Series,
                                Identifier.Type.Number,
                                Identifier.SID_STRIP_INFO,
                                name, site,
-                               "https://stripinfo.be/reeks/index/%s",
+                               "https://stripinfo.be/nl/strips/%s",
                                null),
                 new Identifier(Identifier.EntityType.Series,
                                Identifier.Type.Number,
                                Identifier.SID_STRIP_INFO_COLLECTION,
                                name, site,
-                               "https://stripinfo.be/lijst.php?collectie=%s",
+                               "https://stripinfo.be/nl/collecties/%s",
                                null)
         );
     }
@@ -342,7 +353,8 @@ public class StripInfoSearchEngine
 
         final Book book = new Book();
         if (!isCancelled()) {
-            parse(context, document, criteria.getFetchCovers(), book);
+            parse(context, null, externalId,
+                  document, criteria.getFetchCovers(), book);
         }
         return book;
     }
@@ -365,8 +377,8 @@ public class StripInfoSearchEngine
 
         final Book book = new Book();
         if (!isCancelled()) {
-            parseRootDocument(context, criteria.requireProductCode(),
-                              document, criteria.getFetchCovers(), book);
+            parseRootDocument(context, productCode, document,
+                              criteria.getFetchCovers(), book);
         }
         return book;
     }
@@ -379,9 +391,9 @@ public class StripInfoSearchEngine
                                   @NonNull final Book book)
             throws StorageException, SearchException, CredentialsException {
         if (isMultiResult(document)) {
-            multiResult(context, document, fetchCovers, book);
+            multiResult(context, searchedCode, document, fetchCovers, book);
         } else {
-            parse(context, document, fetchCovers, book);
+            parse(context, searchedCode, null, document, fetchCovers, book);
         }
 
         // Finally, replace potential invalid ISBN numbers.
@@ -397,18 +409,20 @@ public class StripInfoSearchEngine
      * A multi result page was returned. Try and parse it.
      * The <strong>first book</strong> link will be extracted and retrieved.
      *
-     * @param context     Current context
-     * @param document    to parse
-     * @param fetchCovers Set array indexes to {@code true} to fetch a cover for that index.
-     *                    Array length is {@link DBKey#NR_OF_BOOK_COVERS}.
-     * @param book        to update
+     * @param context      Current context
+     * @param searchedCode (optional) which the user searched for
+     * @param document     to parse
+     * @param fetchCovers  Set array indexes to {@code true} to fetch a cover for that index.
+     *                     Array length is {@link DBKey#NR_OF_BOOK_COVERS}.
+     * @param book         to update
      *
-     * @throws CredentialsException  on authentication/login failures
-     * @throws SearchException       on generic exceptions (wrapped) during search
-     * @throws StorageException      on image storage failures
+     * @throws CredentialsException on authentication/login failures
+     * @throws SearchException      on generic exceptions (wrapped) during search
+     * @throws StorageException     on image storage failures
      */
     @WorkerThread
     private void multiResult(@NonNull final Context context,
+                             @NonNull final ProductCode searchedCode,
                              @NonNull final Document document,
                              @NonNull final boolean[] fetchCovers,
                              @NonNull final Book book)
@@ -423,7 +437,7 @@ public class StripInfoSearchEngine
         if (!isCancelled()) {
             // prevent looping.
             if (!isMultiResult(redirected)) {
-                parse(context, redirected, fetchCovers, book);
+                parse(context, searchedCode, null, redirected, fetchCovers, book);
             }
         }
     }
@@ -439,48 +453,35 @@ public class StripInfoSearchEngine
     @VisibleForTesting
     @Nullable
     String parseMultiResult(@NonNull final Document document) {
+        // https://stripinfo.be/nl/strips/4919/309144?alletalen=1#uitgave-485203
+        final Element urlElement = document.selectFirst(
+                "a[href~=^https://stripinfo\\.be/nl/strips/\\d+/\\d+"
+                // Keep the query part optional
+                + "(?:\\?[^#]*)?(?:#.*)?$]");
 
-        for (final Element section : document.select("section.c6")) {
-            // A series:
-            // <a href="https://stripinfo.be/reeks/index/481
-            //      _Het_narrenschip">Het narrenschip</a>
-            // The book:
-            // <a href="https://stripinfo.be/reeks/strip/1652
-            //      _Het_narrenschip_2_Pluvior_627">Pluvior 627</a>
-            final Element urlElement = section.selectFirst(A_HREF_STRIP);
-            if (urlElement != null) {
-                final String url = urlElement.attr("href");
-                if (!url.isBlank()) {
-                    // found, break out of the loop
-                    return url;
-                }
-                // parser error, break out of the loop
-                return null;
+        if (urlElement != null) {
+            final String url = urlElement.attr(ATTR_HREF);
+            if (!url.isBlank()) {
+                return url;
             }
         }
-        // A no-results page will contain:
-
-        // <section class="c6 fullInMediumScreens bottomMargin">
-        // <h4 class="title"></h4>
-        // <table>
-        //  <tbody>
-        //   <tr>
-        //    <td>Er werden geen resultaten gevonden voor uw zoekopdracht</td>
-        //   </tr>
-        //  </tbody>
-        // </table>
-        //</section>
         return null;
     }
 
     /**
-     * Parse the downloaded {@link org.jsoup.nodes.Document} for a single Book.
+     * Parse the downloaded {@link Document} for a single Book.
+     * <p>
+     * {@code searchedCode} or {@code searchedExternalId} will be used
+     * to try find the exact edition we're searching for.
+     * If neither is set, the first edition found is used.
      *
-     * @param context     Current context
-     * @param document    to parse
-     * @param fetchCovers Set array indexes to {@code true} to fetch a cover for that index.
-     *                    Array length is {@link DBKey#NR_OF_BOOK_COVERS}.
-     * @param book        to update
+     * @param context            Current context
+     * @param searchedCode       (optional) which the user searched for
+     * @param searchedExternalId (optional) which the user searched for
+     * @param document           to parse
+     * @param fetchCovers        Set array indexes to {@code true} to fetch a cover for that index.
+     *                           Array length is {@link DBKey#NR_OF_BOOK_COVERS}.
+     * @param book               to update
      *
      * @throws StorageException     on image storage failures
      * @throws SearchException      on generic exceptions (wrapped) during search
@@ -491,6 +492,8 @@ public class StripInfoSearchEngine
     @VisibleForTesting
     @WorkerThread
     public void parse(@NonNull final Context context,
+                      @Nullable final ProductCode searchedCode,
+                      @Nullable final String searchedExternalId,
                       @NonNull final Document document,
                       @NonNull final boolean[] fetchCovers,
                       @NonNull final Book book)
@@ -501,197 +504,188 @@ public class StripInfoSearchEngine
         @Nullable
         final Series primarySeries = parsePrimarySeries(document, book);
 
-        long externalId = 0;
-        final Elements rows = document.select("div.row");
-        for (final Element row : rows) {
-            if (isCancelled()) {
-                return;
+        // use the searchedCode/searchedExternalId to find the entry we want.
+        final Elements all = document.select("div.strip_detailview");
+        final Element detail = findEdition(all, searchedCode, searchedExternalId);
+        if (detail == null) {
+            return;
+        }
+
+        parseWorkId(document, book);
+
+        final long sid = parseSid(detail.id(), book);
+
+        final Element titleHeader = detail.selectFirst("div.title");
+        if (titleHeader == null) {
+            return;
+        }
+
+        parseTitleAndNumber(titleHeader.text().strip(), book, primarySeries);
+
+        for (final Element row : detail.select(".col_mid .rowitem")) {
+            final Element labelElement = row.selectFirst(".l");
+            final Element dataElement = row.selectFirst(".r");
+            if (labelElement == null || dataElement == null) {
+                continue;
             }
+            final String label = labelElement.text();
 
             //noinspection CheckStyle,OverlyBroadCatchBlock
             try {
-                // use the title header to determine we are in a book row.
-                final Element titleHeader = row.selectFirst("h2.title");
-                if (titleHeader != null) {
-                    final Element issueNumber = titleHeader
-                            .selectFirst("span[itemprop=\"issueNumber\"]");
-                    if (issueNumber != null && primarySeries != null) {
-                        primarySeries.setNumber(issueNumber.text().strip());
+                switch (label) {
+                    case "Scenario":
+                    case "Bewerking": {
+                        parseAuthor(dataElement, AuthorRole.WRITER, book);
+                        break;
                     }
-
-                    final Element titleUrlElement = titleHeader.selectFirst(A_HREF_STRIP);
-                    if (titleUrlElement != null) {
-                        book.setTitle(SearchEngineUtils.cleanText(titleUrlElement));
-                        externalId = parseExternalId(titleUrlElement, book);
-
-                        final Elements tds = row.select("td");
-                        int i = 0;
-                        while (i < tds.size()) {
-                            final Element td = tds.get(i);
-                            final String label = td.text();
-
-                            switch (label) {
-                                case "Scenario":
-                                case "Bewerking": {
-                                    i += parseAuthor(td, AuthorRole.WRITER, book);
-                                    break;
-                                }
-                                case "Naar": {
-                                    i += parseAuthor(td, AuthorRole.BIBLIOGRAPHIC_ANTECEDENT, book);
-                                    break;
-                                }
-                                case "Tekeningen": {
-                                    i += parseAuthor(td, AuthorRole.ARTIST, book);
-                                    break;
-                                }
-                                case "Kleuren": {
-                                    i += parseAuthor(td, AuthorRole.COLORIST, book);
-                                    break;
-                                }
-                                case "Inkting": {
-                                    i += parseAuthor(td, AuthorRole.INKING, book);
-                                    break;
-                                }
-                                case "Cover": {
-                                    i += parseAuthor(td, AuthorRole.COVER_ARTIST, book);
-                                    break;
-                                }
-                                case "Inkting cover": {
-                                    i += parseAuthor(td, AuthorRole.COVER_INKING, book);
-                                    break;
-                                }
-                                case "Vertaling": {
-                                    i += parseAuthor(td, AuthorRole.TRANSLATOR, book);
-                                    break;
-                                }
-                                case "Storyboard": {
-                                    i += parseAuthor(td, AuthorRole.STORYBOARD, book);
-                                    break;
-                                }
-                                case "Lettering": {
-                                    i += parseAuthor(td, AuthorRole.LETTERING, book);
-                                    break;
-                                }
-                                case "Uitgever(s)": {
-                                    i += parsePublisher(td, book);
-                                    break;
-                                }
-                                case "Jaar": {
-                                    final String text = extractText(td);
-                                    if (text != null && !text.isEmpty()) {
-                                        dateParser.parse(text).ifPresent(book::setPublicationDate);
-                                        i++;
-                                    }
-                                    break;
-                                }
-                                case "Pagina's": {
-                                    final String text = extractText(td);
-                                    if (text != null) {
-                                        book.setPages(text);
-                                        i++;
-                                    }
-                                    break;
-                                }
-                                case "ISBN": {
-                                    final String text = extractText(td);
-                                    if (text != null) {
-                                        book.setRawProductCode(text);
-                                        i++;
-                                    }
-                                    break;
-                                }
-                                case "Kaft": {
-                                    final String text = extractText(td);
-                                    if (text != null) {
-                                        book.setFormat(text);
-                                        i++;
-                                    }
-                                    break;
-                                }
-                                case "Taal": {
-                                    final String text = extractText(td);
-                                    if (text != null) {
-                                        book.setLanguage(text);
-                                        i++;
-                                    }
-                                    break;
-                                }
-                                case "Collectie": {
-                                    i += parseSeriesOrCollection(td, book);
-                                    break;
-                                }
-                                case "Oplage": {
-                                    final String text = extractText(td);
-                                    if (text != null) {
-                                        book.setPrintRun(text);
-                                        i++;
-                                    }
-                                    break;
-                                }
-                                case "Barcode": {
-                                    final String text = extractText(td);
-                                    if (text != null) {
-                                        book.putString(SiteField.BARCODE, text);
-                                        i++;
-                                    }
-                                    break;
-                                }
-                                case "": {
-                                    i += parseEmptyLabel(td, book);
-                                    break;
-                                }
-                                case "Cycli": {
-                                    // not currently used. Example: Cyclus 2 nr. 1
-                                    // This is subseries 2, book 1, inside a series.
-                                    // (also known as 'story-arc')
-                                    break;
-                                }
-                                case "Redactie":
-                                case "Vormgeving": {
-                                    // type: list of Authors
-                                    // not currently used. Defined by multi-author "concept" series.
-                                    // Example: https://www.stripinfo.be/reeks/strip/
-                                    // 62234_XIII_Mystery_1_De_Mangoest
-                                    break;
-                                }
-                                default: {
-                                    if (BuildConfig.DEBUG /* always */) {
-                                        LoggerFactory.getLogger()
-                                                     .d(TAG, "parseDoc", "unknown label=" + label);
-                                    }
-                                    break;
-                                }
-                            }
-                            i++;
+                    case "Naar": {
+                        parseAuthor(dataElement, AuthorRole.BIBLIOGRAPHIC_ANTECEDENT, book);
+                        break;
+                    }
+                    case "Tekeningen": {
+                        parseAuthor(dataElement, AuthorRole.ARTIST, book);
+                        break;
+                    }
+                    case "Kleuren": {
+                        parseAuthor(dataElement, AuthorRole.COLORIST, book);
+                        break;
+                    }
+                    case "Inkting": {
+                        parseAuthor(dataElement, AuthorRole.INKING, book);
+                        break;
+                    }
+                    case "Cover": {
+                        parseAuthor(dataElement, AuthorRole.COVER_ARTIST, book);
+                        break;
+                    }
+                    case "Inkting cover": {
+                        parseAuthor(dataElement, AuthorRole.COVER_INKING, book);
+                        break;
+                    }
+                    case "Vertaling": {
+                        parseAuthor(dataElement, AuthorRole.TRANSLATOR, book);
+                        break;
+                    }
+                    case "Storyboard": {
+                        parseAuthor(dataElement, AuthorRole.STORYBOARD, book);
+                        break;
+                    }
+                    case "Lettering": {
+                        parseAuthor(dataElement, AuthorRole.LETTERING, book);
+                        break;
+                    }
+                    case "Uitgevers": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        if (!text.isEmpty()) {
+                            book.add(Publisher.from(text));
                         }
-                        // we found a book, quit the for(Element row : rows)
+                        break;
+                    }
+                    case "Collectie": {
+                        parseSeriesOrCollection(dataElement, book);
+                        break;
+                    }
+                    case "Jaar": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        if (!text.isEmpty()) {
+                            dateParser.parse(text).ifPresent(book::setPublicationDate);
+                        }
+                        break;
+                    }
+                    case "Pagina's": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        book.setPages(text);
+                        break;
+                    }
+                    case "ISBN": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        if (!NONE.equals(text)) {
+                            book.setRawProductCode(text);
+                        }
+                        break;
+                    }
+                    case "Barcode": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        if (!NONE.equals(text)) {
+                            book.putString(SiteField.BARCODE, text);
+                        }
+                        break;
+                    }
+                    case "Kaft": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        book.setFormat(text);
+                        break;
+                    }
+                    case "Kleur": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        book.setColor(text);
+                        break;
+                    }
+                    case "Taal": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        book.setLanguage(text);
+                        break;
+                    }
+                    case "Oplage": {
+                        final String text = SearchEngineUtils.cleanText(dataElement);
+                        book.setPrintRun(text);
+                        break;
+                    }
+                    // The "Opmerking inhoud" sometimes contains a TOC (solely,
+                    // or in addition to the page TOC) but it's not in a standard
+                    // format so we cannot parse it specifically
+                    case "Opmerking uitgave":
+                    case "Opmerking inhoud":
+                    case "Beschrijving":
+                    case "Covertekst": {
+                        String text = SearchEngineUtils.cleanText(dataElement);
+                        text = context.getString(R.string.name_colon_value, label, text);
+                        final String description = book.getDescription();
+                        if (description.isBlank()) {
+                            book.setDescription(text);
+                        } else {
+                            book.setDescription(description + DESC_SEPARATOR + text);
+                        }
+                        break;
+                    }
+                    case "Cycli": {
+                        // not currently parsed. Example: Cyclus 2 nr. 1
+                        // This is subseries 2, book 1, inside a series.
+                        // (also known as 'story-arc')
+                        break;
+                    }
+                    case "Redactie":
+                    case "Vormgeving": {
+                        // type: list of Authors
+                        // not currently parsed. Defined by multi-author "concept" series.
+                        // Example: https://www.stripinfo.be/reeks/strip/
+                        // 62234_XIII_Mystery_1_De_Mangoest
+                        break;
+                    }
+                    default: {
+                        if (BuildConfig.DEBUG /* always */) {
+                            LoggerFactory.getLogger()
+                                         .d(TAG, "parseDoc", "unknown label=" + label);
+                        }
                         break;
                     }
                 }
-
             } catch (@NonNull final Exception e) {
                 LoggerFactory.getLogger().e(TAG, e, "row=" + row);
             }
         }
 
-        Element item;
-        // find and process the description
-        item = document.selectFirst("div.item > section.grid > div.row");
-        if (item != null) {
-            parseDescription(item, book);
-        }
-
         // find and process the rating
-        item = document.selectFirst("a#stripsScore");
-        if (item != null) {
-            ratingParser.parse(item.text()).ifPresent(book::setRating);
+        final Element ratingElement = document.selectFirst("p.album_score strong");
+        if (ratingElement != null) {
+            ratingParser.parse(ratingElement.text()).ifPresent(book::setRating);
         }
 
         // Are we logged in ? Then look for any user data.
         // The only time the externalId might be 0 is if the site was changed
         // and parsing (partially) failed. i.e. ... we're paranoid
-        if (siteAuthModule != null && externalId > 0) {
-            parseUserdata(document, book, externalId);
+        if (siteAuthModule != null && sid > 0) {
+            parseUserdata(detail, book, sid);
         }
 
         // post-process all found data.
@@ -709,29 +703,111 @@ public class StripInfoSearchEngine
 
         authorResolverHelper.resolve(context, this, book);
 
-        // It's extremely unlikely, but should the language be missing, add Dutch.
-        if (!book.contains(DBKey.BOOK.LANGUAGE)) {
-            book.setLanguage("nld");
-        }
-
         if (isCancelled()) {
             return;
         }
 
-        // front cover
         if (fetchCovers[0]) {
-            parseCover(document, book.getRawProductCode(), 0).ifPresent(
-                    fileSpec -> CoverFileSpecArray.setFileSpec(book, 0, fileSpec));
+            final Element element = detail.selectFirst("div.col_left");
+            if (element != null) {
+                parseCover(element, book.getRawProductCode(), 0).ifPresent(
+                        fileSpec -> CoverFileSpecArray.setFileSpec(book, 0, fileSpec));
+
+                if (fetchCovers[1]) {
+                    parseCover(element, book.getRawProductCode(), 1).ifPresent(
+                            fileSpec -> CoverFileSpecArray.setFileSpec(book, 1, fileSpec));
+                }
+            }
+        }
+    }
+
+    private void parseWorkId(@NonNull final Document document,
+                             @NonNull final Book book) {
+        final String url = document.location();
+        final int slash = url.lastIndexOf('/');
+        if (slash >= 0) {
+            try {
+                final long workId = Long.parseLong(url.substring(slash + 1));
+                book.setIdentifierValue(Identifier.SID_STRIP_INFO_WORK, workId);
+            } catch (@NonNull final NumberFormatException ignore) {
+                // ignore
+            }
+        }
+    }
+
+    @Nullable
+    private Element findEdition(@NonNull final Collection<Element> all,
+                                @Nullable final ProductCode searchedCode,
+                                @Nullable final String searchedExternalId) {
+        for (final Element tmpDetail : all) {
+            if (searchedExternalId != null) {
+                // grab the exact edition
+                if (tmpDetail.id().equals("uitgave-" + searchedExternalId)) {
+                    return tmpDetail;
+                }
+            } else if (searchedCode == null) {
+                // grab the first one
+                return tmpDetail;
+            } else {
+                // need to search for the ISBN
+                final Element row = tmpDetail
+                        .selectFirst("div.col_mid .rowitem:has(.l:containsOwn(ISBN))");
+                final Element isbnElement = row != null ? row.selectFirst(".r") : null;
+                if (isbnElement != null) {
+                    final String s = isbnElement.text();
+                    if (searchedCode.isIsbn10Compat()
+                        && s.equals(searchedCode.asText(ProductCodeType.Isbn10))) {
+                        return tmpDetail;
+                    } else if (s.equals(searchedCode.asText(ProductCodeType.Isbn13))) {
+                        return tmpDetail;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Parse several variations of numer+title.
+     * <ul>
+     *     <li>text</li>
+     *     <li>1 text</li>
+     *     <li>G1 text</li>
+     *     <li>INT 1 text</li>
+     *     <li>INT G1 text</li>
+     * </ul>
+     * <p>
+     * where {@code text} becomes the title,
+     * and the prefix the series {@code number}.
+     *
+     * @param s             to parse
+     * @param book          to update
+     * @param primarySeries to update
+     */
+    @VisibleForTesting
+    public void parseTitleAndNumber(@NonNull final String s,
+                                    @NonNull final Book book,
+                                    @Nullable final Series primarySeries) {
+        // Number and title are just a plain string
+        // There can be prefixes which becomes part of the number
+        final Matcher m = BOOK_NR_AND_TITLE_PATTERN.matcher(s);
+        final String number;
+        final String title;
+        if (m.matches()) {
+            // Normalize internal whitespace
+            //noinspection DataFlowIssue
+            number = WHITESPACE.matcher(m.group(1)).replaceAll(" ");
+            //noinspection DataFlowIssue
+            title = m.group(2).strip();
+        } else {
+            number = "";
+            title = s;
         }
 
-        if (isCancelled()) {
-            return;
-        }
+        book.setTitle(SearchEngineUtils.cleanText(title));
 
-        // back cover
-        if (fetchCovers[1]) {
-            parseCover(document, book.getRawProductCode(), 1).ifPresent(
-                    fileSpec -> CoverFileSpecArray.setFileSpec(book, 1, fileSpec));
+        if (primarySeries != null) {
+            primarySeries.setNumber(number.strip());
         }
     }
 
@@ -768,10 +844,10 @@ public class StripInfoSearchEngine
     /**
      * Parses the given {@link Document} for the cover and fetches it when present.
      *
-     * @param document to parse
-     * @param bookId   (optional) isbn or native id of the book,
-     *                 will only be used for the temporary cover filename
-     * @param cIdx     0..n image index
+     * @param element to parse
+     * @param bookId  (optional) isbn or native id of the book,
+     *                will only be used for the temporary cover filename
+     * @param cIdx    0..n image index
      *
      * @return fileSpec
      *
@@ -779,26 +855,24 @@ public class StripInfoSearchEngine
      */
     @WorkerThread
     @NonNull
-    private Optional<String> parseCover(@NonNull final Document document,
+    private Optional<String> parseCover(@NonNull final Element element,
                                         @Nullable final String bookId,
                                         @SuppressWarnings("SameParameterValue")
                                         @IntRange(from = 0, to = 1) final int cIdx)
             throws StorageException {
 
+        final Elements aas = element.select("a");
+        if (aas.isEmpty()) {
+            return Optional.empty();
+        }
         String url = null;
         if (cIdx == 0) {
-            final Element element = document.selectFirst(
-                    "a.stripThumb > figure.stripThumbInnerWrapper > img");
-            if (element != null) {
-                url = element.attr("src");
-            }
-        } else if (cIdx == 1) {
-            final Element element = document.selectFirst("a.belowImage");
-            if (element != null) {
-                url = element.attr("data-ajax-url");
-            }
+            url = aas.get(0).attr(ATTR_HREF);
+
+        } else if (aas.size() > 1 && cIdx == 1) {
+            url = aas.get(1).attr(ATTR_HREF);
         }
-        if (url == null) {
+        if (url == null || url.isEmpty()) {
             return Optional.empty();
         }
         return saveCover(url, bookId, cIdx);
@@ -808,10 +882,10 @@ public class StripInfoSearchEngine
     /**
      * Download the given cover index.
      *
-     * @param url     location
-     * @param bookId  (optional) isbn or native id of the book,
-     *                will only be used for the temporary cover filename
-     * @param cIdx    0..n image index
+     * @param url    location
+     * @param bookId (optional) isbn or native id of the book,
+     *               will only be used for the temporary cover filename
+     * @param cIdx   0..n image index
      *
      * @return fileSpec
      *
@@ -882,84 +956,89 @@ public class StripInfoSearchEngine
     private List<TocEntry> parseToc(@NonNull final Context context,
                                     @NonNull final Document document,
                                     @NonNull final Book book) {
-        for (final Element section : document.select("div.c12")) {
-            final Element divs = section.selectFirst("div");
-            if (divs != null) {
-                final Elements sectionChildren = divs.children();
-                if (!sectionChildren.isEmpty()) {
-                    final Element sectionContent = sectionChildren.get(0);
-                    // the section header we're hoping to find.
-                    // <h4>Dit is een bundeling. De inhoud komt uit volgende strips:</h4>
-                    final Node header = sectionContent.selectFirst("h4");
-                    if (header != null && header.toString().contains("bundeling")) {
-                        // the div elements inside 'row' should now contain the TOC.
-                        final List<TocEntry> toc = new ArrayList<>();
-                        for (final Element entry : sectionContent.select("div div")) {
-                            parseTocEntry(context, entry, toc, book);
-                        }
-                        if (toc.size() > 1) {
-                            return toc;
-                        }
-                    }
-                }
-            }
+        final Elements aas = document.select("ol.bundel_lijst li a");
+        final List<TocEntry> toc = new ArrayList<>();
+        for (final Element a : aas) {
+            parseTocEntry(context, a, toc, book);
         }
-        return List.of();
+
+        return toc;
     }
 
     private void parseTocEntry(@NonNull final Context context,
-                               @NonNull final Element entry,
+                               @NonNull final Element a,
                                @NonNull final List<TocEntry> toc,
                                @NonNull final Book book) {
-        String number = null;
-        String title = null;
 
-        final Element a = entry.selectFirst(A_HREF_STRIP);
-        if (a != null) {
-            final Node nrNode = a.previousSibling();
-            if (nrNode != null) {
-                number = nrNode.toString().strip();
-            }
+        final String fullText = a.text().strip();
 
-            // the number is not used in the TOC as we don't support
-            // linking a TOC entry to another book.
-            // Instead, prepend it to the title as a reference.
-            if (number != null) {
-                title = number + ' ' + a.text();
+        String title;
+        final String year;
+
+        final Matcher m = TOC_ENTRY_PATTERN.matcher(fullText);
+        if (m.matches()) {
+            @SuppressWarnings("DataFlowIssue")
+            final String first = m.group(1).strip();
+            @SuppressWarnings("DataFlowIssue")
+            final String second = m.group(2) != null ? m.group(2).strip() : null;
+
+            if (second == null || second.isEmpty()) {
+                title = first;
             } else {
-                title = a.text();
+                title = second;
+
+                final Matcher numMatcher = TOC_ENTRY_SERIES_NUM_PATTERN.matcher(first);
+                if (numMatcher.matches()) {
+                    final String seriesNumber = numMatcher.group(2);
+                    // the number is not used in the TOC as we don't support
+                    // linking a TOC entry to another book.
+                    // Instead, prepend it to the title as a reference.
+                    title = context.getString(R.string.a_space_b, seriesNumber, title);
+                }
             }
+            year = m.group(3) != null ? m.group(3) : "";
+        } else {
+            title = fullText;
+            year = "";
         }
 
-        if (title != null && !title.isEmpty()) {
+        if (!title.isEmpty()) {
             // always use the first author only for TOC entries.
             Author tocAuthor = book.getPrimaryAuthor();
             if (tocAuthor == null) {
                 tocAuthor = Author.createUnknownAuthor(context);
             }
-            toc.add(new TocEntry(tocAuthor, title));
+
+            final TocEntry tocEntry = new TocEntry(tocAuthor, title);
+            dateParser.parse(year).ifPresent(tocEntry::setFirstPublicationDate);
+            toc.add(tocEntry);
         }
     }
 
     /**
-     * Extract the site book id from the url.
+     * Extract the site book id.
      *
-     * @param titleUrlElement element containing the book url
-     * @param book            to update
+     * @param s    to parse
+     * @param book to update
      *
      * @return the website book id, or {@code 0} if not found.
      *         The latter should never happen unless the website structure was changed.
      */
-    private long parseExternalId(@NonNull final Element titleUrlElement,
-                                 @NonNull final Book book) {
+    private long parseSid(@NonNull final CharSequence s,
+                          @NonNull final Book book) {
+
+        final Matcher m = SID_PATTERN.matcher(s);
+        if (!m.find()) {
+            return 0;
+        }
+
+        final String idString = m.group(1);
+        if (idString == null) {
+            return 0;
+        }
+
         long sid = 0;
         try {
-            final String titleUrl = titleUrlElement.attr("href");
-            // https://www.stripinfo.be/reeks/strip/336348
-            // _Hauteville_House_14_De_37ste_parallel
-            final String idString = titleUrl.substring(titleUrl.lastIndexOf('/') + 1)
-                                            .split("_")[0];
-            // Paranoia: parse to make sure it's a number
             sid = Long.parseLong(idString);
             if (sid > 0) {
                 book.setIdentifierValue(Identifier.SID_STRIP_INFO, sid);
@@ -972,69 +1051,21 @@ public class StripInfoSearchEngine
     }
 
     /**
-     * Process a td which is pure text.
-     *
-     * @param td label td
-     *
-     * @return the text, or {@code null}
-     */
-    @Nullable
-    private String extractText(@NonNull final Element td) {
-        final Element dataElement = td.nextElementSibling();
-        if (dataElement != null && dataElement.childNodeSize() == 1) {
-            return SearchEngineUtils.cleanText(dataElement);
-        }
-        return null;
-    }
-
-    /**
-     * At least one element does not have an actual label.
-     * We inspect the value to try and guess the type.
-     * <p>
-     * Currently known (2019-10-11):
-     * - the colour scheme of the comic.
-     *
-     * @param td   label td
-     * @param book to update
-     *
-     * @return 1 if we found a value td; 0 otherwise.
-     */
-    private int parseEmptyLabel(@NonNull final Element td,
-                                @NonNull final Book book) {
-        final Element dataElement = td.nextElementSibling();
-        if (dataElement != null && dataElement.childNodeSize() == 1) {
-            final String text = dataElement.text().strip();
-
-            // is it a colour ?
-            if (COLOR_STRINGS.contains(text)) {
-                book.setColor(text);
-            }
-            return 1;
-        }
-        return 0;
-    }
-
-    /**
      * Found an Author.
      *
-     * @param td   label td
-     * @param type of this Author entry
-     * @param book to update
-     *
-     * @return 1 if we found a value td; 0 otherwise.
+     * @param element to parse
+     * @param type    of this Author entry
+     * @param book    to update
      */
-    private int parseAuthor(@NonNull final Element td,
-                            @AuthorRole.Role final int type,
-                            @NonNull final Book book) {
-        final Element dataElement = td.nextElementSibling();
-        if (dataElement == null) {
-            return 0;
-        }
-        for (final Element a : dataElement.select("a")) {
+    private void parseAuthor(@NonNull final Element element,
+                             @AuthorRole.Role final int type,
+                             @NonNull final Book book) {
+
+        for (final Element a : element.select("a")) {
             final String name = SearchEngineUtils.cleanName(a);
             final Author author = Author.from(name);
 
-            final String url = a.attr("href");
+            final String url = a.attr(ATTR_HREF);
             final Matcher matcher = AUTHOR_ID.matcher(url);
             if (matcher.find()) {
                 final String siId = matcher.group(1);
@@ -1044,7 +1075,6 @@ public class StripInfoSearchEngine
             }
             bookParserHelper.addAuthor(author, type, book, false);
         }
-        return 1;
     }
 
     /**
@@ -1058,56 +1088,29 @@ public class StripInfoSearchEngine
     @Nullable
     private Series parsePrimarySeries(@NonNull final Element document,
                                       @NonNull final Book book) {
-        final Element seriesElement = document.selectFirst("h1.c12");
-        // The title is displayed either as pure text or an image.
+        final Element a = document.selectFirst("h1.title a");
 
-        // <h1 class="c12">
-        // <a href="https://www.stripinfo.be/reeks/index/831_Capricornus">
-        // <img src="https://www.stripinfo.be/images/images/380000/381645.gif"
-        //      alt="Capricornus">
-        // </a>
-        // </h1>
-        // or:
-        // <h1 class="c12">
-        // <a href="https://www.stripinfo.be/reeks/index/632_Coutoo">
-        //    Coutoo
-        // </a>
-        // </h1>
-        if (seriesElement == null) {
+        if (a == null) {
             return null;
         }
 
-        String title = null;
-        String sid = null;
-        final Element a = seriesElement.selectFirst("a");
-        if (a != null) {
-            final Element img = a.selectFirst("img");
-            if (img != null) {
-                title = img.attr("alt");
-            } else {
-                title = a.text();
-            }
-
-            final String url = a.attr("href");
-            final Matcher matcher = SERIES_ID.matcher(url);
-            if (matcher.find()) {
-                sid = matcher.group(1);
-            }
-        }
-
-        if (title == null) {
-            return null;
-        }
-
-        title = SearchEngineUtils.cleanText(title);
+        final String title = SearchEngineUtils.cleanText(a.text());
         if (title.isEmpty()) {
             return null;
+        }
+
+        String sid = null;
+        final String url = a.attr(ATTR_HREF);
+        final Matcher matcher = SERIES_ID.matcher(url);
+        if (matcher.find()) {
+            sid = matcher.group(1);
         }
 
         final Series series = Series.from3(title);
         if (sid != null) {
             series.setIdentifierValue(Identifier.SID_STRIP_INFO, sid);
         }
+
         book.add(series);
         return series;
     }
@@ -1115,23 +1118,19 @@ public class StripInfoSearchEngine
     /**
      * Found a Series/Collection. The latter being a publisher-named collection.
      *
-     * @param td   label td
-     * @param book to update
-     *
-     * @return 1 if we found a value td; 0 otherwise.
+     * @param element to parse
+     * @param book    to update
      */
-    private int parseSeriesOrCollection(@NonNull final Element td,
-                                        @NonNull final Book book) {
-        final Element dataElement = td.nextElementSibling();
-        if (dataElement == null) {
-            return 0;
-        }
-        final Elements as = dataElement.select("a");
-        for (int i = 0; i < as.size(); i++) {
-            final Element a = as.get(i);
-            final String text = SearchEngineUtils.cleanText(a);
-            final Series currentSeries = Series.from3(text);
-            final String url = a.attr("href");
+    private void parseSeriesOrCollection(@NonNull final Element element,
+                                         @NonNull final Book book) {
+
+        // Use the combined text to parse from
+        final String text = SearchEngineUtils.cleanText(element.text());
+        final Series currentSeries = Series.from3(text);
+
+        final Element a = element.selectFirst("a");
+        if (a != null) {
+            final String url = a.attr(ATTR_HREF);
             final Matcher matcher = COLLECTION_ID.matcher(url);
             if (matcher.find()) {
                 final String sid = matcher.group(1);
@@ -1139,109 +1138,42 @@ public class StripInfoSearchEngine
                     currentSeries.setIdentifierValue(Identifier.SID_STRIP_INFO_COLLECTION, sid);
                 }
             }
-            // check if already present
-            if (book.getSeries().stream()
-                    .anyMatch(series -> series.equals(currentSeries))) {
-                return 1;
-            }
-            // just add
-            book.add(currentSeries);
         }
-        return 1;
-    }
-
-    /**
-     * Found a Publisher.
-     *
-     * @param td   label td
-     * @param book to update
-     *
-     * @return 1 if we found a value td; 0 otherwise.
-     */
-    private int parsePublisher(@NonNull final Element td,
-                               @NonNull final Book book) {
-        final Element data = td.nextElementSibling();
-        if (data == null) {
-            return 0;
-        }
-        data.select("a")
-            .stream()
-            .map(SearchEngineUtils::cleanText)
-            .filter(text -> !text.isBlank())
-            .map(Publisher::from)
-            .forEach(book::add);
-        return 1;
-    }
-
-    /**
-     * Found the description element. Consists of a number of sections which we combine.
-     * <ul>
-     *      <li>Covertekst</li>
-     *      <li>Opmerking uitgave</li>
-     *      <li>Opmerking inhoud</li>
-     * </ul>
-     *
-     * <strong>Note:</strong> the description sometimes contains a TOC (solely,
-     * or in addition to the page TOC) but it's not in a standard format so we cannot
-     * capture it.
-     *
-     * @param item description element, containing 1+ sections
-     * @param book to update
-     */
-    private void parseDescription(@NonNull final Element item,
-                                  @NonNull final Book book) {
-        final Elements sections = item.select("section.c4");
-        if (sections.isEmpty()) {
+        // check if already present
+        if (book.getSeries().stream()
+                .anyMatch(series -> series.equals(currentSeries))) {
             return;
         }
-        final StringBuilder content = new StringBuilder();
-        for (int i = 0; i < sections.size(); i++) {
-            final Element sectionElement = sections.get(i);
-            // a section usually has 'h4' tags, replace with 'b' and add a line feed 'br'
-            String text = H4_OPEN_PATTERN
-                    .matcher(sectionElement.html())
-                    .replaceAll(Matcher.quoteReplacement("<b>"));
-            text = H4_CLOSE_PATTERN
-                    .matcher(text)
-                    .replaceAll(Matcher.quoteReplacement("</b>\n<br>"));
+        // just add
+        book.add(currentSeries);
 
-            content.append(SearchEngineUtils.cleanText(text));
-            if (i < sections.size() - 1) {
-                // separate multiple sections
-                content.append("\n<br>\n<br>");
-            }
-        }
-        if (content.length() > 0) {
-            book.setDescription(content.toString());
-        }
     }
 
     /**
      * Parse the userdata.
      *
-     * @param document   root element
+     * @param detail     root element
      * @param book       to update
      * @param externalId StripInfo id for the book
      */
-    private void parseUserdata(@NonNull final Element document,
+    private void parseUserdata(@NonNull final Element detail,
                                @NonNull final Book book,
                                @IntRange(from = 1) final long externalId) {
 
-        jSoupParserHelper.getPositiveLong(document, "stripCollectie-" + externalId).ifPresent(
-                collectionId -> {
-                    try {
-                        //noinspection DataFlowIssue
-                        collectionFormParser.parse(document, externalId, collectionId, book);
+        final Element optionFrame = detail.selectFirst("div.col_right optionframe");
+        if (optionFrame == null) {
+            return;
+        }
 
-                    } catch (@NonNull final IOException e) {
-                        if (BuildConfig.DEBUG  /* always */) {
-                            LoggerFactory.getLogger()
-                                         .e(TAG, e, "externalId=" + externalId
-                                                    + "|collectionId=" + collectionId);
-                        }
-                    }
-                }
-        );
+        try {
+            //noinspection DataFlowIssue
+            collectionFormParser.parse(optionFrame, externalId, book);
+
+        } catch (@NonNull final IOException e) {
+            if (BuildConfig.DEBUG  /* always */) {
+                LoggerFactory.getLogger().e(TAG, e, "externalId=" + externalId);
+            }
+        }
     }
 
     /**

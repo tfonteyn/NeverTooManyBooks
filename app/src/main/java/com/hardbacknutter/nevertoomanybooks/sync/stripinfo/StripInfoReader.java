@@ -73,6 +73,7 @@ import com.hardbacknutter.org.json.JSONException;
 import com.hardbacknutter.util.logger.LoggerFactory;
 
 /**
+ * URGENT: 2026-12-22:  SYNC IS BROKEN WITH THE NEW WEBSITE. NEEDS A FULL REWRITE.
  * A wrapper for {@link UserCollection}.
  * <p>
  * No options for now, just fetch all books in the user collection on the site.

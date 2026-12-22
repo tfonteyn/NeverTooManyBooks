@@ -46,6 +46,7 @@ import org.jsoup.nodes.Element;
  * Note: due to the form id fields containing the book and/or collection id in their name,
  * we create a new object for each book. Wasteful, but almost unavoidable.
  */
+@SuppressWarnings("SameParameterValue")
 class CollectionParser {
 
     /** Delegate common Element handling. */
@@ -78,20 +79,10 @@ class CollectionParser {
     }
 
     @AnyThread
-    void parseReadFlag(@NonNull final Element root,
-                       @NonNull final String nameAttr,
-                       @NonNull final Book book) {
-
-        jSoupParserHelper.getBoolean(root, nameAttr)
-                         .ifPresent(value -> book.putBoolean(DBKey.BOOK.READ__BOOL, true));
-    }
-
-    @AnyThread
-    void parseOwnedFlag(@NonNull final Element root,
-                        @NonNull final String nameAttr,
+    void parseOwnedFlag(@NonNull final Element checkbox,
                         @NonNull final Book book,
                         @NonNull final StripInfoCollectionData collectionData) {
-        jSoupParserHelper.getBoolean(root, nameAttr).ifPresent(value -> {
+        jSoupParserHelper.getBoolean(checkbox).ifPresent(value -> {
             collectionData.setOwned(true);
             if (ownedBooksBookshelf != null) {
                 book.add(ownedBooksBookshelf);
@@ -100,24 +91,18 @@ class CollectionParser {
     }
 
     @AnyThread
-    void parseDigitalFlag(@NonNull final Element root,
-                          @NonNull final String nameAttr,
-                          @NonNull final Book book,
-                          final StripInfoCollectionData collectionData) {
-        jSoupParserHelper.getBoolean(root, nameAttr).ifPresent(value -> {
-            collectionData.setDigital(true);
-            if (digitalBooksBookshelf != null) {
-                book.add(digitalBooksBookshelf);
-            }
-        });
+    void parseReadFlag(@NonNull final Element checkbox,
+                       @NonNull final Book book) {
+
+        jSoupParserHelper.getBoolean(checkbox)
+                         .ifPresent(value -> book.putBoolean(DBKey.BOOK.READ__BOOL, true));
     }
 
     @AnyThread
-    void parseWishListFlag(@NonNull final Element root,
-                           @NonNull final String nameAttr,
+    void parseWishListFlag(@NonNull final Element checkbox,
                            @NonNull final Book book,
                            final StripInfoCollectionData collectionData) {
-        jSoupParserHelper.getBoolean(root, nameAttr).ifPresent(value -> {
+        jSoupParserHelper.getBoolean(checkbox).ifPresent(value -> {
             collectionData.setWanted(true);
             if (wishListBookshelf != null) {
                 book.add(wishListBookshelf);
@@ -126,24 +111,20 @@ class CollectionParser {
     }
 
     @AnyThread
-    void parseLocation(@NonNull final Element root,
-                       @NonNull final String nameAttr,
-                       @NonNull final Book book) {
-        jSoupParserHelper.getNonEmptyString(root, nameAttr).ifPresent(book::setLocation);
-    }
-
-    @AnyThread
-    void parseNotes(@NonNull final Element root,
-                    @NonNull final String nameAttr,
-                    @NonNull final Book book) {
-        jSoupParserHelper.getNonEmptyString(root, nameAttr).ifPresent(book::setNotes);
+    void parseRating(@NonNull final Element root,
+                     @NonNull final String idAttr,
+                     @NonNull final Book book) {
+        final Element element = root.getElementById(idAttr);
+        if (element != null) {
+            ratingParser.parse(element.val()).ifPresent(book::setRating);
+        }
     }
 
     @AnyThread
     void parseDateAcquired(@NonNull final Element root,
-                           @NonNull final String nameAttr,
+                           @NonNull final String idAttr,
                            @NonNull final Book book) {
-        jSoupParserHelper.getNonEmptyString(root, nameAttr).ifPresent(value -> {
+        jSoupParserHelper.getNonEmptyString(root, idAttr).ifPresent(value -> {
             // Incoming value attribute is in the format "DD/MM/YYYY".
             if (value.length() == 10) {
                 // we could use the date parser...
@@ -155,34 +136,23 @@ class CollectionParser {
                                + '-' + value.substring(0, 2));
             }
         });
-
     }
 
     @AnyThread
     void parsePricePaid(@NonNull final Element root,
-                        @NonNull final String nameAttr,
+                        @NonNull final String idAttr,
                         @NonNull final Book book) {
         // '0' is an acceptable value that should be stored.
-        jSoupParserHelper.getPositiveOrZeroBigDecimal(root, nameAttr).ifPresent(
+        jSoupParserHelper.getPositiveOrZeroBigDecimal(root, idAttr).ifPresent(
                 value -> book.setPricePaid(new Money(value, Money.EURO)));
     }
 
     @AnyThread
-    void parseRating(@NonNull final Element root,
-                     @NonNull final String nameAttr,
-                     @NonNull final Book book) {
-        final Element element = root.getElementById(nameAttr);
-        if (element != null) {
-            ratingParser.parse(element.val()).ifPresent(book::setRating);
-        }
-    }
-
-    @AnyThread
     void parseEdition(@NonNull final Element root,
-                      @NonNull final String nameAttr,
+                      @NonNull final String idAttr,
                       @NonNull final Book book) {
         // The edition ("druk") is a text-field
-        jSoupParserHelper.getNonEmptyString(root, nameAttr).ifPresent(value -> {
+        jSoupParserHelper.getNonEmptyString(root, idAttr).ifPresent(value -> {
             if ("1".equals(value)) {
                 book.setEditionFlags(Book.Edition.FIRST);
             } else {
@@ -195,13 +165,40 @@ class CollectionParser {
      * The site supports have multiple copies of the same book.
      *
      * @param root           Element to parse
-     * @param nameAttr       the FORM INPUT "name" attribute
+     * @param idAttr       the FORM INPUT "id" attribute
      * @param collectionData to update
      */
     @AnyThread
     void parseAmount(@NonNull final Element root,
-                     @NonNull final String nameAttr,
+                     @NonNull final String idAttr,
                      final StripInfoCollectionData collectionData) {
-        jSoupParserHelper.getPositiveInt(root, nameAttr).ifPresent(collectionData::setAmount);
+        jSoupParserHelper.getPositiveInt(root, idAttr).ifPresent(collectionData::setAmount);
+    }
+
+    @AnyThread
+    void parseLocation(@NonNull final Element root,
+                       @NonNull final String idAttr,
+                       @NonNull final Book book) {
+        jSoupParserHelper.getNonEmptyString(root, idAttr).ifPresent(book::setLocation);
+    }
+
+    @AnyThread
+    void parseDigitalFlag(@NonNull final Element root,
+                          @NonNull final String idAttr,
+                          @NonNull final Book book,
+                          final StripInfoCollectionData collectionData) {
+        jSoupParserHelper.getBoolean(root, idAttr).ifPresent(value -> {
+            collectionData.setDigital(true);
+            if (digitalBooksBookshelf != null) {
+                book.add(digitalBooksBookshelf);
+            }
+        });
+    }
+
+    @AnyThread
+    void parseNotes(@NonNull final Element root,
+                    @NonNull final String idAttr,
+                    @NonNull final Book book) {
+        jSoupParserHelper.getNonEmptyString(root, idAttr).ifPresent(book::setNotes);
     }
 }

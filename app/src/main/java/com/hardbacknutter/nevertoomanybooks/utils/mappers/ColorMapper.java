@@ -53,12 +53,12 @@ public final class ColorMapper
     // use all lowercase keys!
     static {
         // stripinfo.be
-        MAPPINGS.put("kleur", R.string.book_color_full_color);
+        MAPPINGS.put("gekleurd", R.string.book_color_full_color);
         MAPPINGS.put("zwart/wit", R.string.book_color_black_and_white);
+        // Based on the term used in "Suske en Wiske Tweekleuren reeks"
         MAPPINGS.put("zwart/wit met steunkleur", R.string.book_color_support_color);
 
         // lastdodo.nl
-        MAPPINGS.put("gekleurd", R.string.book_color_full_color);
         MAPPINGS.put("ongekleurd", R.string.book_color_black_and_white);
         // Based on the term used in "Suske en Wiske Tweekleuren reeks"
         MAPPINGS.put("gedeeltelijk gekleurd", R.string.book_color_support_color);

@@ -1,787 +1,932 @@
 <!DOCTYPE html>
-<html lang="nl-BE"
-      xmlns="http://www.w3.org/1999/xhtml">
-    <head>
-        <title>Zoeken naar strips, auteurs, uitgevers - stripINFO.be</title>
-        <meta http-equiv="content-type"
-              content="text/html;charset=utf-8">
-        <link rel="canonical"
-              href="">
-        <meta name="robots"
-              content="index,follow,max-image-preview:standard">
-        <meta name="keywords"
-              content="stripinfo,strips,stripboeken,comic,bande dessinée,stripcatalogus,stripdatabank,stripverzameling,stripcollectie,gratis,catalogus,inventarisatie,afvinken,stripwiki,verlanglijst,comic catalogue,manga,">
-        <link href="https://stripinfo.be/images/favicon-60.png"
-              rel="apple-touch-icon">
-        <link href="https://stripinfo.be/images/favicon-76.png"
-              rel="apple-touch-icon"
-              sizes="76x76">
-        <link href="https://stripinfo.be/images/favicon-120.png"
-              rel="apple-touch-icon"
-              sizes="120x120">
-        <link href="https://stripinfo.be/images/favicon-152.png"
-              rel="apple-touch-icon"
-              sizes="152x152">
-        <link href="https://stripinfo.be/templates/responsive.v1/css/fontello.css"
-              rel="stylesheet"
-              type="text/css">
-        <link href="https://stripinfo.be/templates/responsive.v1/css/gridiculous.css"
-              rel="stylesheet"
-              type="text/css">
-        <link href="https://stripinfo.be/templates/responsive.v1/css/dropzone.css"
-              rel="stylesheet"
-              type="text/css">
-        <link href="https://stripinfo.be/templates/responsive.v1/css/responsive.v1.1686942273.css"
-              rel="stylesheet"
-              type="text/css">
-        <link href="https://code.jquery.com/ui/1.13.3/themes/cupertino/jquery-ui.css"
-              rel="stylesheet"
-              type="text/css">
-        <link rel="icon"
-              type="image/png"
-              href="https://stripinfo.be/images/favicon.png">
-        <link rel="shortcut icon"
-              type="image/x-icon"
-              href="https://stripinfo.be/images/favicon-48.ico">
-        <!--[if lt IE 9]>
-        <script src="https://stripinfo.be/js/html5shiv.min.js"></script><![endif]-->
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-        <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
-        <script src="https://stripinfo.be/js/bjqs-1.3.min.js"></script><!-- slideshow -->
-        <script src="https://stripinfo.be/js/jquery.ajaxfileupload.js"></script>
-        <!-- ajax file uploads -->
-        <script src="https://stripinfo.be/js/dropzone.js"></script><!-- ajax file uploads -->
-        <script src="https://apis.google.com/js/platform.js?onload=init"></script>
-        <script src="https://stripinfo.be/javascript"></script>
-        <script src="https://stripinfo.be/js/v3.1581409770.js"></script>
-        <meta name="viewport"
-              content="width=device-width, initial-scale=1, maximum-scale=1">
-        <meta name="google-site-verification"
-              content="quv0cloMauWiXxw39JKl8cPHJKVp-yTO_1Uc4ublGHs">
-        <meta name="google-signin-scope"
-              content="profile email">
-        <meta name="google-signin-client_id"
-              content="1055564117393-gb4ail4fiuk0kij1hcn3fa65ivf8m8gd.apps.googleusercontent.com">
-        <meta name="description"
-              content="Een databank van stripboeken met superveel informatie en dus de ideale website om je stripcollectie bij te houden.">
-    </head>
-    <body>
-        <div id="fb-root"></div>
-        <script>
-            (function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(d.getElementById(id)) return;js=d.createElement(s);js.id=id;js.src="//connect.facebook.net/en_US/all.js#xfbml=1";fjs.parentNode.insertBefore(js,fjs);}(document,'script','facebook-jssdk'));
-        </script>
-        <header id="header">
-            <!--[if lte IE 8]>
-            <div id="outdatedBrowser">
-                U gebruikt een verouderde browser die niet alle functionaliteit van stripINFO.be
-                ondersteunt.
-                Wij raden u daarom aan een moderne browser te installeren.
-                <a href="https://www.mozilla.org/nl/firefox/new/?redirect_source=stripinfo-be"
-                   target="_blank">Firefox</a> en <a href="https://www.google.com/chrome"
-                                                     target="_blank">Chrome</a> zijn wat ons betreft
-                de beste opties. Gratis, snel en veilig.
-            </div>
-            <![endif]-->
-            <div id="topMenuWrapper">
-                <div class="grid">
-                    <div class="row noBottomMargin">
-                        <ul id="topMenu"
-                            class="c12 inlineMenuWithSubmenu">
-                            <li>
-                                <a href="https://stripinfo.be/"
-                                   class="showInSmallScreens"
-                                   aria-label="Open homepage">
-                                    <span class="icon-home"></span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/user/account"
-                                   class="showInSmallScreens">
-                                    <span class="icon-user"></span>
-                                </a>
-                                <a href="https://stripinfo.be/user/account"
-                                   class="hideInSmallScreens">Welkom TomUK
-                                </a>
-                                <ul>
-                                    <li>
-                                        <a href="https://stripinfo.be/user/account"
-                                           accesskey="."
-                                           title="Edit user profile [Shift-Alt-.]">Mijn profiel
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be//index.php?logout=1">
-                                            Uitloggen
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/userCollection/index/31"
-                                   class="showInSmallScreens">
-                                    <span class="icon-book"></span>
-                                </a>
-                                <a href="https://stripinfo.be/userCollection/index/31"
-                                   class="hideInSmallScreens">Mijn collectie
-                                </a>
-                                <ul>
-                                    <li>
-                                        <a href="https://stripinfo.be/userCollection/index/31/0/0/1000">
-                                            Strips in bezit
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be/userCollection/index/31/0/0/1020">
-                                            Ongelezen strips
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be/random.php?m"
-                                           accesskey="c"
-                                           title="Random titel uit eigen collectie [Shift-Alt-c]">
-                                            Leestip...
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be/userCollection/index/31/0/0/0100">
-                                            Verlanglijst
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be/missing_data.php?incollection"
-                                           accesskey="m">Ontbrekende gegevens uit jouw collectie
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be/lijst/missingCover/0/inCollection">
-                                            Strips zonder cover
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be/lijst/missingBack/0/inCollection">
-                                            Strips zonder achterkant
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be/lijst/smallCover/0/inCollection">
-                                            Strips met te kleine cover
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://stripinfo.be/lijst.php?1stemmy&lazy"
-                                           accesskey="1"
-                                           title="Geef score aan een boek uit eigen collectie [Shift-Alt-1]">
-                                            Nog 1 stem te kort
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/user/account">
-                                    <span class="icon-cog"></span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/zoek/popup"
-                                   class="showInSmallScreens"
-                                   aria-label="Search stripINFO.be">
-                                    <span class="icon-search"></span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/pm/list"
-                                   id="headerUnreadPmCountWrapper"
-                                   class="">
-                                    <span class="icon-mail"></span>
-                                    <span id="headerUnreadPmCount">0</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <a href="https://stripinfo.be/reeks/strip/2716#comic+header+258"
-               accesskey="h"
-               rel="nofollow">
-                <img src="https://stripinfo.be/images/headers/header_258.gif"
-                     alt="stripinfo.be header"
-                     id="headerLogo"
-                     class="inlineImage hideInMediumScreens"
-                     title="Shortcut keys
-===================================
-[Shift-Alt-z] &#8196;Home page
-[Shift-Alt-t] &#8194;Goto top-of-page
-[Shift-Alt-h] &#8196;Goto comic in header-picture
-[Shift-Alt-f] &#8199;Find in stripINFO.be
-[Shift-Alt-.] &#8199;Edit user-profile
-[Shift-Alt-a] &emsp13;Event Agenda
-[Shift-Alt-b] &emsp14;Best comic books list
-[Shift-Alt-s] &emsp13;Comic bookshop list
-[Shift-Alt-x] &emsp14;Show random page
-[Shift-Alt-c] &emsp14;Random from own collection
-[Shift-Alt-1] &emsp14;10th grade in your collection
-[Shift-Alt-m] Missing data known in your collection
-[Shift-Alt-r] &emsp13;&hairsp;Recently appeared books
 
-In detailscreen
----------------------------------------------
-[Shift-Alt-p] Show previous episode
-[Shift-Alt-n] Show next episode">
-            </a>
-            <div class="grid hideInSmallScreens">
-                <div class="row noBottomMargin">
-                    <a href="https://stripinfo.be/"
-                       class="c6"
-                       aria-label="Show homepage">
-                        <img src="https://stripinfo.be/images/logo_header_compact.avif"
-                             alt="stripINFO.be"
-                             id="smallHeaderLogo"
-                             class="showInMediumScreens hideInSmallScreens"
-                             title="Shortcut keys
-===================================
-[Shift-Alt-z] &#8196;Home page
-[Shift-Alt-t] &#8194;Goto top-of-page
-[Shift-Alt-f] &#8199;Find in stripINFO.be
-[Shift-Alt-.] &#8199;Edit user-profile
-[Shift-Alt-a] &emsp13;Event Agenda
-[Shift-Alt-b] &emsp14;Best comic books list
-[Shift-Alt-s] &emsp13;Comic bookshop list
-[Shift-Alt-x] &emsp14;Show random page
-[Shift-Alt-c] &emsp14;Random from own collection
-[Shift-Alt-1] &emsp14;10th grade in your collection
-[Shift-Alt-m] Missing data known in your collection
-[Shift-Alt-r] &emsp13;&hairsp;Recently appeared books
 
-In detailscreen
--------------------------------------------
-[Shift-Alt-p] Show previous episode
-[Shift-Alt-n] Show next episode">
-                    </a>
-                    <div class="c6">
-                        <form action="https://stripinfo.be/zoek/zoek"
-                              method="get"
-                              id="headerSearchForm">
-                            <input name="zoekstring"
-                                   id="headerSearchField"
-                                   type="text"
-                                   value="chant du pluvier"
-                                   title="Find anything on stripINFO.be [Shift-Alt-f]"
-                                   accesskey="f"
-                                   autofocus>
-                            <a href="#"
-                               id="headerSearchButton"
-                               class="button icon-search"
-                               aria-label="Search stripINFO.be"></a>
-                        </form>
-                        <script>
-                            $(function() { $('#headerSearchButton').click(function() { $('#headerSearchForm').submit(); return false; }); });
-                        </script>
-                        <div class="clear">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <a href="#"
-               id="mobileMenuTrigger"
-               class="showInSmallScreens">
-                <span class="icon-menu"></span>
-                Menu
-            </a>
-            <ul id="mainMenu"
-                class="inlineMenuWithSubmenu hideInSmallScreens">
-                <li>
-                    <a href="https:///stripINFO.be"
-                       accesskey="z"
-                       title="Homepage [Shift-Alt-z]">Home
-                    </a>
-                </li>
-                <li>
-                    <a href="#">Databank</a>
-                    <ul>
-                        <li>
-                            <a href="https://stripinfo.be/lijst/reeksen/i">Strips</a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/lijst/auteurs/i">Auteurs</a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/lijst/uitgevers/i">Uitgevers</a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/lijst/verfilmingen/i">Verfilmingen</a>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="https://stripinfo.be/lijst/recensies/i">Recensies</a>
-                </li>
-                <li>
-                    <a href="https://stripinfo.be/wedstrijden.php">Wedstrijden</a>
-                </li>
-                <li>
-                    <a href="#">Overzichten</a>
-                    <ul>
-                        <li>
-                            <a href="https://stripinfo.be/verschenen"
-                               title="Recently appeared books [Shift-Alt-r]"
-                               accesskey="r">Pas verschenen
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/aangekondigd.php">Aangekondigd</a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/stats.php?strips&sort=beste"
-                               title="Comic book ranking [Shift-Alt-b]"
-                               accesskey="b">Beste strips
-                            </a>
-                        </li>
-                        <li>
-                            <a title="Comic based events in the near future [Shift-Alt-a]"
-                               accesskey="a"
-                               href="https://stripinfo.be/agenda">Agenda
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/winkels"
-                               title="Comic bookshop list [Shift-Alt-s]"
-                               accesskey="s">Winkels
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/links.php">Links</a>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="#">Nieuws</a>
-                    <ul>
-                        <li>
-                            <a href="https://stripinfo.be/nieuws/strips">Stripnieuws</a>
-                        <li>
-                            <a href="https://stripinfo.be/nieuws/site">Sitenieuws</a>
-                    </ul>
-                </li>
-                <li>
-                    <a href="https://stripinfo.be/forum">Forum</a>
-                </li>
-                <li>
-                    <a href="#">Gegevens toevoegen</a>
-                    <ul>
-                        <li>
-                            <a href="#"
-                               class="openModal"
-                               data-ajax-url="https://stripinfo.be/ajax_addReeks.php"
-                               data-title="Reeks toevoegen">Reeks toevoegen
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#"
-                               class="openModal"
-                               data-ajax-url="https://stripinfo.be/ajax_addStrip.php"
-                               data-title="Strip toevoegen">Strip toevoegen
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/lijst/missingCover">Strips met ontbrekende
-                                cover
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/lijst/smallCover">Strips met te kleine
-                                cover
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#"
-                               class="openModal"
-                               data-ajax-url="https://stripinfo.be/auteur/getAjaxAddForm/0"
-                               data-title="Auteur toevoegen">Auteur toevoegen
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/forum/board/10">Recensie plaatsen</a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/add_strip_winkel.php">Winkel toevoegen</a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/add_agenda.php">Agenda item toevoegen</a>
-                        </li>
-                        <li>
-                            <a href="#"
-                               class="openModal"
-                               data-ajax-url="https://stripinfo.be/link/getAjaxAddForm"
-                               data-title="Link toevoegen">Link toevoegen
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="#">Overige</a>
-                    <ul>
-                        <li>
-                            <a href="https://stripinfo.be/pagina/index/13540">Steun stripinfo.be</a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/pagina/index/13544">Over stripinfo.be</a>
-                        </li>
-                        <li>
-                            <a href="https://stripinfo.be/pagina/index/12342">Algemene voorwaarden
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-            <div id="mobileMenu">
-                <ul class="mobileMenu">
-                    <li>
-                        <a href="https://stripinfo.be/">Home</a>
-                    </li>
-                    <li>
-                        Databank
-                        <ul>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/reeksen/i">Strips</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/auteurs/i">Auteurs</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/uitgevers/i">Uitgevers</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/verfilmingen/i">Verfilmingen</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="https://stripinfo.be/lijst/recensies/i">Recensies</a>
-                    </li>
-                    <li>
-                        <a href="https://stripinfo.be/wedstrijden.php">Wedstrijden</a>
-                    </li>
-                    <li>
-                        Overzichten
-                        <ul>
-                            <li>
-                                <a href="https://stripinfo.be/verschenen">Pas verschenen</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/aangekondigd.php">Aangekondigd</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/stats.php">Beste strips</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/agenda">Agenda</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/strip_winkels.php">Winkels</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/links.php">Links</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        Nieuws
-                        <ul>
-                            <li>
-                                <a href="https://stripinfo.be/nieuws/strips">Stripnieuws</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/nieuws/site">Sitenieuws</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="https://stripinfo.be/forum">Forum</a>
-                    </li>
-                    <li>
-                        Gegevens toevoegen
-                        <ul>
-                            <li>
-                                <a href="#"
-                                   class="openModal"
-                                   data-ajax-url="https://stripinfo.be/ajax_addReeks.php"
-                                   data-title="Reeks toevoegen">Reeks toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#"
-                                   class="openModal"
-                                   data-ajax-url="https://stripinfo.be/ajax_addStrip.php"
-                                   data-title="Strip toevoegen">Strip toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/missingCover">Strips met
-                                    ontbrekende cover
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/smallCover">Strips met te kleine
-                                    cover
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#"
-                                   data-ajax-url="https://stripinfo.be/auteur/getAjaxAddForm/0"
-                                   data-title="Auteur toevoegen"
-                                   class="openModal">Auteur toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/forum/board/10">Recensie plaatsen</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/add_strip_winkel.php">Winkel
-                                    toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/add_agenda.php">Agenda item
-                                    toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#"
-                                   data-ajax-url="https://stripinfo.be/link/getAjaxAddForm"
-                                   data-title="Link toevoegen"
-                                   class="openModal">Link toevoegen
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="#">Overige</a>
-                        <ul>
-                            <li>
-                                <a href="https://stripinfo.be/pagina/index/13540">Steun
-                                    stripinfo.be
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/pagina/index/13544">Over
-                                    stripinfo.be
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/pagina/index/12342">Algemene
-                                    voorwaarden
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </header>
-        <div class="grid">
-            <h1>
-                Zoeken naar "chant du pluvier"
-            </h1>
+<html lang="nl">
+<head>
+	<!-- Google Tag Manager (container Stripinfo GTM-TMWVKZ9X, met GA4-tag; vervangt de losse gtag G-DE2MX18258 — 3 dec 2026) -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-TMWVKZ9X');</script>
+	<!-- End Google Tag Manager -->
+	<!-- META'S ================================================================ -->
+  	<meta charset="utf-8">
+  	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+  	<link rel="icon" type="image/png" href="https://stripinfo.be/assets/images/favicons/favicon.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="https://stripinfo.be/assets/images/favicons/apple-touch-icon-v2.png" />
+    <link rel="manifest" href="https://stripinfo.be/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Stripinfo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#e40759" />
+    <meta name="msapplication-TileColor" content="#000000" />
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+	<meta name="format-detection" content="telephone=no">
+ 
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"/>
+	  	<title>Zoeken - Stripinfo</title>
+<meta content="Stripinfo is de databank van de Nederlandstalige strip: reeksen, albums, auteurs, uitgevers en personages, plus je eigen collectie en verlanglijst." name="description">
+<meta content="2026-02-12" name="date">
+<meta content="Zoeken" property="og:title">
+<meta content="Stripinfo is de databank van de Nederlandstalige strip: reeksen, albums, auteurs, uitgevers en personages, plus je eigen collectie en verlanglijst." property="og:description">
+<meta content="Stripinfo" property="og:site_name">
+<meta content="website" property="og:type">
+<meta content="all" name="robots">
+<link href="https://stripinfo.be/nl/zoeken" rel="canonical">
+<meta content="https://stripinfo.be/nl/zoeken" property="og:url">
+<meta content="nl_BE" property="og:locale">
 
-            <section class="row">
-                <section class="c12 listcleanblock">
-                    <h2 class="title">Reeksen</h2>
-                    <section class="row">
-                        <section class="c6 fullInMediumScreens bottomMargin">
-                            <h4 class="title">Overige resultaten</h4>
-                            <table>
-                                <tr>
-                                    <td>
-                                        <a href="https://stripinfo.be/reeks/index/8960_Le_chant_du_pluvier">
-                                            Le chant du pluvier
-                                        </a>
-                                    </td>
-                                </tr>
-                            </table>
-                        </section>
-                    </section>
-                </section>
-                <section class="c12 listcleanblock">
-                    <h2 class="title">Strips</h2>
-                    <section class="row">
-                        <section class="c6 fullInMediumScreens bottomMargin">
-                            <h4 class="title">Overige resultaten</h4>
-                            <table>
-                                <tr>
-                                    <td>
-                                        <a href="https://stripinfo.be/reeks/index/8960_Le_chant_du_pluvier">
-                                            Le chant du pluvier
-                                        </a>
-                                        1
-                                        <a href="https://stripinfo.be/reeks/strip/84392_Le_chant_du_pluvier_1_Le_chant_du_pluvier">
-                                            Le chant du pluvier
-                                        </a>
-                                        (2009)
-                                    </td>
-                                </tr>
-                            </table>
-                        </section>
-                    </section>
-                </section>
-            </section>
-        </div>
-        <footer id="footer">
-            <section class="grid">
-                <section class="row">
-                    <section class="c3 doubleInMediumScreens hideInSmallScreens">
-                        <h2>Databank</h2>
-                        <ul class="bottomPadder">
-                            <li>
-                                <a href="https://stripinfo.be/lijst/reeksen/i">Strips</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/auteurs/i">Auteurs</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/uitgevers/i">Uitgevers</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/verfilmingen/i">Verfilmingen</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/random.php"
-                                   accesskey="x"
-                                   title="Random comic page [Shift-Alt-x]">Willekeurige pagina
-                                </a>
-                            </li>
-                        </ul>
-                        <h2>Nieuws</h2>
-                        <ul>
-                            <li>
-                                <a href="https://stripinfo.be/nieuws/strips">Stripnieuws</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/nieuws/site">Sitenieuws</a>
-                            </li>
-                        </ul>
-                    </section>
-                    <section class="c3 doubleInMediumScreens hideInSmallScreens">
-                        <h2>Overzichten</h2>
-                        <ul class="bottomPadder">
-                            <li>
-                                <a href="https://stripinfo.be/verschenen">Pas verschenen</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/aangekondigd.php">Aangekondigd</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/stats.php">Beste strips</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/agenda">Agenda</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/winkels">Winkels</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/links.php">Links</a>
-                            </li>
-                        </ul>
-                        <h2>Overige</h2>
-                        <ul>
-                            <li>
-                                <a href="https://stripinfo.be/pagina/index/13540">Steun
-                                    stripinfo.be
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/pagina/index/13544">Over
-                                    stripinfo.be
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/pagina/index/12342">Algemene
-                                    voorwaarden
-                                </a>
-                            </li>
-                        </ul>
-                    </section>
-                    <section class="c3 doubleInMediumScreens hideInSmallScreens">
-                        <h2>Gegevens toevoegen</h2>
-                        <ul>
-                            <li>
-                                <a href="https://stripinfo.be/#"
-                                   class="openModal"
-                                   data-ajax-url="https://stripinfo.be/ajax_addReeks.php"
-                                   data-title="Reeks toevoegen">Reeks toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/#"
-                                   class="openModal"
-                                   data-ajax-url="https://stripinfo.be/ajax_addStrip.php"
-                                   data-title="Strip toevoegen">Strip toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/missingCover">Strips met
-                                    ontbrekende cover
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/lijst/smallCover">Strips met te kleine
-                                    cover
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/#"
-                                   class="openModal"
-                                   data-ajax-url="https://stripinfo.be/auteur/getAjaxAddForm/0"
-                                   data-title="Auteur toevoegen">Auteur toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/forum/board/10">Recensie plaatsen</a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/add_strip_winkel.php">Winkel
-                                    toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/add_agenda.php">Agenda item
-                                    toevoegen
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stripinfo.be/#"
-                                   class="openModal"
-                                   data-ajax-url="https://stripinfo.be/link/getAjaxAddForm"
-                                   data-title="Link toevoegen">Link toevoegen
-                                </a>
-                            </li>
-                        </ul>
-                    </section>
-                    <a id="socialLinks"
-                       href="https://www.facebook.com/pages/Stripinfobe-Stripdatabank-en-meer/116340301735793"
-                       target="_blank"
-                       class="icon-facebook"
-                       title="Open StripINFO page on Facebook (new window)"></a>
-                </section>
-                <section class="center smallFont">
-                    <a href="https://stripinfo.be/">&copy; 1999 - 2024 &reg; stripINFO.be &#8482;
-                        &minus;</a>Site versie 8.5.00.010 &minus;
-                    <a href="https://stripinfo.be/contact/contactForm">Contacteer ons</a>
-                    <br>
-                    <a href="https://stripinfo.be/#"
-                       title="Naar bovenzijde van de pagina [Shift-Alt-t]"
-                       accesskey="t">Alle afbeeldingen, coverteksten, enz op deze site zijn
-                        auteursrechtelijk beschermd. Alle rechten zijn voorbehouden.
-                    </a>
-                </section>
-            </section>
-        </footer>
-        <div id="jsPopup3">
-            <div id="popupBackground"></div>
-            <div id="popupContent">&nbsp;</div>
-        </div>
-        <script>
-            (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','//www.google-analytics.com/analytics.js','ga');ga('create','UA-185222-1','auto');ga('send','pageview');
-        </script>
-    </body>
+
+
+
+	<!-- CSS =================================================================== -->
+  	<link href="https://stripinfo.be/assets/js/select2/dist/css/select2.min.css?v=1773224720" rel="stylesheet" /> 
+  	<link href="https://stripinfo.be/assets/css/style.css?v=1797582491" rel="stylesheet">  
+  	<link href="https://stripinfo.be/assets/css/ionicons.min.css?v=1781707260" rel="stylesheet">   
+	    
+	<!-- FAVICON'S ============================================================= -->
+	 
+		
+ 
+
+	
+
+	
+</head>
+<body class="preload">
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TMWVKZ9X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
+	
+	<div class="body">	
+
+		<div class="mobile_holder">
+			<div class="left">
+				<div class="mobile_nav">
+											
+						 
+																				<a href="https://stripinfo.be/nl">Home</a> 
+																											<a href="https://stripinfo.be/nl/strips">Strips</a> 
+																											<a href="https://stripinfo.be/nl/auteurs">Auteurs</a> 
+																											<a href="https://stripinfo.be/nl/uitgevers">Uitgevers</a> 
+																																		<a href="https://stripinfo.be/nl/personages">Personages</a> 
+																											<a href="https://forum.stripinfo.be/c/stripnieuws/15">Nieuws</a> 
+																											<a target="_blank" rel="noopener" href="https://forum.stripinfo.be/">Forum</a> 
+																											<a href="https://stripinfo.be/nl/status">Status</a> 
+																			 
+						
+					
+					<a class="mob_marktplaats" href="https://marktplaats.stripinfo.be">Marktplaats</a>
+
+											<div class="mobaccountnav">
+							<ul>
+																							<li><a class="" href="https://stripinfo.be/nl/mijn-collectie">Mijn collectie</a></li>
+
+																							<li><a class="" href="https://stripinfo.be/nl/verlanglijst">Verlanglijst</a></li>
+
+																							<li><a class="" href="https://stripinfo.be/nl/mijn-account">Mijn account</a></li>
+
+																																						</ul>
+						</div>
+					
+
+					 
+										 
+						<div class="langs">
+										            				        				   		 </div>
+				          
+
+				 
+				</div>
+			</div>
+			<div class="right">
+				<div class="contactgeg">
+					 
+				 
+
+				</div>
+			</div>				
+		</div>
+		<div class="toggle_holder  ">
+ 	 		<div class="toggle" role="button" tabindex="0" aria-label="Menu openen of sluiten" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"><span></span></div>
+ 	 	</div>
+
+
+		
+		<header class="_fixed">
+			 
+	        <div class="header">	  
+	        	<div class="topnav">
+	        		<div class="innerscreen headerpadding">
+		        		<div class="flexrow">
+			        		<div class="left">
+			        			<div class="title">De grootste online strip community</div>
+			        			<div class="subtitle">Beheer je verzameling en verkoop je dubbele items</div>
+			        		</div>
+			        		<div class="right">
+			        						        			<form class="kopzoek" role="search" method="get" action="https://stripinfo.be/nl/zoeken">
+			        				<input type="search" name="q" placeholder="Zoek een strip, reeks, auteur…" aria-label="Zoeken op Stripinfo" autocomplete="off" enterkeyhint="search" value="chant du pluvier">
+			        				<button type="submit" aria-label="Zoeken"><span class="icon ion-ios-search"></span></button>
+			        			</form>
+			        			<script>
+			        			/* toets "/" = naar het zoekveld (zoals op veel sites), niet als je al in een veld typt */
+			        			document.addEventListener('keydown', function(e){
+			        				if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+			        				/* composedPath: anders ziet dit het feedbackvenster (shadow DOM) niet als tekstveld en springt de cursor weg (feedback 56) */
+			        				var t = (e.composedPath && e.composedPath()[0]) || e.target, tag = (t && t.tagName || '').toLowerCase();
+			        				if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+			        				var v = document.querySelector('form.kopzoek input'); if (!v) return;
+			        				e.preventDefault(); v.focus(); v.select();
+			        			});
+			        			</script>
+			        						        							        			<div class="loginnav">
+				        				<p><strong>Welkom </strong></p> 
+				        				<a href="https://stripinfo.be/nl/logout">Uitloggen</a>
+				        			</div>
+				        					        		</div>
+		        		</div>  
+		        	</div>
+	        	</div>     	
+	        	<div class="middlenav"> 
+	        		<div class="innerscreen headerpadding">
+		         		<div class="flexrow ">
+							<div class="left">
+								<a href="https://stripinfo.be/nl" class=" logo"></a>
+							</div>
+							<div class="right">
+								
+    <!-- <div class="toggle"><span></span></div> -->
+    <div class="navspacer"></div>
+
+    <nav>
+        <ul>
+            <li><a class="" href="https://stripinfo.be/nl">Home</a></li><li><a class="" href="https://stripinfo.be/nl/strips">Strips</a></li><li><a class="" href="https://stripinfo.be/nl/auteurs">Auteurs</a></li><li><a class="" href="https://stripinfo.be/nl/uitgevers">Uitgevers</a></li><li><a class="" href="https://stripinfo.be/nl/personages">Personages</a></li><li><a target="_self" class="externalpage " href="https://forum.stripinfo.be/c/stripnieuws/15">Nieuws</a></li><li><a target="_blank" class="externalpage " href="https://forum.stripinfo.be/">Forum</a></li><li><a class="" href="https://stripinfo.be/nl/status">Status</a></li>
+            <li class="nav_more" style="display:none">
+                <a href="#" class="nav_more_toggle" onclick="return false" aria-haspopup="true">Meer &#9662;</a>
+                <ul class="nav_submenu"></ul>
+            </li>
+
+            <li class="nav_marktplaats"><a class="mp_navbtn" href="https://marktplaats.stripinfo.be">Marktplaats</a></li>
+
+                                            </ul>
+
+
+    </nav>
+							</div>
+						</div>
+					</div>
+				</div>
+									<div class="accountnav">
+						<ul>
+																				<li><a class="" href="https://stripinfo.be/nl/mijn-collectie">Mijn collectie</a></li>
+
+																				<li><a class="" href="https://stripinfo.be/nl/verlanglijst">Verlanglijst</a></li>
+
+																				<li><a class="" href="https://stripinfo.be/nl/mijn-account">Mijn account</a></li>
+
+																																	</ul>
+					</div>
+							</div>
+			 
+
+				
+				
+		</header>
+		
+		 
+		<main>
+		
+	
+ 
+
+ 
+
+	
+ 
+<div class="greybg_holder mc_collectie zoekpagina">
+	<!-- Zoekformulier -->
+	<div class="search_authors">
+		<form  method="get" action="https://stripinfo.be/nl/zoeken" style="display:flex;gap:.5rem;align-items:center;margin:.5rem 0 1rem">
+		  <input
+		    type="text"
+		    name="q"
+		    aria-label="Zoeken"
+		    placeholder="Zoek op reeks, strip, auteur, uitgever of ISBN…"
+		    value="chant du pluvier"
+		    style="padding:.5rem 0.75rem;min-width:260px"
+		    minlength="3"
+		  >
+		
+		
+		  <button type="submit" style="padding:.5rem .9rem"><span class="icon ion-ios-search"></span></button>
+		  <button type="button" class="scanknop" data-scanknop title="Streepjescode scannen" aria-label="Scan de ISBN-code"><span class="icon ion-ios-barcode"></span><span class="scanknop_tekst">Scan ISBN</span></button>
+<style>
+	.scanknop{display:none;align-items:center;justify-content:center;padding:.5rem .8rem;line-height:1;font-size:22px;background:#fff;border:1px solid #ccc;border-radius:4px;color:#222;cursor:pointer}
+	.scanknop.scanknop_altijd{display:inline-flex}
+	/* tekstje onder het icoon (2 dec 2026, vraag Christophe: de knop werd vergeten) */
+	.scanknop{flex-direction:column;gap:1px;padding:.3rem .6rem}
+	.scanknop .scanknop_tekst{font-size:10px;font-weight:700;line-height:1;white-space:nowrap;text-transform:uppercase;letter-spacing:.02em}
+	@media (pointer: coarse){ .scanknop{display:inline-flex} }
+	html.scan_open, html.scan_open body{overflow:hidden}
+	.scan_overlay{position:fixed;inset:0;z-index:2147483000;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));color:#fff;font:16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;text-align:center;box-sizing:border-box}
+	.scan_overlay.open{display:flex}
+	.scan_kader{position:relative;width:100%;max-width:520px;aspect-ratio:4/3;max-height:58vh;border-radius:10px;overflow:hidden;background:#111}
+	.scan_kader video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+	.scan_band{position:absolute;left:6%;right:6%;top:32%;bottom:32%;border:2px solid rgba(255,255,255,.85);border-radius:8px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+	.scan_band:after{content:"";position:absolute;left:4%;right:4%;top:50%;height:2px;background:#e40759;box-shadow:0 0 8px #e40759}
+	.scan_overlay.gelukt .scan_band{border-color:#3c3}
+	.scan_melding{margin:14px 0 10px;min-height:2.8em;max-width:520px}
+	.scan_knoppen{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:520px}
+	.scan_knoppen button,.scan_knoppen label,.scan_knoppen select{background:#e40759;color:#fff;border:0;border-radius:6px;padding:10px 14px;font:inherit;cursor:pointer;margin:0}
+	.scan_knoppen select{background:#333;max-width:100%}
+	.scan_knoppen .scan_grijs{background:#444}
+	.scan_knoppen .scan_aan{background:#fff;color:#000}
+	.scan_knoppen [hidden]{display:none}
+	.scan_tip{font-size:13px;opacity:.7;margin-top:10px;max-width:520px}
+</style>
+<div class="scan_overlay" id="scan_overlay" role="dialog" aria-modal="true" aria-label="Streepjescode scannen">
+	<div class="scan_kader"><video id="scan_video" playsinline muted autoplay></video><div class="scan_band"></div></div>
+	<p class="scan_melding" id="scan_melding" aria-live="polite">Camera wordt gestart…</p>
+	<div class="scan_knoppen">
+		<select id="scan_camera" aria-label="Camera kiezen" hidden></select>
+		<button type="button" class="scan_grijs" id="scan_zoom" hidden>Zoom 2×</button>
+		<button type="button" class="scan_grijs" id="scan_lamp" hidden>Lamp</button>
+	</div>
+	<div class="scan_knoppen" style="margin-top:8px">
+		<label>Foto nemen<input type="file" accept="image/*" capture="environment" id="scan_foto" style="display:none"></label>
+		<button type="button" class="scan_grijs" id="scan_sluit">Sluiten</button>
+	</div>
+	<p class="scan_tip">Houd de streepjescode in het kader, ongeveer 15 à 20 cm van de camera. Wordt het beeld niet scherp? Probeer «Zoom 2×» en houd het album wat verder weg.</p>
+</div>
+<script>
+(function(){
+	var LIB = "https:\/\/stripinfo.be\/assets\/js\/zxing\/zxing-0.21.3.min.js", ZOEK = "https:\/\/stripinfo.be\/nl\/zoeken";
+	var $ = function(id){ return document.getElementById(id); };
+	var overlay = $('scan_overlay'), video = $('scan_video'), melding = $('scan_melding'), foto = $('scan_foto'),
+		camKeuze = $('scan_camera'), zoomKnop = $('scan_zoom'), lampKnop = $('scan_lamp');
+	// Naar <body>: een ouder met transform, filter of clip-path (homepagina!) mag het venster niet afknippen.
+	document.body.appendChild(overlay);
+
+	var stroom = null, spoor = null, lus = null, sessie = 0, bezig = false, klaar = false;
+	var laatste = '', laatsteKeer = 0, start = 0, pogingen = 0;
+	var opties = {}, motor = '', detector = null, zxSnel = null, zxGrondig = null, laden = null;
+	var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+	var FORMATEN = ['ean_13', 'ean_8', 'upc_a', 'upc_e'];
+
+	function log(t){ try{ if(opties.log) opties.log(t); }catch(e){} }
+	function zeg(t){ melding.textContent = t; }
+
+	function laadZxing(){
+		if(window.ZXing) return Promise.resolve();
+		if(laden) return laden;
+		laden = new Promise(function(ok, nok){
+			var s = document.createElement('script'); s.src = LIB; s.onload = ok;
+			s.onerror = function(){ laden = null; nok(new Error('ZXing niet geladen')); };
+			document.head.appendChild(s);
+		});
+		return laden;
+	}
+	// Ingebouwde lezer (Chrome op Android) als die EAN kent; anders ZXing.
+	function kiesMotor(){
+		if(motor) return Promise.resolve(motor);
+		var probeerZx = function(){
+			return laadZxing().then(function(){
+				var Z = window.ZXing, hints = new Map();
+				hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+				zxSnel = new Z.MultiFormatReader(); zxSnel.setHints(new Map(hints));
+				hints.set(Z.DecodeHintType.TRY_HARDER, true);
+				zxGrondig = new Z.MultiFormatReader(); zxGrondig.setHints(hints);
+				return (motor = 'zxing');
+			});
+		};
+		if('BarcodeDetector' in window && window.BarcodeDetector.getSupportedFormats){
+			return window.BarcodeDetector.getSupportedFormats().then(function(f){
+				var bruikbaar = FORMATEN.filter(function(x){ return f.indexOf(x) >= 0; });
+				if(bruikbaar.indexOf('ean_13') < 0) return probeerZx();
+				detector = new window.BarcodeDetector({ formats: bruikbaar });
+				return (motor = 'ingebouwd');
+			}).catch(probeerZx);
+		}
+		return probeerZx();
+	}
+
+	// Controlesom EAN-13 / EAN-8 / UPC-A (UPC-E wordt niet nagerekend).
+	function geldig(c){
+		if(!/^\d+$/.test(c)) return false;
+		if(c.length === 12) c = '0' + c;
+		if(c.length !== 13 && c.length !== 8) return c.length === 6 || c.length === 7;
+		var som = 0, n = c.length;
+		for(var i = 0; i < n - 1; i++){ som += +c[i] * (((n - 1 - i) % 2) ? 3 : 1); }
+		return (10 - som % 10) % 10 === +c[n - 1];
+	}
+
+	// Leest één beeld (video of foto) en geeft een belofte met de code of null.
+	// grondig: ZXing met TRY_HARDER (ook gedraaid). Duur op een leeg beeld, dus live enkel om de paar beelden.
+	function leesBron(bron, w, h, enkelBand, grondig){
+		if(motor === 'ingebouwd'){
+			return detector.detect(bron).then(function(r){ return r && r.length ? r[0].rawValue : null; }).catch(function(){ return null; });
+		}
+		// ZXing: middenband (waar het kader staat), verkleind tot max. 1280 px breed.
+		var sx = 0, sy = 0, sw = w, sh = h;
+		if(enkelBand){ sx = Math.round(w * .04); sw = w - 2 * sx; sy = Math.round(h * .25); sh = Math.round(h * .5); }
+		var schaal = Math.min(1, 1280 / sw);
+		canvas.width = Math.round(sw * schaal); canvas.height = Math.round(sh * schaal);
+		ctx.drawImage(bron, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+		try{
+			var Z = window.ZXing;
+			var bm = new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(canvas)));
+			return Promise.resolve((grondig ? zxGrondig : zxSnel).decodeWithState(bm).getText());
+		}catch(e){ return Promise.resolve(null); }
+	}
+
+	function stopCamera(){
+		sessie++;
+		if(lus){ clearTimeout(lus); lus = null; }
+		if(stroom){ stroom.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} }); }
+		stroom = null; spoor = null; bezig = false;
+		try{ video.pause(); video.srcObject = null; }catch(e){}
+	}
+	function sluit(){
+		stopCamera();
+		overlay.classList.remove('open', 'gelukt');
+		document.documentElement.classList.remove('scan_open');
+		klaar = false;
+		if(opties.opSluiten) try{ opties.opSluiten(); }catch(e){}
+	}
+
+	function gevonden(code, bron){
+		if(klaar) return; klaar = true;
+		stopCamera();
+		overlay.classList.add('gelukt');
+		if(navigator.vibrate) try{ navigator.vibrate(60); }catch(e){}
+		var info = { motor: motor, bron: bron, ms: Date.now() - start, pogingen: pogingen };
+		log('Gevonden: ' + code + ' (' + motor + ', ' + bron + ', ' + info.ms + ' ms, ' + pogingen + ' beelden)');
+		if(opties.opResultaat){
+			zeg('Gevonden: ' + code);
+			setTimeout(function(){ sluit(); opties.opResultaat(code, info); }, 500);
+			return;
+		}
+		zeg('Gevonden: ' + code + ' — even zoeken…');
+		window.location.href = ZOEK + '?q=' + encodeURIComponent(code) + '&scan=1';   // scan=1: meteen naar de gescande uitgave
+	}
+	function kandidaat(ruw, bron){
+		var code = String(ruw || '').replace(/\D/g, '');
+		if(!code) return;
+		if(!geldig(code)){ log('Ongeldige lezing genegeerd: ' + code); return; }
+		var nu = Date.now();
+		// Live: pas aanvaarden als dezelfde code twee keer kort na elkaar gelezen wordt. Foto: meteen.
+		if(bron === 'foto' || (code === laatste && nu - laatsteKeer < 2000)) return gevonden(code, bron);
+		laatste = code; laatsteKeer = nu;
+	}
+
+	function scanLus(mijnSessie){
+		if(mijnSessie !== sessie || klaar) return;
+		if(video.readyState >= 2 && video.videoWidth){
+			pogingen++;
+			leesBron(video, video.videoWidth, video.videoHeight, true, pogingen % 4 === 0).then(function(r){
+				if(mijnSessie !== sessie) return;
+				if(r) kandidaat(r, 'camera');
+				lus = setTimeout(function(){ scanLus(mijnSessie); }, motor === 'ingebouwd' ? 120 : 60);
+			});
+		} else {
+			lus = setTimeout(function(){ scanLus(mijnSessie); }, 150);
+		}
+	}
+
+	function foutTekst(e){
+		var n = e && e.name;
+		if(!window.isSecureContext) return 'De camera werkt enkel via een beveiligde verbinding (https).';
+		if(n === 'NotAllowedError' || n === 'SecurityError') return 'Geen toestemming voor de camera. Sta de camera toe voor stripinfo.be (iPhone: Instellingen › Apps › Safari › Camera), of neem een foto.';
+		if(n === 'NotFoundError' || n === 'OverconstrainedError') return 'Geen camera gevonden. Neem een foto van de streepjescode.';
+		if(n === 'NotReadableError' || n === 'AbortError') return 'De camera is bezet door een andere app. Sluit die app, of neem een foto.';
+		return 'De camera kan niet live gebruikt worden. Neem een foto van de streepjescode.';
+	}
+
+	function vulCameras(){
+		if(!navigator.mediaDevices.enumerateDevices) return;
+		navigator.mediaDevices.enumerateDevices().then(function(lijst){
+			var cams = lijst.filter(function(d){ return d.kind === 'videoinput'; });
+			log('Camera’s: ' + cams.map(function(c){ return c.label || '(naamloos)'; }).join(' | '));
+			if(cams.length < 2){ camKeuze.hidden = true; return; }
+			var huidig = spoor && spoor.getSettings ? spoor.getSettings().deviceId : '';
+			camKeuze.innerHTML = '';
+			cams.forEach(function(c, i){
+				var o = document.createElement('option'); o.value = c.deviceId; o.textContent = c.label || ('Camera ' + (i + 1));
+				if(c.deviceId === huidig) o.selected = true; camKeuze.appendChild(o);
+			});
+			camKeuze.hidden = false;
+		}).catch(function(){});
+	}
+	function toonExtras(){
+		zoomKnop.hidden = true; lampKnop.hidden = true;
+		zoomKnop.classList.remove('scan_aan'); lampKnop.classList.remove('scan_aan');
+		var cap = spoor && spoor.getCapabilities ? spoor.getCapabilities() : {};
+		var inst = spoor && spoor.getSettings ? spoor.getSettings() : {};
+		log('Beeld: ' + (inst.width || video.videoWidth) + '×' + (inst.height || video.videoHeight)
+			+ ' · scherpstellen: ' + (cap.focusMode ? cap.focusMode.join('/') : 'onbekend')
+			+ ' · zoom: ' + (cap.zoom ? cap.zoom.min + '–' + cap.zoom.max : 'nee') + ' · lamp: ' + (cap.torch ? 'ja' : 'nee'));
+		if(cap.focusMode && cap.focusMode.indexOf('continuous') >= 0){
+			spoor.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(function(){});
+		}
+		if(cap.zoom && cap.zoom.max >= 1.5) zoomKnop.hidden = false;
+		if(cap.torch) lampKnop.hidden = false;
+	}
+
+	function startCamera(deviceId){
+		stopCamera();
+		var mijnSessie = sessie;
+		if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+			zeg(foutTekst({})); log('getUserMedia ontbreekt'); return;
+		}
+		zeg('Camera wordt gestart…');
+		var basis = deviceId ? { deviceId: { exact: deviceId } } : { facingMode: { ideal: 'environment' } };
+		var metRes = Object.assign({ width: { ideal: 1920 }, height: { ideal: 1080 } }, basis);
+		navigator.mediaDevices.getUserMedia({ video: metRes, audio: false })
+		.catch(function(e){
+			if(e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) throw e;
+			log('Eerste poging mislukt (' + (e && e.name) + '), opnieuw eenvoudiger');
+			return navigator.mediaDevices.getUserMedia({ video: deviceId ? basis : true, audio: false });
+		})
+		.then(function(s){
+			if(mijnSessie !== sessie){ s.getTracks().forEach(function(t){ t.stop(); }); return; }
+			stroom = s; spoor = s.getVideoTracks()[0]; bezig = true;
+			log('Camera gestart: ' + (spoor && spoor.label));
+			video.setAttribute('playsinline', ''); video.muted = true; video.srcObject = s;
+			var p = video.play(); if(p && p.catch) p.catch(function(){});
+			video.onloadedmetadata = function(){ toonExtras(); };
+			if(video.readyState >= 1) toonExtras();
+			vulCameras();
+			zeg('Richt de camera op de streepjescode achteraan het album.');
+			return kiesMotor().then(function(m){ log('Lezer: ' + m); scanLus(mijnSessie); });
+		})
+		.catch(function(e){
+			log('Camerafout: ' + (e && (e.name + ' ' + e.message)));
+			if(mijnSessie === sessie) zeg(foutTekst(e));
+		});
+	}
+
+	function open(o){
+		opties = o || {};
+		klaar = false; laatste = ''; pogingen = 0; start = Date.now();
+		overlay.classList.remove('gelukt'); overlay.classList.add('open');
+		document.documentElement.classList.add('scan_open');
+		log('Scanner geopend');
+		startCamera(null);
+	}
+
+	camKeuze.addEventListener('change', function(){ log('Andere camera gekozen'); startCamera(camKeuze.value); });
+	zoomKnop.addEventListener('click', function(){
+		if(!spoor) return;
+		var cap = spoor.getCapabilities(), aan = !zoomKnop.classList.contains('scan_aan');
+		var z = aan ? Math.min(2, cap.zoom.max) : Math.max(1, cap.zoom.min);
+		spoor.applyConstraints({ advanced: [{ zoom: z }] }).then(function(){
+			zoomKnop.classList.toggle('scan_aan', aan); log('Zoom ' + z);
+		}).catch(function(e){ log('Zoom lukt niet: ' + (e && e.name)); });
+	});
+	lampKnop.addEventListener('click', function(){
+		if(!spoor) return;
+		var aan = !lampKnop.classList.contains('scan_aan');
+		spoor.applyConstraints({ advanced: [{ torch: aan }] }).then(function(){
+			lampKnop.classList.toggle('scan_aan', aan);
+		}).catch(function(e){ log('Lamp lukt niet: ' + (e && e.name)); });
+	});
+
+	foto.addEventListener('change', function(){
+		var f = foto.files && foto.files[0]; if(!f) return;   // eerst uitlezen: de lijst is "levend"
+		stopCamera();
+		var adres = URL.createObjectURL(f), img = new Image();
+		zeg('Foto wordt gelezen…'); log('Foto gekozen (' + Math.round(f.size / 1024) + ' kB)');
+		var klaarMet = function(){ URL.revokeObjectURL(adres); foto.value = ''; };
+		img.onload = function(){
+			kiesMotor().then(function(){
+				// Grote foto's verkleinen (max. 2000 px), eerst het hele beeld, dan de middenband.
+				var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, 2000 / Math.max(w, h));
+				var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+				c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+				return leesBron(c, c.width, c.height, false, true).then(function(r){
+					return r || leesBron(c, c.width, c.height, true, true);
+				});
+			}).then(function(r){
+				klaarMet();
+				if(r && geldig(r.replace(/\D/g, ''))) return kandidaat(r, 'foto');
+				log('Geen code op de foto');
+				zeg('Geen streepjescode gevonden op de foto. Neem de foto scherp en recht, met de code groot in beeld.');
+			}).catch(function(e){ klaarMet(); log('Fotofout: ' + (e && e.message)); zeg('De foto kon niet gelezen worden.'); });
+		};
+		img.onerror = function(){ klaarMet(); zeg('De foto kon niet geopend worden.'); };
+		img.src = adres;
+	});
+
+	$('scan_sluit').addEventListener('click', function(){ log('Gesloten'); sluit(); });
+	document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('open')) sluit(); });
+	// Camera vrijgeven als de pagina verdwijnt; bij "terug" (pagina uit het geheugen) het venster sluiten.
+	document.addEventListener('visibilitychange', function(){
+		if(document.hidden && bezig){ log('Pagina verborgen: camera gestopt'); stopCamera(); zeg('Camera gepauzeerd. Tik op «Sluiten» of open de scanner opnieuw.'); }
+		else if(!document.hidden && overlay.classList.contains('open') && !stroom && !klaar){ startCamera(camKeuze.hidden ? null : camKeuze.value); }
+	});
+	window.addEventListener('pagehide', stopCamera);
+	window.addEventListener('pageshow', function(e){ if(e.persisted && overlay.classList.contains('open')) sluit(); });
+	document.addEventListener('click', function(e){
+		var knop = e.target.closest ? e.target.closest('[data-scanknop]') : null;
+		if(!knop) return;
+		e.preventDefault();
+		open(window.StripinfoScan._standaard || {});
+	});
+	window.StripinfoScan = { open: open, sluit: sluit, _standaard: null };
+})();
+</script>
+		  		    <a class="mc_reset" href="https://stripinfo.be/nl/zoeken" style="margin-right:10px;margin-left:.25rem">Wis</a>
+		  		</form>
+	</div>
+
+	<div class="innerscreen headerpadding mb">
+		<div class="author_listview">
+
+										<nav class="zoek_sprong" aria-label="Spring naar">
+											<a href="#zoek-reeksen">Reeksen <span>24</span></a>
+											<a href="#zoek-strips">Strips <span>1</span></a>
+									</nav>
+			
+			
+
+													<h1 id="zoek-reeksen">Reeksen (24)</h1>					
+				
+
+													
+			 									  <!-- <p>Geen resultaten.</p> -->
+				 
+				 	<div class="authors_holder">
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/8960 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/20000/23825.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant du pluvier</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/44483 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/512000/512149.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant du coq</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/36383 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/360000/361944.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Un chant d&#039;amour</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/40991 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/452000/452867.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant du monde</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/34301 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/84000/84799.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant d&#039;Apollon</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/56279 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/676000/676986.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant de nos pas</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/13433 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/20000/23821.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant des brumes</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/9447 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/20000/23823.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant des Malpas</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/12366 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/64000/67673.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant des pavots</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/49773 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/588000/590759.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant de l&#039;aurore</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/18449 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/84000/87233.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant de mon père</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/52294 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/616000/617601.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant des oiseaux</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/24696 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/476000/478899.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant de la poupée</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/51274 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/604000/607489.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant des Asturies</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/52899 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/620000/621993.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant du cygne (Jim)</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/7656 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/64000/65761.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Scrooge, un chant de Noël</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/49653 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/588000/590135.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant du temps inversé</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/36152 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/356000/359812.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant des souliers rouges</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/55875 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/668000/670179.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le chant de la femme parfaite</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/51529 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/608000/609387.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Le capricieux chant de l&#039;amour</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/9202 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/80000/83976.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Twinkle stars - Le chant des étoiles</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/36161 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/356000/359887.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Hidamari Ga Kikoeru - Entends-tu le chant du soleil?</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/48838 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/576000/579819.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Hidamari Ga Kikoeru - Entends-tu le chant du soleil?  - Limit</a>
+				           
+				         </div>
+				        				         <div class="item">
+				            				         	<a href="https://stripinfo.be/nl/strips/54850 "><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/652000/655707.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span>Hidamari Ga Kikoeru - Entends-tu le chant du soleil?  - Au fil des saisons</a>
+				           
+				         </div>
+				        				    </div>
+				     
+				  
+
+				  
+
+																	<h1 id="zoek-strips">Strips (1)</h1>
+										<div class="authors_holder">
+													 
+
+				      
+				        	<div class="item">
+				            				         	<span class="owned_indicator"></span>				         	<a href="https://stripinfo.be/nl/strips/8960/60845"><span class="reeks_thumb"><img src="https://stripinfo.be/images/images/20000/23825.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></span><span class="prefix">1</span>Le chant du pluvier</a>
+				         	 
+				           
+				        	</div>
+				        				        				    </div> 
+ 
+								
+				<!-- extra query auteurs -->
+				 
+				
+				<!-- extra query auteurs -->
+				 
+				
+				
+								
+
+
+
+ 
+		</div>
+
+		
+	</div>
+</div>
+ 
+ 
+</main>
+ 
+
+		<footer class="site_footer">
+		<div class="innerscreen headerpadding">
+			<div class="footer_inner">
+				<div class="footer_brand">Stripinfo</div>
+				<ul class="footer_links">
+<li><a href="https://stripinfo.be/nl">Home</a></li><li><a href="https://stripinfo.be/nl/strips">Strips</a></li><li><a href="https://stripinfo.be/nl/auteurs">Auteurs</a></li><li><a href="https://stripinfo.be/nl/uitgevers">Uitgevers</a></li><li><a href="https://stripinfo.be/nl/collecties">Collecties</a></li><li><a href="https://stripinfo.be/nl/personages">Personages</a></li><li><a target="_self" href="https://forum.stripinfo.be/c/stripnieuws/15">Nieuws</a></li><li><a target="_blank" href="https://forum.stripinfo.be/">Forum</a></li><li><a href="https://stripinfo.be/nl/status">Status</a></li>					<li><a class="footer_mp" href="https://marktplaats.stripinfo.be">Marktplaats</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer_copy">&copy; 2026 Stripinfo			 &middot; <a href="https://stripinfo.be/nl/algemene-voorwaarden">Voorwaarden</a> &middot; <a href="https://stripinfo.be/nl/privacyverklaring">Privacy</a> &middot; <a href="https://stripinfo.be/nl/cookie-policy">Cookies</a> &middot; <a href="https://stripinfo.be/nl/contact">Contact</a> &middot; <a href="https://stripinfo.be/nl/hoe-werkt-de-marktplaats">Hoe werkt de Marktplaats?</a>		</div>
+	</footer>	
+ 	
+  
+	
+	<!-- JS ==================================================================== -->
+	<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+	<script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+	
+	
+
+	<script src="https://stripinfo.be/assets/js/waypoints/lib/noframework.waypoints.js?v=1773224716" type="text/javascript"></script>
+	<script src="https://stripinfo.be/assets/js/min/anime.min.js?v=1773224715" type="text/javascript"></script>
+	
+
+		
+	<script src="https://code.jquery.com/jquery-3.2.1.min.js" type="text/javascript"></script>
+	<script>
+	// Elke aanvraag zegt van welke pagina ze komt: de sessie is gedeeld door alle tabbladen (20 dec 2026, plugin bewerkcontext)
+	window.jQuery && jQuery.ajaxPrefilter(function(o, orig, xhr){ if(!o.crossDomain){ xhr.setRequestHeader('X-Stripinfo-Pagina', window.location.pathname + window.location.search); } });
+	</script>
+
+
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+	<script src="https://stripinfo.be/assets/js/min/plugins.min.js?v=1773224715" type="text/javascript"></script>
+ 
+	<script src="https://stripinfo.be/assets/js/select2/dist/js/select2.min.js?v=1773224721" type="text/javascript"></script>
+	 
+	<script src="https://stripinfo.be/assets/js/min/scripts.min.js?v=1797456550" type="text/javascript"></script>
+
+ </div>
+
+
+<script>
+	function isEmailAddress(str) {
+   	// var pattern =/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,6})+$/;
+   	var pattern= /^[-!#$%&'*+/=?^_`{|}~A-Za-z0-9]+(?:\.[-!#$%&'*+/=?^_`{|}~A-Za-z0-9]+)*@([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]/;
+   	return pattern.test(str);  // returns a boolean 
+   }
+   
+	!function(e,t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports?module.exports=t():e.salvattore=t()}(this,function(){/*! matchMedia() polyfill - Test a CSS media type/query in JS. Authors & copyright (c) 2012: Scott Jehl, Paul Irish, Nicholas Zakas, David Knight. Dual MIT/BSD license */
+window.matchMedia||(window.matchMedia=function(){"use strict";var e=window.styleMedia||window.media;if(!e){var t=document.createElement("style"),n=document.getElementsByTagName("script")[0],r=null;t.type="text/css",t.id="matchmediajs-test",n.parentNode.insertBefore(t,n),r="getComputedStyle"in window&&window.getComputedStyle(t,null)||t.currentStyle,e={matchMedium:function(e){var n="@media "+e+"{ #matchmediajs-test { width: 1px; } }";return t.styleSheet?t.styleSheet.cssText=n:t.textContent=n,"1px"===r.width}}}return function(t){return{matches:e.matchMedium(t||"all"),media:t||"all"}}}()),/*! matchMedia() polyfill addListener/removeListener extension. Author & copyright (c) 2012: Scott Jehl. Dual MIT/BSD license */
+function(){"use strict";if(window.matchMedia&&window.matchMedia("all").addListener)return!1;var e=window.matchMedia,t=e("only all").matches,n=!1,r=0,a=[],i=function(t){clearTimeout(r),r=setTimeout(function(){for(var t=0,n=a.length;n>t;t++){var r=a[t].mql,i=a[t].listeners||[],o=e(r.media).matches;if(o!==r.matches){r.matches=o;for(var c=0,l=i.length;l>c;c++)i[c].call(window,r)}}},30)};window.matchMedia=function(r){var o=e(r),c=[],l=0;return o.addListener=function(e){t&&(n||(n=!0,window.addEventListener("resize",i,!0)),0===l&&(l=a.push({mql:o,listeners:c})),c.push(e))},o.removeListener=function(e){for(var t=0,n=c.length;n>t;t++)c[t]===e&&c.splice(t,1)},o}}(),function(){"use strict";for(var e=0,t=["ms","moz","webkit","o"],n=0;n<t.length&&!window.requestAnimationFrame;++n)window.requestAnimationFrame=window[t[n]+"RequestAnimationFrame"],window.cancelAnimationFrame=window[t[n]+"CancelAnimationFrame"]||window[t[n]+"CancelRequestAnimationFrame"];window.requestAnimationFrame||(window.requestAnimationFrame=function(t,n){var r=(new Date).getTime(),a=Math.max(0,16-(r-e)),i=window.setTimeout(function(){t(r+a)},a);return e=r+a,i}),window.cancelAnimationFrame||(window.cancelAnimationFrame=function(e){clearTimeout(e)})}(),"function"!=typeof window.CustomEvent&&!function(){"use strict";function e(e,t){t=t||{bubbles:!1,cancelable:!1,detail:void 0};var n=document.createEvent("CustomEvent");return n.initCustomEvent(e,t.bubbles,t.cancelable,t.detail),n}e.prototype=window.Event.prototype,window.CustomEvent=e}();var e=function(e,t,n){"use strict";var r={},a=[],i=[],o=[],c=function(e,t,n){e.dataset?e.dataset[t]=n:e.setAttribute("data-"+t,n)};return r.obtainGridSettings=function(t){var n=e.getComputedStyle(t,":before"),r=n.getPropertyValue("content").slice(1,-1),a=r.match(/^\s*(\d+)(?:\s?\.(.+))?\s*$/),i=1,o=[];return a?(i=a[1],o=a[2],o=o?o.split("."):["column"]):(a=r.match(/^\s*\.(.+)\s+(\d+)\s*$/),a&&(o=a[1],i=a[2],i&&(i=i.split(".")))),{numberOfColumns:i,columnClasses:o}},r.addColumns=function(e,n){for(var a,i=r.obtainGridSettings(e),o=i.numberOfColumns,l=i.columnClasses,s=new Array(+o),u=t.createDocumentFragment(),d=o;0!==d--;)a="[data-columns] > *:nth-child("+o+"n-"+d+")",s.push(n.querySelectorAll(a));s.forEach(function(e){var n=t.createElement("div"),r=t.createDocumentFragment();n.className=l.join(" "),Array.prototype.forEach.call(e,function(e){r.appendChild(e)}),n.appendChild(r),u.appendChild(n)}),e.appendChild(u),c(e,"columns",o)},r.removeColumns=function(n){var r=t.createRange();r.selectNodeContents(n);var a=Array.prototype.filter.call(r.extractContents().childNodes,function(t){return t instanceof e.HTMLElement}),i=a.length,o=a[0].childNodes.length,l=new Array(o*i);Array.prototype.forEach.call(a,function(e,t){Array.prototype.forEach.call(e.children,function(e,n){l[n*i+t]=e})});var s=t.createElement("div");return c(s,"columns",0),l.filter(function(e){return!!e}).forEach(function(e){s.appendChild(e)}),s},r.recreateColumns=function(t){e.requestAnimationFrame(function(){r.addColumns(t,r.removeColumns(t));var e=new CustomEvent("columnsChange");t.dispatchEvent(e)})},r.mediaQueryChange=function(e){e.matches&&Array.prototype.forEach.call(a,r.recreateColumns)},r.getCSSRules=function(e){var t;try{t=e.sheet.cssRules||e.sheet.rules}catch(n){return[]}return t||[]},r.getStylesheets=function(){var e=Array.prototype.slice.call(t.querySelectorAll("style"));return e.forEach(function(t,n){"text/css"!==t.type&&""!==t.type&&e.splice(n,1)}),Array.prototype.concat.call(e,Array.prototype.slice.call(t.querySelectorAll("link[rel='stylesheet']")))},r.mediaRuleHasColumnsSelector=function(e){var t,n;try{t=e.length}catch(r){t=0}for(;t--;)if(n=e[t],n.selectorText&&n.selectorText.match(/\[data-columns\](.*)::?before$/))return!0;return!1},r.scanMediaQueries=function(){var t=[];if(e.matchMedia){r.getStylesheets().forEach(function(e){Array.prototype.forEach.call(r.getCSSRules(e),function(e){try{e.media&&e.cssRules&&r.mediaRuleHasColumnsSelector(e.cssRules)&&t.push(e)}catch(n){}})});var n=i.filter(function(e){return-1===t.indexOf(e)});o.filter(function(e){return-1!==n.indexOf(e.rule)}).forEach(function(e){e.mql.removeListener(r.mediaQueryChange)}),o=o.filter(function(e){return-1===n.indexOf(e.rule)}),t.filter(function(e){return-1==i.indexOf(e)}).forEach(function(t){var n=e.matchMedia(t.media.mediaText);n.addListener(r.mediaQueryChange),o.push({rule:t,mql:n})}),i.length=0,i=t}},r.rescanMediaQueries=function(){r.scanMediaQueries(),Array.prototype.forEach.call(a,r.recreateColumns)},r.nextElementColumnIndex=function(e,t){var n,r,a,i=e.children,o=i.length,c=0,l=0;for(a=0;o>a;a++)n=i[a],r=n.children.length+(t[a].children||t[a].childNodes).length,0===c&&(c=r),c>r&&(l=a,c=r);return l},r.createFragmentsList=function(e){for(var n=new Array(e),r=0;r!==e;)n[r]=t.createDocumentFragment(),r++;return n},r.appendElements=function(e,t){var n=e.children,a=n.length,i=r.createFragmentsList(a);Array.prototype.forEach.call(t,function(t){var n=r.nextElementColumnIndex(e,i);i[n].appendChild(t)}),Array.prototype.forEach.call(n,function(e,t){e.appendChild(i[t])})},r.prependElements=function(e,n){var a=e.children,i=a.length,o=r.createFragmentsList(i),c=i-1;n.forEach(function(e){var t=o[c];t.insertBefore(e,t.firstChild),0===c?c=i-1:c--}),Array.prototype.forEach.call(a,function(e,t){e.insertBefore(o[t],e.firstChild)});for(var l=t.createDocumentFragment(),s=n.length%i;0!==s--;)l.appendChild(e.lastChild);e.insertBefore(l,e.firstChild)},r.registerGrid=function(n){if("none"!==e.getComputedStyle(n).display){var i=t.createRange();i.selectNodeContents(n);var o=t.createElement("div");o.appendChild(i.extractContents()),c(o,"columns",0),r.addColumns(n,o),a.push(n)}},r.init=function(){var e=t.createElement("style");e.innerHTML="[data-columns]::before{display:block;visibility:hidden;position:absolute;font-size:1px;}",t.head.appendChild(e);var n=t.querySelectorAll("[data-columns]");Array.prototype.forEach.call(n,r.registerGrid),r.scanMediaQueries()},r.init(),{appendElements:r.appendElements,prependElements:r.prependElements,registerGrid:r.registerGrid,recreateColumns:r.recreateColumns,rescanMediaQueries:r.rescanMediaQueries,init:r.init,append_elements:r.appendElements,prepend_elements:r.prependElements,register_grid:r.registerGrid,recreate_columns:r.recreateColumns,rescan_media_queries:r.rescanMediaQueries}}(window,window.document);return e});
+ 
+ 
+</script>
+<script>
+  
+	 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+	    anchor.addEventListener('click', function (e) {
+	      e.preventDefault();
+
+	      var target = document.querySelector(this.getAttribute('href'));
+	      if (target) {
+	        var headerOffset = 120; // jouw vaste navigatiehoogte
+	        var elementPosition = target.getBoundingClientRect().top;
+	        var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+	        window.scrollTo({
+	          top: offsetPosition,
+	          behavior: 'smooth'
+	        });
+
+	      }
+	      //
+	       $('body').removeClass("noscroll");
+			$('.toggle_holder').removeClass('open');
+			$('.mobile_holder').removeClass("active");
+			$('.mobile_holder .left').removeClass("active");
+			$('.mobile_holder .right').removeClass("active");
+
+
+	    });
+	  });
+</script>
+<script>
+	document.addEventListener("DOMContentLoaded", function () {
+	  	var sections = document.querySelectorAll(".onepage");
+	  	var navLinks = document.querySelectorAll("nav a");
+	 	if (sections.length > 0) {
+		  	function onScroll() {
+		    	var current = sections[0] ? sections[0].getAttribute("id") : "";
+		    	var template="";
+			    sections.forEach(section => {	    
+			      var sectionTop = section.offsetTop - 120; // 120px header + 10px marge
+			      if (window.scrollY >= sectionTop) {
+			        current = section.getAttribute("id");
+			      }
+			    });
+		     
+
+			    navLinks.forEach(link => {
+			      link.classList.remove("active");
+			      if (link.getAttribute("href") === "#" + current) {
+			        link.classList.add("active");
+			      }
+			    });
+		  	}
+
+	  		window.addEventListener("scroll", onScroll);
+	  	}
+	});
+</script>
+
+<script>
+/* Marktplaats-links altijd in hetzelfde tabblad (_self) — neutraliseert het script dat
+   externe-domein-links automatisch in een nieuw tabblad opent. marktplaats.stripinfo.be
+   hoort bij dezelfde ecosystem en mag dus niet in _blank openen. */
+(function(){
+  function fixMp(){
+    document.querySelectorAll('a[href*="marktplaats.stripinfo.be"]').forEach(function(a){
+      a.setAttribute('target','_self'); a.removeAttribute('rel');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', fixMp);
+  window.addEventListener('load', fixMp);
+  document.addEventListener('click', function(e){
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href*="marktplaats.stripinfo.be"]') : null;
+    if(a){ a.setAttribute('target','_self'); }
+  }, true);
+})();
+</script>
+
+<script>
+/* Overflow-/priority-nav: nav-items die niet op één regel passen schuiven automatisch
+   naar de "Meer ▾"-dropdown; panel-volgorde blijft behouden. Vanilla (jQuery niet nodig).
+   Werkt enkel zolang de desktop-nav zichtbaar is (>1100px); daaronder neemt de hamburger over. */
+(function(){
+  var navUl    = document.querySelector('header .header .middlenav .flexrow .right nav > ul');
+  if(!navUl) return;
+  var moreLi   = navUl.querySelector('li.nav_more');
+  var moreUl   = moreLi ? moreLi.querySelector('.nav_submenu') : null;
+  var flexrow  = document.querySelector('header .header .middlenav .flexrow');
+  var leftCell = flexrow ? flexrow.querySelector('.left') : null;
+  if(!moreLi || !moreUl || !flexrow || !leftCell) return;
+
+  // Eenmalig de verplaatsbare items verzamelen: alles vóór "Meer", behalve Meer zelf,
+  // de Marktplaats-pill en de taalwissel. DOM-volgorde = panel-volgorde.
+  var items = [];
+  Array.prototype.forEach.call(navUl.children, function(li){
+    if(li === moreLi) return;
+    if(li.classList.contains('nav_marktplaats')) return;
+    if(li.querySelector('a.lang')) return;
+    items.push(li);
+  });
+  if(!items.length) return;
+
+  var raf = null;
+  function layout(){
+    raf = null;
+    // 1) reset: alle items terug inline (vóór "Meer"), dropdown leeg + verborgen
+    items.forEach(function(li){ navUl.insertBefore(li, moreLi); });
+    moreLi.style.display = 'none';
+
+    // beschikbare breedte voor de nav = breedte van de innerbalk min het logo, met marge
+    var avail = flexrow.clientWidth - leftCell.offsetWidth - 16;
+
+    // 2) zolang de nav breder is dan beschikbaar: laatste inline-item -> vooraan in "Meer"
+    var i = items.length - 1;
+    while(i >= 0 && navUl.offsetWidth > avail){
+      moreLi.style.display = '';                            // telt mee in de breedte
+      moreUl.insertBefore(items[i], moreUl.firstChild);     // prepend => panel-volgorde
+      i--;
+    }
+    if(moreUl.children.length === 0) moreLi.style.display = 'none';
+  }
+  function schedule(){ if(raf === null) raf = window.requestAnimationFrame(layout); }
+
+  // Tap-toggle voor touch (hover/focus-within dekt desktop al via CSS).
+  var toggle = moreLi.querySelector('.nav_more_toggle');
+  if(toggle){
+    toggle.addEventListener('click', function(e){ e.preventDefault(); moreLi.classList.toggle('open'); });
+    document.addEventListener('click', function(e){ if(!moreLi.contains(e.target)) moreLi.classList.remove('open'); });
+  }
+
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(schedule); }
+  schedule();
+})();
+</script>
+
+<script src="/feedback/widget.js" defer></script><style>
+	.app_terug{display:none;position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;width:46px;height:46px;border-radius:50%;
+		border:0;background:#e40759;color:#fff;font-size:26px;line-height:46px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;padding:0}
+	.app_terug.zichtbaar{display:block}
+</style>
+<button type="button" class="app_terug" id="app_terug" aria-label="Terug"><span class="icon ion-ios-arrow-back"></span></button>
+<script>
+(function(){
+	var app = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+	var knop = document.getElementById('app_terug');
+	if(!app || !knop) return;
+	var eerstePagina = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
+	if(window.history.length > 1 && !eerstePagina){ knop.classList.add('zichtbaar'); }
+	knop.addEventListener('click', function(){ window.history.back(); });
+})();
+</script>
+<style>
+.ww_oog_holder{position:relative;display:block}
+.ww_oog_holder input{padding-right:44px !important}
+.ww_oog{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:6px 8px;cursor:pointer;font-size:22px;line-height:1;color:#666}
+.ww_oog:hover,.ww_oog:focus{color:#e40759}
+</style>
+<script>
+(function(){
+	function oog(veld){
+		if(veld.dataset.oog){ return; } veld.dataset.oog = '1';
+		var holder = document.createElement('span'); holder.className = 'ww_oog_holder';
+		veld.parentNode.insertBefore(holder, veld); holder.appendChild(veld);
+		var knop = document.createElement('button'); knop.type = 'button'; knop.className = 'ww_oog';
+		knop.setAttribute('aria-label', 'Wachtwoord tonen'); knop.innerHTML = '<span class="icon ion-ios-eye"></span>';
+		knop.addEventListener('click', function(){
+			var tonen = veld.type === 'password';
+			veld.type = tonen ? 'text' : 'password';
+			knop.setAttribute('aria-label', tonen ? 'Wachtwoord verbergen' : 'Wachtwoord tonen');
+			knop.innerHTML = '<span class="icon ' + (tonen ? 'ion-ios-eye-off' : 'ion-ios-eye') + '"></span>';
+		});
+		holder.appendChild(knop);
+	}
+	function alles(){ document.querySelectorAll('input[type="password"]').forEach(oog); }
+	if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', alles); } else { alles(); }
+})();
+</script>
+</body>
 </html>
-
