@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -20,6 +20,7 @@
 package com.hardbacknutter.nevertoomanybooks.utils;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.math.BigDecimal;
 import java.util.Collections;
@@ -186,7 +187,18 @@ public class JSoupParserHelper {
     @NonNull
     public Optional<Boolean> getBoolean(@NonNull final Element root,
                                         @NonNull final String id) {
-        final Element checkbox = root.getElementById(id);
+        return getBoolean(root.getElementById(id));
+    }
+
+    /**
+     * Get a boolean value.
+     *
+     * @param checkbox to parse
+     *
+     * @return boolean
+     */
+    @NonNull
+    public Optional<Boolean> getBoolean(@Nullable final Element checkbox) {
         if (checkbox != null && "checkbox".equalsIgnoreCase(checkbox.attr("type"))) {
             return Optional.of(ATTR_CHECKED.equalsIgnoreCase(checkbox.attr(ATTR_CHECKED)));
         }
