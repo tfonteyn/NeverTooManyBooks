@@ -18,17 +18,16 @@
  * along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.hardbacknutter.nevertoomanybooks.searchengines.lastdodo;
+package com.hardbacknutter.nevertoomanybooks.searchengines;
 
 import android.content.Context;
 
 import java.util.List;
+import java.util.Locale;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
-import com.hardbacknutter.nevertoomanybooks.TestProgressListener;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.entities.Series;
-import com.hardbacknutter.nevertoomanybooks.searchengines.EngineId;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,20 +37,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class NormaliseSeriesTitlesTest
         extends BaseDBTest {
 
-    private static final String TAG = "normaliseSeriesTitlesTe";
-
-    private LastDodoSearchEngine searchEngine;
     private Book book;
+    private final Locale dutchLocale = new Locale("nl", "NL");;
 
     @BeforeEach
     protected void setup()
             throws Exception {
         super.setup();
-        final Context context = createContext();
-
-        EngineId.LastDodoNl.getConfig().setHttpLoggingEnabled(true);
-        searchEngine = EngineId.LastDodoNl.createSearchEngine(context);
-        searchEngine.setCaller(new TestProgressListener(TAG));
 
         book = new Book();
     }
@@ -63,7 +55,7 @@ class NormaliseSeriesTitlesTest
 
         book.add(Series.from("titel, De"));
 
-        searchEngine.normaliseSeriesTitles(context, book);
+        SearchEngineUtils.normaliseSeriesTitles(context, dutchLocale, book);
 
         final List<Series> series = book.getSeries();
         assertEquals(1, series.size());
@@ -77,7 +69,7 @@ class NormaliseSeriesTitlesTest
 
         book.add(Series.from("Dames van de Pillar To Post, De"));
 
-        searchEngine.normaliseSeriesTitles(context, book);
+        SearchEngineUtils.normaliseSeriesTitles(context, dutchLocale, book);
 
         final List<Series> series = book.getSeries();
         assertEquals(1, series.size());
@@ -92,7 +84,7 @@ class NormaliseSeriesTitlesTest
         book.add(Series.from("titel, De"));
         book.add(Series.from("De titel"));
 
-        searchEngine.normaliseSeriesTitles(context, book);
+        SearchEngineUtils.normaliseSeriesTitles(context, dutchLocale, book);
 
         final List<Series> series = book.getSeries();
         assertEquals(1, series.size());

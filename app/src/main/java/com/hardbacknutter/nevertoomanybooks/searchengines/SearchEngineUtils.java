@@ -20,13 +20,19 @@
 
 package com.hardbacknutter.nevertoomanybooks.searchengines;
 
+import android.content.Context;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 
+import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.entities.Author;
 import com.hardbacknutter.nevertoomanybooks.entities.AuthorRole;
 import com.hardbacknutter.nevertoomanybooks.entities.Book;
@@ -34,6 +40,8 @@ import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 import com.hardbacknutter.nevertoomanybooks.entities.Series;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCode;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCodeType;
+import com.hardbacknutter.nevertoomanybooks.entities.merging.Pruner;
+import com.hardbacknutter.nevertoomanybooks.entities.merging.SeriesPruner;
 
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
@@ -251,6 +259,45 @@ public final class SearchEngineUtils {
         // and add the series to the TOP of the list.
         book.add(0, Series.from(seriesTitleWithNumber));
 
+    }
+
+    /**
+     * If the site uses a mix of "The title" and "Title, The".
+     * We need to explicitly re-normalise the second format.
+     *
+     * @param context    Current context
+     * @param siteLocale fallback if the book has none set
+     * @param book       to process
+     */
+    @VisibleForTesting
+    public static void normaliseSeriesTitles(@NonNull final Context context,
+                                             @NonNull final Locale siteLocale,
+                                             @NonNull final Book book) {
+
+        final List<Series> seriesList = book.getSeries();
+        if (seriesList.isEmpty()) {
+            return;
+        }
+        // Determine the book locale as best as we can
+        final String language = book.getLanguage();
+        @NonNull
+        final Locale locale;
+        if (language.isBlank()) {
+            // No book language -> use site Locale
+            locale = siteLocale;
+        } else {
+            // Get the Locale from the language,
+            // but if that fails use the site Locale
+            final Locale userLocale = context.getResources().getConfiguration().getLocales()
+                                             .get(0);
+            locale = ServiceLocator.getInstance().getAppLocale()
+                                   .getLocale(language, userLocale)
+                                   .orElse(siteLocale);
+        }
+
+        // Force normalization!
+        final Pruner<Series> seriesPruner = new SeriesPruner(true);
+        seriesPruner.prune(context, seriesList, series -> locale);
     }
 
     /**

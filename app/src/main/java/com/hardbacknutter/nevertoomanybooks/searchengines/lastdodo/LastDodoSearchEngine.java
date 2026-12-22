@@ -39,7 +39,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.hardbacknutter.nevertoomanybooks.R;
-import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.DateParser;
 import com.hardbacknutter.nevertoomanybooks.core.parsers.PartialDateParser;
@@ -56,8 +55,6 @@ import com.hardbacknutter.nevertoomanybooks.entities.Series;
 import com.hardbacknutter.nevertoomanybooks.entities.TocEntry;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ISBN;
 import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCode;
-import com.hardbacknutter.nevertoomanybooks.entities.merging.Pruner;
-import com.hardbacknutter.nevertoomanybooks.entities.merging.SeriesPruner;
 import com.hardbacknutter.nevertoomanybooks.searchengines.AuthorResolverHelper;
 import com.hardbacknutter.nevertoomanybooks.searchengines.BookSearchCriteria;
 import com.hardbacknutter.nevertoomanybooks.searchengines.CoverFileSpecArray;
@@ -716,8 +713,7 @@ public class LastDodoSearchEngine
 
         // post-process all found data.
 
-
-        normaliseSeriesTitles(context, book);
+        SearchEngineUtils.normaliseSeriesTitles(context, getLocale(context), book);
 
         // It seems the site only lists a single number,
         // although a book can be in several Series.
@@ -760,43 +756,6 @@ public class LastDodoSearchEngine
         if (fetchCovers[0] || fetchCovers[1]) {
             parseCovers(document, book.getRawProductCode(), fetchCovers, book);
         }
-    }
-
-    /**
-     * The site uses a mix of "The title" and "Title, The".
-     * We need to explicitly re-normalise the second format.
-     *
-     * @param context Current context
-     * @param book    to process
-     */
-    @VisibleForTesting
-    public void normaliseSeriesTitles(@NonNull final Context context,
-                                      @NonNull final Book book) {
-
-        final List<Series> seriesList = book.getSeries();
-        if (seriesList.isEmpty()) {
-            return;
-        }
-        // Determine the book locale as best as we can
-        final String language = book.getLanguage();
-        @NonNull
-        final Locale locale;
-        if (language.isBlank()) {
-            // No book language -> use site Locale
-            locale = getLocale(context);
-        } else {
-            // Get the Locale from the language,
-            // but if that fails use the site Locale
-            final Locale userLocale = context.getResources().getConfiguration().getLocales()
-                                             .get(0);
-            locale = ServiceLocator.getInstance().getAppLocale()
-                                   .getLocale(language, userLocale)
-                                   .orElseGet(() -> getLocale(context));
-        }
-
-        // Force normalization!
-        final Pruner<Series> seriesPruner = new SeriesPruner(true);
-        seriesPruner.prune(context, seriesList, series -> locale);
     }
 
     /**
