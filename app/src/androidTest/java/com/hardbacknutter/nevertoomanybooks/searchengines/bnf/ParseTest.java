@@ -105,7 +105,7 @@ class ParseTest
 
         assertEquals("La Lettre de mon moulin", book.getString(DBKey.TITLE, null));
         assertEquals("17683920", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("39187957", book.getIdentifierValue(Identifier.SID_BNF).orElse(null));
+        assertEquals("39187957", book.requireIdentifierValue(Identifier.SID_BNF).getSid());
 
         assertEquals("Periodical", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("fre", book.getString(DBKey.BOOK.LANGUAGE, null));
@@ -140,8 +140,8 @@ class ParseTest
         assertEquals("Minoteries Viron", author.getFamilyName());
         assertEquals("", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-        assertEquals("14548183", author.getIdentifierValue(Identifier.SID_BNF).orElse(null));
-        assertNull(author.getIdentifierValue(Identifier.SID_ISNI).orElse(null));
+        assertEquals("14548183", author.requireIdentifierValue(Identifier.SID_BNF).getSid());
+        assertNull(author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
     }
 
     @Test
@@ -161,7 +161,7 @@ class ParseTest
 
         assertEquals("Les étymologies", book.getString(DBKey.TITLE, null));
         assertEquals("9782266341417", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("47592158", book.getIdentifierValue(Identifier.SID_BNF).orElse(null));
+        assertEquals("47592158", book.requireIdentifierValue(Identifier.SID_BNF).getSid());
 
         assertEquals("Paperback", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("fre", book.getString(DBKey.BOOK.LANGUAGE, null));
@@ -195,8 +195,8 @@ class ParseTest
         assertEquals("Tolkien", author.getFamilyName());
         assertEquals("John Ronald Reuel", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-        assertEquals("11926763", author.getIdentifierValue(Identifier.SID_BNF).orElse(null));
-        assertEquals("0000000121441970",author.getIdentifierValue(Identifier.SID_ISNI).orElse(null));
+        assertEquals("11926763", author.requireIdentifierValue(Identifier.SID_BNF).getSid());
+        assertEquals("0000000121441970",author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
         assertEquals("1892", author.getBirthDate().orElse(null));
         assertEquals("1973", author.getDeathDate().orElse(null));
 
@@ -204,8 +204,8 @@ class ParseTest
         assertEquals("Tolkien", author.getFamilyName());
         assertEquals("Christopher", author.getGivenNames());
         assertEquals(AuthorRole.EDITOR, author.getRole());
-        assertEquals("11926762", author.getIdentifierValue(Identifier.SID_BNF).orElse(null));
-        assertEquals("0000000071393949", author.getIdentifierValue(Identifier.SID_ISNI).orElse(null));
+        assertEquals("11926762", author.requireIdentifierValue(Identifier.SID_BNF).getSid());
+        assertEquals("0000000071393949", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
         assertEquals("1924", author.getBirthDate().orElse(null));
         assertEquals("2020", author.getDeathDate().orElse(null));
 
@@ -213,8 +213,8 @@ class ParseTest
         assertEquals("Lauzon", author.getFamilyName());
         assertEquals("Daniel", author.getGivenNames());
         assertEquals(AuthorRole.TRANSLATOR, author.getRole());
-        assertEquals("15069993", author.getIdentifierValue(Identifier.SID_BNF).orElse(null));
-        assertEquals("0000000072518950", author.getIdentifierValue(Identifier.SID_ISNI).orElse(null));
+        assertEquals("15069993", author.requireIdentifierValue(Identifier.SID_BNF).getSid());
+        assertEquals("0000000072518950", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
         assertEquals("1979", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
 
@@ -226,14 +226,14 @@ class ParseTest
         series = allSeries.get(0);
         assertEquals("Presses pocket (Paris)", series.getTitle());
         assertEquals("7375", series.getNumber());
-        assertEquals("02446405", series.getIdentifierValue(Identifier.SID_ISSN).orElse(null));
-        assertEquals("34228117", series.getIdentifierValue(Identifier.SID_BNF).orElse(null));
+        assertEquals("02446405", series.requireIdentifierValue(Identifier.SID_ISSN).getSid());
+        assertEquals("34228117", series.requireIdentifierValue(Identifier.SID_BNF).getSid());
 
         series = allSeries.get(1);
         assertEquals("Imaginaire (Paris)", series.getTitle());
         assertEquals("", series.getNumber());
-        assertEquals("24977284", series.getIdentifierValue(Identifier.SID_ISSN).orElse(null));
-        assertEquals("45156268", series.getIdentifierValue(Identifier.SID_BNF).orElse(null));
+        assertEquals("24977284", series.requireIdentifierValue(Identifier.SID_ISSN).getSid());
+        assertEquals("45156268", series.requireIdentifierValue(Identifier.SID_BNF).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         final List<String> covers;
@@ -259,7 +259,7 @@ class ParseTest
 
         assertEquals("Mise à jour", book.getString(DBKey.TITLE, null));
         assertEquals("9782756078311", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("45842142", book.getIdentifierValue(Identifier.SID_BNF).orElse(null));
+        assertEquals("45842142", book.requireIdentifierValue(Identifier.SID_BNF).getSid());
 
         assertEquals("fre", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2019", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -288,16 +288,16 @@ class ParseTest
         assertEquals("Morvan", author.getFamilyName());
         assertEquals("Jean-David", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-        assertEquals("12950081", author.getIdentifierValue(Identifier.SID_BNF).orElse(null));
-        assertEquals("0000000121449219", author.getIdentifierValue(Identifier.SID_ISNI).orElse(null));
+        assertEquals("12950081", author.requireIdentifierValue(Identifier.SID_BNF).getSid());
+        assertEquals("0000000121449219", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
         assertEquals("1969", author.getBirthDate().orElse(null));
 
         author = authors.get(1);
         assertEquals("Buchet", author.getFamilyName());
         assertEquals("Philippe", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
-        assertEquals("13205924", author.getIdentifierValue(Identifier.SID_BNF).orElse(null));
-        assertEquals("0000000121225055",author.getIdentifierValue(Identifier.SID_ISNI).orElse(null));
+        assertEquals("13205924", author.requireIdentifierValue(Identifier.SID_BNF).getSid());
+        assertEquals("0000000121225055",author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
         assertEquals("1962", author.getBirthDate().orElse(null));
 
         final List<Series> allSeries = book.getSeries();
@@ -308,13 +308,13 @@ class ParseTest
         series = allSeries.get(0);
         assertEquals("Sillage", series.getTitle());
         assertEquals("20", series.getNumber());
-        assertEquals("36133793", series.getIdentifierValue(Identifier.SID_BNF).orElse(null));
+        assertEquals("36133793", series.requireIdentifierValue(Identifier.SID_BNF).getSid());
 
         series = allSeries.get(1);
         assertEquals("Neopolis (Paris)", series.getTitle());
         assertEquals("", series.getNumber());
-        assertEquals("12485152", series.getIdentifierValue(Identifier.SID_ISSN).orElse(null));
-        assertEquals("34280292", series.getIdentifierValue(Identifier.SID_BNF).orElse(null));
+        assertEquals("12485152", series.requireIdentifierValue(Identifier.SID_ISSN).getSid());
+        assertEquals("34280292", series.requireIdentifierValue(Identifier.SID_BNF).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         final List<String> covers;

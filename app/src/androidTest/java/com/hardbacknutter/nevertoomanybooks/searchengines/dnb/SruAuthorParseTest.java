@@ -80,7 +80,7 @@ class SruAuthorParseTest
         assertEquals("1920-01-02", author.getBirthDate().orElse(null));
         assertEquals("1992-04-06", author.getDeathDate().orElse(null));
 
-        assertEquals("118646109", author.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("118646109", author.requireIdentifierValue(Identifier.SID_DNB).getSid());
         author = author.getRealAuthor();
         assertNull(author);
     }
@@ -105,7 +105,7 @@ class SruAuthorParseTest
         assertEquals("1928-12-16", author.getBirthDate().orElse(null));
         assertEquals("1982-03-02", author.getDeathDate().orElse(null));
 
-        assertEquals("118678175", author.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("118678175", author.requireIdentifierValue(Identifier.SID_DNB).getSid());
         author = author.getRealAuthor();
         assertNull(author);
     }
@@ -127,7 +127,7 @@ class SruAuthorParseTest
         assertEquals("von Humboldt", author.getFamilyName());
         assertEquals("Dorothee", author.getGivenNames());
 
-        assertEquals("1300021055", author.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("1300021055", author.requireIdentifierValue(Identifier.SID_DNB).getSid());
         author = author.getRealAuthor();
         assertNull(author);
     }
@@ -158,9 +158,9 @@ class SruAuthorParseTest
         assertNull(author.getDeathDate().orElse(null));
 
         assertEquals(3, author.getIdentifiers().size());
-        assertEquals("128409142", author.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("128409142", author.requireIdentifierValue(Identifier.SID_DNB).getSid());
         assertEquals("128409142", author.getIdentifierValue("de-588").orElse(null));
-        assertEquals("Q114237", author.getIdentifierValue(Identifier.SID_WIKIDATA).orElse(null));
+        assertEquals("Q114237", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         final Author realAuthor = author.getRealAuthor();
         assertNotNull(realAuthor);
@@ -171,7 +171,7 @@ class SruAuthorParseTest
         assertNull(realAuthor.getDeathDate().orElse(null));
 
         assertEquals(2, realAuthor.getIdentifiers().size());
-        assertEquals("1216065012", realAuthor.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("1216065012", realAuthor.requireIdentifierValue(Identifier.SID_DNB).getSid());
         assertEquals("1216065012", realAuthor.getIdentifierValue("de-588").orElse(null));
     }
 }

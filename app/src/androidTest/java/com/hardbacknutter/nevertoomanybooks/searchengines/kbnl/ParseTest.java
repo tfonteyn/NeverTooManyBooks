@@ -69,7 +69,7 @@ class ParseTest
     private static void verify9020612476(@NonNull final Book book) {
         assertEquals("De Discus valt aan", book.getString(DBKey.TITLE, null));
         assertEquals("9020612476", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("428377971", book.getIdentifierValue(Identifier.SID_KBNL).orElse(null));
+        assertEquals("428377971", book.requireIdentifierValue(Identifier.SID_KBNL).getSid());
 
         assertEquals("[2e dr.]", book.getString(DBKey.BOOK.EDITION_INFO, null));
         assertEquals("1973", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -177,7 +177,7 @@ class ParseTest
 
         assertEquals("1983", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("9022953351", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("833191217", book.requireIdentifierValue(Identifier.SID_KBNL));
+        assertEquals("833191217", book.requireIdentifierValue(Identifier.SID_KBNL).getSid());
 
         assertEquals("Foundation. - Cop. 1951",
                      book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
@@ -244,7 +244,7 @@ class ParseTest
 
         assertEquals("De buitengewone reis", book.getString(DBKey.TITLE, null));
         assertEquals("9789463731454", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("422449148", book.requireIdentifierValue(Identifier.SID_KBNL));
+        assertEquals("422449148", book.requireIdentifierValue(Identifier.SID_KBNL).getSid());
 
         assertEquals("2019", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("paperback", book.getString(DBKey.BOOK.FORMAT, null));
@@ -413,7 +413,7 @@ class ParseTest
         assertEquals("Eos magazine : technologie voor de mens Eos Eos wetenschap",
                      book.getString(DBKey.TITLE, null));
         assertEquals("07720084", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("851212786", book.requireIdentifierValue(Identifier.SID_KBNL));
+        assertEquals("851212786", book.requireIdentifierValue(Identifier.SID_KBNL).getSid());
 
         assertEquals("nld", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("1983", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));

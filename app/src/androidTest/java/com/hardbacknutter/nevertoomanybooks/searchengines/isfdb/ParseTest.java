@@ -105,8 +105,8 @@ class ParseTest
         assertEquals("Like Nothing on Earth", book.getString(DBKey.TITLE, null));
         assertEquals("0413600106", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("9780413600103", book.getString(IsfdbSearchEngine.SiteField.ISBN_2, null));
-        assertEquals("112781", book.requireIdentifierValue(Identifier.SID_ISFDB));
-        assertEquals("13665857", book.requireIdentifierValue(Identifier.SID_OCLC));
+        assertEquals("112781", book.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
+        assertEquals("13665857", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
 
         assertEquals("1986-10", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertPriceListed(book, "1.95", MoneyParser.GBP, moneyParser);
@@ -193,7 +193,7 @@ class ParseTest
         assertEquals("Mort", book.getString(DBKey.TITLE, null));
         assertEquals("9781473200104", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("1473200105", book.getString(IsfdbSearchEngine.SiteField.ISBN_2, null));
-        assertEquals("431964", book.requireIdentifierValue(Identifier.SID_ISFDB));
+        assertEquals("431964", book.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         assertEquals("2013-11-07", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertPriceListed(book, "9.99", MoneyParser.GBP, moneyParser);
@@ -215,14 +215,14 @@ class ParseTest
         assertEquals("Pratchett", author.getFamilyName());
         assertEquals("Terry", author.getGivenNames());
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
-        assertEquals("155", author.getIdentifierValue(Identifier.SID_ISFDB).orElse(null));
+        assertEquals("155", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
         assertNull(author.getRealAuthor());
 
         author = authors.get(1);
         assertEquals("McLaren", author.getFamilyName());
         assertEquals("Joe", author.getGivenNames());
         assertEquals(AuthorRole.COVER_ARTIST, author.getRole());
-        assertEquals("197603", author.getIdentifierValue(Identifier.SID_ISFDB).orElse(null));
+        assertEquals("197603", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         final List<Series> series = book.getSeries();
         assertNotNull(series);
@@ -247,7 +247,7 @@ class ParseTest
         author = tocEntry.getPrimaryAuthor();
         assertEquals("Pratchett", author.getFamilyName());
         assertEquals("Terry", author.getGivenNames());
-        assertEquals("155", author.getIdentifierValue(Identifier.SID_ISFDB).orElse(null));
+        assertEquals("155", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
     }
 
     @Test
@@ -268,9 +268,9 @@ class ParseTest
         assertEquals("The Shepherd's Crown", book.getString(DBKey.TITLE, null));
         assertEquals("9780062429995", book.getString(DBKey.BOOK.ISBN, null));
         assertEquals("006242999X", book.getString(IsfdbSearchEngine.SiteField.ISBN_2, null));
-        assertEquals("542125", book.requireIdentifierValue(Identifier.SID_ISFDB));
-        assertEquals("2015943558", book.requireIdentifierValue(Identifier.SID_LCCN));
-        assertEquals("B00W2EBY8O", book.requireIdentifierValue(Identifier.SID_ASIN));
+        assertEquals("542125", book.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
+        assertEquals("2015943558", book.requireIdentifierValue(Identifier.SID_LCCN).getSid());
+        assertEquals("B00W2EBY8O", book.requireIdentifierValue(Identifier.SID_ASIN).getSid());
 
         assertEquals("2015-09-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertPriceListed(book, "11.99", MoneyParser.USD, moneyParser);
@@ -291,7 +291,7 @@ class ParseTest
         assertEquals("Pratchett", author.getFamilyName());
         assertEquals("Terry", author.getGivenNames());
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
-        assertEquals("155", author.getIdentifierValue(Identifier.SID_ISFDB).orElse(null));
+        assertEquals("155", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
         assertNull(author.getRealAuthor());
 
         author = authors.get(1);
@@ -319,7 +319,7 @@ class ParseTest
         author = tocEntry.getPrimaryAuthor();
         assertEquals("Pratchett", author.getFamilyName());
         assertEquals("Terry", author.getGivenNames());
-        assertEquals("155", author.getIdentifierValue(Identifier.SID_ISFDB).orElse(null));
+        assertEquals("155", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         tocEntry = toc.get(1);
         assertEquals("Afterword (The Shepherd's Crown)", tocEntry.getTitle());
@@ -329,7 +329,7 @@ class ParseTest
         author = tocEntry.getPrimaryAuthor();
         assertEquals("Wilkins", author.getFamilyName());
         assertEquals("Rob", author.getGivenNames());
-        assertEquals("219307", author.getIdentifierValue(Identifier.SID_ISFDB).orElse(null));
+        assertEquals("219307", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
     }
 
     @Test
@@ -357,10 +357,10 @@ class ParseTest
         assertEquals("NOVEL", book.getString(IsfdbSearchEngine.SiteField.BOOK_TYPE, null));
         assertEquals("340", book.getString(IsfdbSearchEngine.SiteField.CATALOG_ID, null));
 
-        assertEquals("1537432", book.requireIdentifierValue(Identifier.SID_LIBRIS));
-        assertEquals("dwpb8nzq3vmv5h1", book.requireIdentifierValue(Identifier.SID_LIBRIS_XL));
-        assertEquals("58029067", book.requireIdentifierValue(Identifier.SID_OCLC));
-        assertEquals("373190", book.requireIdentifierValue(Identifier.SID_ISFDB));
+        assertEquals("1537432", book.requireIdentifierValue(Identifier.SID_LIBRIS).getSid());
+        assertEquals("dwpb8nzq3vmv5h1", book.requireIdentifierValue(Identifier.SID_LIBRIS_XL).getSid());
+        assertEquals("58029067", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
+        assertEquals("373190", book.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         final List<Publisher> allPublishers = book.getPublishers();
         assertNotNull(allPublishers);
@@ -376,19 +376,19 @@ class ParseTest
         assertEquals("French", author.getFamilyName());
         assertEquals("Paul", author.getGivenNames());
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
-        assertEquals("3358", author.requireIdentifierValue(Identifier.SID_ISFDB));
+        assertEquals("3358", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
         author = author.getRealAuthor();
         assertNotNull(author);
         assertEquals("Asimov", author.getFamilyName());
         assertEquals("Isaac", author.getGivenNames());
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
-        assertEquals("5", author.requireIdentifierValue(Identifier.SID_ISFDB));
+        assertEquals("5", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         author = authors.get(1);
         assertEquals("Andersson", author.getFamilyName());
         assertEquals("Bosse", author.getGivenNames());
         assertEquals(AuthorRole.COVER_ARTIST, author.getRole());
-        assertEquals("359246", author.requireIdentifierValue(Identifier.SID_ISFDB));
+        assertEquals("359246", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
 
         final List<Series> series = book.getSeries();
@@ -412,7 +412,7 @@ class ParseTest
         author = tocEntry.getPrimaryAuthor();
         assertEquals("Asimov", author.getFamilyName());
         assertEquals("Isaac", author.getGivenNames());
-        assertEquals("5", author.requireIdentifierValue(Identifier.SID_ISFDB));
+        assertEquals("5", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
     }
 
     @Test

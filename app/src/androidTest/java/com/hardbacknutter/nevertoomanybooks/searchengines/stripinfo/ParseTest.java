@@ -102,7 +102,7 @@ class ParseTest
 
         assertEquals("De 37ste parallel", book.getString(DBKey.TITLE, null));
         assertEquals("9789463064385", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("336348", book.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("336348", book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         assertEquals("2018", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
@@ -126,7 +126,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Hauteville House", series.getTitle());
         assertEquals("14", series.getNumber());
-        assertEquals("2994", series.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("2994", series.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -137,19 +137,19 @@ class ParseTest
         assertEquals("Duval", author.getFamilyName());
         assertEquals("Fred", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-        assertEquals("473", author.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("473", author.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         author = authors.get(1);
         assertEquals("Gioux", author.getFamilyName());
         assertEquals("Thierry", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
-        assertEquals("157", author.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("157", author.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         author = authors.get(2);
         assertEquals("Sayago", author.getFamilyName());
         assertEquals("Nuria", author.getGivenNames());
         assertEquals(AuthorRole.COLORIST, author.getRole());
-        assertEquals("23596", author.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("23596", author.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
@@ -186,7 +186,7 @@ class ParseTest
 
         assertEquals("De boom van de twee lentes", book.getString(DBKey.TITLE, null));
         assertEquals("905581315X", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("2060", book.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("2060", book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         assertEquals("2000", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("64", book.getString(DBKey.BOOK.PAGES, null));
@@ -206,12 +206,12 @@ class ParseTest
         Series series = allSeries.get(0);
         assertEquals("De boom van de twee lentes", series.getTitle());
         assertEquals("1", series.getNumber());
-        assertEquals("641", series.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("641", series.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         series = allSeries.get(1);
         assertEquals("Getekend", series.getTitle());
         assertEquals("", series.getNumber());
-        assertEquals("42", series.requireIdentifierValue(Identifier.SID_STRIP_INFO_COLLECTION));
+        assertEquals("42", series.requireIdentifierValue(Identifier.SID_STRIP_INFO_COLLECTION).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -338,7 +338,7 @@ class ParseTest
         assertEquals("Het huis van verboden geneugten",
                      book.getString(DBKey.TITLE, null));
         assertEquals("9789085522072", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("181604", book.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("181604", book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         assertEquals("2012", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("64", book.getString(DBKey.BOOK.PAGES, null));
@@ -408,7 +408,7 @@ class ParseTest
 
         assertEquals("De integrale 5", book.getString(DBKey.TITLE, null));
         assertEquals("9789055819485", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("316016", book.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("316016", book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         assertEquals("2017", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("224", book.getString(DBKey.BOOK.PAGES, null));
@@ -476,7 +476,7 @@ class ParseTest
 
         assertEquals("Red Dust", book.getString(DBKey.TITLE, null));
         assertNull(book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("17030", book.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("17030", book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         assertEquals("1972", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
@@ -542,7 +542,7 @@ class ParseTest
 
         assertEquals("Spoken in de grot", book.getString(DBKey.TITLE, null));
         assertNull(book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("8155", book.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("8155", book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         assertEquals("1977", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("softcover", book.getString(DBKey.BOOK.FORMAT, null));
@@ -616,7 +616,7 @@ class ParseTest
 
         assertEquals("Le chant du pluvier", book.getString(DBKey.TITLE, null));
         assertEquals("9782756010830", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("84392", book.requireIdentifierValue(Identifier.SID_STRIP_INFO));
+        assertEquals("84392", book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid());
 
         assertEquals("2009", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("172", book.getString(DBKey.BOOK.PAGES, null));

@@ -146,7 +146,8 @@ public final class GoodreadsAuthorResolver
                            @NonNull final Author author)
             throws SearchException, CredentialsException {
 
-        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
+        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_GOODREADS)
+                                           .map(Identifier.Value::getSid);
         // no id, give up
         if (oIv.isEmpty()) {
             return false;

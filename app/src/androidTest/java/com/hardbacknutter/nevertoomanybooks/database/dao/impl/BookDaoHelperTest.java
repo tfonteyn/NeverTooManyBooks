@@ -226,7 +226,7 @@ class BookDaoHelperTest
         bdh.processExternalIds(book);
         dump(book);
 
-        assertEquals("2", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("2", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         assertTrue(book.getIdentifierValue(Identifier.SID_ISFDB).isEmpty());
         assertTrue(book.getIdentifierValue(Identifier.SID_LAST_DODO_NL).isEmpty());
@@ -237,7 +237,7 @@ class BookDaoHelperTest
         bdh.processNullsAndBlanks(book, true);
         dump(book);
         // should not have any effect, so same tests:
-        assertEquals("2", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("2", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
     }
 
     @Test
@@ -268,7 +268,7 @@ class BookDaoHelperTest
         bdh.processExternalIds(book);
         dump(book);
 
-        assertEquals("2", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("2", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
         assertTrue(book.getIdentifierValue(Identifier.SID_ISFDB).isEmpty());
         assertTrue(book.getIdentifierValue(Identifier.SID_LAST_DODO_NL).isEmpty());
         assertTrue(book.getIdentifierValue(Identifier.SID_LIBRARY_THING).isEmpty());
@@ -280,7 +280,7 @@ class BookDaoHelperTest
         bdh.processNullsAndBlanks(book, false);
         dump(book);
         // should not have any effect, so same tests:
-        assertEquals("2", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("2", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
         assertTrue(book.getIdentifierValue(Identifier.SID_ISFDB).isEmpty());
         assertTrue(book.getIdentifierValue(Identifier.SID_LAST_DODO_NL).isEmpty());
         assertTrue(book.getIdentifierValue(Identifier.SID_LIBRARY_THING).isEmpty());

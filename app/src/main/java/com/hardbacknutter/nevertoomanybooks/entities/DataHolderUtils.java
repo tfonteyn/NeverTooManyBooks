@@ -343,7 +343,8 @@ public final class DataHolderUtils {
 
         // If the row IS an object holding identifiers
         if (dataHolder instanceof IdentifierOwner) {
-            return ((IdentifierOwner) dataHolder).getIdentifierValue(identifierKey);
+            return ((IdentifierOwner) dataHolder).getIdentifierValue(identifierKey)
+                                                 .map(Identifier.Value::getSid);
         }
 
         // Paranoia... DO NOT throw here; Not entirely sure if we can never get here...

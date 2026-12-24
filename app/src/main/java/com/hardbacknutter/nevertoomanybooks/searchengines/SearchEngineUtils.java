@@ -352,7 +352,8 @@ public final class SearchEngineUtils {
         // If the series had an identical ISSN, this method would have exited
         // before getting here. But, if for some weird reason it HAS a different
         // ISSN, then do NOT overwrite it.
-        final Optional<String> issnValue = series.getIdentifierValue(Identifier.SID_ISSN);
+        final Optional<String> issnValue = series.getIdentifierValue(Identifier.SID_ISSN)
+                                                 .map(Identifier.Value::getSid);
         if (issnValue.isEmpty()) {
             series.setIdentifierValue(Identifier.SID_ISSN, issn);
         }

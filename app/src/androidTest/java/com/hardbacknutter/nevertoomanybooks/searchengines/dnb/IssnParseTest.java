@@ -86,15 +86,15 @@ class IssnParseTest
         assertEquals("Periodical", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("01768824", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("010441638", book.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("010441638", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
         assertEquals("ZDB50387-3", book.getIdentifierValue("de-599").orElse(null));
-        assertEquals("85119872", book.getIdentifierValue(Identifier.SID_OCLC).orElse(null));
+        assertEquals("85119872", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
 
         final List<Series> seriesList = book.getSeries();
         assertEquals(1, seriesList.size());
         final Series series = seriesList.get(0);
         assertEquals("64er: das Magazin für Computer-Fans", series.getTitle());
-        assertEquals("01768824", series.getIdentifierValue(Identifier.SID_ISSN).orElse(null));
+        assertEquals("01768824", series.requireIdentifierValue(Identifier.SID_ISSN).getSid());
 
         final PublicationFrequency frequency = series.getPublicationFrequency();
         assertNotNull(frequency);

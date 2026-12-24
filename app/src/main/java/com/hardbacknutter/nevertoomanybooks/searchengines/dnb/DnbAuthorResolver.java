@@ -118,7 +118,8 @@ public final class DnbAuthorResolver
                            @NonNull final Author author)
             throws SearchException, CredentialsException {
 
-        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_DNB);
+        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_DNB)
+                                           .map(Identifier.Value::getSid);
         // no id, give up
         if (oIv.isEmpty()) {
             return false;

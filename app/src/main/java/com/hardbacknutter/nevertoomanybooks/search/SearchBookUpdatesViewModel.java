@@ -468,6 +468,7 @@ public class SearchBookUpdatesViewModel
                     for (final EngineId engineId : activeEngines) {
                         engineId.getIdentifierKey(Identifier.EntityType.Book)
                                 .flatMap(currentBook::getIdentifierValue)
+                                .map(Identifier.Value::getSid)
                                 .ifPresent(sid -> externalIds.put(engineId, sid));
                     }
 

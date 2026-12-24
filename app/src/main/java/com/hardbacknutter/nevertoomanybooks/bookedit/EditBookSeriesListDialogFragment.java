@@ -443,7 +443,9 @@ public class EditBookSeriesListDialogFragment
         void onBind(@NonNull final Series series) {
             final Context context = itemView.getContext();
             String label = series.getLabel(context);
-            String issn = series.getIdentifierValue(Identifier.SID_ISSN).orElse(null);
+            String issn = series.getIdentifierValue(Identifier.SID_ISSN)
+                                .map(Identifier.Value::getSid)
+                                .orElse(null);
             if (issn != null) {
                 // sanity check, it should always be 8 characters.
                 if (issn.length() == 8) {

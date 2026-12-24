@@ -131,7 +131,8 @@ public final class OpenLibraryAuthorResolver
             throws SearchException, CredentialsException {
 
         final Author found;
-        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
+        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY)
+                                           .map(Identifier.Value::getSid);
         if (oIv.isPresent()) {
             found = searchBySid(oIv.get());
             if (found != null) {

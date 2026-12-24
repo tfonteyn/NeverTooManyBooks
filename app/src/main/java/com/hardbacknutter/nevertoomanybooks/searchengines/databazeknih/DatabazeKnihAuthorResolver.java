@@ -139,7 +139,8 @@ public final class DatabazeKnihAuthorResolver
             throws SearchException, CredentialsException {
 
         final Author found;
-        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_DATABAZE_KNIH);
+        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_DATABAZE_KNIH)
+                                           .map(Identifier.Value::getSid);
         if (oIv.isPresent()) {
             found = searchBySid(context, oIv.get());
             if (found != null) {
@@ -149,6 +150,7 @@ public final class DatabazeKnihAuthorResolver
                 final Author realAuthor = author.getRealAuthor();
                 if (realAuthor != null) {
                     author.getIdentifierValue(Identifier.SID_DATABAZE_KNIH)
+                          .map(Identifier.Value::getSid)
                           .ifPresent(id -> realAuthor.setIdentifierValue(
                                   Identifier.SID_DATABAZE_KNIH, id));
                 }

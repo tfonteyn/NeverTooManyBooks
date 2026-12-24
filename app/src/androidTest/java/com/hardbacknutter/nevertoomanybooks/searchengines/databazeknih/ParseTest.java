@@ -26,7 +26,6 @@ import android.util.Log;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
@@ -112,7 +111,7 @@ class ParseTest
 
         assertEquals("Případ levoruké dámy", book.getString(DBKey.TITLE, null));
         assertEquals("9788025368626", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("546691", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH));
+        assertEquals("546691", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
         assertEquals("2024", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("ces", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("192", book.getString(DBKey.BOOK.PAGES, null));
@@ -144,7 +143,6 @@ class ParseTest
         assertEquals(2, authors.size());
 
         Author author;
-        final Optional<String> oIv;
 
         author = authors.get(0);
         Log.d(TAG, author.toString());
@@ -159,9 +157,7 @@ class ParseTest
         assertTrue(pic.endsWith("_databazeknih_9571_0_.jpg"));
 
         assertEquals(AuthorRole.WRITER, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_DATABAZE_KNIH);
-        assertTrue(oIv.isPresent());
-        assertEquals("9571", oIv.get());
+        assertEquals("9571", author.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
 
         author = authors.get(1);
         assertEquals("Davidová", author.getFamilyName());
@@ -203,7 +199,7 @@ class ParseTest
 
         assertEquals("P.S.", book.getString(DBKey.TITLE, null));
         assertEquals("9788024929613", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("267961", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH));
+        assertEquals("267961", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
         assertEquals("2015", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("ces", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("216", book.getString(DBKey.BOOK.PAGES, null));
@@ -232,18 +228,14 @@ class ParseTest
         assertEquals(2, authors.size());
 
         Author author;
-        Optional<String> oIv;
 
         author = authors.get(0);
         assertEquals("Geislerová", author.getFamilyName());
         assertEquals("Aňa", author.getGivenNames());
         assertEquals("1976", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
-
         assertEquals(AuthorRole.WRITER, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_DATABAZE_KNIH);
-        assertTrue(oIv.isPresent());
-        assertEquals("85414", oIv.get());
+        assertEquals("85414", author.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
 
         author = author.getRealAuthor();
         assertNotNull(author);
@@ -251,10 +243,7 @@ class ParseTest
         assertEquals("Anna", author.getGivenNames());
         assertEquals("1976", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
-
-        oIv = author.getIdentifierValue(Identifier.SID_DATABAZE_KNIH);
-        assertTrue(oIv.isPresent());
-        assertEquals("85414", oIv.get());
+        assertEquals("85414", author.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
 
         author = authors.get(1);
         assertEquals("Geislerová", author.getFamilyName());
@@ -284,7 +273,7 @@ class ParseTest
         assertEquals("Sonety / Milenčin nářek (dvojjazyčná kniha)",
                      book.getString(DBKey.TITLE, null));
         assertEquals("8072210041", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("694", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH));
+        assertEquals("694", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
         assertEquals("1997", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         // language=jiný -> "other", not stored
         assertNull(book.getString(DBKey.BOOK.LANGUAGE, null));
@@ -314,18 +303,14 @@ class ParseTest
         assertEquals(3, authors.size());
 
         Author author;
-        final Optional<String> oIv;
 
         author = authors.get(0);
         assertEquals("Shakespeare", author.getFamilyName());
         assertEquals("William", author.getGivenNames());
         assertEquals("1564", author.getBirthDate().orElse(null));
         assertEquals("1616", author.getDeathDate().orElse(null));
-
         assertEquals(AuthorRole.WRITER, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_DATABAZE_KNIH);
-        assertTrue(oIv.isPresent());
-        assertEquals("73", oIv.get());
+        assertEquals("73", author.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
 
         final String pic = author.getTmpPictureFileSpec().orElse(null);
         assertNotNull(pic);
@@ -379,7 +364,7 @@ class ParseTest
 
         assertEquals("Nadace", book.getString(DBKey.TITLE, null));
         assertEquals("9788025701331", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("15829", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH));
+        assertEquals("15829", book.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
         assertEquals("2009", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("ces", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("204", book.getString(DBKey.BOOK.PAGES, null));
@@ -411,7 +396,6 @@ class ParseTest
         assertEquals(3, authors.size());
 
         Author author;
-        final Optional<String> oIv;
 
         author = authors.get(0);
         assertEquals("Asimov", author.getFamilyName());
@@ -420,9 +404,7 @@ class ParseTest
         assertEquals("1992", author.getDeathDate().orElse(null));
         assertTrue(author.getTmpPictureFileSpec().orElse("").endsWith("_databazeknih_79_0_.jpg"));
         assertEquals(AuthorRole.WRITER, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_DATABAZE_KNIH);
-        assertTrue(oIv.isPresent());
-        assertEquals("79", oIv.get());
+        assertEquals("79", author.requireIdentifierValue(Identifier.SID_DATABAZE_KNIH).getSid());
 
         author = authors.get(1);
         assertEquals("Janiš", author.getFamilyName());

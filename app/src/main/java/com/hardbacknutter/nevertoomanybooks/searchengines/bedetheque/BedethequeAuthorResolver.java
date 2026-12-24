@@ -304,7 +304,8 @@ public class BedethequeAuthorResolver
             return null;
         }
 
-        final Optional<String> oSid = realAuthor.getIdentifierValue(Identifier.SID_BEDETHEQUE);
+        final Optional<String> oSid = realAuthor.getIdentifierValue(Identifier.SID_BEDETHEQUE)
+                                                .map(Identifier.Value::getSid);
 
         @Nullable
         String pictureFileSpec = null;

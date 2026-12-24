@@ -111,8 +111,8 @@ class ParseTest
         assertEquals(new PartialDate(1981, 1, 1), book.getFirstPublicationDate());
         assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertEquals("9604419196", book.requireIdentifierValue(Identifier.SID_ASIN));
-        assertEquals("33838921", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("9604419196", book.requireIdentifierValue(Identifier.SID_ASIN).getSid());
+        assertEquals("33838921", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         assertEquals("Indonesian edition of <i>BD Pirate :"
                      + " Agent 212, tome 1 : 24 heures sur 24</i>",
@@ -190,7 +190,7 @@ class ParseTest
         final Series series = seriesList.get(0);
         assertEquals("L'Agent 212", series.getTitle());
         assertEquals("1", series.getNumber());
-        assertEquals("51385", series.getIdentifierValue(Identifier.SID_GOODREADS).orElse(null));
+        assertEquals("51385", series.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final List<String> covers = CoverFileSpecArray.getList(book, 0);
         assertNotNull(covers);
@@ -221,8 +221,8 @@ class ParseTest
         assertEquals(new PartialDate(2022, 10, 28), book.getFirstPublicationDate());
         assertEquals(3.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertEquals("B0D79GXMVR", book.requireIdentifierValue(Identifier.SID_ASIN));
-        assertEquals("215846772", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("B0D79GXMVR", book.requireIdentifierValue(Identifier.SID_ASIN).getSid());
+        assertEquals("215846772", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final String desc = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(desc);
@@ -290,8 +290,8 @@ class ParseTest
         assertEquals(new PartialDate(2020, 9, 22), book.getFirstPublicationDate());
         assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertEquals("006268325X", book.requireIdentifierValue(Identifier.SID_ASIN));
-        assertEquals("49867186", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("006268325X", book.requireIdentifierValue(Identifier.SID_ASIN).getSid());
+        assertEquals("49867186", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final String desc = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(desc);
@@ -345,7 +345,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Left-Handed Booksellers of London", series.getTitle());
         assertEquals("1", series.getNumber());
-        assertEquals("333313", series.getIdentifierValue(Identifier.SID_GOODREADS).orElse(null));
+        assertEquals("333313", series.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final List<String> covers = CoverFileSpecArray.getList(book, 0);
         assertNotNull(covers);
@@ -376,8 +376,8 @@ class ParseTest
         assertEquals(new PartialDate(1952, 1, 1), book.getFirstPublicationDate());
         assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
-        assertEquals("0553803727", book.requireIdentifierValue(Identifier.SID_ASIN));
-        assertEquals("29581", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("0553803727", book.requireIdentifierValue(Identifier.SID_ASIN).getSid());
+        assertEquals("29581", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final String desc = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(desc);
@@ -439,17 +439,17 @@ class ParseTest
         series = seriesList.get(0);
         assertEquals("Foundation (Publication Order)", series.getTitle());
         assertEquals("2", series.getNumber());
-        assertEquals("59386", series.getIdentifierValue(Identifier.SID_GOODREADS).orElse(null));
+        assertEquals("59386", series.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         series = seriesList.get(1);
         assertEquals("Foundation (Chronological Order)", series.getTitle());
         assertEquals("4", series.getNumber());
-        assertEquals("43939", series.getIdentifierValue(Identifier.SID_GOODREADS).orElse(null));
+        assertEquals("43939", series.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         series = seriesList.get(2);
         assertEquals("Greater Foundation Universe", series.getTitle());
         assertEquals("12", series.getNumber());
-        assertEquals("49421", series.getIdentifierValue(Identifier.SID_GOODREADS).orElse(null));
+        assertEquals("49421", series.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final String preferenceKey = EngineId.Goodreads.getPreferenceKey();
         final List<String> covers = CoverFileSpecArray.getList(book, 0);
@@ -485,7 +485,7 @@ class ParseTest
         assertEquals(4.0f, book.getFloat(DBKey.BOOK.RATING, ratingNumberParser), 0.1f);
 
         assertTrue(book.getIdentifierValue(Identifier.SID_ASIN).isEmpty());
-        assertEquals("37557163", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("37557163", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final String desc = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(desc);

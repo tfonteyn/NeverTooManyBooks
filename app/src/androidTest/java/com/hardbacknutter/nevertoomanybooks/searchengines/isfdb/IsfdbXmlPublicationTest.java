@@ -144,8 +144,8 @@ class IsfdbXmlPublicationTest
 
         assertEquals("Triplanetary", book.getString(DBKey.TITLE, null));
         assertEquals("0491001576", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("425189", book.requireIdentifierValue(Identifier.SID_ISFDB));
-        assertEquals("16190406", book.requireIdentifierValue(Identifier.SID_OCLC));
+        assertEquals("425189", book.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
+        assertEquals("16190406", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
 
         assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("hc", book.getString(DBKey.BOOK.FORMAT, null));

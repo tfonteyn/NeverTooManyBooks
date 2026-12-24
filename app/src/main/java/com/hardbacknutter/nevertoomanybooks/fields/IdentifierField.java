@@ -59,7 +59,9 @@ public class IdentifierField<V extends EditText>
     public String load(@NonNull final Context context,
                        @NonNull final DataManager source,
                        @NonNull final RealNumberParser realNumberParser) {
-        return ((IdentifierOwner) source).getIdentifierValue(getFieldKey()).orElse(null);
+        return ((IdentifierOwner) source).getIdentifierValue(getFieldKey())
+                                         .map(Identifier.Value::getSid)
+                                         .orElse(null);
     }
 
     @Override

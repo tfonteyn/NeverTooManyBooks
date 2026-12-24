@@ -162,8 +162,10 @@ class CalibreCsvImportTest
             assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
             assertEquals("2010-04-13", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
 
-            assertEquals("0061936456", book.requireIdentifierValue(Identifier.SID_ASIN));
-            assertEquals("V-A-l-a7qE0C", book.requireIdentifierValue(Identifier.SID_GOOGLE));
+            assertEquals("0061936456",
+                         book.requireIdentifierValue(Identifier.SID_ASIN).getSid());
+            assertEquals("V-A-l-a7qE0C",
+                         book.requireIdentifierValue(Identifier.SID_GOOGLE).getSid());
 
             final List<Tag> allTags = book.getTags();
             assertEquals(2, allTags.size());
@@ -218,7 +220,7 @@ class CalibreCsvImportTest
             assertEquals(37, readingProgress.getPercentage());
 
             assertEquals("6e645e3a-fa21-4d11-9047-fafe3ae302f4",
-                         book.requireIdentifierValue(Identifier.SID_ASIN));
+                         book.requireIdentifierValue(Identifier.SID_ASIN).getSid());
 
             final List<Tag> allTags = book.getTags();
             assertEquals(4, allTags.size());

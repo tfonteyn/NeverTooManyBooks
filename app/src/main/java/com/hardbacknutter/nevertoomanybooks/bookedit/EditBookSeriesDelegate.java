@@ -166,7 +166,8 @@ class EditBookSeriesDelegate
 
     private void initIssn(@NonNull final Series series) {
         final String issn = series.getIdentifierValue(Identifier.SID_ISSN)
-                                  .orElse(seriesVm.getBookIssn());
+                                  .map(Identifier.Value::getSid)
+                                  .orElseGet(seriesVm::getBookIssn);
         if (issn != null) {
             vb.seriesIssn.setText(issn);
             ExtClearTextEndIconDelegate.attach(vb.lblSeriesIssn, null);

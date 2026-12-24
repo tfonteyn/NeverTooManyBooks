@@ -101,13 +101,13 @@ class ParseTest
 
         assertEquals("Slow reading", book.getString(DBKey.TITLE, null));
         assertEquals("9780980200447", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("OL22853304M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
-        assertEquals("2008054742", book.requireIdentifierValue(Identifier.SID_LCCN));
-        assertEquals("8071257", book.requireIdentifierValue(Identifier.SID_LIBRARY_THING));
-        assertEquals("6383507", book.requireIdentifierValue(Identifier.SID_GOODREADS));
-        assertEquals("098020044X", book.requireIdentifierValue(Identifier.SID_ASIN));
-        assertEquals("297222669", book.requireIdentifierValue(Identifier.SID_OCLC));
-        assertEquals("4LQU1YwhY6kC", book.requireIdentifierValue(Identifier.SID_GOOGLE));
+        assertEquals("OL22853304M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("2008054742", book.requireIdentifierValue(Identifier.SID_LCCN).getSid());
+        assertEquals("8071257", book.requireIdentifierValue(Identifier.SID_LIBRARY_THING).getSid());
+        assertEquals("6383507", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("098020044X", book.requireIdentifierValue(Identifier.SID_ASIN).getSid());
+        assertEquals("297222669", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
+        assertEquals("4LQU1YwhY6kC", book.requireIdentifierValue(Identifier.SID_GOOGLE).getSid());
 
         assertTrue(book.getString(DBKey.BOOK.DESCRIPTION)
                        .startsWith("A concise examination of the different meanings"));
@@ -206,7 +206,7 @@ class ParseTest
 
         assertEquals("Wundersmith", book.getString(DBKey.TITLE, null));
         assertEquals("9780734418227", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("OL47304760M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
+        assertEquals("OL47304760M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
 
         assertEquals("Source title: Wundersmith: The Calling of Morrigan Crow",
                      book.getString(DBKey.BOOK.DESCRIPTION, null));
@@ -276,7 +276,7 @@ class ParseTest
         assertEquals("Percy Jackson and the Battle of the Labyrinth",
                      book.getString(DBKey.TITLE, null));
         assertEquals("9780141346830", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("OL28508809M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
+        assertEquals("OL28508809M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
 
         assertEquals("2013", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("352", book.getString(DBKey.BOOK.PAGES, null));
@@ -360,10 +360,10 @@ class ParseTest
 
         assertEquals("Autokorrektur", book.getString(DBKey.TITLE, null));
         assertEquals("9783103971422", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("OL36696710M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
-        assertEquals("1244449636", book.requireIdentifierValue(Identifier.SID_DNB));
-        assertEquals("lzexzgEACAAJ", book.requireIdentifierValue(Identifier.SID_GOOGLE));
-        assertEquals("1282184385", book.requireIdentifierValue(Identifier.SID_OCLC));
+        assertEquals("OL36696710M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("1244449636", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
+        assertEquals("lzexzgEACAAJ", book.requireIdentifierValue(Identifier.SID_GOOGLE).getSid());
+        assertEquals("1282184385", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
 
         assertEquals("2022-02-09", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("2022", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
@@ -513,9 +513,9 @@ class ParseTest
 
         assertEquals("Pacific Vortex!", book.getString(DBKey.TITLE, null));
         assertEquals("9780553276329", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("OL7824144M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
-        assertEquals("361081", book.requireIdentifierValue(Identifier.SID_GOODREADS));
-        assertEquals("1182484", book.requireIdentifierValue(Identifier.SID_LIBRARY_THING));
+        assertEquals("OL7824144M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("361081", book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("1182484", book.requireIdentifierValue(Identifier.SID_LIBRARY_THING).getSid());
 
         assertEquals("1984-10", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("1982", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
@@ -616,7 +616,7 @@ class ParseTest
         assertEquals("Control Your Mind and Master Your Feelings",
                      book.getString(DBKey.TITLE, null));
         assertEquals("9781691706631", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("OL33899062M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
+        assertEquals("OL33899062M", book.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
 
         assertEquals("2019", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("231", book.getString(DBKey.BOOK.PAGES, null));

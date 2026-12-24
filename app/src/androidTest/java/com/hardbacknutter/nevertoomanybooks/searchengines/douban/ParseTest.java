@@ -204,7 +204,7 @@ class ParseTest
 
         assertEquals("三体", book.getString(DBKey.TITLE, null));
         assertEquals("9787536692930", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("36892731", book.requireIdentifierValue(Identifier.SID_DOUBAN));
+        assertEquals("36892731", book.requireIdentifierValue(Identifier.SID_DOUBAN).getSid());
 
         assertEquals("zho", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2021-01-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -262,7 +262,7 @@ class ParseTest
 
         assertEquals("三体", book.getString(DBKey.TITLE, null));
         assertEquals("9787536692930", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("36874304", book.requireIdentifierValue(Identifier.SID_DOUBAN));
+        assertEquals("36874304", book.requireIdentifierValue(Identifier.SID_DOUBAN).getSid());
 
         assertEquals("zho", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2011-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -291,9 +291,7 @@ class ParseTest
         author = authors.get(0);
         assertEquals("刘慈欣", author.getFamilyName());
         assertEquals("", author.getGivenNames());
-        //oIv = author.getIdentifierValue(Identifier.SID_DOUBAN);
-        //assertTrue(oIv.isPresent());
-        //assertEquals("4561353", oIv.get());
+        // assertEquals("4561353", author.requireIdentifierValue(Identifier.SID_DOUBAN).getSid());
 
         final List<Series> allSeries = book.getSeries();
         assertNotNull(allSeries);
@@ -301,7 +299,7 @@ class ParseTest
 
         final Series series = allSeries.get(0);
         assertEquals("科幻世界·中国科幻基石丛书", series.getTitle());
-        assertEquals("38", series.getIdentifierValue(Identifier.SID_DOUBAN).orElse(null));
+        assertEquals("38", series.requireIdentifierValue(Identifier.SID_DOUBAN).getSid());
 
         final String preferenceKey = EngineId.Douban.getPreferenceKey();
         final List<String> covers = CoverFileSpecArray.getList(book, 0);
@@ -345,7 +343,7 @@ class ParseTest
         assertEquals("La Septième Hypothèse",
                      book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
         assertEquals("9787549641864", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("36665775", book.requireIdentifierValue(Identifier.SID_DOUBAN));
+        assertEquals("36665775", book.requireIdentifierValue(Identifier.SID_DOUBAN).getSid());
 
         assertEquals("zho", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2024-04-30", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -391,7 +389,7 @@ class ParseTest
 
         final Series series = allSeries.get(0);
         assertEquals("读客悬疑文库从书", series.getTitle());
-        assertEquals("51250", series.getIdentifierValue(Identifier.SID_DOUBAN).orElse(null));
+        assertEquals("51250", series.requireIdentifierValue(Identifier.SID_DOUBAN).getSid());
 
         final String preferenceKey = EngineId.Douban.getPreferenceKey();
         final List<String> covers = CoverFileSpecArray.getList(book, 0);
@@ -503,7 +501,7 @@ class ParseTest
         assertEquals("Galileo's Error: Foundations for a New Science of Consciousness",
                      book.getString(DBKey.BOOK.TRANSLATION_ORIGINAL_TITLE, null));
         assertEquals("9787532190294", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("36897178", book.requireIdentifierValue(Identifier.SID_DOUBAN));
+        assertEquals("36897178", book.requireIdentifierValue(Identifier.SID_DOUBAN).getSid());
 
         assertEquals("zho", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2024-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));

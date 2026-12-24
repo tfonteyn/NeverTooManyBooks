@@ -96,9 +96,9 @@ class SearchBookUpdatesViewModelTest
         assertEquals(2, identifiers.size());
 
         assertEquals("remote-bnf",
-                     delta.getIdentifierValue(Identifier.SID_BNF).orElse(null));
+                     delta.requireIdentifierValue(Identifier.SID_BNF).getSid());
         assertEquals("remote-goodreads",
-                     delta.getIdentifierValue(Identifier.SID_GOODREADS).orElse(null));
+                     delta.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
     }
 
     @Test

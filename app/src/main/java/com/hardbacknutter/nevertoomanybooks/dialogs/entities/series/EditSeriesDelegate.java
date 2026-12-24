@@ -137,7 +137,9 @@ class EditSeriesDelegate
     }
 
     private void initIssn(@NonNull final Series series) {
-        vb.seriesIssn.setText(series.getIdentifierValue(Identifier.SID_ISSN).orElse(""));
+        vb.seriesIssn.setText(series.getIdentifierValue(Identifier.SID_ISSN)
+                                    .map(Identifier.Value::getSid)
+                                    .orElse(""));
         ExtClearTextEndIconDelegate.attach(vb.lblSeriesIssn, null);
         TilUtil.autoRemoveError(vb.seriesIssn, vb.lblSeriesIssn);
     }

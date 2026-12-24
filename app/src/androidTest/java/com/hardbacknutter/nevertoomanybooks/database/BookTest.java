@@ -390,9 +390,9 @@ class BookTest
         assertEquals(TestConstants.BOOK_TITLE[bookIdx], book.getString(DBKey.TITLE, null));
 
         assertEquals(TestConstants.BOOK_ISFDB[bookIdx],
-                     book.requireIdentifierValue(Identifier.SID_ISFDB));
+                     book.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
         assertEquals(TestConstants.BOOK_LCCN[bookIdx],
-                     book.requireIdentifierValue(Identifier.SID_LCCN));
+                     book.requireIdentifierValue(Identifier.SID_LCCN).getSid());
 
         final List<Bookshelf> bookshelves = book.getBookshelves();
         assertEquals(1, bookshelves.size());

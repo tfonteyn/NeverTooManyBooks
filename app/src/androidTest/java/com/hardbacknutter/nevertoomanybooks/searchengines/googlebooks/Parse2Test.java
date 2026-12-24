@@ -98,7 +98,7 @@ class Parse2Test
 
         final Book book = searchEngine.searchByIsbn(context, criteria);
         assertEquals("Flowers for Algernon", book.getString(DBKey.TITLE, null));
-        assertEquals("64tuPwAACAAJ", book.requireIdentifierValue(Identifier.SID_GOOGLE));
+        assertEquals("64tuPwAACAAJ", book.requireIdentifierValue(Identifier.SID_GOOGLE).getSid());
     }
 
     @Test
@@ -117,7 +117,7 @@ class Parse2Test
 
         assertEquals("Flowers for Algernon", book.getString(DBKey.TITLE, null));
         assertEquals("9781857989380", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("64tuPwAACAAJ", book.requireIdentifierValue(Identifier.SID_GOOGLE));
+        assertEquals("64tuPwAACAAJ", book.requireIdentifierValue(Identifier.SID_GOOGLE).getSid());
 
         assertEquals("en", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2000", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -173,7 +173,7 @@ class Parse2Test
 
         assertEquals("Space", book.getString(DBKey.TITLE, null));
         assertEquals("9780007499793", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("lDihJsa19_gC", book.requireIdentifierValue(Identifier.SID_GOOGLE));
+        assertEquals("lDihJsa19_gC", book.requireIdentifierValue(Identifier.SID_GOOGLE).getSid());
 
         assertEquals("en", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2012-11-22", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));

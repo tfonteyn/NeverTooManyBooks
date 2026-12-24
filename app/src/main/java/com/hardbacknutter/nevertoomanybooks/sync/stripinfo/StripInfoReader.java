@@ -249,7 +249,7 @@ public class StripInfoReader
                    CredentialsException,
                    IOException {
 
-        final String externalId = siBook.requireIdentifierValue(Identifier.SID_STRIP_INFO);
+        final String externalId = siBook.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid();
 
         // lookup locally using the externalId.
         final Optional<Long> oBookId = bookIdentifierDao
@@ -314,7 +314,7 @@ public class StripInfoReader
                 fieldsWanted.containsKey(Book.BKEY_TMP_FILE_SPEC[1])
         };
 
-        final String externalId = siBook.requireIdentifierValue(Identifier.SID_STRIP_INFO);
+        final String externalId = siBook.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid();
 
         final Book dataToMerge;
         if (coversWanted[1]) {

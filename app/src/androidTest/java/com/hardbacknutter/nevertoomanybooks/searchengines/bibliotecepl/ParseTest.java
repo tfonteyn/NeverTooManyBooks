@@ -26,7 +26,6 @@ import android.util.Log;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
@@ -145,7 +144,7 @@ class ParseTest
         assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
         assertEquals("6985469", book.requireIdentifierValue(
-                Identifier.SID_BIBLIOTECE_PL));
+                Identifier.SID_BIBLIOTECE_PL).getSid());
 
         final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
@@ -169,7 +168,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(1, authors.size());
 
-        final Optional<String> oIv;
         final Author author;
         author = authors.get(0);
         assertEquals("Sobczak", author.getFamilyName());
@@ -177,9 +175,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1982-04-20", author.getBirthDate().orElse(null));
         assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q120435809", oIv.get());
+        assertEquals("Q120435809",  author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         final List<String> covers = CoverFileSpecArray.getList(book, 0);
         assertNotNull(covers);
@@ -214,7 +210,7 @@ class ParseTest
 
         assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
-        assertEquals("3451326", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL));
+        assertEquals("3451326", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL).getSid());
 
         final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
@@ -246,7 +242,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(1, authors.size());
 
-        final Optional<String> oIv;
         final Author author;
         author = authors.get(0);
         assertEquals("Sobczak", author.getFamilyName());
@@ -254,9 +249,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1982-04-20", author.getBirthDate().orElse(null));
         assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q120435809", oIv.get());
+        assertEquals("Q120435809", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         final List<String> covers = CoverFileSpecArray.getList(book, 0);
         assertNotNull(covers);
@@ -293,7 +286,7 @@ class ParseTest
 
         assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
-        assertEquals("2261259", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL));
+        assertEquals("2261259", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL).getSid());
 
         final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
@@ -330,7 +323,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(5, authors.size());
 
-        Optional<String> oIv;
         Author author;
         author = authors.get(0);
         assertEquals("Sanderson", author.getFamilyName());
@@ -338,12 +330,8 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1975-12-19", author.getBirthDate().orElse(null));
         assertTrue(author.getIdentifiers().size() > 15);
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q457608", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ASIN);
-        assertTrue(oIv.isPresent());
-        assertEquals("B001IGFHW6", oIv.get());
+        assertEquals("Q457608", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("B001IGFHW6", author.requireIdentifierValue(Identifier.SID_ASIN).getSid());
         // There are 16 more... no need to check them all
 
         final File authorImageFile = author.getImage(context, 0).orElse(null);
@@ -361,15 +349,9 @@ class ParseTest
         assertEquals(AuthorRole.NARRATOR, author.getRole());
         assertEquals("1974-01-01", author.getBirthDate().orElse(null));
         assertEquals(3, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q111578216", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000113550691", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_VIAF);
-        assertTrue(oIv.isPresent());
-        assertEquals("165891730", oIv.get());
+        assertEquals("Q111578216", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("0000000113550691", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("165891730", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
 
         author = authors.get(3);
         assertEquals("Studniarek", author.getFamilyName());
@@ -414,7 +396,7 @@ class ParseTest
 
         assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
-        assertEquals("6976045", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL));
+        assertEquals("6976045", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL).getSid());
 
         final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
@@ -445,7 +427,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(7, authors.size());
 
-        Optional<String> oIv;
         Author author;
         File authorImageFile;
         author = authors.get(0);
@@ -454,9 +435,7 @@ class ParseTest
         assertEquals(AuthorRole.ARTIST, author.getRole());
         assertEquals("1969-01-01", author.getBirthDate().orElse(null));
         assertEquals(3, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q130420130", oIv.get());
+        assertEquals("Q130420130", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(1);
         assertEquals("Aouamri", author.getFamilyName());
@@ -470,9 +449,7 @@ class ParseTest
         assertEquals(AuthorRole.ARTIST, author.getRole());
         assertEquals("1957-03-24", author.getBirthDate().orElse(null));
         assertEquals(7, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q2422857", oIv.get());
+        assertEquals("Q2422857", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(3);
         assertEquals("Ozanam", author.getFamilyName());
@@ -480,9 +457,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1970-05-20", author.getBirthDate().orElse(null));
         assertEquals(9, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q27075287", oIv.get());
+        assertEquals("Q27075287", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(4);
         assertEquals("Birek", author.getFamilyName());
@@ -490,9 +465,7 @@ class ParseTest
         assertEquals(AuthorRole.TRANSLATOR, author.getRole());
         assertEquals("1961-10-17", author.getBirthDate().orElse(null));
         assertEquals(6, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q9376359", oIv.get());
+        assertEquals("Q9376359", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         authorImageFile = author.getImage(context, 0).orElse(null);
         assertNotNull(authorImageFile);
@@ -504,9 +477,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1941-08-03", author.getBirthDate().orElse(null));
         assertTrue(author.getIdentifiers().size() > 10);
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q744325", oIv.get());
+        assertEquals("Q744325", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         authorImageFile = author.getImage(context, 0).orElse(null);
         assertNotNull(authorImageFile);
@@ -519,9 +490,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
 //        assertEquals("1939-01-16", author.getBirthDate().orElse(null));
 //        assertFalse(author.getIdentifiers().isEmpty());
-//        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-//        assertTrue(oIv.isPresent());
-//        assertEquals("Q428160", oIv.get());
+//        assertEquals("Q428160", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
 //        authorImageFile = author.getImage(context, 0).orElse(null);
 //        assertNotNull(authorImageFile);
@@ -564,7 +533,7 @@ class ParseTest
 
         assertEquals("pl", book.getString(DBKey.BOOK.LANGUAGE, null));
 
-        assertEquals("3779215", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL));
+        assertEquals("3779215", book.requireIdentifierValue(Identifier.SID_BIBLIOTECE_PL).getSid());
 
         final String description = book.getString(DBKey.BOOK.DESCRIPTION, null);
         assertNotNull(description);
@@ -621,7 +590,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(8, authors.size());
 
-        Optional<String> oIv;
         Author author;
         final File authorImageFile;
         p = 0;
@@ -631,9 +599,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1942-01-08", author.getBirthDate().orElse(null));
         assertEquals("2018-03-14", author.getDeathDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q17714", oIv.get());
+        assertEquals("Q17714", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         authorImageFile = author.getImage(context, 0).orElse(null);
         assertNotNull(authorImageFile);
@@ -644,18 +610,14 @@ class ParseTest
         assertEquals("Marek", author.getGivenNames());
         assertEquals(AuthorRole.WRITER | AuthorRole.TRANSLATOR, author.getRole());
         assertEquals("1955-01-01", author.getBirthDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q122943159", oIv.get());
+        assertEquals("Q122943159", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(p++);
         assertEquals("Krajewski", author.getFamilyName());
         assertEquals("Artur", author.getGivenNames());
         assertEquals(AuthorRole.NARRATOR, author.getRole());
         assertEquals("1968-08-04", author.getBirthDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q9160680", oIv.get());
+        assertEquals("Q9160680", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(p++);
         assertEquals("Plewako-Szczerbiński", author.getFamilyName());
@@ -667,35 +629,27 @@ class ParseTest
         assertEquals("Krzysztof", author.getGivenNames());
         assertEquals(AuthorRole.NARRATOR, author.getRole());
         assertEquals("1978-01-09", author.getBirthDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q11749718", oIv.get());
+        assertEquals("Q11749718", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(p++);
         assertEquals("Hawking", author.getFamilyName());
         assertEquals("Lucy", author.getGivenNames());
         assertEquals(AuthorRole.AFTERWORD, author.getRole());
         assertEquals("1969-11-02", author.getBirthDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q2209781", oIv.get());
+        assertEquals("Q2209781", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(p++);
         assertEquals("Thorne", author.getFamilyName());
         assertEquals("Kip S.", author.getGivenNames());
         assertEquals(AuthorRole.INTRODUCTION, author.getRole());
         assertEquals("1940-06-01", author.getBirthDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q323320", oIv.get());
+        assertEquals("Q323320", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(p++);
         assertEquals("Redmayne", author.getFamilyName());
         assertEquals("Eddie", author.getGivenNames());
         assertEquals(AuthorRole.FOREWORD, author.getRole());
         assertEquals("1982-01-06", author.getBirthDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q28288", oIv.get());
+        assertEquals("Q28288", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
     }
 }

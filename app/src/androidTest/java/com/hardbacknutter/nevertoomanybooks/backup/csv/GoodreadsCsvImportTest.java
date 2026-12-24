@@ -171,7 +171,8 @@ class GoodreadsCsvImportTest
             assertEquals("1972", book.getString(DBKey.FIRST_PUBLICATION_DATE, null));
             assertEquals("2020-06-05 00:00:00", book.getString(DBKey.DATE_ADDED__UTC, null));
 
-            assertEquals("8998451", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+            assertEquals("8998451",
+                         book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
             final List<Publisher> allPublishers = book.getPublishers();
             assertEquals(1, allPublishers.size());
@@ -225,7 +226,8 @@ class GoodreadsCsvImportTest
             assertEquals("my own notes on this book\n\nOn my todo list",
                          book.getString(DBKey.BOOK.PERSONAL_NOTES, null));
 
-            assertEquals("20518872", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+            assertEquals("20518872",
+                         book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
             final List<Publisher> allPublishers = book.getPublishers();
             assertEquals(1, allPublishers.size());

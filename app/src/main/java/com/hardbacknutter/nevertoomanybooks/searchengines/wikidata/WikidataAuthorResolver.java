@@ -142,7 +142,8 @@ public final class WikidataAuthorResolver
                            @NonNull final Author author)
             throws SearchException, CredentialsException {
         final Author found;
-        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
+        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA)
+                                           .map(Identifier.Value::getSid);
         if (oIv.isPresent()) {
             found = searchBySid(oIv.get());
             if (found != null) {

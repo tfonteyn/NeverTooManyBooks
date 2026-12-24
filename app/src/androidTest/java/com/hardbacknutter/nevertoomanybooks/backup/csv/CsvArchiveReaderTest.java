@@ -266,7 +266,8 @@ class CsvArchiveReaderTest
         assertEquals("Fearsome giants, magic spells, ...", book.getString(DBKey.BOOK.DESCRIPTION, null));
         assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2017-12-21 16:38:57", book.getString(DBKey.DATE_ADDED__UTC, null));
-        assertEquals("1294006", book.requireIdentifierValue(Identifier.SID_GOODREADS));
+        assertEquals("1294006",
+                     book.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
         assertEquals("2017-12-21 16:38:57", book.getString(DBKey.DATE_LAST_UPDATED__UTC, null));
         assertEquals("e9787a594f11549db20f163db56a3ec9", book.getString(DBKey.BOOK.BOOK_UUID, null));
 

@@ -131,7 +131,8 @@ public final class IsfdbAuthorResolver
             throws SearchException, CredentialsException {
 
         final Author found;
-        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_ISFDB);
+        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_ISFDB)
+                                           .map(Identifier.Value::getSid);
         if (oIv.isPresent()) {
             found = searchBySid(context, oIv.get());
             if (found != null) {

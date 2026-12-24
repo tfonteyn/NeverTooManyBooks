@@ -465,7 +465,8 @@ public class EditBookTocFragment
     @SuppressWarnings("MethodOnlyUsedFromInnerClass")
     private void searchIsfdb() {
         final Book book = vm.getBook();
-        final Optional<String> isfdbId = book.getIdentifierValue(Identifier.SID_ISFDB);
+        final Optional<String> isfdbId = book.getIdentifierValue(Identifier.SID_ISFDB)
+                                             .map(Identifier.Value::getSid);
         if (isfdbId.isPresent()) {
             Snackbar.make(vb.getRoot(), R.string.progress_msg_connecting,
                           Snackbar.LENGTH_LONG).show();

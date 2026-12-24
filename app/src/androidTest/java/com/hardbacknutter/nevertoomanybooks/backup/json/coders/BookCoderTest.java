@@ -156,8 +156,10 @@ class BookCoderTest
         assertEquals(2, list.size());
 
         final Book decodedBook = bookCoder.decode(encodedBook);
-        assertEquals("1234", decodedBook.requireIdentifierValue(Identifier.SID_GOODREADS));
-        assertEquals("ol123", decodedBook.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY));
+        assertEquals("1234",
+                     decodedBook.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("ol123",
+                     decodedBook.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
     }
 
     @Test

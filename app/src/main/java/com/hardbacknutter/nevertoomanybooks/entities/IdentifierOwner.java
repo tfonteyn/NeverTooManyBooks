@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -96,10 +96,9 @@ public interface IdentifierOwner {
      * @return a valid, non-empty value
      */
     @NonNull
-    default Optional<String> getIdentifierValue(@NonNull final String key) {
+    default Optional<Identifier.Value> getIdentifierValue(@NonNull final String key) {
         return getIdentifiers().stream()
                                .filter(iv -> iv.getKey().equals(key))
-                               .map(Identifier.Value::getSid)
                                .findAny();
     }
 
@@ -113,7 +112,7 @@ public interface IdentifierOwner {
      * @throws IllegalArgumentException if not found, which indicates a bug
      */
     @NonNull
-    default String requireIdentifierValue(@NonNull final String key) {
+    default Identifier.Value requireIdentifierValue(@NonNull final String key) {
         return getIdentifierValue(key)
                 .orElseThrow(() -> new IllegalArgumentException("Missing Identifier: " + key));
     }

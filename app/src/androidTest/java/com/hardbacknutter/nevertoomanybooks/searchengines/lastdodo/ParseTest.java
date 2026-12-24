@@ -99,7 +99,7 @@ class ParseTest
 
         assertEquals("De 37ste parallel", book.getString(DBKey.TITLE, null));
         assertEquals("9789463064385", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("7323911", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL));
+        assertEquals("7323911", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
 
         assertEquals("2018", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
@@ -123,7 +123,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Hauteville House", series.getTitle());
         assertEquals("14", series.getNumber());
-        assertEquals("16030", series.getIdentifierValue(Identifier.SID_LAST_DODO_NL).orElse(null));
+        assertEquals("16030", series.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -226,7 +226,7 @@ class ParseTest
 
         assertEquals("Schoot der aarde", book.getString(DBKey.TITLE, null));
         assertEquals("9789463943109", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("8838967", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL));
+        assertEquals("8838967", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
 
         assertEquals("2021", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("64", book.getString(DBKey.BOOK.PAGES, null));
@@ -302,7 +302,7 @@ class ParseTest
 
         assertEquals("Sioban", book.getString(DBKey.TITLE, null));
         assertEquals("2871290733", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("37600", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL));
+        assertEquals("37600", book.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
 
         assertEquals("1993", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
@@ -326,7 +326,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("De Klaagzang van de verloren gewesten", series.getTitle());
         assertEquals("1|a", series.getNumber());
-        assertEquals("11953", series.getIdentifierValue(Identifier.SID_LAST_DODO_NL).orElse(null));
+        assertEquals("11953", series.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);

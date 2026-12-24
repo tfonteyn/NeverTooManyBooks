@@ -204,7 +204,7 @@ class CollectionFormUploader {
                           @NonNull final StripInfoCollectionData collectionData)
             throws IOException, IllegalArgumentException, StorageException {
 
-        final String externalId = book.requireIdentifierValue(Identifier.SID_STRIP_INFO);
+        final String externalId = book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid();
 
         final long collectionId = collectionData.getCollectionId();
         if (collectionId == 0) {
@@ -247,7 +247,7 @@ class CollectionFormUploader {
     public void send(@NonNull final Book book)
             throws IOException, IllegalArgumentException {
 
-        final String externalId = book.requireIdentifierValue(Identifier.SID_STRIP_INFO);
+        final String externalId = book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid();
         final StripInfoCollectionData collectionData =
                 book.getStripInfoCollectionData().orElseGet(StripInfoCollectionData::new);
 
@@ -324,7 +324,7 @@ class CollectionFormUploader {
     public void delete(@NonNull final Book book)
             throws IOException, IllegalArgumentException, StorageException {
 
-        final String externalId = book.requireIdentifierValue(Identifier.SID_STRIP_INFO);
+        final String externalId = book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid();
         final StripInfoCollectionData collectionData =
                 book.getStripInfoCollectionData().orElse(null);
         // Sanity check
@@ -382,7 +382,7 @@ class CollectionFormUploader {
                                   @NonNull final String mode)
             throws IOException, IllegalArgumentException {
 
-        final String externalId = book.requireIdentifierValue(Identifier.SID_STRIP_INFO);
+        final String externalId = book.requireIdentifierValue(Identifier.SID_STRIP_INFO).getSid();
 
         final long collectionId = collectionData.getCollectionId();
         if (collectionId == 0) {

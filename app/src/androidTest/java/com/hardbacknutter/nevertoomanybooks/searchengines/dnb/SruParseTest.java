@@ -95,7 +95,7 @@ class SruParseTest
 
         assertEquals("Nemesis", book.getString(DBKey.TITLE, null));
         assertEquals("9783453321892", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("1254682597", book.requireIdentifierValue(Identifier.SID_DNB));
+        assertEquals("1254682597", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
 
         assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2023-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -122,13 +122,13 @@ class SruParseTest
         assertEquals("Asimov", author.getFamilyName());
         assertEquals("Isaac", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-        assertEquals("118646109", author.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("118646109", author.requireIdentifierValue(Identifier.SID_DNB).getSid());
 
         author = authors.get(1);
         assertEquals("Holicki", author.getFamilyName());
         assertEquals("Irene", author.getGivenNames());
         assertEquals(AuthorRole.TRANSLATOR, author.getRole());
-        assertEquals("133558215", author.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("133558215", author.requireIdentifierValue(Identifier.SID_DNB).getSid());
 
         final List<Series> series = book.getSeries();
         assertNotNull(series);
@@ -161,7 +161,7 @@ class SruParseTest
         assertEquals("Totholz: was vergraben ist, ist nicht vergessen",
                      book.getString(DBKey.TITLE, null));
         assertEquals("9783426226681", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("1308358113", book.requireIdentifierValue(Identifier.SID_DNB));
+        assertEquals("1308358113", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
 
         assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2024-06", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -215,7 +215,7 @@ class SruParseTest
 
         assertEquals("Teurer Sieg", book.getString(DBKey.TITLE, null));
         assertEquals("9783734163296", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("1272077195", book.requireIdentifierValue(Identifier.SID_DNB));
+        assertEquals("1272077195", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
 
         assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2023", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -281,8 +281,8 @@ class SruParseTest
         assertEquals("Die Grimm Brothers: Eine Lucky-Luke-Hommage von Flix und Reinhard Kleist",
                      book.getString(DBKey.TITLE, null));
         assertEquals("9783770411849", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("1380522498", book.requireIdentifierValue(Identifier.SID_DNB));
-        assertEquals("1548399680", book.requireIdentifierValue(Identifier.SID_OCLC));
+        assertEquals("1380522498", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
+        assertEquals("1548399680", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
 
         assertEquals("ger", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("2026", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
@@ -312,10 +312,10 @@ class SruParseTest
         assertEquals("", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1976", author.getBirthDate().orElse(null));
-        assertEquals("128409142", author.getIdentifierValue(Identifier.SID_DNB).orElse(null));
-        assertEquals("128409142", author.getIdentifierValue("de-588").orElse(null));
-        assertEquals("0000000368558513", author.getIdentifierValue(Identifier.SID_ISNI).orElse(null));
-        assertEquals("Q114237", author.getIdentifierValue(Identifier.SID_WIKIDATA).orElse(null));
+        assertEquals("128409142", author.requireIdentifierValue(Identifier.SID_DNB).getSid());
+        assertEquals("128409142", author.requireIdentifierValue("de-588").getSid());
+        assertEquals("0000000368558513", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("Q114237", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         final Author realAuthor = author.getRealAuthor();
         assertNotNull(realAuthor);
@@ -323,8 +323,8 @@ class SruParseTest
         assertEquals("Felix", realAuthor.getGivenNames());
         assertEquals("1976", realAuthor.getBirthDate().orElse(null));
         assertEquals(AuthorRole.UNKNOWN, realAuthor.getRole());
-        assertEquals("1216065012", realAuthor.getIdentifierValue(Identifier.SID_DNB).orElse(null));
-        assertEquals("1216065012", realAuthor.getIdentifierValue("de-588").orElse(null));
+        assertEquals("1216065012", realAuthor.requireIdentifierValue(Identifier.SID_DNB).getSid());
+        assertEquals("1216065012", realAuthor.requireIdentifierValue("de-588").getSid());
 
         author = authors.get(1);
         assertEquals("Kleist", author.getFamilyName());
@@ -332,9 +332,9 @@ class SruParseTest
         // This is incorrect, but its what the site return.
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1970-02-11", author.getBirthDate().orElse(null));
-        assertEquals("120643480", author.getIdentifierValue(Identifier.SID_DNB).orElse(null));
-        assertEquals("120643480", author.getIdentifierValue("de-588").orElse(null));
-        assertEquals("0000000116350679", author.getIdentifierValue(Identifier.SID_ISNI).orElse(null));
+        assertEquals("120643480", author.requireIdentifierValue(Identifier.SID_DNB).getSid());
+        assertEquals("120643480", author.requireIdentifierValue("de-588").getSid());
+        assertEquals("0000000116350679", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         final List<String> covers = CoverFileSpecArray.getList(book, 0);
         assertNotNull(covers);

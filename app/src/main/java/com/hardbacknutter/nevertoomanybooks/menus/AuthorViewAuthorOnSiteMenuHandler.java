@@ -60,6 +60,7 @@ public class AuthorViewAuthorOnSiteMenuHandler
     @Override
     Optional<String> getSid(@NonNull final Author data,
                             @NonNull final String key) {
-        return data.getIdentifierValue(key);
+        return data.getIdentifierValue(key)
+                   .map(Identifier.Value::getSid);
     }
 }

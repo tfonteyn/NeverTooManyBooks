@@ -85,19 +85,19 @@ class IisnParseTest
         assertEquals("digest size", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("0024984X", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("Q937202", book.getIdentifierValue(Identifier.SID_WIKIDATA).orElse(null));
-        assertEquals("179825835", book.getIdentifierValue(Identifier.SID_VIAF).orElse(null));
-        assertEquals("20325", book.getIdentifierValue(Identifier.SID_ISFDB).orElse(null));
-        assertEquals("4678619-3", book.getIdentifierValue(Identifier.SID_DNB).orElse(null));
-        assertEquals("n80014289", book.getIdentifierValue(Identifier.SID_LCCN).orElse(null));
-        assertEquals("18737979", book.getIdentifierValue(Identifier.SID_OCLC).orElse(null));
+        assertEquals("Q937202", book.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("179825835", book.requireIdentifierValue(Identifier.SID_VIAF).getSid());
+        assertEquals("20325", book.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
+        assertEquals("4678619-3", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
+        assertEquals("n80014289", book.requireIdentifierValue(Identifier.SID_LCCN).getSid());
+        assertEquals("18737979", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
         // and many more...
 
         final List<Series> seriesList = book.getSeries();
         assertEquals(1, seriesList.size());
         final Series series = seriesList.get(0);
         assertEquals("The Magazine of Fantasy & Science Fiction", series.getTitle());
-        assertEquals("0024984X", series.getIdentifierValue(Identifier.SID_ISSN).orElse(null));
+        assertEquals("0024984X", series.requireIdentifierValue(Identifier.SID_ISSN).getSid());
 
         final PublicationFrequency frequency = series.getPublicationFrequency();
         assertNotNull(frequency);
@@ -130,17 +130,17 @@ class IisnParseTest
         assertEquals("tabloid", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("02613077", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("Q11148", book.getIdentifierValue(Identifier.SID_WIKIDATA).orElse(null));
+        assertEquals("Q11148", book.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
         // the -X is a checksum, but dbn.de accepts that just fine
-        assertEquals("4158503-3", book.getIdentifierValue(Identifier.SID_DNB).orElse(null));
-        assertEquals("60623878", book.getIdentifierValue(Identifier.SID_OCLC).orElse(null));
+        assertEquals("4158503-3", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
+        assertEquals("60623878", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
         // and many more...
 
         final List<Series> seriesList = book.getSeries();
         assertEquals(1, seriesList.size());
         final Series series = seriesList.get(0);
         assertEquals("The Guardian", series.getTitle());
-        assertEquals("02613077", series.getIdentifierValue(Identifier.SID_ISSN).orElse(null));
+        assertEquals("02613077", series.requireIdentifierValue(Identifier.SID_ISSN).getSid());
 
         final PublicationFrequency frequency = series.getPublicationFrequency();
         assertNotNull(frequency);
@@ -178,16 +178,16 @@ class IisnParseTest
         assertEquals("eng", book.getString(DBKey.BOOK.LANGUAGE, null));
         assertEquals("00280836", book.getString(DBKey.BOOK.ISBN, null));
 
-        assertEquals("Q180445", book.getIdentifierValue(Identifier.SID_WIKIDATA).orElse(null));
-        assertEquals("01586310", book.getIdentifierValue(Identifier.SID_OCLC).orElse(null));
+        assertEquals("Q180445", book.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("01586310", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
         // the -X is a checksum, but dbn.de accepts that just fine
-        assertEquals("4499779-6", book.getIdentifierValue(Identifier.SID_DNB).orElse(null));
+        assertEquals("4499779-6", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
 
         final List<Series> seriesList = book.getSeries();
         assertEquals(1, seriesList.size());
         final Series series = seriesList.get(0);
         assertEquals("Nature", series.getTitle());
-        assertEquals("00280836", series.getIdentifierValue(Identifier.SID_ISSN).orElse(null));
+        assertEquals("00280836", series.requireIdentifierValue(Identifier.SID_ISSN).getSid());
 
         final PublicationFrequency frequency = series.getPublicationFrequency();
         assertNotNull(frequency);

@@ -90,7 +90,7 @@ class ParseTest
 
         assertEquals("Les soucoupes volantes", book.getString(DBKey.TITLE, null));
         assertNull(book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("18770", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE));
+        assertEquals("18770", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         assertEquals("1956-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
@@ -110,7 +110,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Blondin et Cirage", series.getTitle());
         assertEquals("9", series.getNumber());
-        assertEquals("2445", series.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("2445", series.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -122,7 +122,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER | AuthorRole.ARTIST, author.getRole());
         assertEquals("1914-01-13", author.getBirthDate().orElse(null));
         assertEquals("1980-06-19", author.getDeathDate().orElse(null));
-        assertEquals("367", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("367", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         author = author.getRealAuthor();
         assertNotNull(author);
@@ -131,7 +131,7 @@ class ParseTest
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
         assertEquals("1914-01-13", author.getBirthDate().orElse(null));
         assertEquals("1980-06-19", author.getDeathDate().orElse(null));
-        assertEquals("367", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("367", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         List<String> covers;
@@ -178,7 +178,7 @@ class ParseTest
 
         assertEquals("Les soucoupes volantes", book.getString(DBKey.TITLE, null));
         assertEquals("280010578X", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("9318", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE));
+        assertEquals("9318", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         assertEquals("1978-01", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
@@ -198,7 +198,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Blondin et Cirage", series.getTitle());
         assertEquals("a1978/01", series.getNumber());
-        assertEquals("2445", series.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("2445", series.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -210,7 +210,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER | AuthorRole.ARTIST, author.getRole());
         assertEquals("1914-01-13", author.getBirthDate().orElse(null));
         assertEquals("1980-06-19", author.getDeathDate().orElse(null));
-        assertEquals("367", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("367", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         author = author.getRealAuthor();
         assertNotNull(author);
@@ -219,7 +219,7 @@ class ParseTest
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
         assertEquals("1914-01-13", author.getBirthDate().orElse(null));
         assertEquals("1980-06-19", author.getDeathDate().orElse(null));
-        assertEquals("367", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("367", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         author = authors.get(1);
         assertEquals("Roque", author.getFamilyName());
@@ -227,7 +227,7 @@ class ParseTest
         assertEquals("1936-04-12", author.getBirthDate().orElse(null));
         assertEquals("2006-07-27", author.getDeathDate().orElse(null));
         assertEquals(AuthorRole.CONTRIBUTOR, author.getRole());
-        assertEquals("32388", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("32388", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         List<String> covers;
@@ -268,7 +268,7 @@ class ParseTest
 
         assertEquals("Dick Digger's Gold Mine", book.getString(DBKey.TITLE, null));
         assertEquals("9781849182089", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("227463", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE));
+        assertEquals("227463", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
         assertEquals("2014-08", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("Softcover", book.getString(DBKey.BOOK.FORMAT, null));
         assertEquals("48", book.getString(DBKey.BOOK.PAGES, null));
@@ -288,7 +288,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Lucky Luke", series.getTitle());
         assertEquals("48", series.getNumber());
-        assertEquals("23208", series.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("23208", series.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -300,7 +300,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER | AuthorRole.ARTIST | AuthorRole.COLORIST, author.getRole());
         assertEquals("1923-12-01", author.getBirthDate().orElse(null));
         assertEquals("2001-07-17", author.getDeathDate().orElse(null));
-        assertEquals("111", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("111", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
         assertTrue(author.getTmpPictureFileSpec().orElse("").endsWith("_bedetheque_111_0_.jpg"));
 
         author = author.getRealAuthor();
@@ -310,7 +310,7 @@ class ParseTest
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
         assertEquals("1923-12-01", author.getBirthDate().orElse(null));
         assertEquals("2001-07-17", author.getDeathDate().orElse(null));
-        assertEquals("111", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("111", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
         assertTrue(author.getTmpPictureFileSpec().orElse("").endsWith("_bedetheque_111_0_.jpg"));
     }
 
@@ -331,7 +331,7 @@ class ParseTest
 
         assertEquals("La grande terre", book.getString(DBKey.TITLE, null));
         assertEquals("2840557428", book.getString(DBKey.BOOK.ISBN, null));
-        assertEquals("19401", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE));
+        assertEquals("19401", book.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         assertEquals("2002-10", book.getString(DBKey.BOOK.PUBLICATION_DATE, null));
         assertEquals("Hardcover", book.getString(DBKey.BOOK.FORMAT, null));
@@ -349,7 +349,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Le Fond du monde", series.getTitle());
         assertEquals("6", series.getNumber());
-        assertEquals("1699", series.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("1699", series.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -359,25 +359,25 @@ class ParseTest
         assertEquals("Corbeyran", author.getFamilyName());
         assertEquals("Éric", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-        assertEquals("1494", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("1494", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         author = authors.get(1);
         assertEquals("Falque", author.getFamilyName());
         assertEquals("Denis", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
-        assertEquals("301", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("301", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         author = authors.get(2);
         assertEquals("Araldi", author.getFamilyName());
         assertEquals("Christophe", author.getGivenNames());
         assertEquals(AuthorRole.COLORIST, author.getRole());
-        assertEquals("1346", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("1346", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         author = authors.get(3);
         assertEquals("Frémion", author.getFamilyName());
         assertEquals("Yves", author.getGivenNames());
         assertEquals(AuthorRole.FOREWORD, author.getRole());
-        assertEquals("4828", author.getIdentifierValue(Identifier.SID_BEDETHEQUE).orElse(null));
+        assertEquals("4828", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         List<String> covers;
