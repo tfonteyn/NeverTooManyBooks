@@ -60,7 +60,7 @@ public class ViewAuthorOnSiteMenuHandler
 
     @NonNull
     @Override
-    Optional<String> getSid(@NonNull final DataHolder data,
+    Optional<Identifier.Value> getSid(@NonNull final DataHolder data,
                             @NonNull final String key) {
         return DataHolderUtils.getSid(DBKey.FK_AUTHOR, data, key);
     }

@@ -309,9 +309,9 @@ public final class DataHolderUtils {
      * @return a sid
      */
     @NonNull
-    public static Optional<String> getSid(@NonNull final String fk,
-                                          @NonNull final DataHolder dataHolder,
-                                          @NonNull final String identifierKey) {
+    public static Optional<Identifier.Value> getSid(@NonNull final String fk,
+                                                    @NonNull final DataHolder dataHolder,
+                                                    @NonNull final String identifierKey) {
 
         // The cursor REFERENCES a book, or an author
         // This is the common case used by the BoB
@@ -343,8 +343,7 @@ public final class DataHolderUtils {
 
         // If the row IS an object holding identifiers
         if (dataHolder instanceof IdentifierOwner) {
-            return ((IdentifierOwner) dataHolder).getIdentifierValue(identifierKey)
-                                                 .map(Identifier.Value::getSid);
+            return ((IdentifierOwner) dataHolder).getIdentifierValue(identifierKey);
         }
 
         // Paranoia... DO NOT throw here; Not entirely sure if we can never get here...

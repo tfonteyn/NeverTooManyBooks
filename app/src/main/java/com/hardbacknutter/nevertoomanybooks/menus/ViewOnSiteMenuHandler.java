@@ -72,8 +72,8 @@ abstract class ViewOnSiteMenuHandler<T>
     abstract List<Identifier.Value> getSids(@NonNull T data);
 
     @NonNull
-    abstract Optional<String> getSid(@NonNull T data,
-                                     @NonNull String key);
+    abstract Optional<Identifier.Value> getSid(@NonNull T data,
+                                               @NonNull String key);
 
     @Override
     public void onCreateMenu(@NonNull final Context context,
@@ -155,7 +155,7 @@ abstract class ViewOnSiteMenuHandler<T>
             return false;
         }
 
-        final Optional<String> oSid = getSid(data, kat.key);
+        final Optional<String> oSid = getSid(data, kat.key).map(Identifier.Value::getSid);
         // Sanity check, it should be there!
         if (oSid.isEmpty()) {
             return false;

@@ -77,9 +77,9 @@ public class ViewBookOnSiteMenuHandler
 
     @NonNull
     @Override
-    Optional<String> getSid(@NonNull final DataHolder data,
+    Optional<Identifier.Value> getSid(@NonNull final DataHolder data,
                             @NonNull final String key) {
-        final Optional<String> oSid = DataHolderUtils.getSid(DBKey.FK_BOOK, data, key);
+        final Optional<Identifier.Value> oSid = DataHolderUtils.getSid(DBKey.FK_BOOK, data, key);
         if (oSid.isPresent()) {
             return oSid;
         }
