@@ -97,7 +97,7 @@ public class IdentifierDaoImpl
 
     public static void doInsert(@NonNull final SQLiteDatabase db,
                                 @NonNull final Collection<Identifier> identifierList)
-        throws SQLException {
+            throws SQLException {
         // This method must run on API 26: Use a simple INSERT, and not the UPSERT!
         try (ExtSQLiteStatement stmt = new ExtSQLiteStatement(db.compileStatement(Sql.INSERT))) {
             for (final Identifier identifier : identifierList) {
@@ -181,35 +181,43 @@ public class IdentifierDaoImpl
     }
 
     /**
+     * Restore the builtin identifiers. This will also create a new ones added later.
+     * <p>
      * KEEP IN SYNC WITH onPostCreate.
+     * <p>
+     * FIXME: this is a hack... see {@link #restore(Context)} with duplicate code.
+     *
+     * @param db   Underlying database
+     * @param identifierList to restore
      *
      * @see #onPostCreate(Context, SQLiteDatabase)
      */
-    @Override
-    public void restore(@NonNull final Context context) {
-        final Collection<Identifier> identifierList = Identifier.createInitialList(context);
-        Synchronizer.SyncLock txLock = null;
+    public static void restore(@NonNull final SQLiteDatabase db,
+                               @NonNull final Collection<Identifier> identifierList) {
         try {
             if (!db.inTransaction()) {
-                txLock = db.beginTransaction(true);
+                db.beginTransaction();
             }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                restoreApi30(identifierList);
-            } else {
-                restoreApi26(identifierList);
-            }
-            if (txLock != null) {
-                db.setTransactionSuccessful();
-            }
+            doRestore(db, identifierList);
+            db.setTransactionSuccessful();
+
         } finally {
-            if (txLock != null) {
-                db.endTransaction(txLock);
-            }
+            db.endTransaction();
+        }
+    }
+
+    private static void doRestore(@NonNull final SQLiteDatabase db,
+                                  @NonNull final Collection<Identifier> identifierList) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            restoreApi30(db, identifierList);
+        } else {
+            restoreApi26(db, identifierList);
         }
     }
 
     @RequiresApi(Build.VERSION_CODES.R)
-    private void restoreApi30(@NonNull final Collection<Identifier> identifierList)
+    private static void restoreApi30(@NonNull final SQLiteDatabase db,
+                                     @NonNull final Collection<Identifier> identifierList)
             throws SQLException {
 
         if (BuildConfig.DEBUG /* always */) {
@@ -218,14 +226,16 @@ public class IdentifierDaoImpl
             }
         }
 
-        try (SynchronizedStatement stmt = db.compileStatement(Sql.INSERT_BUILTIN)) {
+        try (ExtSQLiteStatement stmt = new ExtSQLiteStatement(
+                db.compileStatement(Sql.INSERT_BUILTIN))) {
             for (final Identifier identifier : identifierList) {
                 doInsert(identifier, stmt);
             }
         }
     }
 
-    private void restoreApi26(@NonNull final Collection<Identifier> identifierList)
+    private static void restoreApi26(@NonNull final SQLiteDatabase db,
+                                     @NonNull final Collection<Identifier> identifierList)
             throws SQLException {
 
         if (BuildConfig.DEBUG /* always */) {
@@ -235,10 +245,12 @@ public class IdentifierDaoImpl
         }
 
         long iId;
-        try (SynchronizedStatement stmtFindByKey = db.compileStatement(
-                Sql.FIND_ID_BY_KEY_AND_ENTITY_TYPE);
-             SynchronizedStatement stmtInsert = db.compileStatement(Sql.INSERT);
-             SynchronizedStatement stmtUpdate = db.compileStatement(Sql.UPDATE)) {
+        try (ExtSQLiteStatement stmtFindByKey = new ExtSQLiteStatement(db.compileStatement(
+                    Sql.FIND_ID_BY_KEY_AND_ENTITY_TYPE));
+             ExtSQLiteStatement stmtInsert = new ExtSQLiteStatement(db.compileStatement(
+                     Sql.INSERT));
+             ExtSQLiteStatement stmtUpdate = new ExtSQLiteStatement(db.compileStatement(
+                     Sql.UPDATE))) {
 
             for (final Identifier identifier : identifierList) {
                 // do we have this Key/EntityType?
@@ -258,6 +270,39 @@ public class IdentifierDaoImpl
                     identifier.setId(iId);
                     doUpdate(identifier, stmtUpdate);
                 }
+            }
+        }
+    }
+
+    /**
+     * Restore the builtin identifiers. This will also create a new ones added later.
+     * <p>
+     * KEEP IN SYNC WITH onPostCreate.
+     * <p>
+     * FIXME: this is a hack... see {@link #restore(SQLiteDatabase, Collection)}
+     *  with duplicate code.
+     *
+     * @param context Current context
+     *
+     * @see #onPostCreate(Context, SQLiteDatabase)
+     */
+    @Override
+    public void restore(@NonNull final Context context) {
+        final Collection<Identifier> identifierList = Identifier.createInitialList(context);
+        Synchronizer.SyncLock txLock = null;
+
+        final SQLiteDatabase sqLiteDatabase = db.getSQLiteDatabase();
+        try {
+            if (!db.inTransaction()) {
+                txLock = db.beginTransaction(true);
+            }
+            doRestore(sqLiteDatabase, identifierList);
+            if (txLock != null) {
+                db.setTransactionSuccessful();
+            }
+        } finally {
+            if (txLock != null) {
+                db.endTransaction(txLock);
             }
         }
     }

@@ -224,6 +224,10 @@ public class IdentifierMigration {
         IdentifierDaoImpl.doUpdate(db, list);
     }
 
+    void restorePredefined() {
+        IdentifierDaoImpl.restore(db, predefined);
+    }
+
     /**
      * Get all rows from the Identifier table as a map.
      * key:   identifier key

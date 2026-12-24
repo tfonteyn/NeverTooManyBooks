@@ -205,7 +205,7 @@ public class ExtSQLiteStatement
      *
      * @throws SQLException on unexpected failures
      */
-    protected long simpleQueryForLongOrZero()
+    public long simpleQueryForLongOrZero()
             throws SQLException {
         try {
             return simpleQueryForLong();

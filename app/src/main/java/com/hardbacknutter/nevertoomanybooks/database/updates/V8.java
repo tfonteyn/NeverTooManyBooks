@@ -332,5 +332,7 @@ class V8 {
                   + " AND " + DBKey.CALIBRE.CUSTOM_FIELD.TYPE + "='text'", null);
         db.delete(TBL_CALIBRE_CUSTOM_FIELDS.getName(),
                   DBKey.CALIBRE.CUSTOM_FIELD.NAME + "='#date_read'", null);
+
+        identifierMigration.restorePredefined();
     }
 }
