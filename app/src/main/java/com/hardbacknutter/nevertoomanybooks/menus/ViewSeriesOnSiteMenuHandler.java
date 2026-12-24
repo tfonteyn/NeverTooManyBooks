@@ -21,6 +21,7 @@ package com.hardbacknutter.nevertoomanybooks.menus;
 
 import androidx.annotation.NonNull;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
 
@@ -46,7 +47,8 @@ public class ViewSeriesOnSiteMenuHandler
      * Constructor.
      */
     public ViewSeriesOnSiteMenuHandler() {
-        super(Identifier.EntityType.Series, R.id.SUBMENU_VIEW_SERIES_ON_SITE, 0);
+        super(EnumSet.of(Identifier.EntityType.Series),
+              R.id.SUBMENU_VIEW_SERIES_ON_SITE, 0);
     }
 
     @NonNull

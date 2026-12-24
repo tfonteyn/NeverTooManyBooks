@@ -21,6 +21,7 @@ package com.hardbacknutter.nevertoomanybooks.menus;
 
 import androidx.annotation.NonNull;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
 
@@ -45,7 +46,8 @@ public class ViewBookOnSiteMenuHandler
      * Constructor.
      */
     public ViewBookOnSiteMenuHandler() {
-        super(Identifier.EntityType.Book, R.id.SUBMENU_VIEW_BOOK_ON_SITE, R.id.MENU_GROUP_BOOK);
+        super(EnumSet.of(Identifier.EntityType.Book, Identifier.EntityType.Work),
+              R.id.SUBMENU_VIEW_BOOK_ON_SITE, R.id.MENU_GROUP_BOOK);
     }
 
     @NonNull

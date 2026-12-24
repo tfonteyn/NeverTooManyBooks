@@ -32,11 +32,12 @@ import android.view.View;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.Set;
 
 import com.hardbacknutter.nevertoomanybooks.R;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
@@ -46,10 +47,10 @@ import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 abstract class ViewOnSiteMenuHandler<T>
         implements MenuHandler<T> {
 
-    private final Map<Integer, String> menuIds = new HashMap<>();
+    private final Map<Integer, KeyAndType> menuIds = new HashMap<>();
 
     @NonNull
-    private final Identifier.EntityType entityType;
+    private final Set<Identifier.EntityType> entityTypes;
     @IdRes
     private final int subMenuResId;
     @IdRes
@@ -57,10 +58,10 @@ abstract class ViewOnSiteMenuHandler<T>
 
     private final IdentifierDao dao;
 
-    ViewOnSiteMenuHandler(@NonNull final Identifier.EntityType entityType,
+    ViewOnSiteMenuHandler(@NonNull final Set<Identifier.EntityType> entityTypes,
                           @IdRes final int subMenuResId,
                           @IdRes final int menuGroupResId) {
-        this.entityType = entityType;
+        this.entityTypes = entityTypes;
         this.subMenuResId = subMenuResId;
         this.menuGroupResId = menuGroupResId;
 
@@ -109,19 +110,26 @@ abstract class ViewOnSiteMenuHandler<T>
         menuIds.clear();
         parent.clear();
 
+        final List<Identifier> validIdentifiers = new ArrayList<>();
         // add to the menu if the Identifier has a valid url
-        final List<Identifier> validIdentifiers =
-                getSids(data).stream()
-                             .map(Identifier.Value::getKey)
-                             .map(key -> dao.find(key, entityType))
-                             .flatMap(Optional::stream)
-                             .filter(id -> id.getRawUri().isPresent())
-                             .collect(Collectors.toList());
+        for (final Identifier.Value iv : getSids(data)) {
+            final String key = iv.getKey();
+            for (final Identifier.EntityType type : entityTypes) {
+                final Optional<Identifier> optId = dao.find(key, type);
+                if (optId.isPresent()) {
+                    final Identifier id = optId.get();
+                    if (id.getRawUri().isPresent()) {
+                        validIdentifiers.add(id);
+                    }
+                }
+            }
+        }
 
         for (final Identifier identifier : validIdentifiers) {
-            // generate a random id, and map it to the key
+            // generate a random id, and map it to the key/EntityType
             final int menuItemId = View.generateViewId();
-            menuIds.put(menuItemId, identifier.getKey());
+            menuIds.put(menuItemId, new KeyAndType(identifier.getKey(),
+                                                   identifier.getEntityType()));
 
             final String menuTitle = context.getString(R.string.a_bracket_b_bracket,
                                                        identifier.getName(),
@@ -132,7 +140,7 @@ abstract class ViewOnSiteMenuHandler<T>
                   .setIcon(R.drawable.link_24px);
         }
 
-        final boolean visible = subMenuItem.getSubMenu().size() > 0;
+        final boolean visible = parent.size() > 0;
         subMenuItem.setVisible(visible);
     }
 
@@ -141,28 +149,41 @@ abstract class ViewOnSiteMenuHandler<T>
                                       @IdRes final int menuItemId,
                                       @NonNull final T data) {
 
-        final String key = menuIds.get(menuItemId);
-        if (key == null) {
+        final KeyAndType kat = menuIds.get(menuItemId);
+        if (kat == null) {
             // Not ours to handle
             return false;
         }
 
-        final Optional<String> oSid = getSid(data, key);
+        final Optional<String> oSid = getSid(data, kat.key);
         // Sanity check, it should be there!
         if (oSid.isEmpty()) {
             return false;
         }
 
         final Optional<Uri> oUri = dao
-                .find(key, entityType)
+                .find(kat.key, kat.entityType)
                 .flatMap(identifier -> identifier.getUri(oSid.get()))
                 .map(Uri::parse);
 
         // Sanity check, it should be there!
         if (oUri.isPresent()) {
-                context.startActivity(new Intent(Intent.ACTION_VIEW, oUri.get()));
-                return true;
+            context.startActivity(new Intent(Intent.ACTION_VIEW, oUri.get()));
+            return true;
         }
         return false;
+    }
+
+    private static final class KeyAndType {
+        @NonNull
+        final String key;
+        @NonNull
+        final Identifier.EntityType entityType;
+
+        private KeyAndType(@NonNull final String key,
+                           @NonNull final Identifier.EntityType entityType) {
+            this.key = key;
+            this.entityType = entityType;
+        }
     }
 }
