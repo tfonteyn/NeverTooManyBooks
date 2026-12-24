@@ -31,13 +31,16 @@ import com.hardbacknutter.nevertoomanybooks.entities.Book;
 import com.hardbacknutter.nevertoomanybooks.entities.DataHolder;
 import com.hardbacknutter.nevertoomanybooks.entities.DataHolderUtils;
 import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
-import com.hardbacknutter.nevertoomanybooks.entities.codes.ASIN;
 
 /**
  * Collects all {@link Identifier}s present
  * and builds/displays a menu suitable for a given {@link Book}.
  * <p>
  * We hide the entire submenu if there are none.
+ * <p>
+ * 2026-12-24: fixed the ASIN, but at the same time taking the decision
+ * that we don't want to support Amazon here. Hence, commenting the ASIN code out.
+ * Leaving it commented until/maybe users complain/ask for it.
  */
 public class ViewBookOnSiteMenuHandler
         extends ViewOnSiteMenuHandler<DataHolder> {
@@ -54,29 +57,42 @@ public class ViewBookOnSiteMenuHandler
     List<Identifier.Value> getSids(@NonNull final DataHolder data) {
         final List<Identifier.Value> ivs = DataHolderUtils.getSids(DBKey.FK_BOOK, data);
 
-        // The code below sole goal is to check for, or try to construct an ASIN
-        // and add it as-needed/if-possible to the list of identifier values.
-
-        // If we already have an ASIN, return all Identifiers now.
-        if (ivs.stream().map(Identifier.Value::getKey).anyMatch(Identifier.SID_ASIN::equals)) {
-            return ivs;
-        }
-
-        // See if we can derive the ASIN from the ISBN
-        if (data.contains(DBKey.BOOK.ISBN)) {
-            final ASIN asin = new ASIN(data.getString(DBKey.BOOK.ISBN));
-            if (asin.isValid()) {
-                ivs.add(new Identifier.Value(Identifier.SID_ASIN, asin.asText()));
-            }
-        }
+//        // The goal is to check for, or try to construct an ASIN
+//        // and add it as-needed/if-possible to the list of identifier values.
+//
+//        // If we already have an ASIN, return all Identifiers now.
+//        if (ivs.stream().map(Identifier.Value::getKey).anyMatch(Identifier.SID_ASIN::equals)) {
+//            return ivs;
+//        }
+//
+//        // If possible, derive the ASIN from the ISBN and add it
+//        if (data.contains(DBKey.BOOK.ISBN)) {
+//            final ProductCode asin = new ASIN(data.getString(DBKey.BOOK.ISBN));
+//            if (asin.isValid()) {
+//                ivs.add(new Identifier.Value(Identifier.SID_ASIN, asin.asText()));
+//            }
+//        }
         return ivs;
-
     }
 
     @NonNull
     @Override
     Optional<String> getSid(@NonNull final DataHolder data,
                             @NonNull final String key) {
-        return DataHolderUtils.getSid(DBKey.FK_BOOK, data, key);
+        final Optional<String> oSid = DataHolderUtils.getSid(DBKey.FK_BOOK, data, key);
+        if (oSid.isPresent()) {
+            return oSid;
+        }
+
+//        // If a non-present ASIN was requested, generate it.
+//        // This will work as it already worked in getSids or we should
+//        // not get here with Identifier.SID_ASIN as the key.
+//        if (Identifier.SID_ASIN.equals(key) && data.contains(DBKey.BOOK.ISBN)) {
+//            final ProductCode asin = new ASIN(data.getString(DBKey.BOOK.ISBN));
+//            if (asin.isValid()) {
+//                return Optional.of(asin.asText());
+//            }
+//        }
+        return Optional.empty();
     }
 }
