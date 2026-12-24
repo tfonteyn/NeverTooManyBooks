@@ -1419,6 +1419,14 @@
     <string name="lbl_book">Book</string>
     <!-- Multiple Books. -->
     <string name="lbl_books">Books</string>
+
+    <!-- An author 'work'.
+         * i.e. the title of a book (or story) which can have multiple editions.
+         -->
+    <string name="lbl_work">Work</string>
+    <!-- Multiple author 'works'. See also lbl_work -->
+    <string name="lbl_works">Works</string>
+
     <!-- Generic label for the type of book (book, collection, anthology,...) -->
     <string name="lbl_book_type">Book type</string>
     <string name="lbl_book_type_book"

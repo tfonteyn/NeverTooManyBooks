@@ -124,16 +124,26 @@ public class IdentifiersEditorViewModel
         setModified();
     }
 
+    /**
+     * Count the number of entities (books, authors,...) which have the given Identifier defined.
+     *
+     * @param identifier to lookup
+     *
+     * @return count
+     *
+     * @throws IllegalArgumentException (debug) for an undefined EntityType
+     */
     int count(@NonNull final Identifier identifier) {
         switch (identifier.getEntityType()) {
             case Book:
+            case Work:
                 return bookIdentifierDao.countLinks(identifier);
             case Author:
                 return authorIdentifierDao.countLinks(identifier);
             case Series:
                 return seriesIdentifierDao.countLinks(identifier);
             default:
-                throw new IllegalArgumentException("TODO");
+                throw new IllegalArgumentException(identifier.getEntityType().toString());
         }
     }
 }

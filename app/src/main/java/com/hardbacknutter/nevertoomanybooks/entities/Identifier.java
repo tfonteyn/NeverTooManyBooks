@@ -618,9 +618,29 @@ public class Identifier
      */
     public enum EntityType
             implements Parcelable {
-        Book(0, R.string.lbl_books),
-        Author(1, R.string.lbl_authors),
-        Series(2, R.string.lbl_series_multiple);
+        /**
+         * A specific edition of a book.
+         * Relation: Book-Identifier.
+         */
+        Book(0, R.string.lbl_book),
+        /**
+         * An author.
+         * <p>
+         * Relation: Author-Identifier.
+         */
+        Author(1, R.string.lbl_author),
+        /**
+         * A Series.
+         * <p>
+         * Relation: Series-Identifier.
+         */
+        Series(2, R.string.lbl_series),
+        /**
+         * The title (i.e. 'work') of a book (or story) which can have multiple editions.
+         * <p>
+         * Relation: Book-Identifier.
+         */
+        Work(3, R.string.lbl_work);
 
         /** {@link Parcelable}. */
         public static final Creator<EntityType> CREATOR = new Creator<>() {
@@ -677,9 +697,9 @@ public class Identifier
             return id;
         }
 
-        @StringRes
-        public int getLabelResId() {
-            return labelResId;
+        @NonNull
+        public String getLabel(@NonNull final Context context) {
+            return context.getString(labelResId);
         }
 
 

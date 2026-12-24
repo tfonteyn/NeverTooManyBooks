@@ -50,7 +50,6 @@ import java.util.List;
 
 import com.hardbacknutter.nevertoomanybooks.BaseFragment;
 import com.hardbacknutter.nevertoomanybooks.R;
-import com.hardbacknutter.nevertoomanybooks.settings.SettingsOutput;
 import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.databinding.FragmentEditIdentifiersBinding;
 import com.hardbacknutter.nevertoomanybooks.databinding.RowEditIdentifierBinding;
@@ -61,6 +60,7 @@ import com.hardbacknutter.nevertoomanybooks.dialogs.entities.identifier.EditIden
 import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
 import com.hardbacknutter.nevertoomanybooks.fields.formatters.HtmlFormatter;
 import com.hardbacknutter.nevertoomanybooks.menus.MenuUtils;
+import com.hardbacknutter.nevertoomanybooks.settings.SettingsOutput;
 import com.hardbacknutter.nevertoomanybooks.widgets.adapters.OnRowClickListener;
 import com.hardbacknutter.nevertoomanybooks.widgets.adapters.RowViewHolder;
 import com.hardbacknutter.nevertoomanybooks.widgets.popupmenu.ExtMenuButton;
@@ -239,7 +239,7 @@ public class IdentifiersEditorFragment
      *
      * @param position the position of the item
      *
-     * @throws IllegalArgumentException (debug)
+     * @throws IllegalArgumentException (debug) for an undefined EntityType
      */
     private void deleteEntry(final int position) {
         final Identifier identifier = vm.getIdentifiers().get(position);
@@ -251,7 +251,8 @@ public class IdentifiersEditorFragment
         final int count = vm.count(identifier);
         final String msg;
         switch (identifier.getEntityType()) {
-            case Book: {
+            case Book:
+            case Work: {
                 msg = context.getString(
                         R.string.confirm_delete_identifier_from_x_books,
                         identifier.getName(),

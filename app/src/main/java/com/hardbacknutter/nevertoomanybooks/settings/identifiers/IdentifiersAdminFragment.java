@@ -20,6 +20,7 @@
 package com.hardbacknutter.nevertoomanybooks.settings.identifiers;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -28,7 +29,6 @@ import android.view.ViewGroup;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -103,8 +103,9 @@ public class IdentifiersAdminFragment
 
         //noinspection DataFlowIssue
         final boolean animationEnabled = Prefs.isAnimationEnabled(getContext());
+        //noinspection DataFlowIssue
         new TabLayoutMediator(tabPanel, viewPager, false, animationEnabled, (tab, position)
-                -> tab.setText(getString(tabAdapter.getTabTitle(position)))).attach();
+                -> tab.setText(tabAdapter.getTabTitle(getContext(), position))).attach();
     }
 
     /**
@@ -138,9 +139,10 @@ public class IdentifiersAdminFragment
             return IdentifiersEditorFragment.create(values[position]);
         }
 
-        @StringRes
-        int getTabTitle(final int position) {
-            return values[position].getLabelResId();
+        @NonNull
+        String getTabTitle(@NonNull final Context context,
+                           final int position) {
+            return values[position].getLabel(context);
         }
     }
 }

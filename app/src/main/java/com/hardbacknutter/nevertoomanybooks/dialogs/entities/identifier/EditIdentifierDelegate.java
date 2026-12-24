@@ -136,6 +136,8 @@ class EditIdentifierDelegate
         TilUtil.autoRemoveError(vb.identifierSiteUrl, vb.lblIdentifierSiteUrl);
         TilUtil.autoRemoveError(vb.identifierBookUri, vb.lblIdentifierUri);
 
+        // We only support the wikidata P/claim for authors.
+        // This is an arbitrary limitation for now.
         if (vm.getOriginal().getEntityType() == Identifier.EntityType.Author) {
             vb.identifierWikidataClaim.setVisibility(View.VISIBLE);
         } else {

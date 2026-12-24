@@ -125,7 +125,8 @@ abstract class ViewOnSiteMenuHandler<T>
 
             final String menuTitle = context.getString(R.string.a_bracket_b_bracket,
                                                        identifier.getName(),
-                                                       identifier.getKey());
+                                                       identifier.getEntityType()
+                                                                 .getLabel(context));
 
             parent.add(menuGroupResId, menuItemId, 0, menuTitle)
                   .setIcon(R.drawable.link_24px);
