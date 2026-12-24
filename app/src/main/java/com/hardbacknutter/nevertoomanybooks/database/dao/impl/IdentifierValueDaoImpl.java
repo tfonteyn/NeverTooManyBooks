@@ -187,8 +187,8 @@ public class IdentifierValueDaoImpl
 
     @Override
     @NonNull
-    public Optional<String> findSid(@NonNull final String key,
-                                    @IntRange(from = 1) final long fkId) {
+    public Optional<Identifier.Value> findSid(@NonNull final String key,
+                                              @IntRange(from = 1) final long fkId) {
 
         try (SynchronizedStatement stmt = db.compileStatement(
                 sql.FIND_SID_BY_FK_AND_IDENTIFIER_KEY)) {
@@ -198,7 +198,7 @@ public class IdentifierValueDaoImpl
             final String sid = stmt.simpleQueryForStringOrNull();
             // null check sure... the rest is paranoia
             if (sid != null && !sid.isEmpty() && !"0".equals(sid)) {
-                return Optional.of(sid);
+                return Optional.of(new Identifier.Value(key, sid));
             }
         }
         return Optional.empty();

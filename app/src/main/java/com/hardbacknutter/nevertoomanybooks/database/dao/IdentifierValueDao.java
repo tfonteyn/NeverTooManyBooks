@@ -55,8 +55,8 @@ public interface IdentifierValueDao {
      * @return {@code true} if any changes were made
      */
     boolean insertOrUpdate(@NonNull Identifier.EntityType entityType,
-                        @IntRange(from = 1) long fkId,
-                        @NonNull Collection<Identifier.Value> list);
+                           @IntRange(from = 1) long fkId,
+                           @NonNull Collection<Identifier.Value> list);
 
     /**
      * Get a list of all {@link Identifier.Value}s for the given foreign-key id.
@@ -86,8 +86,8 @@ public interface IdentifierValueDao {
      * @return sid value
      */
     @NonNull
-    Optional<String> findSid(@NonNull String key,
-                             @IntRange(from = 1) long fkId);
+    Optional<Identifier.Value> findSid(@NonNull String key,
+                                       @IntRange(from = 1) long fkId);
 
     /**
      * Find the {@link IdentifierOwner} id for the given SID and name.
