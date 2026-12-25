@@ -108,15 +108,21 @@ public class Identifier
     /**
      * ISFDB.
      * <ul>
-     *     <li>Book ("Publication Record")</li>
-     *     <li>Author ("Author Record")</li>
-     *     <li>Series ("Series Record")</li>
+     *     <li>Book "Publication Record"</li>
+     *     <li>Author "Author Record"</li>
+     *     <li>Series "Series Record"</li>
      * </ul>
      */
     public static final String SID_ISFDB = "isfdb";
-    /** ISFDB: Publisher series. */
+    /**
+     * ISFDB Book "Publisher series".
+     * {@link EntityType#Series}.
+     */
     public static final String SID_ISFDB_PUB_SERIES = "isfdb-pubseries";
-    /** ISFDB "Title Record": A book title, of which there are one or more publications. */
+    /**
+     * ISFDB Book "Title Record": A book title, of which there are one or more publications.
+     * {@link EntityType#Work}.
+     */
     public static final String SID_ISFDB_TITLE = "isfdb-title";
 
     public static final String SID_KBNL = "ppn";
@@ -134,7 +140,15 @@ public class Identifier
     public static final String SID_STORYGRAPH = "storygraph";
     public static final String SID_STRIPWEB = "stripweb";
     public static final String SID_STRIP_INFO = "stripinfo";
+    /**
+     * A book title, of which there are one or more publications.
+     * {@link EntityType#Work}.
+     */
     public static final String SID_STRIP_INFO_WORK = "stripinfo-work";
+    /**
+     * Publisher series aka "Collectie".
+     * {@link EntityType#Series}.
+     */
     public static final String SID_STRIP_INFO_COLLECTION = "stripinfo-collection";
     public static final String SID_TERCERA_FUNDACION = "ltf";
     public static final String SID_URI = "uri";
@@ -143,12 +157,12 @@ public class Identifier
 
 
     /**
-     * Used for Authors only.
      * {@link com.hardbacknutter.nevertoomanybooks.entities.codes.ISNI}.
+     * {@link EntityType#Author}.
      */
     public static final String SID_ISNI = "isni";
 
-    /** Used for Series only. */
+    /** {@link EntityType#Series}. */
     public static final String SID_ISSN = "issn";
 
     /** <a href="https://viaf.org">viaf</a>. */
@@ -827,9 +841,9 @@ public class Identifier
          * Constructor.
          *
          * @param entityType Identifier
-         * @param key          Identifier
-         *                     Will be converted to lowercase.
-         * @param sid          value
+         * @param key        Identifier
+         *                   Will be converted to lowercase.
+         * @param sid        value
          */
         public Value(@NonNull final EntityType entityType,
                      @NonNull final String key,
@@ -843,8 +857,8 @@ public class Identifier
          * Convenience constructor which takes the sid as a number.
          *
          * @param entityType Identifier
-         * @param key          Identifier
-         * @param sid          value
+         * @param key        Identifier
+         * @param sid        value
          */
         public Value(@NonNull final EntityType entityType,
                      @NonNull final String key,
