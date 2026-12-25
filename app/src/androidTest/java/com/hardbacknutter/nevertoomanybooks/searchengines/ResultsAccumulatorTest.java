@@ -140,7 +140,9 @@ class ResultsAccumulatorTest
 
         book.setPublishers(List.of(new Publisher("Corgi")));
 
-        book.setIdentifiers(List.of(new Identifier.Value(Identifier.SID_ISFDB, "568139")));
+        book.setIdentifierValues(List.of(new Identifier.Value(Identifier.EntityType.Book,
+                                                              Identifier.SID_ISFDB,
+                                                              "568139")));
 
         book.putString(IsfdbSearchEngine.SiteField.ISBN_2, "0552574473");
 
@@ -186,7 +188,9 @@ class ResultsAccumulatorTest
                         .setRole(AuthorRole.WRITER)));
         book.setPublishers(List.of(new Publisher("Corgi Childrens")));
 
-        book.setIdentifiers(List.of(new Identifier.Value(Identifier.SID_ASIN, "0552574473")));
+        book.setIdentifierValues(List.of(new Identifier.Value(Identifier.EntityType.Book,
+                                                              Identifier.SID_ASIN,
+                                                              "0552574473")));
 
         return new Pair<>(Locale.UK, book);
     }
@@ -396,9 +400,9 @@ class ResultsAccumulatorTest
                 new Publisher("Corgi Childrens"),
                 new Publisher("Corgi Childrens")
         ));
-        book.setIdentifiers(List.of(
-                new Identifier.Value(Identifier.SID_ASIN, "0552574473"),
-                new Identifier.Value(Identifier.SID_ISFDB, "568139")
+        book.setIdentifierValues(List.of(
+                new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_ASIN, "0552574473"),
+                new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_ISFDB, "568139")
         ));
 
         book.putString(IsfdbSearchEngine.SiteField.ISBN_2, "0552574473");
@@ -431,7 +435,7 @@ class ResultsAccumulatorTest
         cmpList(expected, book, Book::getPublishers, b -> b.setPublishers(List.of()));
         cmpList(expected, book, Book::getToc, b -> b.setToc(List.of()));
         cmpList(expected, book, Book::getTags, b -> b.setTags(List.of()));
-        cmpList(expected, book, Book::getIdentifiers, b -> b.setIdentifiers(List.of()));
+        cmpList(expected, book, Book::getIdentifierValues, b -> b.setIdentifierValues(List.of()));
 
         // finally compare all 'simple' fields
         assertEquals(expected, book);

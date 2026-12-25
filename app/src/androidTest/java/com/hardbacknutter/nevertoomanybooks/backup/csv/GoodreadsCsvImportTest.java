@@ -152,7 +152,8 @@ class GoodreadsCsvImportTest
         // ,,,1,0
 
         Optional<Long> oBookId = bookIdentifierDao
-                .findIdentifierOwnerId(Identifier.SID_GOODREADS, "8998451");
+                .findIdentifierOwnerId(Identifier.EntityType.Book, Identifier.SID_GOODREADS,
+                                       "8998451");
         assertTrue(oBookId.isPresent());
         long bookId = oBookId.get();
 
@@ -203,7 +204,9 @@ class GoodreadsCsvImportTest
         // Tor Books,Hardcover,472,2014,2006,,2024/04/24,
         // "currently-reading, books","currently-reading (#3), books (#15)",currently-reading,
         // On my todo list,,my own notes on this book,1,0
-        oBookId = bookIdentifierDao.findIdentifierOwnerId(Identifier.SID_GOODREADS, "20518872");
+        oBookId = bookIdentifierDao
+                .findIdentifierOwnerId(Identifier.EntityType.Book, Identifier.SID_GOODREADS,
+                                       "20518872");
         assertTrue(oBookId.isPresent());
         bookId = oBookId.get();
 

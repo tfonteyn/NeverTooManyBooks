@@ -59,13 +59,15 @@ public class IdentifierField<V extends EditText>
     public String load(@NonNull final Context context,
                        @NonNull final DataManager source,
                        @NonNull final RealNumberParser realNumberParser) {
-        return ((IdentifierOwner) source).getIdentifierValue(getFieldKey())
+        return ((IdentifierOwner) source).getIdentifierValue(identifier.getEntityType(),
+                                                             getFieldKey())
                                          .map(Identifier.Value::getSid)
                                          .orElse(null);
     }
 
     @Override
     void save(@NonNull final DataManager target) {
-        ((IdentifierOwner) target).setIdentifierValue(getFieldKey(), getValue());
+        ((IdentifierOwner) target).setIdentifierValue(identifier.getEntityType(),
+                                                      getFieldKey(), getValue());
     }
 }

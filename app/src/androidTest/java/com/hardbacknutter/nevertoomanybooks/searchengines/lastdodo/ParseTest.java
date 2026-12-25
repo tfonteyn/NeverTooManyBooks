@@ -25,7 +25,6 @@ import android.util.Log;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
 import com.hardbacknutter.nevertoomanybooks.TestProgressListener;
@@ -129,7 +128,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(4, authors.size());
 
-        Optional<String> oIv;
         Author author;
 
         author = authors.get(0);
@@ -137,15 +135,11 @@ class ParseTest
         assertEquals("Thierry", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
         assertEquals("1960-05-05", author.getBirthDate().orElse(null));
-        assertTrue(
-                author.getTmpPictureFileSpec().orElseThrow().endsWith("_bedetheque_1949_0_.jpg"));
-        assertEquals(2, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_LAST_DODO_NL);
-        assertTrue(oIv.isPresent());
-        assertEquals("2459", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("1949", oIv.get());
+        assertTrue(author.getTmpPictureFileSpec().orElseThrow()
+                         .endsWith("_bedetheque_1949_0_.jpg"));
+        assertEquals(2, author.getIdentifierValues().size());
+        assertEquals("2459", author.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
+        assertEquals("1949", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         author = authors.get(1);
         assertEquals("Duval", author.getFamilyName());
@@ -153,36 +147,26 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1965-01-05", author.getBirthDate().orElse(null));
         assertTrue(author.getTmpPictureFileSpec().orElseThrow().endsWith("_bedetheque_58_0_.jpg"));
-        assertEquals(2, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_LAST_DODO_NL);
-        assertTrue(oIv.isPresent());
-        assertEquals("4716", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("58", oIv.get());
+        assertEquals(2, author.getIdentifierValues().size());
+        assertEquals("4716", author.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
+        assertEquals("58", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         author = authors.get(2);
         assertEquals("Produkties", author.getFamilyName());
         assertEquals("Van der Heide", author.getGivenNames());
         assertEquals(AuthorRole.TRANSLATOR, author.getRole());
-        assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_LAST_DODO_NL);
-        assertTrue(oIv.isPresent());
-        assertEquals("5446247", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("5446247", author.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
 
         author = authors.get(3);
         assertEquals("Sayago", author.getFamilyName());
         assertEquals("Nuria", author.getGivenNames());
         assertEquals(AuthorRole.COLORIST, author.getRole());
-        assertTrue(
-                author.getTmpPictureFileSpec().orElseThrow().endsWith("_bedetheque_30795_0_.jpg"));
-        assertEquals(2, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_LAST_DODO_NL);
-        assertTrue(oIv.isPresent());
-        assertEquals("5548155", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("30795", oIv.get());
+        assertTrue(author.getTmpPictureFileSpec().orElseThrow()
+                         .endsWith("_bedetheque_30795_0_.jpg"));
+        assertEquals(2, author.getIdentifierValues().size());
+        assertEquals("5548155", author.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
+        assertEquals("30795", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         List<String> covers;
@@ -246,8 +230,7 @@ class ParseTest
         final Series series = allSeries.get(0);
         assertEquals("Het Venijn", series.getTitle());
         assertEquals("3", series.getNumber());
-        assertEquals("4190831", series.getIdentifierValue(Identifier.SID_LAST_DODO_NL)
-                                      .orElse(null));
+        assertEquals("4190831", series.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
 
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
@@ -333,16 +316,13 @@ class ParseTest
         assertEquals(2, authors.size());
 
         Author author;
-        Optional<String> oIv;
 
         author = authors.get(0);
         assertEquals("Rosinski (Rosek)", author.getFamilyName());
         assertEquals("Grzegorz", author.getGivenNames());
         assertEquals(AuthorRole.ARTIST, author.getRole());
-        assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_LAST_DODO_NL);
-        assertTrue(oIv.isPresent());
-        assertEquals("2174", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("2174", author.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
 
         author = authors.get(1);
         assertEquals("Dufaux", author.getFamilyName());
@@ -350,13 +330,9 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1949-06-07", author.getBirthDate().orElse(null));
         assertTrue(author.getTmpPictureFileSpec().orElseThrow().endsWith("_bedetheque_53_0_.jpg"));
-        assertEquals(2, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_LAST_DODO_NL);
-        assertTrue(oIv.isPresent());
-        assertEquals("2138", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("53", oIv.get());
+        assertEquals(2, author.getIdentifierValues().size());
+        assertEquals("2138", author.requireIdentifierValue(Identifier.SID_LAST_DODO_NL).getSid());
+        assertEquals("53", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         List<String> covers;

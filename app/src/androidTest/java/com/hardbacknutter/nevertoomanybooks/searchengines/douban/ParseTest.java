@@ -373,9 +373,7 @@ class ParseTest
         author = authors.get(0);
         assertEquals("保罗·霍尔特 [法]", author.getFamilyName());
         assertEquals("", author.getGivenNames());
-//        oIv = author.getIdentifierValue(Identifier.SID_DOUBAN);
-//        assertTrue(oIv.isPresent());
-//        assertEquals("322717", oIv.get());
+        // assertEquals("322717", author.requireIdentifierValue(Identifier.SID_DOUBAN).getSid());
 
         author = authors.get(1);
         assertEquals("朱寒依", author.getFamilyName());

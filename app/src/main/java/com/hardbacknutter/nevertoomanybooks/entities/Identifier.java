@@ -787,6 +787,11 @@ public class Identifier
         }
     }
 
+    /**
+     * Note that we do NOT use the {@link Identifier} id.
+     * Instead we use its {@link EntityType} and {@code key}.
+     * This allows using values for Identifiers which have not been stored (yet).
+     */
     public static class Value
             implements Parcelable {
 
@@ -812,6 +817,8 @@ public class Identifier
         public static final String BKEY_LIST = "identifier_list";
 
         @NonNull
+        private final EntityType entityType;
+        @NonNull
         private final String key;
         @NonNull
         private String sid;
@@ -819,12 +826,15 @@ public class Identifier
         /**
          * Constructor.
          *
-         * @param key Identifier
-         *            Will be converted to lowercase.
-         * @param sid value
+         * @param entityType Identifier
+         * @param key          Identifier
+         *                     Will be converted to lowercase.
+         * @param sid          value
          */
-        public Value(@NonNull final String key,
+        public Value(@NonNull final EntityType entityType,
+                     @NonNull final String key,
                      @NonNull final String sid) {
+            this.entityType = entityType;
             this.key = key.toLowerCase(Locale.ENGLISH);
             this.sid = sid;
         }
@@ -832,19 +842,29 @@ public class Identifier
         /**
          * Convenience constructor which takes the sid as a number.
          *
-         * @param key Identifier
-         * @param sid value
+         * @param entityType Identifier
+         * @param key          Identifier
+         * @param sid          value
          */
-        public Value(@NonNull final String key,
+        public Value(@NonNull final EntityType entityType,
+                     @NonNull final String key,
                      final long sid) {
-            this(key, String.valueOf(sid));
+            this(entityType, key, String.valueOf(sid));
         }
 
         public Value(@NonNull final Value source) {
-            this(source.key, source.sid);
+            this(source.entityType, source.key, source.sid);
+        }
+
+        public Value(@NonNull final DataHolder rowData) {
+            entityType = EntityType.byId(rowData.getInt(DBKey.IDENTIFIERS.ENTITY));
+            key = rowData.getString(DBKey.IDENTIFIERS.KEY);
+            sid = rowData.getString(DBKey.IDENTIFIERS.SID);
         }
 
         private Value(@NonNull final Parcel in) {
+            //noinspection DataFlowIssue,deprecation
+            entityType = in.readParcelable(getClass().getClassLoader());
             //noinspection DataFlowIssue
             key = in.readString();
             //noinspection DataFlowIssue
@@ -854,6 +874,7 @@ public class Identifier
         @Override
         public void writeToParcel(@NonNull final Parcel dest,
                                   final int flags) {
+            dest.writeParcelable(entityType, flags);
             dest.writeString(key);
             dest.writeString(sid);
         }
@@ -861,6 +882,16 @@ public class Identifier
         @Override
         public int describeContents() {
             return 0;
+        }
+
+        /**
+         * Get the {@link EntityType}.
+         *
+         * @return type
+         */
+        @NonNull
+        public EntityType getEntityType() {
+            return entityType;
         }
 
         /**
@@ -896,14 +927,15 @@ public class Identifier
         @NonNull
         public String toString() {
             return "Value{"
-                   + "key=" + key
+                   + "entityType=" + entityType
+                   + ", key=" + key
                    + ", sid=`" + sid + '`'
                    + '}';
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(key, sid);
+            return Objects.hash(entityType, key, sid);
         }
 
         @Override
@@ -915,7 +947,8 @@ public class Identifier
                 return false;
             }
             final Value that = (Value) o;
-            return Objects.equals(key, that.key)
+            return entityType == that.entityType
+                   && Objects.equals(key, that.key)
                    && Objects.equals(sid, that.sid);
         }
     }

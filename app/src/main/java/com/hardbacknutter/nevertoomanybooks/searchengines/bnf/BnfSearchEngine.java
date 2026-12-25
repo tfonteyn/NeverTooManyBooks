@@ -293,7 +293,7 @@ public class BnfSearchEngine
 
         final BnfBookParser parser = new BnfBookParser(context, bookParserHelper, document, book);
         // Parse the sid FIRST
-        parser.sid();
+        parser.sid(Identifier.EntityType.Book);
         // Parse the product-code next
         // Check for an ISBN, or if that fails, an ISSN
         parser.isbnFormatAndPrice();

@@ -107,7 +107,7 @@ public final class CalibreIdentifiers {
             // The actual ASIN is always the same,
             // so just use the first one found.
             if (book.getIdentifierValue(Identifier.SID_ASIN).isEmpty()) {
-                ivs.add(new Identifier.Value(Identifier.SID_ASIN, sid));
+                ivs.add(new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_ASIN, sid));
             }
             return;
         }
@@ -115,8 +115,7 @@ public final class CalibreIdentifiers {
         // Map the calKey to our key, or if not found,
         // just use the calKey itself
         final String key = IDENTIFIER_MAPPING_READER.getOrDefault(calKey, calKey);
-        //noinspection DataFlowIssue
-        ivs.add(new Identifier.Value(key, sid));
+        ivs.add(new Identifier.Value(Identifier.EntityType.Book, key, sid));
     }
 
     /**

@@ -463,9 +463,9 @@ public class SyncProcessor {
                 break;
             }
             case Identifier.Value.BKEY_LIST: {
-                final List<Identifier.Value> list = incomingData.getIdentifiers();
+                final List<Identifier.Value> list = incomingData.getIdentifierValues();
                 if (!list.isEmpty()) {
-                    list.addAll(0, currentData.getIdentifiers());
+                    list.addAll(0, currentData.getIdentifierValues());
                     incomingData.pruneIdentifiers(context);
                 }
                 break;

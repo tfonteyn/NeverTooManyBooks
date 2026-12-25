@@ -351,9 +351,13 @@ class BookTest
         book.setTitle(TestConstants.BOOK_TITLE[bookIdx]);
         book.setStage(EntityStage.Stage.Dirty);
 
-        book.setIdentifiers(List.of(
-                new Identifier.Value(Identifier.SID_ISFDB, TestConstants.BOOK_ISFDB[bookIdx]),
-                new Identifier.Value(Identifier.SID_LCCN, TestConstants.BOOK_LCCN[bookIdx])
+        book.setIdentifierValues(List.of(
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_ISFDB,
+                                     TestConstants.BOOK_ISFDB[bookIdx]),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_LCCN,
+                                     TestConstants.BOOK_LCCN[bookIdx])
         ));
 
         book.setBookshelves(bookshelfList);

@@ -65,6 +65,8 @@ import com.hardbacknutter.nevertoomanybooks.io.RecordType;
  *         v11: app version 8.3.0
  *               {@link com.hardbacknutter.nevertoomanybooks.sync.calibre.CalibreBookData}
  *               is now written as separate object(list)
+ *               {@link com.hardbacknutter.nevertoomanybooks.entities.Identifier.Value}
+ *               now includes the {@link com.hardbacknutter.nevertoomanybooks.entities.Identifier.EntityType}
  *     </li>
  *     <li>
  *         v10: app version 8.1.0

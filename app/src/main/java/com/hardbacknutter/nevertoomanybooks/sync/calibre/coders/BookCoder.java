@@ -611,7 +611,7 @@ public final class BookCoder {
         }
         identifierValuePruner.prune(ivs);
         if (!ivs.isEmpty()) {
-            book.setIdentifiers(ivs);
+            book.setIdentifierValues(ivs);
         }
     }
 
@@ -1053,7 +1053,7 @@ public final class BookCoder {
 
         // Collect all known local Identifiers
         final JSONObject localIdentifiers = new JSONObject();
-        localBook.getIdentifiers().forEach(iv -> {
+        localBook.getIdentifierValues().forEach(iv -> {
             // Map our key to the calibre key, or if not found, just use the key itself
             final String calKey = CalibreIdentifiers.convertWhenEncoding(iv.getKey());
             //noinspection DataFlowIssue

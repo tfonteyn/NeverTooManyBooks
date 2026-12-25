@@ -27,7 +27,6 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
-import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
@@ -97,10 +96,8 @@ class AuthorParseTest
         assertEquals("1952-03-23", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
 
-        assertEquals(1, author.getIdentifiers().size());
-        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_ISFDB);
-        assertTrue(oIv.isPresent());
-        assertEquals("49", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("49", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         assertNull(author.getRealAuthor());
 
@@ -127,10 +124,8 @@ class AuthorParseTest
         assertEquals("1952-03-23", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
 
-        assertEquals(1, author.getIdentifiers().size());
-        final Optional<String> oIv = author.getIdentifierValue(Identifier.SID_ISFDB);
-        assertTrue(oIv.isPresent());
-        assertEquals("49", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("49", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         assertNull(author.getRealAuthor());
     }
@@ -173,12 +168,8 @@ class AuthorParseTest
         assertEquals("French", author.getFamilyName());
         assertEquals("Paul", author.getGivenNames());
 
-        Optional<String> oIv;
-
-        assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_ISFDB);
-        assertTrue(oIv.isPresent());
-        assertEquals("3358", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("3358", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         author = author.getRealAuthor();
         assertNotNull(author);
@@ -189,11 +180,7 @@ class AuthorParseTest
         assertEquals("1920-01-02", author.getBirthDate().orElse(null));
         assertEquals("1992-04-06", author.getDeathDate().orElse(null));
 
-        assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_ISFDB);
-        assertTrue(oIv.isPresent());
-        assertEquals("5", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("5", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
     }
-
-
 }

@@ -24,7 +24,6 @@ import android.util.Log;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
 import com.hardbacknutter.nevertoomanybooks.TestProgressListener;
@@ -132,7 +131,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(3, authors.size());
 
-        Optional<String> oIv;
         Author author = authors.get(0);
         assertEquals("Duval", author.getFamilyName());
         assertEquals("Fred", author.getGivenNames());

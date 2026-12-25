@@ -60,6 +60,6 @@ public class ViewSeriesOnSiteMenuHandler
     @Override
     Optional<Identifier.Value> getSid(@NonNull final DataHolder data,
                             @NonNull final String key) {
-        return DataHolderUtils.getSid(DBKey.FK_SERIES, data, key);
+        return DataHolderUtils.getSid(DBKey.FK_SERIES, data, Identifier.EntityType.Series, key);
     }
 }

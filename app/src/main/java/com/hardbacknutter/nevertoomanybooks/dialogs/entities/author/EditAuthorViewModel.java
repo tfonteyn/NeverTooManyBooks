@@ -230,7 +230,7 @@ public class EditAuthorViewModel
                || !Objects.equals(original.getDeathDate(), currentEdit.getDeathDate())
                || !Objects.equals(original.getRealAuthor(), currentEdit.getRealAuthor())
                || original.isComplete() != currentEdit.isComplete()
-               || !Objects.equals(original.getIdentifiers(), currentEdit.getIdentifiers());
+               || !Objects.equals(original.getIdentifierValues(), currentEdit.getIdentifierValues());
     }
 
     /**

@@ -274,7 +274,7 @@ public class Author
         imageUuid = rowData.getString(DBKey.AUTHOR.PICTURE_UUID, null);
         complete = rowData.getBoolean(DBKey.AUTHOR.COMPLETE);
 
-        setIdentifiers(ServiceLocator.getInstance().getAuthorIdentifierDao().getByFkId(this.id));
+        setIdentifierValues(ServiceLocator.getInstance().getAuthorIdentifierDao().findSids(this.id));
 
         if (rowData.contains(DBKey.AUTHOR.BOOK_AUTHOR_ROLE)) {
             role = rowData.getInt(DBKey.AUTHOR.BOOK_AUTHOR_ROLE);
@@ -742,18 +742,39 @@ public class Author
 
     @Override
     @NonNull
-    public List<Identifier.Value> getIdentifiers() {
+    public List<Identifier.Value> getIdentifierValues() {
         return identifiers;
     }
 
     @Override
-    public void setIdentifiers(@NonNull final Collection<Identifier.Value> ivs) {
+    public void setIdentifierValues(@NonNull final Collection<Identifier.Value> ivs) {
         // The incoming list might be physically OUR list
         // ONLY clear/update if it's not; otherwise no action needed
         if (ivs != identifiers) {
             identifiers.clear();
             identifiers.addAll(ivs);
         }
+    }
+
+    @NonNull
+    public Optional<Identifier.Value> getIdentifierValue(@NonNull final String key) {
+        return getIdentifierValue(Identifier.EntityType.Author, key);
+    }
+
+    public void setIdentifierValue(@NonNull final String key,
+                                   @Nullable final String value) {
+        setIdentifierValue(Identifier.EntityType.Author, key, value);
+    }
+
+    public void setIdentifierValue(@NonNull final String key,
+                                   final long value) {
+        setIdentifierValue(key, value <= 0 ? null : String.valueOf(value));
+    }
+
+    @NonNull
+    public Identifier.Value requireIdentifierValue(@NonNull final String key) {
+        return getIdentifierValue(key)
+                .orElseThrow(() -> new IllegalArgumentException("Missing Identifier: " + key));
     }
 
     /**
@@ -1368,7 +1389,7 @@ public class Author
             complete = true;
         }
 
-        identifiers.addAll(source.getIdentifiers());
+        identifiers.addAll(source.getIdentifierValues());
         new IdentifierValuePruner().prune(identifiers);
 
         return true;

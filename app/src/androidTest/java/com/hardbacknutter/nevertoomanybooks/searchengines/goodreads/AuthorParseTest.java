@@ -24,7 +24,6 @@ import android.content.Context;
 import android.util.Log;
 
 import java.io.IOException;
-import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
@@ -84,7 +83,6 @@ class AuthorParseTest
                               EngineId.Goodreads, EngineId.OpenLibrary), false)
                       .apply();
 
-        final Optional<String> oIv;
         final Author author = resolver.parse(context, document);
         assertNotNull(author);
 
@@ -96,10 +94,8 @@ class AuthorParseTest
         assertEquals("1956-07-15", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
 
-        assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("2965845", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("2965845", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final String pic = author.getTmpPictureFileSpec().orElse(null);
         assertNotNull(pic);

@@ -36,7 +36,8 @@ public class SeriesCoder
 
     private static final String ALT_COMPLETE_KEY = "complete";
 
-    private final JsonCoder<Identifier.Value> identifierValueCoder = new IdentifierValueCoder();
+    private final JsonCoder<Identifier.Value> identifierValueCoder =
+            new IdentifierValueCoder(Identifier.EntityType.Series);
     private final JsonCoder<PublicationFrequency> publicationFrequencyCoder =
             new PublicationFrequencyCoder();
 
@@ -59,7 +60,7 @@ public class SeriesCoder
             out.put(DBKey.SERIES.COMPLETE, true);
         }
 
-        final List<Identifier.Value> identifiers = series.getIdentifiers();
+        final List<Identifier.Value> identifiers = series.getIdentifierValues();
         if (!identifiers.isEmpty()) {
             out.put(Identifier.Value.BKEY_LIST,
                     identifierValueCoder.encode(identifiers));
@@ -92,7 +93,7 @@ public class SeriesCoder
 
         if (data.has(Identifier.Value.BKEY_LIST)) {
             final JSONArray array = data.getJSONArray(Identifier.Value.BKEY_LIST);
-            series.setIdentifiers(identifierValueCoder.decode(array));
+            series.setIdentifierValues(identifierValueCoder.decode(array));
         }
 
         if (data.has(PublicationFrequency.BKEY)) {

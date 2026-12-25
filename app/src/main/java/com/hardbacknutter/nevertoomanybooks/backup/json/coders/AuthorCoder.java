@@ -27,13 +27,15 @@ import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.entities.Author;
 import com.hardbacknutter.nevertoomanybooks.entities.AuthorRole;
 import com.hardbacknutter.nevertoomanybooks.entities.Identifier;
+import com.hardbacknutter.org.json.JSONArray;
 import com.hardbacknutter.org.json.JSONException;
 import com.hardbacknutter.org.json.JSONObject;
 
 public class AuthorCoder
         implements JsonCoder<Author> {
 
-    private final JsonCoder<Identifier.Value> identifierValueCoder = new IdentifierValueCoder();
+    private final JsonCoder<Identifier.Value> identifierValueCoder =
+            new IdentifierValueCoder(Identifier.EntityType.Author);
 
     AuthorCoder() {
     }
@@ -65,7 +67,7 @@ public class AuthorCoder
             out.put(DBKey.FK_AUTHOR_REAL_AUTHOR, encode(author.getRealAuthor()));
         }
 
-        final List<Identifier.Value> identifiers = author.getIdentifiers();
+        final List<Identifier.Value> identifiers = author.getIdentifierValues();
         if (!identifiers.isEmpty()) {
             out.put(Identifier.Value.BKEY_LIST, identifierValueCoder.encode(identifiers));
         }
@@ -109,8 +111,8 @@ public class AuthorCoder
         }
 
         if (data.has(Identifier.Value.BKEY_LIST)) {
-            author.setIdentifiers(identifierValueCoder.decode(
-                    data.getJSONArray(Identifier.Value.BKEY_LIST)));
+            final JSONArray array = data.getJSONArray(Identifier.Value.BKEY_LIST);
+            author.setIdentifierValues(identifierValueCoder.decode(array));
         }
         return author;
     }

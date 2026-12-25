@@ -253,7 +253,8 @@ public class StripInfoReader
 
         // lookup locally using the externalId.
         final Optional<Long> oBookId = bookIdentifierDao
-                .findIdentifierOwnerId(Identifier.SID_STRIP_INFO, externalId);
+                .findIdentifierOwnerId(Identifier.EntityType.Book,
+                                       Identifier.SID_STRIP_INFO, externalId);
         try {
             // check if we already have the StripInfo book in the local database
             if (oBookId.isPresent()) {

@@ -154,8 +154,10 @@ class AuthorMergeTest {
         author2.setRole(AuthorRole.WRITER);
         author2.setDeathDate("2015-12-23");
         final List<Identifier.Value> ivs = List.of(
-                new Identifier.Value(Identifier.SID_GOODREADS, 153852));
-        author2.setIdentifiers(ivs);
+                new Identifier.Value(Identifier.EntityType.Author,
+                                     Identifier.SID_GOODREADS,
+                                     153852));
+        author2.setIdentifierValues(ivs);
 
         final boolean merged = author1.merge(context, author2);
         assertTrue(merged);
@@ -164,7 +166,7 @@ class AuthorMergeTest {
         assertEquals(AuthorRole.WRITER, author1.getRole());
 
         assertEquals("2015-12-23", author1.getDeathDate().orElse(null));
-        assertEquals(ivs, author1.getIdentifiers());
+        assertEquals(ivs, author1.getIdentifierValues());
     }
 
     @Test
@@ -178,8 +180,10 @@ class AuthorMergeTest {
         author2.setRole(AuthorRole.WRITER);
         author2.setBirthDate("1902-04-09");
         author2.setDeathDate("2000-11-22");
-        author2.setIdentifiers(List.of(
-                new Identifier.Value(Identifier.SID_GOODREADS, 415035)));
+        author2.setIdentifierValues(List.of(
+                new Identifier.Value(Identifier.EntityType.Author,
+                                     Identifier.SID_GOODREADS,
+                                     415035)));
 
         final boolean merged = author1.merge(context, author2);
         assertTrue(merged);

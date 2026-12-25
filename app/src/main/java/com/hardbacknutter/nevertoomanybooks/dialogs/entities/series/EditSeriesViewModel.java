@@ -106,7 +106,7 @@ public class EditSeriesViewModel
     boolean isModified() {
         return !original.isSameName(currentEdit)
                || original.isComplete() != currentEdit.isComplete()
-               || !Objects.equals(original.getIdentifiers(), currentEdit.getIdentifiers());
+               || !Objects.equals(original.getIdentifierValues(), currentEdit.getIdentifierValues());
     }
 
     /**

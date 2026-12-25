@@ -1651,7 +1651,7 @@ public class IsfdbSearchEngine
                 .collect(Collectors.toList());
 
         if (!ivs.isEmpty()) {
-            book.setIdentifiers(ivs);
+            book.setIdentifierValues(ivs);
         }
     }
 
@@ -1668,6 +1668,7 @@ public class IsfdbSearchEngine
         for (final Map.Entry<Pattern, String> entry : IsfdbIdentifiers.entrySet()) {
             final Matcher matcher = entry.getKey().matcher(url);
             if (matcher.find()) {
+                @SuppressWarnings("NonConstantStringShouldBeStringBuffer")
                 String sid = matcher.group(1);
                 if (matcher.groupCount() > 1) {
                     final String g2 = matcher.group(2);
@@ -1677,7 +1678,9 @@ public class IsfdbSearchEngine
                 }
                 // Sanity check
                 if (sid != null && !sid.isEmpty()) {
-                    return Optional.of(new Identifier.Value(entry.getValue(), sid));
+                    return Optional.of(new Identifier.Value(Identifier.EntityType.Book,
+                                                            entry.getValue(),
+                                                            sid));
                 }
             }
         }

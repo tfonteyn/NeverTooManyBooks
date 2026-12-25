@@ -322,9 +322,8 @@ public class BookRepository {
             // However, we in fact do NOT use id's except for the internal database references.
             // Instead, we always work with the String key.
             // Insert new entries but there is nothing to update as such.
-            changesMade = sl.getBookIdentifierDao().insertOrUpdate(Identifier.EntityType.Book,
-                                                                   book.getId(),
-                                                                   book.getIdentifiers())
+            changesMade = sl.getBookIdentifierDao().insertOrUpdate(book.getId(),
+                                                                   book.getIdentifierValues())
                           || changesMade;
         }
 

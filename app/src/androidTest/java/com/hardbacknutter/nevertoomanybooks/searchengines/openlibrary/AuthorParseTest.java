@@ -24,7 +24,6 @@ import android.content.Context;
 import android.util.Log;
 
 import java.io.IOException;
-import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
 import com.hardbacknutter.nevertoomanybooks.TestProgressListener;
@@ -43,6 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@SuppressWarnings("LongLine")
 class AuthorParseTest
         extends BaseDBTest {
 
@@ -82,20 +82,11 @@ class AuthorParseTest
         assertEquals("1922-11-11", author.getBirthDate().orElse(null));
         assertEquals("2007-04-11", author.getDeathDate().orElse(null));
 
-        assertEquals(4, author.getIdentifiers().size());
-        Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL20187A", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000121386537", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q49074", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_VIAF);
-        assertTrue(oIv.isPresent());
-        assertEquals("71398958", oIv.get());
+        assertEquals(4, author.getIdentifierValues().size());
+        assertEquals("OL20187A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("0000000121386537", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("Q49074", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("71398958", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
 
         assertNull(author.getRealAuthor());
 
@@ -118,20 +109,11 @@ class AuthorParseTest
         assertEquals("1915-08-24", author.getBirthDate().orElse(null));
         assertEquals("1987-05-19", author.getDeathDate().orElse(null));
 
-        assertEquals(4, author.getIdentifiers().size());
-        Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL2677446A", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000081419268", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q234928", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_VIAF);
-        assertTrue(oIv.isPresent());
-        assertEquals("62099890", oIv.get());
+        assertEquals(4, author.getIdentifierValues().size());
+        assertEquals("OL2677446A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("0000000081419268", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("Q234928", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("62099890", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
 
         author = author.getRealAuthor();
         assertNotNull(author);
@@ -158,26 +140,13 @@ class AuthorParseTest
         assertEquals("1920-01-02", author.getBirthDate().orElse(null));
         assertEquals("1992-04-06", author.getDeathDate().orElse(null));
 
-        assertEquals(7, author.getIdentifiers().size());
-        Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL34221A", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000122590564", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q34981", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_VIAF);
-        assertTrue(oIv.isPresent());
-        assertEquals("24597135", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("16667", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_LIBRARY_THING);
-        assertTrue(oIv.isPresent());
-        assertEquals("asimovisaac", oIv.get());
+        assertEquals(7, author.getIdentifierValues().size());
+        assertEquals("OL34221A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("0000000122590564", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("Q34981", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("24597135", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
+        assertEquals("16667", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("asimovisaac", author.requireIdentifierValue(Identifier.SID_LIBRARY_THING).getSid());
 
         final String pic = author.getTmpPictureFileSpec().orElse(null);
         assertNotNull(pic);
@@ -200,12 +169,9 @@ class AuthorParseTest
         assertEquals("Asimov", author.getFamilyName());
         assertEquals("Isaac", author.getGivenNames());
 
-        assertEquals(1, author.getIdentifiers().size(),
+        assertEquals(1, author.getIdentifierValues().size(),
                      "2026-02-23: CAN FAIL WITH zero results which is a site problem");
-        final Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL34221A", oIv.get(),
+        assertEquals("OL34221A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid(),
                      "2026-02-23: CAN FAIL WITH: OL14991429A which is a site problem");
 
         final String pic = author.getTmpPictureFileSpec().orElse(null);

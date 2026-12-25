@@ -24,7 +24,6 @@ import android.util.Log;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
 import com.hardbacknutter.nevertoomanybooks.TestProgressListener;
@@ -124,7 +123,7 @@ class ParseTest
         assertEquals("Litwin Books", allPublishers.get(0).getName());
 
         final List<Author> authors = book.getAuthors();
-        final Optional<String> oIv;
+
         Author author;
         assertNotNull(authors);
         assertEquals(2, authors.size(), String.valueOf(authors));
@@ -135,10 +134,8 @@ class ParseTest
         assertTrue(author.getBirthDate().isEmpty());
         assertTrue(author.getDeathDate().isEmpty());
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
-        assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL6548935A", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("OL6548935A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
 
         // from "contributors" which does not provide author id's
         author = authors.get(1);
@@ -290,7 +287,6 @@ class ParseTest
 
         final List<Author> authors = book.getAuthors();
         final Author author;
-        Optional<String> oIv;
         assertNotNull(authors);
         assertEquals(1, authors.size());
 
@@ -299,20 +295,13 @@ class ParseTest
         assertEquals("Rick", author.getGivenNames());
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
         assertEquals("1964-06-05", author.getBirthDate().orElse(null));
-        assertTrue(
-                author.getTmpPictureFileSpec().orElseThrow().contains("_openlibrary_OL30765A_0"));
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL30765A", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000109066661", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q212727", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_VIAF);
-        assertTrue(oIv.isPresent());
-        assertEquals("60214017", oIv.get());
+        assertTrue(author.getTmpPictureFileSpec().orElseThrow()
+                         .contains("_openlibrary_OL30765A_0"));
+
+        assertEquals("OL30765A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("0000000109066661", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("Q212727", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("60214017", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         //   "covers": [14615097, 14615096, 13011694]
@@ -390,14 +379,9 @@ class ParseTest
         assertEquals("Katja", author.getGivenNames());
         assertEquals("1973-09-17", author.getBirthDate().orElse(null));
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
-        assertEquals(7, author.getIdentifiers().size());
-        Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL10146707A", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q110700832", oIv.get());
+        assertEquals(7, author.getIdentifierValues().size());
+        assertEquals("OL10146707A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("Q110700832", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         // duplicate without birthdate
         author = authors.get(1);
@@ -540,23 +524,12 @@ class ParseTest
         assertEquals("1931-07-15", author.getBirthDate().orElse(null));
         assertEquals("2020-02-24", author.getDeathDate().orElse(null));
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
-        assertEquals(5, author.getIdentifiers().size());
-        Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL29079A", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000118764664", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("18411", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q366266", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_VIAF);
-        assertTrue(oIv.isPresent());
-        assertEquals("56608054", oIv.get());
+        assertEquals(5, author.getIdentifierValues().size());
+        assertEquals("OL29079A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("0000000118764664", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("18411", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("Q366266", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("56608054", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
 
         // 2025-06-14: yes, a duplicate... not removed because the birth/death dates are absent
         author = authors.get(1);
@@ -641,11 +614,8 @@ class ParseTest
         assertEquals("Eric", author.getGivenNames());
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
 
-        assertEquals(1, author.getIdentifiers().size());
-        final Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL14948835A", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("OL14948835A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
 
         final String preferenceKey = searchEngine.getEngineId().getPreferenceKey();
         // "covers": [15096667, -1]

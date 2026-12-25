@@ -212,7 +212,7 @@ class WikidataAuthorParser {
             // wiki stores it without "cb" prefix, we need it with.
             sid = "cb" + sid;
         }
-        return Optional.of(new Identifier.Value(sidKey, sid));
+        return Optional.of(new Identifier.Value(Identifier.EntityType.Author, sidKey, sid));
     }
 
     @NonNull

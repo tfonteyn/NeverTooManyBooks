@@ -66,7 +66,9 @@ public class BookCoder
 
 
     private final JsonCoder<Author> authorCoder = new AuthorCoder();
-    private final JsonCoder<Identifier.Value> identifierValueCoder = new IdentifierValueCoder();
+    private final JsonCoder<Identifier.Value> identifierValueCoder =
+            new IdentifierValueCoder(Identifier.EntityType.Book);
+
     private final JsonCoder<Publisher> publisherCoder = new PublisherCoder();
     private final JsonCoder<Series> seriesCoder = new SeriesCoder();
     private final JsonCoder<StripInfoCollectionData> stripInfoDataCoder = new StripInfoDataCoder();
@@ -171,7 +173,7 @@ public class BookCoder
                 return;
             }
             case Identifier.Value.BKEY_LIST: {
-                final List<Identifier.Value> list = book.getIdentifiers();
+                final List<Identifier.Value> list = book.getIdentifierValues();
                 if (!list.isEmpty()) {
                     out.put(key, identifierValueCoder.encode(list));
                 }
@@ -249,7 +251,7 @@ public class BookCoder
                     break;
                 }
                 case Identifier.Value.BKEY_LIST: {
-                    book.setIdentifiers(identifierValueCoder.decode(data.getJSONArray(key)));
+                    book.setIdentifierValues(identifierValueCoder.decode(data.getJSONArray(key)));
                     break;
                 }
                 case Publisher.BKEY_LIST: {

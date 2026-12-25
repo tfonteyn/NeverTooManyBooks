@@ -25,7 +25,6 @@ import android.util.Log;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
@@ -57,6 +56,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@SuppressWarnings("LongLine")
 class ParseTest
         extends BaseDBTest {
 
@@ -138,7 +138,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(3, authors.size());
         Author author;
-        Optional<String> oIv;
 
         author = authors.get(0);
         assertEquals("Cauvin", author.getFamilyName());
@@ -146,16 +145,10 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1938-09-26", author.getBirthDate().orElse(null));
         assertEquals("2021-08-19", author.getDeathDate().orElse(null));
-        assertTrue(author.getIdentifiers().size() > 10);
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("115105", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL1559643A", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q2037254", oIv.get());
+        assertTrue(author.getIdentifierValues().size() > 10);
+        assertEquals("115105", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("OL1559643A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("Q2037254", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
         // We don't check all of them...
 
         author = authors.get(1);
@@ -164,13 +157,9 @@ class ParseTest
         assertEquals(AuthorRole.ARTIST, author.getRole());
         assertEquals("1952-02-04", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
-        assertTrue(8 < author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("120410", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q3014263", oIv.get());
+        assertTrue(8 < author.getIdentifierValues().size());
+        assertEquals("120410", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("Q3014263", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
         // We don't check all of them...
 
         author = authors.get(2);
@@ -179,10 +168,8 @@ class ParseTest
         assertEquals(AuthorRole.TRANSLATOR, author.getRole());
         assertNull(author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
-        assertEquals(1, author.getIdentifiers().size());
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("7048501", oIv.get());
+        assertEquals(1, author.getIdentifierValues().size());
+        assertEquals("7048501", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final List<Series> seriesList = book.getSeries();
         assertNotNull(seriesList);
@@ -240,23 +227,18 @@ class ParseTest
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
         assertEquals(2, authors.size());
-        Optional<String> oIv;
         Author author;
         author = authors.get(0);
         assertEquals("Ye-eun", author.getFamilyName());
         assertEquals("Kim", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("50820550", oIv.get());
+        assertEquals("50820550", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         author = authors.get(1);
         assertEquals("Nuanxed", author.getFamilyName());
         assertEquals("", author.getGivenNames());
         assertEquals(AuthorRole.TRANSLATOR, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("40652983", oIv.get());
+        assertEquals("40652983", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
 
         final List<Series> series = book.getSeries();
         assertNotNull(series);
@@ -321,7 +303,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(1, authors.size());
         final Author author;
-        Optional<String> oIv;
 
         author = authors.get(0);
         assertEquals("Nix", author.getFamilyName());
@@ -329,13 +310,9 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1963-07-19", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
-        assertTrue(author.getIdentifiers().size() > 10);
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("8347", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_OPEN_LIBRARY);
-        assertTrue(oIv.isPresent());
-        assertEquals("OL382982A", oIv.get());
+        assertTrue(author.getIdentifierValues().size() > 10);
+        assertEquals("8347", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("OL382982A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
         // We don't check all of them...
 
         final List<Series> allSeries = book.getSeries();
@@ -407,7 +384,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(1, authors.size());
         final Author author;
-        Optional<String> oIv;
 
         author = authors.get(0);
 
@@ -418,17 +394,11 @@ class ParseTest
         assertEquals("1992-04-06", author.getDeathDate().orElse(null));
         assertTrue(
                 author.getTmpPictureFileSpec().orElseThrow().endsWith("_goodreads_16667_0_.jpg"));
-        assertTrue(author.getIdentifiers().size() > 10);
+        assertTrue(author.getIdentifierValues().size() > 10);
 
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q34981", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000122590564", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_VIAF);
-        assertTrue(oIv.isPresent());
-        assertEquals("24597135", oIv.get());
+        assertEquals("Q34981", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
+        assertEquals("0000000122590564", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("24597135", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
         // We don't check all of them...
 
         final List<Series> seriesList = book.getSeries();
@@ -513,7 +483,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(1, authors.size());
         final Author author;
-        Optional<String> oIv;
 
         author = authors.get(0);
         assertEquals("Virgil", author.getFamilyName());
@@ -521,13 +490,9 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
 
         // the lookup on OPEN_LIBRARY fails as they have this author listed as "Virgil Virgil"
-        assertTrue(author.getIdentifiers().size() > 2);
-        oIv = author.getIdentifierValue(Identifier.SID_GOODREADS);
-        assertTrue(oIv.isPresent());
-        assertEquals("919", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q1398", oIv.get());
+        assertTrue(author.getIdentifierValues().size() > 2);
+        assertEquals("919", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
+        assertEquals("Q1398", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
         // and many more...
 
         final List<Series> seriesList = book.getSeries();

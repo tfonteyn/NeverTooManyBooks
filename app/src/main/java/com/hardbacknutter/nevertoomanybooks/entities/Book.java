@@ -296,7 +296,7 @@ public class Book
         setSeries(serviceLocator.getSeriesDao().getByBookId(bookId));
         setPublishers(serviceLocator.getPublisherDao().getByBookId(bookId));
         setToc(serviceLocator.getTocEntryDao().getByBookId(bookId));
-        setIdentifiers(serviceLocator.getBookIdentifierDao().getByFkId(bookId));
+        setIdentifierValues(serviceLocator.getBookIdentifierDao().findSids(bookId));
         setTags(serviceLocator.getTagDao().getByBookId(bookId));
 
         setCalibreBookData(serviceLocator.getCalibreDao().getByBookId(bookId));
@@ -1396,13 +1396,34 @@ public class Book
 
     @Override
     @NonNull
-    public List<Identifier.Value> getIdentifiers() {
+    public List<Identifier.Value> getIdentifierValues() {
         return getParcelableArrayList(Identifier.Value.BKEY_LIST);
     }
 
     @Override
-    public void setIdentifiers(@NonNull final Collection<Identifier.Value> ivs) {
+    public void setIdentifierValues(@NonNull final Collection<Identifier.Value> ivs) {
         putParcelableCollection(Identifier.Value.BKEY_LIST, ivs);
+    }
+
+    @NonNull
+    public Optional<Identifier.Value> getIdentifierValue(@NonNull final String key) {
+        return getIdentifierValue(Identifier.EntityType.Book, key);
+    }
+
+    public void setIdentifierValue(@NonNull final String key,
+                                   @Nullable final String value) {
+        setIdentifierValue(Identifier.EntityType.Book, key, value);
+    }
+
+    public void setIdentifierValue(@NonNull final String key,
+                                   final long value) {
+        setIdentifierValue(key, value <= 0 ? null : String.valueOf(value));
+    }
+
+    @NonNull
+    public Identifier.Value requireIdentifierValue(@NonNull final String key) {
+        return getIdentifierValue(key)
+                .orElseThrow(() -> new IllegalArgumentException("Missing Identifier: " + key));
     }
 
     /**
@@ -1411,7 +1432,7 @@ public class Book
      * @param context Current context
      */
     public void pruneIdentifiers(@NonNull final Context context) {
-        final List<Identifier.Value> list = getIdentifiers();
+        final List<Identifier.Value> list = getIdentifierValues();
         if (!list.isEmpty()) {
             if (new IdentifierValuePruner().prune(list)) {
                 stage.setStage(EntityStage.Stage.Dirty);

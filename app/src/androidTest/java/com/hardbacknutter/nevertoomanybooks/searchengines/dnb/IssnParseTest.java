@@ -87,7 +87,7 @@ class IssnParseTest
         assertEquals("01768824", book.getString(DBKey.BOOK.ISBN, null));
 
         assertEquals("010441638", book.requireIdentifierValue(Identifier.SID_DNB).getSid());
-        assertEquals("ZDB50387-3", book.getIdentifierValue("de-599").orElse(null));
+        assertEquals("ZDB50387-3", book.requireIdentifierValue("de-599").getSid());
         assertEquals("85119872", book.requireIdentifierValue(Identifier.SID_OCLC).getSid());
 
         final List<Series> seriesList = book.getSeries();

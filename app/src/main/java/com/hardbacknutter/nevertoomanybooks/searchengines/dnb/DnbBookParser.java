@@ -102,7 +102,7 @@ class DnbBookParser {
     private final Document document;
     @NonNull
     private final Book book;
-    private final List<Identifier.Value> ivs = new ArrayList<>();
+    private final List<Identifier.Value> bookIVs = new ArrayList<>();
 
     @NonNull
     private final Locale userLocale;
@@ -133,9 +133,9 @@ class DnbBookParser {
      * DNB identifier.
      */
     void sid() {
-        final Identifier.Value value = dnbParser.sid();
+        final Identifier.Value value = dnbParser.sid(Identifier.EntityType.Book);
         if (value != null) {
-            ivs.add(value);
+            bookIVs.add(value);
         }
     }
 
@@ -239,7 +239,7 @@ class DnbBookParser {
      * Parse and <strong>add</strong> Identifiers found.
      */
     void identifiers() {
-        ivs.addAll(dnbParser.identifiers());
+        bookIVs.addAll(dnbParser.identifiers(Identifier.EntityType.Book));
     }
 
     /**
@@ -471,9 +471,9 @@ class DnbBookParser {
      *                     if the the latter was not retrieved during the search
      */
     void finish(@Nullable final String searchedCode) {
-        identifierValuePruner.prune(ivs);
-        if (!ivs.isEmpty()) {
-            book.setIdentifiers(ivs);
+        identifierValuePruner.prune(bookIVs);
+        if (!bookIVs.isEmpty()) {
+            book.setIdentifierValues(bookIVs);
         }
 
         if (!book.hasProductCode() && searchedCode != null) {
@@ -704,16 +704,18 @@ class DnbBookParser {
          * <p>
          * {@code 001} - Control Number (NR)
          *
+         * @param entityType to parse/create
+         *
          * @return identifier.
          */
         @Nullable
-        Identifier.Value sid() {
+        Identifier.Value sid(final Identifier.EntityType entityType) {
             final Element cf = document.selectFirst("controlfield[tag='001']");
             if (cf == null) {
                 return null;
             }
 
-            return new Identifier.Value(Identifier.SID_DNB, normalise(cf));
+            return new Identifier.Value(entityType, Identifier.SID_DNB, normalise(cf));
         }
 
         /**
@@ -762,17 +764,19 @@ class DnbBookParser {
          * Identifiers from tag {@code 035} are <strong>always added/mapped</strong>.
          * Tag {@code 024} identifiers are only added/mapped if we recognise them.
          *
+         * @param entityType to parse/create
+         *
          * @return list; may contain duplicates.
          */
         @NonNull
-        List<Identifier.Value> identifiers() {
+        List<Identifier.Value> identifiers(final Identifier.EntityType entityType) {
             // $a - System control number
             final List<Element> fields = document.select(
                     "datafield[tag='035'] > subfield[code='a']");
 
-            final List<Identifier.Value> ivs = parseInlineIdentifiers(fields, null);
+            final List<Identifier.Value> ivs = parseInlineIdentifiers(entityType, fields, null);
 
-            ivs.addAll(parseTag024Identifiers());
+            ivs.addAll(parseTag024Identifiers(entityType));
 
             return ivs;
         }
@@ -827,7 +831,6 @@ class DnbBookParser {
                     final Elements s4s = tag.select(SUBFIELD_CODE_4);
                     for (final Element s4 : s4s) {
                         final String roleStr = normalise(s4);
-                        //noinspection DataFlowIssue
                         final int role = AUTHOR_ROLE_MAPPING
                                 .getOrDefault(roleStr, AuthorRole.UNKNOWN);
                         author.addRole(role);
@@ -836,7 +839,7 @@ class DnbBookParser {
                     final List<Identifier.Value> ivs = parseAuthorIdentifiers(tag);
                     if (!ivs.isEmpty()) {
                         identifierValuePruner.prune(ivs);
-                        author.setIdentifiers(ivs);
+                        author.setIdentifierValues(ivs);
                     }
 
                     // Birth and Death dates.
@@ -1007,17 +1010,21 @@ class DnbBookParser {
                         }
                         // $w - Bibliographic record control number (R)
                         final List<Identifier.Value> ivs =
-                                parseInlineIdentifiers(tag.select(SUBFIELD_CODE_W), null);
+                                parseInlineIdentifiers(Identifier.EntityType.Series,
+                                                       tag.select(SUBFIELD_CODE_W),
+                                                       null);
 
                         // $x - International Standard Serial Number (NR)
                         final Element x = tag.selectFirst(SUBFIELD_CODE_X);
                         if (x != null) {
-                            ivs.add(new Identifier.Value(Identifier.SID_ISSN, normalise(x)));
+                            ivs.add(new Identifier.Value(Identifier.EntityType.Series,
+                                                         Identifier.SID_ISSN,
+                                                         normalise(x)));
                         }
 
                         identifierValuePruner.prune(ivs);
                         if (!ivs.isEmpty()) {
-                            series.setIdentifiers(ivs);
+                            series.setIdentifierValues(ivs);
                         }
                         result.add(series);
                     }
@@ -1260,7 +1267,7 @@ class DnbBookParser {
                         final List<Identifier.Value> ivs = parseAuthorIdentifiers(tag);
                         if (!ivs.isEmpty()) {
                             identifierValuePruner.prune(ivs);
-                            realAuthor.setIdentifiers(ivs);
+                            realAuthor.setIdentifierValues(ivs);
                         }
                         final Pair<String, String> dates = parseAuthorDates(tag);
                         realAuthor.setBirthDate(dates.first);
@@ -1286,7 +1293,8 @@ class DnbBookParser {
         private List<Identifier.Value> parseAuthorIdentifiers(@NonNull final Element tag) {
             // Author identifiers for DNB and ISNI
             // $0 - Authority record control number or standard number (R)
-            return parseInlineIdentifiers(tag.select(SUBFIELD_CODE_0),
+            return parseInlineIdentifiers(Identifier.EntityType.Author,
+                                          tag.select(SUBFIELD_CODE_0),
                                           List.of("DE-101", "DE-588", "isni"));
         }
 
@@ -1297,6 +1305,7 @@ class DnbBookParser {
          * All keys are accepted (after optional filtering) as these will
          * represent 'official' (non-commercial) sources .
          *
+         * @param entityType to parse/create
          * @param list       to parse
          * @param filterKeys {@code null} to accept all keys,
          *                   or a list of keys to allow (keys not on the list will be dropped)
@@ -1306,6 +1315,7 @@ class DnbBookParser {
          */
         @NonNull
         private List<Identifier.Value> parseInlineIdentifiers(
+                @NonNull final Identifier.EntityType entityType,
                 @NonNull final List<Element> list,
                 @Nullable final List<String> filterKeys) {
             final List<Identifier.Value> result = new ArrayList<>();
@@ -1320,8 +1330,7 @@ class DnbBookParser {
                         && (filterKeys == null || filterKeys.contains(key))) {
                         // Accept all (filtered) keys
                         final String mappedKey = IDENTIFIER_MAPPING.getOrDefault(key, key);
-                        //noinspection DataFlowIssue
-                        result.add(new Identifier.Value(mappedKey, value));
+                        result.add(new Identifier.Value(entityType, mappedKey, value));
                     }
                 }
             }
@@ -1338,7 +1347,7 @@ class DnbBookParser {
          * @return list
          */
         @NonNull
-        private List<Identifier.Value> parseTag024Identifiers() {
+        private List<Identifier.Value> parseTag024Identifiers(@NonNull final Identifier.EntityType entityType) {
             final List<Identifier.Value> ivs = new ArrayList<>();
 
             // 024 - Other Standard Identifier (R)
@@ -1356,7 +1365,7 @@ class DnbBookParser {
                         if (a != null) {
                             final String value = normalise(a);
                             if (!value.isBlank()) {
-                                ivs.add(new Identifier.Value(key, value));
+                                ivs.add(new Identifier.Value(entityType, key, value));
                             }
                         }
                     }

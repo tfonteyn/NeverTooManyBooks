@@ -1,5 +1,5 @@
 /*
- * @Copyright 2018-2025 HardBackNutter
+ * @Copyright 2018-2026 HardBackNutter
  * @License GNU General Public License
  *
  * This file is part of NeverTooManyBooks.
@@ -33,12 +33,25 @@ import com.hardbacknutter.org.json.JSONObject;
 
 public class IdentifierValueCoder
         implements JsonCoder<Identifier.Value> {
+    @NonNull
+    private final Identifier.EntityType defEntityType;
+
+    /**
+     * Constructor.
+     *
+     * @param defEntityType used when there is none in the data to decode.
+     *                 This would be the case with pre 8.3.0 versions.
+     */
+    public IdentifierValueCoder(@NonNull final Identifier.EntityType defEntityType) {
+        this.defEntityType = defEntityType;
+    }
 
     @Override
     @NonNull
     public JSONObject encode(@NonNull final Identifier.Value element)
             throws JSONException {
         final JSONObject out = new JSONObject();
+        out.put(DBKey.IDENTIFIERS.ENTITY, element.getEntityType().getId());
         out.put(DBKey.IDENTIFIERS.KEY, element.getKey());
         out.put(DBKey.IDENTIFIERS.SID, element.getSid());
         return out;
@@ -48,31 +61,37 @@ public class IdentifierValueCoder
     @Nullable
     public Identifier.Value decode(@NonNull final JSONObject data)
             throws JSONException {
+
+        final Identifier.EntityType entityType = Identifier
+                .EntityType.byId(data.optInt(DBKey.IDENTIFIERS.ENTITY, defEntityType.getId()));
+
         final String key = data.getString(DBKey.IDENTIFIERS.KEY);
         final String value = data.getString(DBKey.IDENTIFIERS.SID);
 
         if (Identifier.SID_BNF.equals(key) && value.length() > 8) {
-            return decodeBnfLegacyFormat(value);
+            return decodeBnfLegacyFormat(entityType, value);
         }
-        return new Identifier.Value(key, value);
+        return new Identifier.Value(entityType, key, value);
     }
 
     /**
      * The internal storage format of the BnF sid has changed in app version 8.0.0.
      * Instead of storing the "cbXXXXXXXXc" values, we now store the raw "XXXXXXXX" value.
      *
-     * @param value to decode
+     * @param entityType type
+     * @param value      to decode
      *
      * @return decoded value, or {@code null} when discarded
      */
     @Nullable
-    private Identifier.Value decodeBnfLegacyFormat(@NonNull final CharSequence value) {
+    private Identifier.Value decodeBnfLegacyFormat(@NonNull final Identifier.EntityType entityType,
+                                                   @NonNull final CharSequence value) {
         final Pattern p = Pattern.compile("^cb(\\d{8}).?");
         final Matcher matcher = p.matcher(value);
         if (matcher.find()) {
             final String s = matcher.group(1);
             if (s != null) {
-                return new Identifier.Value(Identifier.SID_BNF, s);
+                return new Identifier.Value(entityType, Identifier.SID_BNF, s);
             }
         }
         // discard - better NO value than an invalid value

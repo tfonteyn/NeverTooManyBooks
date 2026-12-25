@@ -57,6 +57,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Test parsing the Jsoup Document for ISFDB single-book data.
  */
+@SuppressWarnings("LongLine")
 class ParseTest
         extends BaseDBTest {
 
@@ -129,24 +130,19 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(2, authors.size());
 
-        Optional<String> oIv;
         Author author;
 
         author = authors.get(0);
         assertEquals("Russell", author.getFamilyName());
         assertEquals("Eric Frank", author.getGivenNames());
         assertEquals(AuthorRole.UNKNOWN, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_ISFDB);
-        assertTrue(oIv.isPresent());
-        assertEquals("51", oIv.get());
+        assertEquals("51", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         author = authors.get(1);
         assertEquals("Oakes", author.getFamilyName());
         assertEquals("Terry", author.getGivenNames());
         assertEquals(AuthorRole.COVER_ARTIST, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_ISFDB);
-        assertTrue(oIv.isPresent());
-        assertEquals("25102", oIv.get());
+        assertEquals("25102", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
 
         // don't do this: we don't take authors from the TOC yet
 //        assertEquals("Hugi", authors.get(1).getFamilyName());

@@ -59,7 +59,7 @@ class BookCoderTest
 
         book = new Book();
         bookCoder = new BookCoder(context, ServiceLocator.getInstance().getStyles().getDefault());
-        identifierValueCoder = new IdentifierValueCoder();
+        identifierValueCoder = new IdentifierValueCoder(Identifier.EntityType.Book);
     }
 
     @Test

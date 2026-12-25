@@ -362,8 +362,7 @@ public class SeriesDaoImpl
             }
 
             publicationFrequencyDao.setFrequency(series);
-            seriesIdentifierDao.insertOrUpdate(Identifier.EntityType.Series,
-                                               series.getId(), series.getIdentifiers());
+            seriesIdentifierDao.insertOrUpdate(series.getId(), series.getIdentifierValues());
 
             if (txLock != null) {
                 db.setTransactionSuccessful();
@@ -411,8 +410,7 @@ public class SeriesDaoImpl
             }
 
             publicationFrequencyDao.setFrequency(series);
-            seriesIdentifierDao.insertOrUpdate(Identifier.EntityType.Series,
-                                               series.getId(), series.getIdentifiers());
+            seriesIdentifierDao.insertOrUpdate(series.getId(), series.getIdentifierValues());
             if (txLock != null) {
                 db.setTransactionSuccessful();
             }

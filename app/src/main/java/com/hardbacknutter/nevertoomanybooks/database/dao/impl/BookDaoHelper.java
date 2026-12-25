@@ -358,7 +358,7 @@ public class BookDaoHelper {
                 .collect(Collectors.toMap(Identifier::getKey, Identifier::getType));
 
         final List<Identifier.Value> ivsOut = new ArrayList<>();
-        final List<Identifier.Value> ivsIn = book.getIdentifiers();
+        final List<Identifier.Value> ivsIn = book.getIdentifierValues();
 
         // Weed out duplicates, nulls, empties and "0"s.
         identifierValuePruner.prune(ivsIn);
@@ -379,7 +379,7 @@ public class BookDaoHelper {
 
         // always write, even when empty. The latter would be the result
         // of the above code and means we want to delete all identifiers.
-        book.setIdentifiers(ivsOut);
+        book.setIdentifierValues(ivsOut);
     }
 
     private boolean isPositiveNumber(@NonNull final Identifier.Value iv) {

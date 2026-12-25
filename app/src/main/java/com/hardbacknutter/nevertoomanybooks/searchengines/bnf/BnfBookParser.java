@@ -185,8 +185,10 @@ class BnfBookParser {
      * Parse the BNF identifier.
      * <p>
      * {@code 001} RECORD IDENTIFIER.
+     *
+     * @param entityType to parse/create
      */
-    void sid() {
+    void sid(@NonNull final Identifier.EntityType entityType) {
         final Element tag = document.selectFirst("*|controlfield[tag=001]");
         if (tag == null) {
             return;
@@ -195,7 +197,7 @@ class BnfBookParser {
         final String s = tag.text();
         // paranoia...
         if (s.length() > 14) {
-            ivs.add(new Identifier.Value(Identifier.SID_BNF, s.substring(5, 13)));
+            ivs.add(new Identifier.Value(entityType, Identifier.SID_BNF, s.substring(5, 13)));
         }
     }
 
@@ -764,7 +766,7 @@ class BnfBookParser {
     public void finish(@Nullable final String searchedCode) {
         identifierValuePruner.prune(ivs);
         if (!ivs.isEmpty()) {
-            book.setIdentifiers(ivs);
+            book.setIdentifierValues(ivs);
         }
 
         if (!book.hasProductCode() && searchedCode != null) {

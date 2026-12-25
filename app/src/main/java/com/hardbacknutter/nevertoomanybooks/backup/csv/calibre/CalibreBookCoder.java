@@ -419,7 +419,7 @@ public class CalibreBookCoder
                       id[0].toLowerCase(Locale.ENGLISH), id[1], book, ivs));
 
         if (!ivs.isEmpty()) {
-            book.setIdentifiers(ivs);
+            book.setIdentifierValues(ivs);
         }
     }
 

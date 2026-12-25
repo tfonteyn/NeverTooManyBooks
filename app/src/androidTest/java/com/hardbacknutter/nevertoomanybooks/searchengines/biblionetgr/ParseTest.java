@@ -26,7 +26,6 @@ import android.util.Log;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
@@ -141,7 +140,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(2, authors.size());
 
-        Optional<String> oIv;
         Author author;
         author = authors.get(0);
         assertEquals("Goscinny", author.getFamilyName());
@@ -149,9 +147,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("1926-08-14", author.getBirthDate().orElse(null));
         assertEquals("1977-11-05", author.getDeathDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q192214", oIv.get());
+        assertEquals("Q192214", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         author = authors.get(1);
         assertEquals("Uderzo", author.getFamilyName());
@@ -159,9 +155,7 @@ class ParseTest
         assertEquals(AuthorRole.WRITER | AuthorRole.ARTIST, author.getRole());
         assertEquals("1927-04-25", author.getBirthDate().orElse(null));
         assertEquals("2020-03-24", author.getDeathDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_WIKIDATA);
-        assertTrue(oIv.isPresent());
-        assertEquals("Q206685", oIv.get());
+        assertEquals("Q206685", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
         final List<Series> allSeries = book.getSeries();
         assertNotNull(allSeries);

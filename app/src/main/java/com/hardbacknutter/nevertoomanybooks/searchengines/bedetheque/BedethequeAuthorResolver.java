@@ -320,8 +320,7 @@ public class BedethequeAuthorResolver
 
         // Wrap the real author inside the pseudonym
         final Author penNameAuthor = Author.from(penName);
-        oSid.ifPresent(sid -> penNameAuthor
-                .setIdentifierValue(Identifier.SID_BEDETHEQUE, sid));
+        oSid.ifPresent(sid -> penNameAuthor.setIdentifierValue(Identifier.SID_BEDETHEQUE, sid));
 
         realAuthor.getBirthDate().ifPresent(penNameAuthor::setBirthDate);
         realAuthor.getDeathDate().ifPresent(penNameAuthor::setDeathDate);

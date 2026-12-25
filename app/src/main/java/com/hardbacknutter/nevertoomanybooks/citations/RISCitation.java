@@ -98,7 +98,7 @@ public class RISCitation
             .or(() -> book.getPublicationDate().getYear())
             .ifPresent(year -> sj.add("Y1  - " + year));
 
-        book.getIdentifiers()
+        book.getIdentifierValues()
             .forEach(iv -> identifierDao
                     .find(iv.getKey(), Identifier.EntityType.Book)
                     .flatMap(identifier -> identifier.getUri(iv.getSid()))

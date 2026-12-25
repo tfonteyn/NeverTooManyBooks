@@ -411,7 +411,7 @@ public class AuthorWorksViewModel
     List<EngineId> getEnabledEnginesForSearch(@NonNull final Context context) {
         // The SIDs we have for the author
         final List<String> sidKeys = getPrimaryAuthor()
-                .getIdentifiers()
+                .getIdentifierValues()
                 .stream()
                 .map(Identifier.Value::getKey)
                 .collect(Collectors.toList());

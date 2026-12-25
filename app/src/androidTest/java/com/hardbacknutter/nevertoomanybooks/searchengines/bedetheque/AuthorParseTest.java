@@ -24,7 +24,6 @@ import android.content.Context;
 import android.util.Log;
 
 import java.io.IOException;
-import java.util.Optional;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
 import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
@@ -87,11 +86,7 @@ class AuthorParseTest
         assertEquals("Leloup", author.getFamilyName());
         assertEquals("Roger", author.getGivenNames());
         assertEquals("1933-11-17", author.getBirthDate().orElse(null));
-
-        final Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("96", oIv.get());
+        assertEquals("96", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final String pic = author.getTmpPictureFileSpec().orElse(null);
         assertNotNull(pic);
@@ -111,22 +106,15 @@ class AuthorParseTest
         assertEquals("Leo (1)", author.getFamilyName());
         assertEquals("", author.getGivenNames());
         assertEquals("1944-12-13", author.getBirthDate().orElse(null));
-
-        Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("97", oIv.get());
+        assertEquals("97", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final Author realAuthor = author.getRealAuthor();
         assertNotNull(realAuthor);
         assertEquals("De Oliveira", realAuthor.getFamilyName());
         assertEquals("Luiz Eduardo", realAuthor.getGivenNames());
         assertEquals("1944-12-13", realAuthor.getBirthDate().orElse(null));
-
-        oIv = realAuthor.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
         // SAME as the pen-name!
-        assertEquals("97", oIv.get());
+        assertEquals("97", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
     }
 
     @Test
@@ -228,12 +216,7 @@ class AuthorParseTest
         assertEquals("Jean", author.getGivenNames());
         assertEquals("1938-05-08", author.getBirthDate().orElse(null));
         assertEquals("2012-03-10", author.getDeathDate().orElse(null));
-        assertNull(author.getRealAuthor());
-
-        final Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("6231", oIv.get());
+        assertEquals("6231", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
     }
 
     @Test
@@ -252,11 +235,7 @@ class AuthorParseTest
         assertEquals("", author.getGivenNames());
         assertEquals("1938-05-08", author.getBirthDate().orElse(null));
         assertEquals("2012-03-10", author.getDeathDate().orElse(null));
-
-        Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("70", oIv.get());
+        assertEquals("70", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final Author realAuthor = author.getRealAuthor();
         assertNotNull(realAuthor);
@@ -265,13 +244,10 @@ class AuthorParseTest
         assertEquals("Jean", realAuthor.getGivenNames());
         assertEquals("1938-05-08", realAuthor.getBirthDate().orElse(null));
         assertEquals("2012-03-10", realAuthor.getDeathDate().orElse(null));
-
-        oIv = realAuthor.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
         // 70, same as the pen-name, AND NOT 6231 which is Jean Giraud himself.
         // The site actually has TWO records for these situations.
         // One for "pen+real", and ANOTHER for "real-name-on-book".
-        assertEquals("70", oIv.get());
+        assertEquals("70", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
     }
 
     @Test
@@ -292,11 +268,7 @@ class AuthorParseTest
         assertEquals("", author.getGivenNames());
         assertEquals("1914-01-13", author.getBirthDate().orElse(null));
         assertEquals("1980-06-19", author.getDeathDate().orElse(null));
-
-        Optional<String> oIv;
-        oIv = author.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("367", oIv.get());
+        assertEquals("367", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
 
         final Author realAuthor = author.getRealAuthor();
         assertNotNull(realAuthor);
@@ -305,9 +277,6 @@ class AuthorParseTest
         assertEquals("Joseph", realAuthor.getGivenNames());
         assertEquals("1914-01-13", realAuthor.getBirthDate().orElse(null));
         assertEquals("1980-06-19", realAuthor.getDeathDate().orElse(null));
-
-        oIv = realAuthor.getIdentifierValue(Identifier.SID_BEDETHEQUE);
-        assertTrue(oIv.isPresent());
-        assertEquals("367", oIv.get());
+        assertEquals("367", author.requireIdentifierValue(Identifier.SID_BEDETHEQUE).getSid());
     }
 }

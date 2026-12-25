@@ -95,8 +95,9 @@ class BookDaoHelperTest
                              new Tag("Opera")
         ));
 
-        book.setIdentifiers(List.of(new Identifier.Value(Identifier.SID_GOODREADS,
-                                                         "18306114")));
+        book.setIdentifierValues(List.of(new Identifier.Value(Identifier.EntityType.Book,
+                                                              Identifier.SID_GOODREADS,
+                                                              "18306114")));
 
         final BookDaoHelper bookDaoHelper = new BookDaoHelper(tableInfo, userLocales);
         final ContentValues cv = bookDaoHelper.process(context, book, false);
@@ -203,21 +204,27 @@ class BookDaoHelperTest
 
         final Book book = new Book();
         //noinspection DataFlowIssue
-        book.setIdentifiers(List.of(
+        book.setIdentifierValues(List.of(
                 // Long: valid number
-                new Identifier.Value(Identifier.SID_GOODREADS, 2L),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_GOODREADS, 2L),
 
                 // Long: 0 -> should be removed
-                new Identifier.Value(Identifier.SID_ISFDB, 0L),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_ISFDB, 0L),
                 // Long: null -> should be removed
-                new Identifier.Value(Identifier.SID_LAST_DODO_NL, null),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_LAST_DODO_NL, null),
                 // Long: blank string -> should be removed
-                new Identifier.Value(Identifier.SID_LIBRARY_THING, ""),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_LIBRARY_THING, ""),
                 // Long: non-blank string -> should be removed
-                new Identifier.Value(Identifier.SID_STRIP_INFO, "test"),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_STRIP_INFO, "test"),
 
                 // blank string for a text field -> should be removed
-                new Identifier.Value(Identifier.SID_OPEN_LIBRARY, "")
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_OPEN_LIBRARY, "")
         ));
 
         // Not tested: null string for a string field..
@@ -246,20 +253,26 @@ class BookDaoHelperTest
 
         final Book book = new Book();
         //noinspection DataFlowIssue
-        book.setIdentifiers(List.of(
+        book.setIdentifierValues(List.of(
                 // Long: valid number
-                new Identifier.Value(Identifier.SID_GOODREADS, 2L),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_GOODREADS, 2L),
                 // Long: 0 -> should be defaulted to null
-                new Identifier.Value(Identifier.SID_ISFDB, 0L),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_ISFDB, 0L),
                 // Long: null
-                new Identifier.Value(Identifier.SID_LAST_DODO_NL, null),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_LAST_DODO_NL, null),
                 // Long: blank string -> defaulted to null
-                new Identifier.Value(Identifier.SID_LIBRARY_THING, ""),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_LIBRARY_THING, ""),
                 // Long: non-blank string -> defaulted to null
-                new Identifier.Value(Identifier.SID_STRIP_INFO, "test"),
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_STRIP_INFO, "test"),
 
                 // blank string for a text field -> defaulted to null
-                new Identifier.Value(Identifier.SID_OPEN_LIBRARY, "")
+                new Identifier.Value(Identifier.EntityType.Book,
+                                     Identifier.SID_OPEN_LIBRARY, "")
         ));
 
         // Not tested: null string for a string field..

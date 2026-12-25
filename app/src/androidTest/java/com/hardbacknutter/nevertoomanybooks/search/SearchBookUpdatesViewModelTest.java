@@ -92,7 +92,7 @@ class SearchBookUpdatesViewModelTest
         assertEquals(BOOK_ID, delta.getId());
 
         // CopyIfBlank and local is-blank
-        final List<Identifier.Value> identifiers = delta.getIdentifiers();
+        final List<Identifier.Value> identifiers = delta.getIdentifierValues();
         assertEquals(2, identifiers.size());
 
         assertEquals("remote-bnf",

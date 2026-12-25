@@ -290,7 +290,8 @@ public class Series
         title = rowData.getString(DBKey.SERIES.TITLE);
         complete = rowData.getBoolean(DBKey.SERIES.COMPLETE);
 
-        setIdentifiers(ServiceLocator.getInstance().getSeriesIdentifierDao().getByFkId(this.id));
+        setIdentifierValues(ServiceLocator.getInstance().getSeriesIdentifierDao()
+                                          .findSids(this.id));
 
         // optional domain, not always used.
         if (rowData.contains(DBKey.SERIES.BOOK_SERIES_NUMBER)) {
@@ -522,18 +523,39 @@ public class Series
 
     @NonNull
     @Override
-    public List<Identifier.Value> getIdentifiers() {
+    public List<Identifier.Value> getIdentifierValues() {
         return identifiers;
     }
 
     @Override
-    public void setIdentifiers(@NonNull final Collection<Identifier.Value> ivs) {
+    public void setIdentifierValues(@NonNull final Collection<Identifier.Value> ivs) {
         // The incoming list might be physically OUR list
         // ONLY clear/update if it's not; otherwise no action needed
         if (ivs != identifiers) {
             identifiers.clear();
             identifiers.addAll(ivs);
         }
+    }
+
+    @NonNull
+    public Optional<Identifier.Value> getIdentifierValue(@NonNull final String key) {
+        return getIdentifierValue(Identifier.EntityType.Series, key);
+    }
+
+    public void setIdentifierValue(@NonNull final String key,
+                                   @Nullable final String value) {
+        setIdentifierValue(Identifier.EntityType.Series, key, value);
+    }
+
+    public void setIdentifierValue(@NonNull final String key,
+                                   final long value) {
+        setIdentifierValue(key, value <= 0 ? null : String.valueOf(value));
+    }
+
+    @NonNull
+    public Identifier.Value requireIdentifierValue(@NonNull final String key) {
+        return getIdentifierValue(key)
+                .orElseThrow(() -> new IllegalArgumentException("Missing Identifier: " + key));
     }
 
     @Override
@@ -706,7 +728,7 @@ public class Series
             frequency = source.frequency;
         }
 
-        identifiers.addAll(source.getIdentifiers());
+        identifiers.addAll(source.getIdentifierValues());
         new IdentifierValuePruner().prune(identifiers);
 
         return true;

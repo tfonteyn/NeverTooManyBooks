@@ -297,61 +297,6 @@ public final class DataHolderUtils {
     }
 
     /**
-     * Extract an {@link Identifier} value (sid) from the given {@link DataHolder}.
-     *
-     * @param fk            which entity we want to read the SID's from
-     *                      {@link DBKey#FK_BOOK} or {@link DBKey#FK_AUTHOR}
-     *                      Ignored if the DataHolder <strong>is</strong>
-     *                      an {@link IdentifierOwner}.
-     * @param dataHolder    with data
-     * @param identifierKey the key for the desired SID
-     *
-     * @return a sid
-     */
-    @NonNull
-    public static Optional<Identifier.Value> getSid(@NonNull final String fk,
-                                                    @NonNull final DataHolder dataHolder,
-                                                    @NonNull final String identifierKey) {
-
-        // The cursor REFERENCES a book, or an author
-        // This is the common case used by the BoB
-        if (DBKey.FK_BOOK.equals(fk)
-            && dataHolder.contains(DBKey.FK_BOOK)
-            && dataHolder.getLong(DBKey.BL_NODE.GROUP) == BooklistGroup.BOOK) {
-            final long fkId = dataHolder.getLong(DBKey.FK_BOOK);
-            if (fkId > 0) {
-                return ServiceLocator.getInstance().getBookIdentifierDao()
-                                     .findSid(identifierKey, fkId);
-            }
-        } else if (DBKey.FK_AUTHOR.equals(fk)
-                   && dataHolder.contains(DBKey.FK_AUTHOR)
-                   && dataHolder.getLong(DBKey.BL_NODE.GROUP) == BooklistGroup.AUTHOR) {
-            final long fkId = dataHolder.getLong(DBKey.FK_AUTHOR);
-            if (fkId > 0) {
-                return ServiceLocator.getInstance().getAuthorIdentifierDao()
-                                     .findSid(identifierKey, fkId);
-            }
-        } else if (DBKey.FK_SERIES.equals(fk)
-                   && dataHolder.contains(DBKey.FK_SERIES)
-                   && dataHolder.getLong(DBKey.BL_NODE.GROUP) == BooklistGroup.SERIES) {
-            final long fkId = dataHolder.getLong(DBKey.FK_SERIES);
-            if (fkId > 0) {
-                return ServiceLocator.getInstance().getSeriesIdentifierDao()
-                                     .findSid(identifierKey, fkId);
-            }
-        }
-
-        // If the row IS an object holding identifiers
-        if (dataHolder instanceof IdentifierOwner) {
-            return ((IdentifierOwner) dataHolder).getIdentifierValue(identifierKey);
-        }
-
-        // Paranoia... DO NOT throw here; Not entirely sure if we can never get here...
-        // e.g. if this method was called in error on for example a Series.
-        return Optional.empty();
-    }
-
-    /**
      * Extract the list of {@link Identifier} values (sid) from the given {@link DataHolder}.
      *
      * @param fk         which entity we want to read the SID's from
@@ -368,37 +313,88 @@ public final class DataHolderUtils {
 
         // The cursor REFERENCES a book, or an author
         // This is the common case used by the BoB
-        if (DBKey.FK_BOOK.equals(fk)
-            && dataHolder.contains(DBKey.FK_BOOK)
-            && dataHolder.getLong(DBKey.BL_NODE.GROUP) == BooklistGroup.BOOK) {
-            final long fkId = dataHolder.getLong(DBKey.FK_BOOK);
+        if (isReference(DBKey.FK_BOOK, BooklistGroup.BOOK, fk, dataHolder)) {
+            final long fkId = dataHolder.getLong(fk);
             if (fkId > 0) {
-                return ServiceLocator.getInstance().getBookIdentifierDao().getByFkId(fkId);
+                return ServiceLocator.getInstance().getBookIdentifierDao().findSids(fkId);
             }
-        } else if (DBKey.FK_AUTHOR.equals(fk)
-                   && dataHolder.contains(DBKey.FK_AUTHOR)
-                   && dataHolder.getLong(DBKey.BL_NODE.GROUP) == BooklistGroup.AUTHOR) {
-            final long fkId = dataHolder.getLong(DBKey.FK_AUTHOR);
+        } else if (isReference(DBKey.FK_AUTHOR, BooklistGroup.AUTHOR, fk, dataHolder)) {
+            final long fkId = dataHolder.getLong(fk);
             if (fkId > 0) {
-                return ServiceLocator.getInstance().getAuthorIdentifierDao().getByFkId(fkId);
+                return ServiceLocator.getInstance().getAuthorIdentifierDao().findSids(fkId);
             }
-        } else if (DBKey.FK_SERIES.equals(fk)
-                   && dataHolder.contains(DBKey.FK_SERIES)
-                   && dataHolder.getLong(DBKey.BL_NODE.GROUP) == BooklistGroup.SERIES) {
-            final long fkId = dataHolder.getLong(DBKey.FK_SERIES);
+        } else if (isReference(DBKey.FK_SERIES, BooklistGroup.SERIES, fk, dataHolder)) {
+            final long fkId = dataHolder.getLong(fk);
             if (fkId > 0) {
-                return ServiceLocator.getInstance().getSeriesIdentifierDao().getByFkId(fkId);
+                return ServiceLocator.getInstance().getSeriesIdentifierDao().findSids(fkId);
             }
         }
 
         // If the row IS an object holding identifiers
         if (dataHolder instanceof IdentifierOwner) {
-            return ((IdentifierOwner) dataHolder).getIdentifiers();
+            return ((IdentifierOwner) dataHolder).getIdentifierValues();
         }
 
         // Paranoia... DO NOT throw here; Not entirely sure if we can never get here...
-        // e.g. if this method was called in error
         return List.of();
     }
 
+    /**
+     * Extract an {@link Identifier.Value} from the given {@link DataHolder}.
+     *
+     * @param fk            which entity we want to read the SID's from
+     *                      {@link DBKey#FK_BOOK} or {@link DBKey#FK_AUTHOR}
+     *                      Ignored if the DataHolder <strong>is</strong>
+     *                      an {@link IdentifierOwner}.
+     * @param dataHolder    with data
+     * @param entityType    the type of the desired SID
+     * @param identifierKey the key of the desired SID
+     *
+     * @return a sid
+     */
+    @NonNull
+    public static Optional<Identifier.Value> getSid(@NonNull final String fk,
+                                                    @NonNull final DataHolder dataHolder,
+                                                    @NonNull final Identifier.EntityType entityType,
+                                                    @NonNull final String identifierKey) {
+
+        // The cursor REFERENCES a book, or an author
+        // This is the common case used by the BoB
+        if (isReference(DBKey.FK_BOOK, BooklistGroup.BOOK, fk, dataHolder)) {
+            final long fkId = dataHolder.getLong(fk);
+            if (fkId > 0) {
+                return ServiceLocator.getInstance().getBookIdentifierDao()
+                                     .findSid(fkId, entityType, identifierKey);
+            }
+        } else if (isReference(DBKey.FK_AUTHOR, BooklistGroup.AUTHOR, fk, dataHolder)) {
+            final long fkId = dataHolder.getLong(fk);
+            if (fkId > 0) {
+                return ServiceLocator.getInstance().getAuthorIdentifierDao()
+                                     .findSid(fkId, entityType, identifierKey);
+            }
+        } else if (isReference(DBKey.FK_SERIES, BooklistGroup.SERIES, fk, dataHolder)) {
+            final long fkId = dataHolder.getLong(fk);
+            if (fkId > 0) {
+                return ServiceLocator.getInstance().getSeriesIdentifierDao()
+                                     .findSid(fkId, entityType, identifierKey);
+            }
+        }
+
+        // If the row IS an object holding identifiers
+        if (dataHolder instanceof IdentifierOwner) {
+            return ((IdentifierOwner) dataHolder).getIdentifierValue(entityType, identifierKey);
+        }
+
+        // Paranoia... DO NOT throw here; Not entirely sure if we can never get here...
+        return Optional.empty();
+    }
+
+    private static boolean isReference(@NonNull final String key,
+                                       @BooklistGroup.Id final int group,
+                                       @NonNull final String fk,
+                                       @NonNull final DataHolder dataHolder) {
+        return fk.equals(key)
+               && dataHolder.contains(fk)
+               && dataHolder.getLong(DBKey.BL_NODE.GROUP) == group;
+    }
 }

@@ -152,7 +152,8 @@ public final class DnbAuthorResolver
     @Nullable
     Author parse(@NonNull final Document document) {
 
-        final DnbBookParser.DnbParser parser = new DnbBookParser.DnbParser(document, identifierValuePruner);
+        final DnbBookParser.DnbParser parser = new DnbBookParser
+                .DnbParser(document, identifierValuePruner);
 
         // There will only be one or none
         final List<Author> authors = parser.authors("100");
@@ -162,17 +163,17 @@ public final class DnbAuthorResolver
 
         final Author author = authors.get(0);
 
-        final List<Identifier.Value> ivs = parser.identifiers();
+        final List<Identifier.Value> ivs = parser.identifiers(Identifier.EntityType.Author);
 
         // add the DNB identifier as the first in the list
-        final Identifier.Value value = parser.sid();
+        final Identifier.Value value = parser.sid(Identifier.EntityType.Author);
         if (value != null) {
             ivs.add(0, value);
         }
 
         identifierValuePruner.prune(ivs);
         if (!ivs.isEmpty()) {
-            author.setIdentifiers(ivs);
+            author.setIdentifierValues(ivs);
         }
         return author;
     }

@@ -139,12 +139,12 @@ public class BookParserHelper {
                 // merge roles.
                 author.addRole(currentAuthorRole);
                 // merge identifiers
-                final List<Identifier.Value> all = new ArrayList<>(author.getIdentifiers());
-                all.addAll(currentAuthor.getIdentifiers());
+                final List<Identifier.Value> all = new ArrayList<>(author.getIdentifierValues());
+                all.addAll(currentAuthor.getIdentifierValues());
                 // We could have duplicate identifiers. Not supported,
                 // Simply let the first id "win"
                 identifierValuePruner.prune(all);
-                author.setIdentifiers(all);
+                author.setIdentifierValues(all);
 
                 add = false;
                 // keep looping

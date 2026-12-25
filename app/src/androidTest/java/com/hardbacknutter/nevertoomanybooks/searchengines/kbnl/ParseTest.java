@@ -28,7 +28,6 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
-import java.util.Optional;
 import javax.xml.parsers.SAXParser;
 
 import com.hardbacknutter.nevertoomanybooks.BaseDBTest;
@@ -58,6 +57,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@SuppressWarnings("LongLine")
 class ParseTest
         extends BaseDBTest {
 
@@ -90,7 +90,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(2, authors.size());
 
-        Optional<String> oIv;
         Author author;
 
         author = authors.get(0);
@@ -100,12 +99,8 @@ class ParseTest
         assertEquals("1904", author.getBirthDate().orElse(null));
         assertEquals("1974", author.getDeathDate().orElse(null));
         assertNull(author.getRealAuthor());
-        oIv = author.getIdentifierValue(Identifier.SID_KBNL);
-        assertTrue(oIv.isPresent());
-        assertEquals("068852002", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000021733650", oIv.get());
+        assertEquals("068852002", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
+        assertEquals("0000000021733650", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         author = authors.get(1);
         assertEquals("van Straaten", author.getFamilyName());
@@ -114,12 +109,8 @@ class ParseTest
         assertEquals("1924", author.getBirthDate().orElse(null));
         assertEquals("2011", author.getDeathDate().orElse(null));
         assertNull(author.getRealAuthor());
-        oIv = author.getIdentifierValue(Identifier.SID_KBNL);
-        assertTrue(oIv.isPresent());
-        assertEquals("068862334", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000368889806", oIv.get());
+        assertEquals("068862334", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
+        assertEquals("0000000368889806", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         final List<Series> series = book.getSeries();
         assertNotNull(series);
@@ -198,7 +189,7 @@ class ParseTest
         final List<Author> authors = book.getAuthors();
         assertNotNull(authors);
         assertFalse(authors.isEmpty());
-        Optional<String> oIv;
+
         Author author;
 
         author = authors.get(0);
@@ -207,12 +198,8 @@ class ParseTest
         assertEquals("1920", author.getBirthDate().orElse(null));
         assertEquals("1992", author.getDeathDate().orElse(null));
         assertEquals(AuthorRole.WRITER, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_KBNL);
-        assertTrue(oIv.isPresent());
-        assertEquals("068561504", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000122590564", oIv.get());
+        assertEquals("068561504", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
+        assertEquals("0000000122590564", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         author = authors.get(1);
         assertEquals("Kröner", author.getFamilyName());
@@ -220,12 +207,8 @@ class ParseTest
         assertEquals("1920", author.getBirthDate().orElse(null));
         assertEquals("1997", author.getDeathDate().orElse(null));
         assertEquals(AuthorRole.CONTRIBUTOR, author.getRole());
-        oIv = author.getIdentifierValue(Identifier.SID_KBNL);
-        assertTrue(oIv.isPresent());
-        assertEquals("072822333", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000047024908", oIv.get());
+        assertEquals("072822333", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
+        assertEquals("0000000047024908", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         final List<Series> series = book.getSeries();
         assertNotNull(series);
@@ -268,7 +251,6 @@ class ParseTest
         assertNotNull(authors);
         assertEquals(4, authors.size());
 
-        Optional<String> oIv;
         Author author;
 
         author = authors.get(0);
@@ -278,12 +260,8 @@ class ParseTest
         assertEquals("1967", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
         assertNull(author.getRealAuthor());
-        oIv = author.getIdentifierValue(Identifier.SID_KBNL);
-        assertTrue(oIv.isPresent());
-        assertEquals("299374009", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000000958826", oIv.get());
+        assertEquals("299374009", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
+        assertEquals("0000000000958826", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         author = authors.get(1);
         assertEquals("Filippi", author.getFamilyName());
@@ -292,12 +270,8 @@ class ParseTest
         assertEquals("1972", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
         assertNull(author.getRealAuthor());
-        oIv = author.getIdentifierValue(Identifier.SID_KBNL);
-        assertTrue(oIv.isPresent());
-        assertEquals("296443417", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000117583538", oIv.get());
+        assertEquals("296443417", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
+        assertEquals("0000000117583538", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         author = authors.get(2);
         assertEquals("Yvan", author.getFamilyName());
@@ -306,12 +280,8 @@ class ParseTest
         assertEquals("1988", author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
         assertNull(author.getRealAuthor());
-        oIv = author.getIdentifierValue(Identifier.SID_KBNL);
-        assertTrue(oIv.isPresent());
-        assertEquals("418237638", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000465172890", oIv.get());
+        assertEquals("418237638", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
+        assertEquals("0000000465172890", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         author = authors.get(3);
         assertEquals("Manfré", author.getFamilyName());
@@ -320,12 +290,8 @@ class ParseTest
         assertNull(author.getBirthDate().orElse(null));
         assertNull(author.getDeathDate().orElse(null));
         assertNull(author.getRealAuthor());
-        oIv = author.getIdentifierValue(Identifier.SID_KBNL);
-        assertTrue(oIv.isPresent());
-        assertEquals("377277630", oIv.get());
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000443816392", oIv.get());
+        assertEquals("377277630", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
+        assertEquals("0000000443816392", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
 
         final List<Series> allSeries = book.getSeries();
         assertNotNull(allSeries);
@@ -393,16 +359,13 @@ class ParseTest
         final List<Author> authors = book.getAuthors();
         assertEquals(1, authors.size());
 
-        final Optional<String> oIv;
         final Author author = authors.get(0);
 
         assertEquals("Ozimov", author.getFamilyName());
         assertEquals("Isaak Judovič", author.getGivenNames());
         assertEquals("1920", author.getBirthDate().orElse(null));
         assertEquals("1992", author.getDeathDate().orElse(null));
-        oIv = author.getIdentifierValue(Identifier.SID_ISNI);
-        assertTrue(oIv.isPresent());
-        assertEquals("0000000122590564", oIv.get());
+        assertEquals("0000000122590564", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
     }
 
     @Test

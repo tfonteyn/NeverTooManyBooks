@@ -84,7 +84,7 @@ class AuthorParseTest
         assertNull(author.getImageUuid().orElse(null));
         assertTrue(author.getTmpPictureFileSpec().orElse("").endsWith("_wikidata_Q42_0_.jpg"));
 
-        final List<Identifier.Value> identifiers = author.getIdentifiers();
+        final List<Identifier.Value> identifiers = author.getIdentifierValues();
         assertTrue(identifiers.size() > 15);
         assertEquals("Q42", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
@@ -95,19 +95,15 @@ class AuthorParseTest
         assertEquals("25", author.requireIdentifierValue(Identifier.SID_FANTLAB).getSid());
         assertEquals("4", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
         assertEquals("122", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
-        assertEquals("0000000080456315",
-                     author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("0000000080456315", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
         assertEquals("068744307", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
         assertEquals("14651562", author.requireIdentifierValue(Identifier.SID_KBR).getSid());
         assertEquals("n80076765", author.requireIdentifierValue(Identifier.SID_LCCN).getSid());
-        assertEquals("adamsdouglas-1",
-                     author.requireIdentifierValue(Identifier.SID_LIBRARY_THING).getSid());
+        assertEquals("adamsdouglas-1", author.requireIdentifierValue(Identifier.SID_LIBRARY_THING).getSid());
         assertEquals("10014", author.requireIdentifierValue(Identifier.SID_NILF).getSid());
         assertEquals("143", author.requireIdentifierValue(Identifier.SID_NOOSFERE).getSid());
-        assertEquals("E39PBJxhkQGbbdgtx94vJRmrv3",
-                     author.requireIdentifierValue(Identifier.SID_OCLC).getSid());
-        assertEquals("OL272947A",
-                     author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("E39PBJxhkQGbbdgtx94vJRmrv3", author.requireIdentifierValue(Identifier.SID_OCLC).getSid());
+        assertEquals("OL272947A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
         assertEquals("68537", author.requireIdentifierValue(Identifier.SID_PORBASE).getSid());
         assertEquals("113230702", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
     }
@@ -131,7 +127,7 @@ class AuthorParseTest
         assertNull(author.getImageUuid().orElse(null));
         assertTrue(author.getTmpPictureFileSpec().orElse("").endsWith("_wikidata_Q34981_0_.jpg"));
 
-        final List<Identifier.Value> identifiers = author.getIdentifiers();
+        final List<Identifier.Value> identifiers = author.getIdentifierValues();
         assertTrue(identifiers.size() > 15);
         assertEquals("Q34981", author.requireIdentifierValue(Identifier.SID_WIKIDATA).getSid());
 
@@ -143,19 +139,15 @@ class AuthorParseTest
         assertEquals("6", author.requireIdentifierValue(Identifier.SID_FANTLAB).getSid());
         assertEquals("16667", author.requireIdentifierValue(Identifier.SID_GOODREADS).getSid());
         assertEquals("5", author.requireIdentifierValue(Identifier.SID_ISFDB).getSid());
-        assertEquals("0000000122590564",
-                     author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertEquals("0000000122590564", author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
         assertEquals("068561504", author.requireIdentifierValue(Identifier.SID_KBNL).getSid());
         assertEquals("14589377", author.requireIdentifierValue(Identifier.SID_KBR).getSid());
         assertEquals("n80126289", author.requireIdentifierValue(Identifier.SID_LCCN).getSid());
-        assertEquals("asimovisaac",
-                     author.requireIdentifierValue(Identifier.SID_LIBRARY_THING).getSid());
+        assertEquals("asimovisaac", author.requireIdentifierValue(Identifier.SID_LIBRARY_THING).getSid());
         assertEquals("10133", author.requireIdentifierValue(Identifier.SID_NILF).getSid());
         assertEquals("16", author.requireIdentifierValue(Identifier.SID_NOOSFERE).getSid());
-        assertEquals("E39PBJbWxdkyxFMBK6D7rM4jG3",
-                     author.requireIdentifierValue(Identifier.SID_OCLC).getSid());
-        assertEquals("OL34221A",
-                     author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
+        assertEquals("E39PBJbWxdkyxFMBK6D7rM4jG3", author.requireIdentifierValue(Identifier.SID_OCLC).getSid());
+        assertEquals("OL34221A", author.requireIdentifierValue(Identifier.SID_OPEN_LIBRARY).getSid());
         assertEquals("7924", author.requireIdentifierValue(Identifier.SID_PORBASE).getSid());
         assertEquals("24597135", author.requireIdentifierValue(Identifier.SID_VIAF).getSid());
     }

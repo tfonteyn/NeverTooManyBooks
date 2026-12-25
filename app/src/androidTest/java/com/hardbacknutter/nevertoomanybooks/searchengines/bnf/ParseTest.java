@@ -55,6 +55,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@SuppressWarnings("LongLine")
 class ParseTest
         extends BaseDBTest {
 
@@ -141,7 +142,9 @@ class ParseTest
         assertEquals("", author.getGivenNames());
         assertEquals(AuthorRole.WRITER, author.getRole());
         assertEquals("14548183", author.requireIdentifierValue(Identifier.SID_BNF).getSid());
-        assertNull(author.requireIdentifierValue(Identifier.SID_ISNI).getSid());
+        assertNull(author.getIdentifierValue(Identifier.SID_ISNI)
+                         .map(Identifier.Value::getSid)
+                         .orElse(null));
     }
 
     @Test

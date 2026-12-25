@@ -119,7 +119,8 @@ class WikidataBookParser {
         final String sid = getQ(o.getString(VALUE));
         // paranoia...
         if (sid != null && !sid.isEmpty()) {
-            ivs.add(new Identifier.Value(Identifier.SID_WIKIDATA, sid));
+            ivs.add(new Identifier.Value(Identifier.EntityType.Book,
+                                         Identifier.SID_WIKIDATA, sid));
         }
 
         // all else is optional.
@@ -155,12 +156,12 @@ class WikidataBookParser {
 
         o = item.optJSONObject("identifiers", null);
         if (o != null) {
-            parseIdentifiers(o, ivs);
+            parseBookIdentifiers(o, ivs);
         }
 
         identifierValuePruner.prune(ivs);
         if (!ivs.isEmpty()) {
-            book.setIdentifiers(ivs);
+            book.setIdentifierValues(ivs);
         }
 
         // If didn't get an editor, use the publisher if we have one.
@@ -187,8 +188,8 @@ class WikidataBookParser {
      * @param root to parse
      * @param ivs  to update
      */
-    private void parseIdentifiers(@NonNull final JSONObject root,
-                                  @NonNull final List<Identifier.Value> ivs) {
+    private void parseBookIdentifiers(@NonNull final JSONObject root,
+                                      @NonNull final List<Identifier.Value> ivs) {
         final String s = root.optString(VALUE, null);
         if (s == null || s.isBlank()) {
             return;
@@ -204,7 +205,7 @@ class WikidataBookParser {
                 final String key = IDENTIFIER_MAPPING.get(id[0]);
                 if (key != null && !keys.contains(key)) {
                     keys.add(key);
-                    ivs.add(new Identifier.Value(key, id[1]));
+                    ivs.add(new Identifier.Value(Identifier.EntityType.Book, key, id[1]));
                 }
             }
         }

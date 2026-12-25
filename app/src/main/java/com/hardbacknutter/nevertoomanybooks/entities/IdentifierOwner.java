@@ -43,77 +43,86 @@ public interface IdentifierOwner {
      * @return List
      */
     @NonNull
-    List<Identifier.Value> getIdentifiers();
+    List<Identifier.Value> getIdentifierValues();
 
     /**
      * Set/replace the list of {@link Identifier.Value}s.
      *
      * @param ivs list
      */
-    void setIdentifiers(@NonNull Collection<Identifier.Value> ivs);
+    void setIdentifierValues(@NonNull Collection<Identifier.Value> ivs);
 
     /**
      * Set the value for the given {@link Identifier}.
      * <p>
      * Convenience method.
      *
-     * @param key   to set
-     * @param value to set; a {@code 0} will remove the field
+     * @param entityType of the {@link Identifier}
+     * @param key        of the {@link Identifier}
+     * @param value      to set; a {@code 0} will remove the field
      */
-    default void setIdentifierValue(@NonNull final String key,
+    default void setIdentifierValue(@NonNull final Identifier.EntityType entityType,
+                                    @NonNull final String key,
                                     final long value) {
-        setIdentifierValue(key, value <= 0 ? null : String.valueOf(value));
+        setIdentifierValue(entityType, key, value <= 0 ? null : String.valueOf(value));
     }
 
     /**
      * Set the value for the given {@link Identifier}.
      *
-     * @param key   to set
-     * @param value to set; a {@code null}, {@code "0"} or an empty string
-     *              will remove the field
+     * @param entityType of the {@link Identifier}
+     * @param key        of the {@link Identifier}
+     * @param value      to set; a {@code null}, {@code "0"} or an empty string
+     *                   will remove the field
      */
-    default void setIdentifierValue(@NonNull final String key,
+    default void setIdentifierValue(@NonNull final Identifier.EntityType entityType,
+                                    @NonNull final String key,
                                     @Nullable final String value) {
         // get the list, removing the old value if present
-        final List<Identifier.Value> ivs = getIdentifiers()
+        final List<Identifier.Value> ivs = getIdentifierValues()
                 .stream()
-                .filter(iv -> !iv.getKey().equals(key))
+                .filter(iv -> !(iv.getKey().equals(key) && iv.getEntityType() == entityType))
                 .collect(Collectors.toList());
 
         // add the new value if it is valid
         if (value != null && !value.isBlank() && !"0".equals(value)) {
-            ivs.add(new Identifier.Value(key, value));
+            ivs.add(new Identifier.Value(entityType, key, value));
         }
         // and store the new list
-        setIdentifiers(ivs);
+        setIdentifierValues(ivs);
     }
 
     /**
      * Get the value for the given {@link Identifier}.
      *
-     * @param key to get
+     * @param entityType of the {@link Identifier}
+     * @param key        of the {@link Identifier}
      *
      * @return a valid, non-empty value
      */
     @NonNull
-    default Optional<Identifier.Value> getIdentifierValue(@NonNull final String key) {
-        return getIdentifiers().stream()
-                               .filter(iv -> iv.getKey().equals(key))
-                               .findAny();
+    default Optional<Identifier.Value> getIdentifierValue(@NonNull final Identifier.EntityType entityType,
+                                                          @NonNull final String key) {
+        return getIdentifierValues().stream()
+                                    .filter(iv -> iv.getKey().equals(key)
+                                                  && iv.getEntityType() == entityType)
+                                    .findAny();
     }
 
     /**
      * Get the value for the given {@link Identifier}.
      *
-     * @param key to get
+     * @param entityType of the {@link Identifier}
+     * @param key        of the {@link Identifier}
      *
      * @return a valid, non-empty value
      *
      * @throws IllegalArgumentException if not found, which indicates a bug
      */
     @NonNull
-    default Identifier.Value requireIdentifierValue(@NonNull final String key) {
-        return getIdentifierValue(key)
+    default Identifier.Value requireIdentifierValue(@NonNull final Identifier.EntityType entityType,
+                                                    @NonNull final String key) {
+        return getIdentifierValue(entityType, key)
                 .orElseThrow(() -> new IllegalArgumentException("Missing Identifier: " + key));
     }
 }

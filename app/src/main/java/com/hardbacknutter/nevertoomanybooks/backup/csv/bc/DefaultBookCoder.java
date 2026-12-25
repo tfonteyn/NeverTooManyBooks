@@ -589,11 +589,12 @@ public class DefaultBookCoder
                     .filter(known::contains)
                     .filter(key -> !book.getString(key).isEmpty()
                                    && !"0".equals(book.getString(key)))
-                    .map(key -> new Identifier.Value(key, book.getString(key)))
+                    .map(key -> new Identifier.Value(Identifier.EntityType.Book,
+                                                     key, book.getString(key)))
                     .collect(Collectors.toList());
 
         if (!ivs.isEmpty()) {
-            book.setIdentifiers(ivs);
+            book.setIdentifierValues(ivs);
             // Remove keys which were transformed to identifiers
             ivs.forEach(iv -> book.remove(iv.getKey()));
         }

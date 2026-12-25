@@ -43,36 +43,40 @@ class IdentifierValueCoderTest
     protected void setup()
             throws Exception {
         super.setup();
-        identifierValueCoder = new IdentifierValueCoder();
+        identifierValueCoder = new IdentifierValueCoder(Identifier.EntityType.Book);
     }
 
     @Test
     void decode() {
         final List<Identifier.Value> values = List.of(
-                new Identifier.Value(Identifier.SID_OCLC, "oclc1"),
-                new Identifier.Value(Identifier.SID_DNB, "12345"),
-                new Identifier.Value(Identifier.SID_DNB, "54321"),
+                new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_OCLC, "oclc1"),
+                new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_DNB, "12345"),
+                new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_DNB, "54321"),
+
                 // Valid
-                new Identifier.Value(Identifier.SID_BNF, "12345678"),
+                new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_BNF, "12345678"),
                 // Valid, but with pre/suffix
-                new Identifier.Value(Identifier.SID_BNF, "cb12213443x"),
+                new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_BNF, "cb12213443x"),
                 // Invalid
-                new Identifier.Value(Identifier.SID_BNF, "xx11223344x")
+                new Identifier.Value(Identifier.EntityType.Book, Identifier.SID_BNF, "xx11223344x")
         );
 
         final JSONArray encoded = identifierValueCoder.encode(values);
+        // ALL are encoded
         assertEquals(6, encoded.length());
 
         final Collection<Identifier.Value> decoded = identifierValueCoder.decode(encoded);
+        // But the invalid one is NOT decoded
         assertEquals(5, decoded.size());
 
+        // Simple check for presence of the first 3
         final List<Identifier.Value> nonBnF = decoded
                 .stream()
                 .filter(iv -> !Identifier.SID_BNF.equals(iv.getKey()))
                 .toList();
-
         assertEquals(3, nonBnF.size());
 
+        // Detailed check for the BNF ones;
         final List<String> bnfSids = decoded
                 .stream()
                 .filter(iv -> Identifier.SID_BNF.equals(iv.getKey()))
@@ -81,9 +85,11 @@ class IdentifierValueCoderTest
 
         assertEquals(2, bnfSids.size());
 
+        // 2 valid and stripped
         assertTrue(bnfSids.contains("12345678"));
         assertTrue(bnfSids.contains("12213443"));
 
+        // must not contain the invalid one, neither stripped or as-is
         assertFalse(bnfSids.contains("11223344"));
         assertFalse(bnfSids.contains("xx11223344x"));
     }

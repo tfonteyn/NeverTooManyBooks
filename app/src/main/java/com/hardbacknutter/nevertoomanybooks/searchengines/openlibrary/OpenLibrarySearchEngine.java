@@ -1331,7 +1331,7 @@ public class OpenLibrarySearchEngine
                                   @NonNull final Book book) {
 
         // the SID_OPEN_LIBRARY should already be there, so get the current list!
-        final List<Identifier.Value> ivs = book.getIdentifiers();
+        final List<Identifier.Value> ivs = book.getIdentifierValues();
 
         // "identifiers" contains foreign-site codes (e.g. amazon ASIN)
         final JSONObject element = document.optJSONObject("identifiers");
@@ -1352,7 +1352,7 @@ public class OpenLibrarySearchEngine
 
         new IdentifierValuePruner().prune(ivs);
         if (!ivs.isEmpty()) {
-            book.setIdentifiers(ivs);
+            book.setIdentifierValues(ivs);
         }
     }
 
@@ -1367,7 +1367,8 @@ public class OpenLibrarySearchEngine
             final String key = Objects.requireNonNullElse(IDENTIFIER_MAPPING.get(olKeyLc), olKeyLc);
             // The site supports multiple identifier of the same type.
             // We just grab the first entry in their array.
-            return Optional.of(new Identifier.Value(key, data.getString(0)));
+            return Optional.of(new Identifier.Value(Identifier.EntityType.Book,
+                                                    key, data.getString(0)));
         }
         return Optional.empty();
     }

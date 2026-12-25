@@ -48,25 +48,13 @@ public interface IdentifierValueDao {
      * <p>
      * <strong>Transaction:</strong> required
      *
-     * @param entityType type of the foreign key entity
      * @param fkId       foreign-key id
      * @param list       the list of {@link Identifier.Value}s
      *
      * @return {@code true} if any changes were made
      */
-    boolean insertOrUpdate(@NonNull Identifier.EntityType entityType,
-                           @IntRange(from = 1) long fkId,
+    boolean insertOrUpdate(@IntRange(from = 1) long fkId,
                            @NonNull Collection<Identifier.Value> list);
-
-    /**
-     * Get a list of all {@link Identifier.Value}s for the given foreign-key id.
-     *
-     * @param fkId foreign-key id
-     *
-     * @return list
-     */
-    @NonNull
-    List<Identifier.Value> getByFkId(@IntRange(from = 1) long fkId);
 
     /**
      * Count the foreign-key ids for the given {@link Identifier}.
@@ -78,27 +66,43 @@ public interface IdentifierValueDao {
     int countLinks(@NonNull Identifier identifier);
 
     /**
-     * Get the SID value for the given {@link Identifier} of the given foreign-key id.
+     * Get a list of all {@link Identifier.Value}s for the given {@link IdentifierOwner} id.
      *
-     * @param key  to get
-     * @param fkId foreign-key id
+     * @param ownerId id
+     *
+     * @return list of sid values
+     */
+    @NonNull
+    List<Identifier.Value> findSids(@IntRange(from = 1) long ownerId);
+
+    /**
+     * Get the {@link Identifier.Value} for the given {@link IdentifierOwner}
+     * and entityType/key.
+     *
+     * @param ownerId    id
+     * @param entityType to get
+     * @param key        to get
      *
      * @return sid value
      */
     @NonNull
-    Optional<Identifier.Value> findSid(@NonNull String key,
-                                       @IntRange(from = 1) long fkId);
+    Optional<Identifier.Value> findSid(@IntRange(from = 1) long ownerId,
+                                       @NonNull Identifier.EntityType entityType,
+                                       @NonNull String key);
 
     /**
-     * Find the {@link IdentifierOwner} id for the given SID and name.
+     * Find the {@link IdentifierOwner} id for the given entityType/key and SID.
+     * <p>
      * i.o.w. the id of the book, author,... to which the given key/sid combination refers to.
      *
+     * @param entityType to get
      * @param key one of the {@link Identifier} SID constants
      * @param sid value
      *
      * @return foreign-key id
      */
     @NonNull
-    Optional<Long> findIdentifierOwnerId(@NonNull String key,
+    Optional<Long> findIdentifierOwnerId(@NonNull Identifier.EntityType entityType,
+                                         @NonNull String key,
                                          @NonNull String sid);
 }

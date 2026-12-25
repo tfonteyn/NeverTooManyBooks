@@ -540,8 +540,7 @@ public class AuthorDaoImpl
                 author.setId(iId);
             }
 
-            authorIdentifierDao.insertOrUpdate(Identifier.EntityType.Author,
-                                               author.getId(), author.getIdentifiers());
+            authorIdentifierDao.insertOrUpdate(author.getId(), author.getIdentifierValues());
             insertOrUpdateRealAuthor(context, author, locale);
 
             if (txLock != null) {
@@ -589,8 +588,7 @@ public class AuthorDaoImpl
                 stmt.executeUpdateDelete(() -> ERROR_UPDATE_FROM + author);
             }
 
-            authorIdentifierDao.insertOrUpdate(Identifier.EntityType.Author,
-                                               author.getId(), author.getIdentifiers());
+            authorIdentifierDao.insertOrUpdate(author.getId(), author.getIdentifierValues());
             insertOrUpdateRealAuthor(context, author, locale);
 
             if (txLock != null) {

@@ -74,8 +74,7 @@ public class IdentifierValueDaoImpl
     }
 
     @Override
-    public boolean insertOrUpdate(@NonNull final Identifier.EntityType entityType,
-                                  @IntRange(from = 1) final long fkId,
+    public boolean insertOrUpdate(@IntRange(from = 1) final long fkId,
                                   @NonNull final Collection<Identifier.Value> list)
             throws SQLException {
 
@@ -93,11 +92,11 @@ public class IdentifierValueDaoImpl
         final Map<Long, String> targetLinkStates = new HashMap<>(list.size());
         for (final Identifier.Value iv : list) {
             @Nullable
-            Identifier identifier = find(iv.getKey(), entityType).orElse(null);
+            Identifier identifier = find(iv.getKey(), iv.getEntityType()).orElse(null);
 
             // Create if needed - doing updates is not applicable
             if (identifier == null) {
-                identifier = new Identifier(iv.getKey(), entityType);
+                identifier = new Identifier(iv.getKey(), iv.getEntityType());
                 insert(identifier);
                 changesMade = true;
             }
@@ -171,15 +170,13 @@ public class IdentifierValueDaoImpl
 
     @NonNull
     @Override
-    public List<Identifier.Value> getByFkId(@IntRange(from = 1) final long fkId) {
+    public List<Identifier.Value> findSids(@IntRange(from = 1) final long ownerId) {
         final List<Identifier.Value> list = new ArrayList<>();
-        try (Cursor cursor = db.rawQuery(sql.FIND_BY_LINK_ID,
-                                         new String[]{String.valueOf(fkId)})) {
+        try (Cursor cursor = db.rawQuery(sql.FIND_BY_FK,
+                                         new String[]{String.valueOf(ownerId)})) {
             final CursorRow rowData = new CursorRow(cursor);
             while (cursor.moveToNext()) {
-                list.add(new Identifier.Value(
-                        rowData.getString(DBKey.IDENTIFIERS.KEY),
-                        rowData.getString(DBKey.IDENTIFIERS.SID)));
+                list.add(new Identifier.Value(rowData));
             }
         }
         return list;
@@ -187,18 +184,16 @@ public class IdentifierValueDaoImpl
 
     @Override
     @NonNull
-    public Optional<Identifier.Value> findSid(@NonNull final String key,
-                                              @IntRange(from = 1) final long fkId) {
+    public Optional<Identifier.Value> findSid(@IntRange(from = 1) final long ownerId,
+                                              @NonNull final Identifier.EntityType entityType,
+                                              @NonNull final String key) {
 
-        try (SynchronizedStatement stmt = db.compileStatement(
-                sql.FIND_SID_BY_FK_AND_IDENTIFIER_KEY)) {
-            stmt.bindLong(1, fkId);
-            stmt.bindString(2, key);
-
-            final String sid = stmt.simpleQueryForStringOrNull();
-            // null check sure... the rest is paranoia
-            if (sid != null && !sid.isEmpty() && !"0".equals(sid)) {
-                return Optional.of(new Identifier.Value(key, sid));
+        try (Cursor cursor = db.rawQuery(sql.FIND_SID_BY_IDENTIFIER_AND_FK, new String[]{
+                String.valueOf(entityType.getId()), key,
+                String.valueOf(ownerId)})) {
+            final CursorRow rowData = new CursorRow(cursor);
+            if (cursor.moveToFirst()) {
+                return Optional.of(new Identifier.Value(rowData));
             }
         }
         return Optional.empty();
@@ -206,12 +201,14 @@ public class IdentifierValueDaoImpl
 
     @Override
     @NonNull
-    public Optional<Long> findIdentifierOwnerId(@NonNull final String key,
+    public Optional<Long> findIdentifierOwnerId(@NonNull final Identifier.EntityType entityType,
+                                                @NonNull final String key,
                                                 @NonNull final String sid) {
-        try (SynchronizedStatement stmt = db.compileStatement(
-                sql.FIND_FK_BY_IDENTIFIER_KEY_AND_SID)) {
-            stmt.bindString(1, key);
-            stmt.bindString(2, sid);
+        try (SynchronizedStatement stmt = db.compileStatement(sql.FIND_FK_BY_IDENTIFIER_AND_SID)) {
+            stmt.bindLong(1, entityType.getId());
+            stmt.bindString(2, key);
+            stmt.bindString(3, sid);
+
             final long id = stmt.simpleQueryForLongOrZero();
             return id == 0 ? Optional.empty() : Optional.of(id);
         }
@@ -222,11 +219,11 @@ public class IdentifierValueDaoImpl
 
         final String COUNT_FK;
 
-        final String FIND_FK_BY_IDENTIFIER_KEY_AND_SID;
+        final String FIND_FK_BY_IDENTIFIER_AND_SID;
 
-        final String FIND_BY_LINK_ID;
+        final String FIND_BY_FK;
 
-        final String FIND_SID_BY_FK_AND_IDENTIFIER_KEY;
+        final String FIND_SID_BY_IDENTIFIER_AND_FK;
 
         final String FETCH_CURRENT_LINKS;
 
@@ -247,20 +244,25 @@ public class IdentifierValueDaoImpl
                     SELECT_COUNT_FROM_ + linkTable.as()
                     + _WHERE_ + linkTable.dot(DBKey.FK_IDENTIFIER) + "=?";
 
-            FIND_FK_BY_IDENTIFIER_KEY_AND_SID =
+            FIND_FK_BY_IDENTIFIER_AND_SID =
                     SELECT_ + fk
                     + _FROM_ + linkTable.startJoin(TBL_IDENTIFIERS)
-                    + _WHERE_ + TBL_IDENTIFIERS.dot(DBKey.IDENTIFIERS.KEY) + "=?"
+                    + _WHERE_ + TBL_IDENTIFIERS.dot(DBKey.IDENTIFIERS.ENTITY) + "=?"
+                    + _AND_ + TBL_IDENTIFIERS.dot(DBKey.IDENTIFIERS.KEY) + "=?"
                     + _AND_ + linkTable.dot(DBKey.IDENTIFIERS.SID) + "=?";
 
-            FIND_SID_BY_FK_AND_IDENTIFIER_KEY =
-                    SELECT_ + linkTable.dotAs(DBKey.IDENTIFIERS.SID)
+            FIND_SID_BY_IDENTIFIER_AND_FK =
+                    SELECT_ + TBL_IDENTIFIERS.dotAs(DBKey.IDENTIFIERS.ENTITY)
+                    + ',' + TBL_IDENTIFIERS.dotAs(DBKey.IDENTIFIERS.KEY)
+                    + ',' + linkTable.dotAs(DBKey.IDENTIFIERS.SID)
                     + _FROM_ + linkTable.startJoin(TBL_IDENTIFIERS)
-                    + _WHERE_ + linkTable.dot(fk) + "=?"
-                    + _AND_ + TBL_IDENTIFIERS.dot(DBKey.IDENTIFIERS.KEY) + "=?";
+                    + _WHERE_ + TBL_IDENTIFIERS.dot(DBKey.IDENTIFIERS.ENTITY) + "=?"
+                    + _AND_ + TBL_IDENTIFIERS.dot(DBKey.IDENTIFIERS.KEY) + "=?"
+                    + _AND_ + linkTable.dot(fk) + "=?";
 
-            FIND_BY_LINK_ID =
-                    SELECT_ + TBL_IDENTIFIERS.dotAs(DBKey.IDENTIFIERS.KEY)
+            FIND_BY_FK =
+                    SELECT_ + TBL_IDENTIFIERS.dotAs(DBKey.IDENTIFIERS.ENTITY)
+                    + ',' + TBL_IDENTIFIERS.dotAs(DBKey.IDENTIFIERS.KEY)
                     + ',' + linkTable.dotAs(DBKey.IDENTIFIERS.SID)
                     + _FROM_ + linkTable.startJoin(TBL_IDENTIFIERS)
                     + _WHERE_ + linkTable.dot(fk) + "=?";
