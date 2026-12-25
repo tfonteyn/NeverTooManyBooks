@@ -134,9 +134,10 @@ class BibTeXCitation
                 }
             });
 
-        book.getIdentifierValues().forEach(iv -> identifierDao
+        final List<Identifier.Value> identifierValues = book.getIdentifierValues();
+        identifierValues.forEach(iv -> identifierDao
                 .find(iv.getKey(), Identifier.EntityType.Book)
-                .flatMap(identifier -> identifier.getUri(iv.getSid()))
+                .flatMap(identifier -> identifier.getUri(identifierValues, iv))
                 .ifPresent(bookUri -> sj.add(String.format(NAME_VALUE, URL, bookUri))));
 
         return sj + "\n}\n";

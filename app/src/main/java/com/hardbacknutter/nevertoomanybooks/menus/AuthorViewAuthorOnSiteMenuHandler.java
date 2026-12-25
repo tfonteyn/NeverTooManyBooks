@@ -52,14 +52,15 @@ public class AuthorViewAuthorOnSiteMenuHandler
     }
 
     @NonNull
-    List<Identifier.Value> getSids(@NonNull final Author data) {
+    List<Identifier.Value> getIdentifierValues(@NonNull final Author data) {
         return data.getIdentifierValues();
     }
 
     @NonNull
     @Override
-    Optional<Identifier.Value> getSid(@NonNull final Author data,
-                                      @NonNull final String key) {
-        return data.getIdentifierValue(key);
+    Optional<Identifier.Value> getIdentifierValue(@NonNull final Author data,
+                                                  @NonNull final Identifier.EntityType entityType,
+                                                  @NonNull final String key) {
+        return data.getIdentifierValue(entityType, key);
     }
 }

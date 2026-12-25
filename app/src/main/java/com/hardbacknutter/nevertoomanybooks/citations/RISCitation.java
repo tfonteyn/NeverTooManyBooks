@@ -24,6 +24,7 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.StringJoiner;
 
@@ -98,11 +99,11 @@ public class RISCitation
             .or(() -> book.getPublicationDate().getYear())
             .ifPresent(year -> sj.add("Y1  - " + year));
 
-        book.getIdentifierValues()
-            .forEach(iv -> identifierDao
-                    .find(iv.getKey(), Identifier.EntityType.Book)
-                    .flatMap(identifier -> identifier.getUri(iv.getSid()))
-                    .ifPresent(bookUri -> sj.add("UR  - " + bookUri)));
+        final List<Identifier.Value> identifierValues = book.getIdentifierValues();
+        identifierValues.forEach(iv -> identifierDao
+                .find(iv.getKey(), Identifier.EntityType.Book)
+                .flatMap(identifier -> identifier.getUri(identifierValues, iv))
+                .ifPresent(bookUri -> sj.add("UR  - " + bookUri)));
 
         sj.add("ER  -");
         return sj + CRLF;

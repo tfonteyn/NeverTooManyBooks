@@ -513,18 +513,16 @@ public class Identifier
      * <p>
      * For the raw uri, use {@link #getRawUri()}.
      *
-     * @param sid value
+     * @param allValues the full list of sid values
+     * @param value     the specific value for which we want a uri
      *
      * @return uri
      *
      * @see #getRawUri()
      */
     @NonNull
-    public Optional<String> getUri(@NonNull final String sid) {
-        final Optional<String> oUri = getRawUri();
-        if (oUri.isEmpty()) {
-            return Optional.empty();
-        }
+    public Optional<String> getUri(@NonNull final List<Identifier.Value> allValues,
+                                   @NonNull final Identifier.Value value) {
 
         // We're going to regret this hack later...
         if (SID_BNF.equals(key)) {
@@ -541,11 +539,11 @@ public class Identifier
      * Get the <strong>raw uri</strong> for viewing a reference on the site.
      * The uri will have a single {@code %s} placeholder where the Identifier value needs to go.
      * <p>
-     * For a formatted/complete uri, use {@link #getUri(String)}.
+     * For a formatted/complete uri, use {@link #getUri(List, Value)}
      *
      * @return the <strong>raw</strong> url
      *
-     * @see #getUri(String)
+     * @see #getUri(List, Value)
      */
     @NonNull
     public Optional<String> getRawUri() {

@@ -54,7 +54,7 @@ public class ViewBookOnSiteMenuHandler
     }
 
     @NonNull
-    List<Identifier.Value> getSids(@NonNull final DataHolder data) {
+    List<Identifier.Value> getIdentifierValues(@NonNull final DataHolder data) {
         final List<Identifier.Value> ivs = DataHolderUtils.getSids(DBKey.FK_BOOK, data);
 
 //        // The goal is to check for, or try to construct an ASIN
@@ -77,11 +77,11 @@ public class ViewBookOnSiteMenuHandler
 
     @NonNull
     @Override
-    Optional<Identifier.Value> getSid(@NonNull final DataHolder data,
-                            @NonNull final String key) {
+    Optional<Identifier.Value> getIdentifierValue(@NonNull final DataHolder data,
+                                                  @NonNull Identifier.EntityType entityType,
+                                                  @NonNull final String key) {
         final Optional<Identifier.Value> oSid = DataHolderUtils.getSid(DBKey.FK_BOOK, data,
-                                                                       Identifier.EntityType.Book,
-                                                                       key);
+                                                                       entityType, key);
         if (oSid.isPresent()) {
             return oSid;
         }

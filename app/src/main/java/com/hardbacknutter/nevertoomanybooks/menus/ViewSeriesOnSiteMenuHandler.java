@@ -52,14 +52,15 @@ public class ViewSeriesOnSiteMenuHandler
     }
 
     @NonNull
-    List<Identifier.Value> getSids(@NonNull final DataHolder data) {
+    List<Identifier.Value> getIdentifierValues(@NonNull final DataHolder data) {
         return DataHolderUtils.getSids(DBKey.FK_SERIES, data);
     }
 
     @NonNull
     @Override
-    Optional<Identifier.Value> getSid(@NonNull final DataHolder data,
-                            @NonNull final String key) {
-        return DataHolderUtils.getSid(DBKey.FK_SERIES, data, Identifier.EntityType.Series, key);
+    Optional<Identifier.Value> getIdentifierValue(@NonNull final DataHolder data,
+                                                  @NonNull final Identifier.EntityType entityType,
+                                                  @NonNull final String key) {
+        return DataHolderUtils.getSid(DBKey.FK_SERIES, data, entityType, key);
     }
 }

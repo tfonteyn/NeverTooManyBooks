@@ -69,11 +69,12 @@ abstract class ViewOnSiteMenuHandler<T>
     }
 
     @NonNull
-    abstract List<Identifier.Value> getSids(@NonNull T data);
+    abstract List<Identifier.Value> getIdentifierValues(@NonNull T data);
 
     @NonNull
-    abstract Optional<Identifier.Value> getSid(@NonNull T data,
-                                               @NonNull String key);
+    abstract Optional<Identifier.Value> getIdentifierValue(@NonNull T data,
+                                                           @NonNull Identifier.EntityType entityType,
+                                                           @NonNull String key);
 
     @Override
     public void onCreateMenu(@NonNull final Context context,
@@ -112,7 +113,7 @@ abstract class ViewOnSiteMenuHandler<T>
 
         final List<Identifier> validIdentifiers = new ArrayList<>();
         // add to the menu if the Identifier has a valid url
-        for (final Identifier.Value iv : getSids(data)) {
+        for (final Identifier.Value iv : getIdentifierValues(data)) {
             final String key = iv.getKey();
             for (final Identifier.EntityType type : entityTypes) {
                 final Optional<Identifier> optId = dao.find(key, type);
@@ -155,15 +156,17 @@ abstract class ViewOnSiteMenuHandler<T>
             return false;
         }
 
-        final Optional<String> oSid = getSid(data, kat.key).map(Identifier.Value::getSid);
+        final Optional<Identifier.Value> oValue = getIdentifierValue(data, kat.entityType, kat.key);
         // Sanity check, it should be there!
-        if (oSid.isEmpty()) {
+        if (oValue.isEmpty()) {
             return false;
         }
 
+        final List<Identifier.Value> identifierValues = getIdentifierValues(data);
+
         final Optional<Uri> oUri = dao
                 .find(kat.key, kat.entityType)
-                .flatMap(identifier -> identifier.getUri(oSid.get()))
+                .flatMap(identifier -> identifier.getUri(identifierValues, oValue.get()))
                 .map(Uri::parse);
 
         // Sanity check, it should be there!

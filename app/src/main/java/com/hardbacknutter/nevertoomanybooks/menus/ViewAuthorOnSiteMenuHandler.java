@@ -54,14 +54,15 @@ public class ViewAuthorOnSiteMenuHandler
     }
 
     @NonNull
-    List<Identifier.Value> getSids(@NonNull final DataHolder data) {
+    List<Identifier.Value> getIdentifierValues(@NonNull final DataHolder data) {
         return DataHolderUtils.getSids(DBKey.FK_AUTHOR, data);
     }
 
     @NonNull
     @Override
-    Optional<Identifier.Value> getSid(@NonNull final DataHolder data,
-                                      @NonNull final String key) {
-        return DataHolderUtils.getSid(DBKey.FK_AUTHOR, data, Identifier.EntityType.Author, key);
+    Optional<Identifier.Value> getIdentifierValue(@NonNull final DataHolder data,
+                                                  @NonNull final Identifier.EntityType entityType,
+                                                  @NonNull final String key) {
+        return DataHolderUtils.getSid(DBKey.FK_AUTHOR, data, entityType, key);
     }
 }
