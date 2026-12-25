@@ -40,6 +40,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.hardbacknutter.nevertoomanybooks.R;
+import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.booklist.style.Style;
 import com.hardbacknutter.nevertoomanybooks.database.DBKey;
 import com.hardbacknutter.nevertoomanybooks.searchengines.EngineId;
@@ -524,15 +525,41 @@ public class Identifier
     public Optional<String> getUri(@NonNull final List<Identifier.Value> allValues,
                                    @NonNull final Identifier.Value value) {
 
-        // We're going to regret this hack later...
+        // We're going to regret these hacks later...
+        // We can move them as static methods to their SearchEngines
+        // but ideally there should be an automatic delegation so this works with ALL
+        // SearchEngines in the future.
         if (SID_BNF.equals(key)) {
-            final String cb = ArkUtil.createCBNumberString(sid);
+            final String cb = ArkUtil.createCBNumberString(value.getSid());
             if (cb != null) {
-                return Optional.of(String.format(oUri.get(), cb));
+                return getRawUri().map(s -> String.format(s, cb));
             }
+        } else if (SID_STRIP_INFO.equals(key)) {
+            final Optional<Value> oWork = allValues
+                    .stream()
+                    .filter(iv -> iv.getKey().equals(SID_STRIP_INFO_WORK)
+                                  && iv.getEntityType() == EntityType.Work)
+                    .findFirst();
+
+            if (oWork.isPresent()) {
+                // The fully formatted url for the work extended with the specific edition
+                final Optional<String> oUri = ServiceLocator
+                        .getInstance()
+                        .getIdentifierDao()
+                        .find(SID_STRIP_INFO_WORK, EntityType.Work)
+                        // work
+                        .flatMap(identifier -> identifier.getUri(allValues, oWork.get()))
+                        // work + edition
+                        .map(uri -> uri + "#uitgave-" + value.getSid());
+                // Paranoia...
+                if (oUri.isPresent()) {
+                    return oUri;
+                }
+            }
+            // else drop through using the legacy SID_STRIP_INFO url
         }
 
-        return Optional.of(String.format(oUri.get(), sid));
+        return getRawUri().map(s -> String.format(s, value.getSid()));
     }
 
     /**

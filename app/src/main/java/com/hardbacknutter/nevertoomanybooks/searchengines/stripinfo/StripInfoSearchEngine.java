@@ -135,8 +135,14 @@ public class StripInfoSearchEngine
 
     private static final Pattern BOOK_NR_AND_TITLE_PATTERN =
             Pattern.compile("^((?:INT\\s+)?(?:[A-Z]+\\d+|\\d+))\\s+(.*\\S.*)$");
+
+    /** Specific edition. */
     private static final Pattern SID_PATTERN =
             Pattern.compile("uitgave-(\\d+)");
+    /** The title/work "{series}/{work}" string. */
+    private static final Pattern WORK_PATTERN =
+            Pattern.compile("^https?://stripinfo\\.be/nl/strips/(\\d+/\\d+)(?:\\?[^#]*)?(?:#.*)?$");
+
     private static final Pattern TOC_ENTRY_PATTERN =
             Pattern.compile("^([^–]*?)(?:\\s+–\\s+(.*?))?(?:\\s*\\((\\d+)\\))?$");
     private static final Pattern TOC_ENTRY_SERIES_NUM_PATTERN =
@@ -264,8 +270,10 @@ public class StripInfoSearchEngine
                                Identifier.Type.Number,
                                Identifier.SID_STRIP_INFO,
                                name, site,
-                               // URGENT: this is from the old website.
-                               //  It still works, but should be replaced.
+                               // This url is from the old website.
+                               // It is used for books without a saved 'work' Identifier
+                               // When books do have a 'work', then SID_STRIP_INFO_WORK
+                               // wil automatically be used instead.
                                "https://stripinfo.be/reeks/strip/%s",
                                null),
                 new Identifier(Identifier.EntityType.Author,
@@ -285,6 +293,13 @@ public class StripInfoSearchEngine
                                Identifier.SID_STRIP_INFO_COLLECTION,
                                name, site,
                                "https://stripinfo.be/nl/collecties/%s",
+                               null),
+                new Identifier(Identifier.EntityType.Work,
+                               Identifier.Type.Text,
+                               Identifier.SID_STRIP_INFO_WORK,
+                               name, site,
+                               // %s :  "{series}/{work}"
+                               "https://stripinfo.be/nl/strips/%s",
                                null)
         );
     }
@@ -723,15 +738,11 @@ public class StripInfoSearchEngine
 
     private void parseWorkId(@NonNull final Document document,
                              @NonNull final Book book) {
-        final String url = document.location();
-        final int slash = url.lastIndexOf('/');
-        if (slash >= 0) {
-            try {
-                final long workId = Long.parseLong(url.substring(slash + 1));
-                book.setIdentifierValue(Identifier.SID_STRIP_INFO_WORK, workId);
-            } catch (@NonNull final NumberFormatException ignore) {
-                // ignore
-            }
+        final Matcher m = WORK_PATTERN.matcher(document.location());
+        if (m.matches()) {
+            book.setIdentifierValue(Identifier.EntityType.Work,
+                                    Identifier.SID_STRIP_INFO_WORK,
+                                    m.group(1));
         }
     }
 
