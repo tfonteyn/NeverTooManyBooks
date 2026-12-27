@@ -32,12 +32,12 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 import com.hardbacknutter.nevertoomanybooks.core.network.BiscuitStore;
-import com.hardbacknutter.nevertoomanybooks.core.network.FutureHttp;
+import com.hardbacknutter.nevertoomanybooks.core.network.HttpCall;
 
 /**
  * 2025-06-25: Proof of concept.
  * <p>
- * This would need to be added AFTER calling {@link FutureHttp}#checkResponseCode
+ * This would need to be added AFTER calling {@link HttpCall}#checkResponseCode
  * but before doing ANYTHING ELSE.
  * <p>
  * For now, the modification in {@link BiscuitStore}

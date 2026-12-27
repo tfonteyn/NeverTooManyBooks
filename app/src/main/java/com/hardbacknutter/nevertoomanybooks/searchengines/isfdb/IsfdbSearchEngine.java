@@ -339,6 +339,7 @@ public class IsfdbSearchEngine
                 .setIdentifierKey(Identifier.EntityType.Book, Identifier.SID_ISFDB)
                 .setIdentifierKey(Identifier.EntityType.Author, Identifier.SID_ISFDB)
                 .setAuthorResolverSupplier(IsfdbAuthorResolver::create)
+                .setUseOkHttp(true)
                 .configure(cb -> cb
                         // default timeouts based on limited testing
                         .setConnectTimeoutMs(20_000)
@@ -410,7 +411,7 @@ public class IsfdbSearchEngine
         // Depending on if we get here from a search or from a sync,
         // the module MIGHT already exist so don't login twice!
         if (siteAuthModule == null) {
-            siteAuthModule = new IsfdbAuth(httpFutureFactory);
+            siteAuthModule = new IsfdbAuth(httpCallFactory);
             try {
                 siteAuthModule.login(context);
             } catch (@NonNull final IOException e) {
@@ -1716,7 +1717,7 @@ public class IsfdbSearchEngine
     public Book xmlSearchByExternalId(@NonNull final Context context,
                                       @NonNull final String externalId,
                                       @NonNull final boolean[] fetchCovers)
-            throws StorageException, SearchException {
+            throws SearchException {
 
         // getpub_by_internal_ID.cgi
         //   calls this server code:
@@ -1821,8 +1822,9 @@ public class IsfdbSearchEngine
                                                 fetchCovers, maxRecords);
 
         final SAXParser parser = ServiceLocator.getInstance().newSAXParser();
-        httpCall = httpCallFactory.createCall();
+
         try {
+            httpCall = httpCallFactory.createCall();
             httpCall.get(url, null, parser, handler);
             return handler.getResult();
 

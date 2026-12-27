@@ -68,7 +68,7 @@ final class ConnectionValidatorFactory {
             final IsfdbSearchEngine searchEngine =
                     EngineId.Isfdb.createSearchEngine(context);
             // The auth module login IS the validator
-            return new IsfdbAuth(searchEngine.getHttpFutureFactory());
+            return new IsfdbAuth(searchEngine.getHttpCallFactory());
 
         } else if (siteResId == R.string.site_open_library) {
             final OpenLibrarySearchEngine searchEngine =

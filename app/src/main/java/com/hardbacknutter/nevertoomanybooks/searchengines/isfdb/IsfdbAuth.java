@@ -37,7 +37,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.StringJoiner;
 
 import com.hardbacknutter.nevertoomanybooks.BuildConfig;
 import com.hardbacknutter.nevertoomanybooks.R;
@@ -45,14 +44,16 @@ import com.hardbacknutter.nevertoomanybooks.ServiceLocator;
 import com.hardbacknutter.nevertoomanybooks.core.network.BiscuitStore;
 import com.hardbacknutter.nevertoomanybooks.core.network.ConnectionValidator;
 import com.hardbacknutter.nevertoomanybooks.core.network.CredentialsException;
-import com.hardbacknutter.nevertoomanybooks.core.network.FutureHttp;
+import com.hardbacknutter.nevertoomanybooks.core.network.HttpCall;
 import com.hardbacknutter.nevertoomanybooks.core.network.HttpConstants;
-import com.hardbacknutter.nevertoomanybooks.core.storage.StorageException;
-import com.hardbacknutter.nevertoomanybooks.network.HttpFutureFactory;
+import com.hardbacknutter.nevertoomanybooks.network.HttpCallFactory;
 import com.hardbacknutter.nevertoomanybooks.searchengines.EngineId;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SearchEngineConfig;
 import com.hardbacknutter.nevertoomanybooks.searchengines.SiteAuthModule;
 import com.hardbacknutter.util.logger.LoggerFactory;
+
+import okhttp3.FormBody;
+import okhttp3.RequestBody;
 
 /**
  * Checks/uses the {@link BiscuitStore} if possible, see {@link #getUserId()}.
@@ -82,16 +83,16 @@ public class IsfdbAuth
     private static final String COOKIE_USERDATA = "isfdbUserID";
 
     @NonNull
-    private final HttpFutureFactory httpCallFactory;
+    private final HttpCallFactory httpCallFactory;
     @Nullable
-    private FutureHttp<Void> httpPost;
+    private HttpCall httpPost;
 
     /**
      * Constructor.
      *
      * @param httpCallFactory to use
      */
-    public IsfdbAuth(@NonNull final HttpFutureFactory httpCallFactory) {
+    public IsfdbAuth(@NonNull final HttpCallFactory httpCallFactory) {
         this.httpCallFactory = httpCallFactory;
     }
 
@@ -240,20 +241,20 @@ public class IsfdbAuth
         final SearchEngineConfig config = EngineId.Isfdb.getConfig();
 
         final String url = config.getHostUrl() + USER_LOGIN_URL;
-        final String postBody = new StringJoiner("&")
-                .add("login=" + URLEncoder.encode(username, StandardCharsets.UTF_8))
-                .add("password=" + URLEncoder.encode(password, StandardCharsets.UTF_8))
-                .add("executable=0")
-                .add("argument=0")
-                .toString();
+        final RequestBody postBody = new FormBody.Builder()
+                .addEncoded("login", URLEncoder.encode(username, StandardCharsets.UTF_8))
+                .addEncoded("password=", URLEncoder.encode(password, StandardCharsets.UTF_8))
+                .add("executable", "0")
+                .add("argument=0", "0")
+                .build();
 
         try {
-            httpPost = httpCallFactory.createRequest(
+            httpPost = httpCallFactory.createCall();
+            httpPost.postAuthenticationForm(
+                    url,
                     Map.of(HttpConstants.CONTENT_TYPE,
-                           HttpConstants.CONTENT_TYPE_FORM_URL_ENCODED));
-            httpPost.post(url, postBody, null);
-        } catch (@NonNull final StorageException ignore) {
-            // ignore, can't happen here
+                           HttpConstants.CONTENT_TYPE_FORM_URL_ENCODED),
+                    postBody, null);
         } finally {
             httpPost = null;
         }
