@@ -123,12 +123,12 @@ class IsfdbEditionsHandlerTest
             throws SearchException {
         final Context context = createContext();
 
-        final String path = "https://www.isfdb.org/cgi-bin/se.cgi?arg=9020612476&type=ISBN";
+        final String path = IsfdbSearchEngine.HOST_URL + "/cgi-bin/se.cgi?arg=9020612476&type=ISBN";
         final Document document = searchEngine.loadHtml(context, path, null);
         assertNotNull(document);
         assertTrue(document.hasText());
 
-        assertEquals("https://www.isfdb.org/cgi-bin/pl.cgi?406329", document.location());
+        assertEquals(IsfdbSearchEngine.HOST_URL + "/cgi-bin/pl.cgi?406329", document.location());
     }
 
 
@@ -143,13 +143,13 @@ class IsfdbEditionsHandlerTest
             throws SearchException {
         final Context context = createContext();
 
-        final String path = "https://www.isfdb.org/cgi-bin/se.cgi?arg=9781473208926&type=ISBN";
+        final String path = IsfdbSearchEngine.HOST_URL + "/cgi-bin/se.cgi?arg=9781473208926&type=ISBN";
         final Document document = searchEngine.loadHtml(context, path, null);
 
         assertNotNull(document);
         assertTrue(document.hasText());
 
-        assertEquals("https://www.isfdb.org/cgi-bin/se.cgi?arg=9781473208926&type=ISBN",
+        assertEquals(IsfdbSearchEngine.HOST_URL + "/cgi-bin/se.cgi?arg=9781473208926&type=ISBN",
                      document.location());
     }
 }

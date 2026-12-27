@@ -206,8 +206,9 @@ public final class IsfdbAuthorResolver
                                     @NonNull final Document document,
                                     @NonNull final String formattedName)
             throws SearchException, CredentialsException {
-        // <a href="https://www.isfdb.org/cgi-bin/ea.cgi?276149" dir="ltr">Брайан Олдисс</a>
-        final Elements aas = document.select("a[href^='https://www.isfdb.org/cgi-bin/ea.cgi']");
+        final Elements aas = document.select("a[href^='"
+                                             + IsfdbSearchEngine.HOST_URL
+                                             + "/cgi-bin/ea.cgi']");
         // try to find an exact match
         final Optional<String> url = aas.stream()
                                         .filter(a -> a.text().equals(formattedName))

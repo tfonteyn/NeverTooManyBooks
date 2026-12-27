@@ -60,6 +60,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
+import com.hardbacknutter.nevertoomanybooks.searchengines.isfdb.IsfdbSearchEngine;
+
 /**
  * Thread-safe, ReadWriteLock-optimized fork of Android's {@code java.net.InMemoryCookieStore}.
  * Original code taken from android-35 sources.
@@ -108,7 +110,8 @@ public class BiscuitStore2
 
         // ISFDB produces broken cookies with an invalid max-age.
         // We simply force a one-day max-age.
-        if (cookie.getDomain() != null && cookie.getDomain().endsWith("isfdb.org")) {
+        if (cookie.getDomain() != null
+            && cookie.getDomain().endsWith(IsfdbSearchEngine.COOKIE_DOMAIN)) {
             cookie.setMaxAge(ONE_DAY_IN_SECONDS);
         }
 

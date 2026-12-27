@@ -59,6 +59,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.locks.ReentrantLock;
 
+import com.hardbacknutter.nevertoomanybooks.searchengines.isfdb.IsfdbSearchEngine;
+
 /**
  * Copied 2024-12-21 from android-35  java.net.InMemoryCookieStore
  * <p>
@@ -107,7 +109,8 @@ public class BiscuitStore
             throw new NullPointerException("cookie is null");
         }
 
-        if (cookie.getDomain() != null && cookie.getDomain().endsWith("isfdb.org")) {
+        if (cookie.getDomain() != null
+            && cookie.getDomain().endsWith(IsfdbSearchEngine.COOKIE_DOMAIN)) {
             cookie.setMaxAge(ONE_DAY_IN_SECONDS);
         }
 

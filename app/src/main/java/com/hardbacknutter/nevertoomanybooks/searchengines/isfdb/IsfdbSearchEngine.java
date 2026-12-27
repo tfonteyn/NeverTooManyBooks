@@ -103,13 +103,17 @@ public class IsfdbSearchEngine
                    SearchEngine.AlternativeEditions<AltEditionIsfdb> {
 
     /** {@link SearchEngineConfig#getHostUrl()}. */
-    private static final String HOST_URL = "https://www.isfdb.org";
+    //private static final String HOST_URL = "https://www.isfdb.org";
+    public static final String HOST_URL = "https://isfdb.stoecker.eu";
+    //public static final String COOKIE_DOMAIN = "isfdb.org";
+    public static final String COOKIE_DOMAIN = "stoecker.eu";
+
     /** {@link EngineId#getDefaultLocale()}. */
     private static final Locale HOST_LOCALE = Locale.US;
     /** {@link EngineId#getPreferenceKey()}. */
     private static final String HOST_PREF_KEY = "isfdb";
 
-    static final String AUTHOR_URL = "https://www.isfdb.org/cgi-bin/ea.cgi?%s";
+    static final String AUTHOR_URL = HOST_URL + "/cgi-bin/ea.cgi?%s";
 
     /** Preferences - Type: {@code boolean}. */
     static final String PK_SERIES_FROM_TOC =
@@ -362,13 +366,13 @@ public class IsfdbSearchEngine
     @NonNull
     public static Collection<Identifier> createIdentifiers(@NonNull final Context context) {
         final String name = context.getString(R.string.identifier_isfdb);
-        final String site = "https://www.isfdb.org";
+        final String site = HOST_URL;
         return Set.of(
                 new Identifier(Identifier.EntityType.Book,
                                Identifier.Type.Number,
                                Identifier.SID_ISFDB,
                                name, site,
-                               "https://www.isfdb.org/cgi-bin/pl.cgi?%s",
+                               HOST_URL + "/cgi-bin/pl.cgi?%s",
                                "P1234"),
                 new Identifier(Identifier.EntityType.Author,
                                Identifier.Type.Number,
@@ -380,13 +384,13 @@ public class IsfdbSearchEngine
                                Identifier.Type.Number,
                                Identifier.SID_ISFDB,
                                name, site,
-                               "https://www.isfdb.org/cgi-bin/pe.cgi?%s",
+                               HOST_URL + "/cgi-bin/pe.cgi?%s",
                                "P1235"),
                 new Identifier(Identifier.EntityType.Series,
                                Identifier.Type.Number,
                                Identifier.SID_ISFDB_PUB_SERIES,
                                name, site,
-                               "https://www.isfdb.org/cgi-bin/pubseries.cgi?%s",
+                               HOST_URL + "/cgi-bin/pubseries.cgi?%s",
                                "P13137")
         );
     }
