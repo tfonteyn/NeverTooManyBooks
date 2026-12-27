@@ -148,7 +148,8 @@ public enum EngineId
     // 2026-08-18: GitHub #249: blocked; switching off for now
     Goodreads(GoodreadsSearchEngine.class, false),
     GoogleBooks(GoogleBooksSearchEngine.class, true),
-    Isfdb(IsfdbSearchEngine.class, true),
+    // 2026-12-27: GitHub #271: blocked; switching off for now
+    Isfdb(IsfdbSearchEngine.class, false),
     KbNl(KbNlHtmlSearchEngine.class, true),
     Kitapsec(KitapsecSearchEngine.class, true),
     // 2026-11-17: GitHub #262: blocked; switching off for now

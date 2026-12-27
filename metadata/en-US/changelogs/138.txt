@@ -9,3 +9,8 @@ NEW:
              https://github.com/tfonteyn/NeverTooManyBooks/wiki/Calibre
 
 - stripinfo.de has been re-implemented to work with the new website.
+
+REMOVED:
+
+- www.isfdb.org which now uses a very aggressive cloudflare block
+
