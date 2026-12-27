@@ -272,4 +272,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Bara bøkur á bundnu bókahillini, nýggjar bøkur íroknaðar.</string>
     <string name="option_calibre_push_new_or_modified_books">Send bert nýggjar ella broyttar bøkur</string>
     <string name="lbl_scope">Vavi:</string>
+    <string name="lbl_work">Verk</string>
+    <string name="lbl_works">Verk</string>
 </resources>

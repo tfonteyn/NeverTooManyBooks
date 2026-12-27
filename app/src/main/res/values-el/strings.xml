@@ -1013,4 +1013,6 @@ A question mark is written as the character semicolon: ';'
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Μόνο τα βιβλία της αντιστοιχισμένης βιβλιοθήκης, συμπεριλαμβανομένων των νέων βιβλίων.</string>
     <string name="option_calibre_push_new_or_modified_books">Αποστολή μόνο νέων ή τροποποιημένων βιβλίων</string>
     <string name="lbl_scope">Εύρος:</string>
+    <string name="lbl_work">Έργο</string>
+    <string name="lbl_works">Έργα</string>
 </resources>

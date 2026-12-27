@@ -1023,4 +1023,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Apenas livros na estante mapeada, incluindo livros novos.</string>
     <string name="option_calibre_push_new_or_modified_books">Enviar apenas livros novos ou modificados</string>
     <string name="lbl_scope">Âmbito:</string>
+    <string name="lbl_work">Obra</string>
+    <string name="lbl_works">Obras</string>
 </resources>

@@ -994,4 +994,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Chỉ các sách trên kệ sách đã ánh xạ, bao gồm cả sách mới.</string>
     <string name="option_calibre_push_new_or_modified_books">Chỉ đẩy sách mới hoặc đã sửa đổi</string>
     <string name="lbl_scope">Phạm vi:</string>
+    <string name="lbl_work">Tác phẩm</string>
+    <string name="lbl_works">Các tác phẩm</string>
 </resources>

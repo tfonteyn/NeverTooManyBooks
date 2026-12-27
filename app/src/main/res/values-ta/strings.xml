@@ -1011,4 +1011,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">இணைக்கப்பட்ட புத்தக அடுக்கில் உள்ள புத்தகங்கள் மட்டும், புதிய புத்தகங்கள் உட்பட.</string>
     <string name="option_calibre_push_new_or_modified_books">புதிய அல்லது மாற்றப்பட்ட புத்தகங்களை மட்டும் அனுப்பு</string>
     <string name="lbl_scope">வரம்பு:</string>
+    <string name="lbl_work">படைப்பு</string>
+    <string name="lbl_works">படைப்புகள்</string>
 </resources>

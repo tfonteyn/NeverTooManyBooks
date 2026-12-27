@@ -1011,4 +1011,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Csak a hozzárendelt könyvespolcon lévő könyvek, az új könyvekkel együtt.</string>
     <string name="option_calibre_push_new_or_modified_books">Csak új vagy módosított könyvek küldése</string>
     <string name="lbl_scope">Hatókör:</string>
+    <string name="lbl_work">Mű</string>
+    <string name="lbl_works">Művek</string>
 </resources>

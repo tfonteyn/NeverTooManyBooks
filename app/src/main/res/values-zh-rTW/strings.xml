@@ -996,4 +996,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">僅已對應書架上的書籍，包含新書。</string>
     <string name="option_calibre_push_new_or_modified_books">僅推送新增或已修改的書籍</string>
     <string name="lbl_scope">範圍：</string>
+    <string name="lbl_work">作品</string>
+    <string name="lbl_works">作品</string>
 </resources>

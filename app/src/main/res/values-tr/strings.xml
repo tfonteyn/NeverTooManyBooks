@@ -1015,4 +1015,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Yalnızca eşleştirilen kitaplıktaki kitaplar, yeni kitaplar dahil.</string>
     <string name="option_calibre_push_new_or_modified_books">Yalnızca yeni veya değiştirilmiş kitapları gönder</string>
     <string name="lbl_scope">Kapsam:</string>
+    <string name="lbl_work">Eser</string>
+    <string name="lbl_works">Eserler</string>
 </resources>
