@@ -18,7 +18,7 @@
  * along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
  */
 
-package com.hardbacknutter.nevertoomanybooks.core.network;
+package com.hardbacknutter.nevertoomanybooks.network;
 
 import androidx.annotation.NonNull;
 

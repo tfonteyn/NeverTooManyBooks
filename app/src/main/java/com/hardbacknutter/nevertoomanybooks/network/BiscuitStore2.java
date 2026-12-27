@@ -43,7 +43,7 @@
  * or visit www.oracle.com if you need additional information or have any
  * questions.
  */
-package com.hardbacknutter.nevertoomanybooks.core.network;
+package com.hardbacknutter.nevertoomanybooks.network;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;

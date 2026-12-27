@@ -31,8 +31,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-import com.hardbacknutter.nevertoomanybooks.core.network.BiscuitStore;
 import com.hardbacknutter.nevertoomanybooks.core.network.HttpCall;
+import com.hardbacknutter.nevertoomanybooks.network.BiscuitStore;
 
 /**
  * 2025-06-25: Proof of concept.
