@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -18,9 +17,7 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  -->
-
-<!DOCTYPE resources [
+  --><!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes “…”  - Regex to find wrong ones: ('|„|«|»|‘|’)
@@ -1025,4 +1022,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Solo i libri nello scaffale mappato, inclusi i nuovi libri.</string>
     <string name="option_calibre_push_new_or_modified_books">Invia solo libri nuovi o modificati</string>
     <string name="lbl_scope">Ambito:</string>
+    <string name="lbl_works">Opere</string>
+    <string name="lbl_work">Opera</string>
 </resources>

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -18,9 +17,7 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  -->
-
-<!DOCTYPE resources [
+  --><!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes «…»  - Regex to find wrong ones: ('|„|“|”|‘|’) --><!--suppress LongLine --><resources>
@@ -341,7 +338,7 @@
     <string name="pc_bob_layout">Расположение списка</string>
     <string name="pc_book_detail_screen">Страница сведений о книге</string>
     <string name="lbl_book_type">Тип книги</string>
-    <string name="lbl_books">книги</string>
+    <string name="lbl_books">Книги</string>
     <string name="lbl_bookshelf">Книжная полка</string>
     <string name="lbl_bookshelves">Книжные полки</string>
     <string name="lbl_calibre_content_server">Контент-сервер Calibre</string>
@@ -364,10 +361,10 @@
     <string name="lbl_tag_mapper_apply_merge_case_result">Объединение верхнего и нижнего регистров</string>
     <string name="lbl_tag_mapper_apply_purge_unused">Удаление неиспользуемых тегов</string>
     <string name="lbl_connection_timeout">Тайм-аут подключения (секунды)</string>
-    <string name="lbl_cover_back">задняя обложка</string>
-    <string name="lbl_cover_front">обложка</string>
-    <string name="lbl_covers">обложки</string>
-    <string name="lbl_covers_long">Обложки</string>
+    <string name="lbl_cover_back">Задняя обложка</string>
+    <string name="lbl_cover_front">Обложка</string>
+    <string name="lbl_covers">Обложки</string>
+    <string name="lbl_covers_long">Изображения обложек</string>
     <string name="lbl_credentials">Учетные данные пользователя</string>
     <string name="lbl_currency">валюта</string>
     <string name="lbl_database">База данных</string>
@@ -1058,4 +1055,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Только книги на связанной полке, включая новые книги.</string>
     <string name="option_calibre_push_new_or_modified_books">Отправлять только новые или изменённые книги</string>
     <string name="lbl_scope">Масштаб:</string>
+    <string name="lbl_work">Произведение</string>
+    <string name="lbl_works">Произведения</string>
 </resources>

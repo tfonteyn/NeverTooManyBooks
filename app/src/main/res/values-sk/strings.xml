@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
   ~ @Copyright 2018-2026 HardBackNutter
   ~ @License GNU General Public License
@@ -18,9 +17,7 @@
   ~
   ~ You should have received a copy of the GNU General Public License
   ~ along with NeverTooManyBooks. If not, see <http://www.gnu.org/licenses/>.
-  -->
-
-<!DOCTYPE resources [
+  --><!DOCTYPE resources [
 <!ENTITY APP_NAME "NeverTooManyBooks">
 ]>
 <!-- Quotes „…“ - Regex to find wrong ones: ('|”|‘|’|«|») --><!--suppress LongLine --><resources xmlns:tools="http://schemas.android.com/tools">
@@ -1049,4 +1046,6 @@
     <string name="option_calibre_push_mapped_bookshelf_including_new_books">Knihy len na namapovanej polici, vrátane nových kníh.</string>
     <string name="option_calibre_push_new_or_modified_books">Odoslať len nové alebo upravené knihy</string>
     <string name="lbl_scope">Rozsah:</string>
+    <string name="lbl_work">Dielo</string>
+    <string name="lbl_works">Diela</string>
 </resources>
