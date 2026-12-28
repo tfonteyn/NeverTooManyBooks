@@ -79,6 +79,7 @@ import com.hardbacknutter.nevertoomanybooks.entities.codes.ProductCode;
 import com.hardbacknutter.nevertoomanybooks.fields.Field;
 import com.hardbacknutter.nevertoomanybooks.fields.FragmentId;
 import com.hardbacknutter.nevertoomanybooks.menus.MenuUtils;
+import com.hardbacknutter.nevertoomanybooks.searchengines.EngineId;
 import com.hardbacknutter.nevertoomanybooks.searchengines.isfdb.AltEditionIsfdb;
 import com.hardbacknutter.nevertoomanybooks.widgets.adapters.BaseDragDropRecyclerViewAdapter;
 import com.hardbacknutter.nevertoomanybooks.widgets.adapters.CheckableDragDropViewHolder;
@@ -162,14 +163,19 @@ public class EditBookTocFragment
         editTocEntryLauncher = new EditTocEntryLauncher(this::onEntryUpdated);
         editTocEntryLauncher.registerForFragmentResult(fm, this);
 
+        if (EngineId.Isfdb.isEnabled()) {
+            initIsfdbConfirmTocLauncher(fm);
+        }
+        menuLauncher = new ExtMenuLauncher(RK_MENU, this::onMenuItemSelected);
+        menuLauncher.registerForFragmentResult(fm, this);
+    }
+
+    private void initIsfdbConfirmTocLauncher(@NonNull final FragmentManager fm) {
         confirmTocResultsLauncher = new ConfirmTocDialogFragment.Launcher(
                 RK_CONFIRM_TOC,
                 this::onIsfdbDataConfirmed,
                 this::searchIsfdbNextEdition);
         confirmTocResultsLauncher.registerForFragmentResult(fm, this);
-
-        menuLauncher = new ExtMenuLauncher(RK_MENU, this::onMenuItemSelected);
-        menuLauncher.registerForFragmentResult(fm, this);
     }
 
     @Override
@@ -195,7 +201,9 @@ public class EditBookTocFragment
         getToolbar().addMenuProvider(new ToolbarMenuProvider(), getViewLifecycleOwner(),
                                      Lifecycle.State.RESUMED);
 
-        initIsfdbTocSearchViewModel();
+        if (EngineId.Isfdb.isEnabled()) {
+            initIsfdbTocSearchViewModel();
+        }
 
         initListView();
 
@@ -959,10 +967,12 @@ public class EditBookTocFragment
                      R.id.MENU_TOC_LIST_UPDATE_WITH_PRIMARY_AUTHOR,
                      0,
                      R.string.option_toc_list_update_with_main_author);
-            menu.add(R.id.MENU_POPULATE_TOC_FROM_ISFDB,
-                     R.id.MENU_POPULATE_TOC_FROM_ISFDB,
-                     0,
-                     R.string.option_isfdb_menu_populate_toc);
+            if (EngineId.Isfdb.isEnabled()) {
+                menu.add(R.id.MENU_POPULATE_TOC_FROM_ISFDB,
+                         R.id.MENU_POPULATE_TOC_FROM_ISFDB,
+                         0,
+                         R.string.option_isfdb_menu_populate_toc);
+            }
         }
 
         @Override
