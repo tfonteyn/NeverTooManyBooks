@@ -978,8 +978,9 @@ public class EditBookTocFragment
         @Override
         public void onPrepareMenu(@NonNull final Menu menu) {
             final Author tocAuthor = vm.getBook().getPrimaryAuthor();
+            final boolean hasToc = !vm.getBook().getToc().isEmpty();
             menu.findItem(R.id.MENU_TOC_LIST_UPDATE_WITH_PRIMARY_AUTHOR)
-                .setEnabled(tocAuthor != null);
+                .setEnabled(hasToc && tocAuthor != null);
         }
 
         @Override
