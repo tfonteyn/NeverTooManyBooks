@@ -135,7 +135,8 @@ public enum EngineId
     // NEWTHINGS: adding a new search engine: add an engine class
 
     Amazon(AmazonSearchEngine.class, true),
-    Bedetheque(BedethequeSearchEngine.class, true),
+    // 2026-12-27: GitHub #271: blocked; switching off for now
+    Bedetheque(BedethequeSearchEngine.class, false),
     BertrandPt(BertrandPtSearchEngine.class, true),
     BiblionetGr(BiblionetGrSearchEngine.class, true),
     BibliotecePl(BibliotecePlSearchEngine.class, true),
