@@ -86,8 +86,9 @@ public final class AuthorResolverHelper {
                                     @NonNull final EngineId resolver,
                                     final boolean defValue) {
 
-        return ServiceLocator.getInstance().getSharedPreferences()
-                             .getBoolean(getPreferenceKey(engine, resolver), defValue);
+        return engine.isEnabled()
+               && ServiceLocator.getInstance().getSharedPreferences()
+                                .getBoolean(getPreferenceKey(engine, resolver), defValue);
     }
 
     /**
