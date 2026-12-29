@@ -97,7 +97,7 @@ You can enable/disable and prioritize the sites in Settings/Search/Websites...
 > GitHub [issue](https://github.com/tfonteyn/NeverTooManyBooks/issues)
 > explaining what went wrong.
 
-- **Bedetheque** (French and more; Catalogue; European Comics)
+- ~~**Bedetheque** (French and more; Catalogue; European Comics)~~ cloudflare blocks... will be removed soon
 - **Bertrand.pt** (Portuguese and more; Shop)
 - **Biblionet.gr** (Greek; Catalogue)
 - **Bibliotece.pl** (Polish; Catalogue)
@@ -107,7 +107,7 @@ You can enable/disable and prioritize the sites in Settings/Search/Websites...
 - **dnb.de** (German; Catalogue)
 - **Douban.com** (Chinese; Catalogue)
 - **Google Books** (English and more; Catalogue)
-- **ISFDB** (English and more; Catalogue; Fantasy and Science Fiction)
+- ~~**ISFDB** (English and more; Catalogue; Fantasy and Science Fiction)~~ cloudflare blocks... will be removed soon
 - **KB.NL** (Dutch and more; Catalogue)
 - **kitapsec.com** (Turkish; Shop)
 - **OpenLibrary** (English and more; Catalogue)
