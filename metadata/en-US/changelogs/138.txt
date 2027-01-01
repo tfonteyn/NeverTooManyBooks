@@ -6,11 +6,12 @@ NEW:
 - Performance increase during Calibre sync.
 
   IMPORTANT: the Calibre plugin should be updated as well.
-             https://github.com/tfonteyn/NeverTooManyBooks/wiki/Calibre
+  More info in the docs:  https://github.com/tfonteyn/NeverTooManyBooks/wiki/Calibre
 
 - stripinfo.de has been re-implemented to work with the new website.
 
 REMOVED:
 
-- www.isfdb.org which now uses a very aggressive cloudflare block
+- https://www.isfdb.org - blocked by cloudflare
+- https://www.bedetheque.com/ - blocked by cloudflare
 

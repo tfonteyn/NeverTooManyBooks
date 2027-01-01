@@ -1,3 +1,23 @@
+### 8.3.0
+
+NEW:
+
+- GitHub #264:  a rewrite of the push-sync to Calibre.
+  Offering more control on what is pushed.
+  Option to push new books (without ebook file).
+- Performance increase during Calibre sync.
+
+  IMPORTANT: the Calibre plugin should be updated as well.
+  More info in the docs:  https://github.com/tfonteyn/NeverTooManyBooks/wiki/Calibre
+
+- stripinfo.de has been re-implemented to work with the new website.
+
+REMOVED:
+
+- https://www.isfdb.org - blocked by cloudflare
+- https://www.bedetheque.com/ - blocked by cloudflare
+
+---
 ### 8.2.1
 
 FIXES:

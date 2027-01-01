@@ -34,7 +34,7 @@ Make sure to check the [documentation](https://github.com/tfonteyn/NeverTooManyB
 - [Goodreads CSV files](https://github.com/tfonteyn/NeverTooManyBooks/wiki#importing-from-goodreads)
 - Calibre CSV files import, or full [synchronization with a Calibre Server](https://github.com/tfonteyn/NeverTooManyBooks/wiki/Calibre)
 
-### Download the latest release: 8.2.1
+### Download the latest release: 8.3.0
 
 <a href="https://github.com/tfonteyn/NeverTooManyBooks/releases">
 <img src="metadata/en-US/images/get-it-on-github.png" 
@@ -97,7 +97,6 @@ You can enable/disable and prioritize the sites in Settings/Search/Websites...
 > GitHub [issue](https://github.com/tfonteyn/NeverTooManyBooks/issues)
 > explaining what went wrong.
 
-- ~~**Bedetheque** (French and more; Catalogue; European Comics)~~ Cloudflare blocks... will be removed soon
 - **Bertrand.pt** (Portuguese and more; Shop)
 - **Biblionet.gr** (Greek; Catalogue)
 - **Bibliotece.pl** (Polish; Catalogue)
@@ -107,7 +106,6 @@ You can enable/disable and prioritize the sites in Settings/Search/Websites...
 - **dnb.de** (German; Catalogue)
 - **Douban.com** (Chinese; Catalogue)
 - **Google Books** (English and more; Catalogue)
-- ~~**ISFDB** (English and more; Catalogue; Fantasy and Science Fiction)~~ Cloudflare blocks... will be removed soon
 - **KB.NL** (Dutch and more; Catalogue)
 - **kitapsec.com** (Turkish; Shop)
 - **OpenLibrary** (English and more; Catalogue)
@@ -120,7 +118,9 @@ Other:
   
 These used to be supported, but are now blocked by Cloudflare due to AI bots attacks. 
 Please don't ask for them:
+- **Bedetheque** (French and more; Catalogue; European Comics)
 - **Goodreads** (English and more; Catalogue)
+- **ISFDB** (English and more; Catalogue; Fantasy and Science Fiction)
 - **LastDodo** (Dutch and more; Catalogue; European Comics)
 
 ## Device support:
